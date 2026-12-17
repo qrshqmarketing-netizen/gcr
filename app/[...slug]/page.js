@@ -1,0 +1,265 @@
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import Blocks, { makeLinker } from '@/components/Blocks';
+import { Aside, ContentPage, PageHero, PageShell } from '@/components/SubPage';
+import { PAGES } from '@/data/pages';
+import { PATHS } from '@/data/paths';
+import { POSTS } from '@/data/posts';
+import { BUSINESS, CONTACT, MENU, SITE_URL } from '@/data/site';
+
+// Metadata follows gemini.google's pattern (owner, December 15 2026): "Topic — what it does for you" titles with no brand suffix,
+// verb-led descriptions, and the same title and description in Open Graph and the X card. Every page other than the home page, at the same address it has on the current site (next.config.mjs adds the trailing slash):
+// the service, city and company pages (data/pages.js), the blog posts (data/posts.js), and four pages built here: /services/ (every
+// service), /blogs/ (every post), /contact-us/ and /free-estimates/ (the contact panel and form). Anything else is a 404.
+
+const SPECIAL = {
+  'services': {
+    title: 'Our services — roofing, painting and remodeling in one team',
+    crumb: 'Services',
+    description: 'Explore every service we offer: roofing, exterior and lifetime paint, windows, patio covers, pavers, foundations, solar and commercial work.',
+  },
+  'blogs': {
+    title: 'Golden City Remodeling blog — roofing and remodeling, explained',
+    crumb: 'Blog',
+    description: 'Learn how roofs work, spot the signs you need a repair and compare materials, with roofing, painting, windows, solar and remodeling articles.',
+  },
+  'contact-us': {
+    title: 'Contact Golden City Remodeling — offices, phones and hours',
+    crumb: 'Contact us',
+    description: 'Call or message Golden City Remodeling. Find our three offices, office hours and a quick contact form.',
+  },
+  'free-estimates': {
+    title: 'Free estimates — roofing and remodeling, priced in person',
+    crumb: 'Free estimates',
+    description: 'Request a free, in-person estimate for roofing, painting or remodeling on your home or business. Send a few details and we’ll call to set up a visit.',
+  },
+};
+
+const BADGE = { roofing: 'Roofing', residential: 'Residential services', commercial: 'Commercial services', areas: 'Service area' };
+const POST_BY_SLUG = Object.fromEntries(POSTS.map((p) => [p.slug, p]));
+
+function find(slug) {
+  const key = slug.join('/');
+  if (SPECIAL[key]) return { kind: key, meta: SPECIAL[key], path: `/${key}/` };
+  const page = PAGES[`/${key}/`];
+  if (page) return { kind: 'page', page, path: page.path, meta: { title: page.title, description: page.description } };
+  const post = slug.length === 1 && POST_BY_SLUG[key];
+  if (post) return { kind: 'post', post, path: post.path, meta: { title: post.metaTitle, description: post.description } };
+  return null;
+}
+
+export function generateStaticParams() {
+  // proxy.js answers 404 for any address not in data/paths.js, so that list has to match the pages here
+  const all = [...Object.keys(SPECIAL).map((k) => `/${k}/`), ...Object.keys(PAGES), ...POSTS.map((p) => p.path)].sort();
+  if (JSON.stringify(all) !== JSON.stringify([...PATHS].sort())) throw new Error('data/paths.js is out of date: it must list every page in data/pages.js, data/posts.js and SPECIAL');
+  return [
+    ...Object.keys(SPECIAL).map((k) => ({ slug: [k] })),
+    ...Object.keys(PAGES).map((p) => ({ slug: p.split('/').filter(Boolean) })),
+    ...POSTS.map((p) => ({ slug: [p.slug] })),
+  ];
+}
+
+const firstImage = (page) => [...page.intro, ...page.sections.flatMap((s) => s.blocks)].find((b) => b.img)?.img || page.image || page.gallery[0]?.src;
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const f = find(slug);
+  if (!f) return {};
+  const image = f.kind === 'page' ? firstImage(f.page) : f.kind === 'post' ? f.post.image : undefined;
+  return {
+    title: { absolute: f.meta.title },
+    description: f.meta.description,
+    alternates: { canonical: f.path },
+    openGraph: { type: f.kind === 'post' ? 'article' : 'website', siteName: BUSINESS.name, title: f.meta.title, description: f.meta.description, url: f.path, ...(image ? { images: [image] } : {}) },
+    twitter: { card: 'summary_large_image', title: f.meta.title, description: f.meta.description, ...(image ? { images: [image] } : {}) },
+  };
+}
+
+function crumbsFor(f) {
+  const home = { label: 'Home', href: '/' };
+  if (f.kind === 'post') return [home, { label: 'Blog', href: '/blogs/' }, { label: f.post.title }];
+  if (f.kind !== 'page') return [home, { label: f.meta.crumb }];
+  const p = f.page;
+  if (p.group === 'roofing') return p.path === '/roofing/' ? [home, { label: 'Roofing' }] : [home, { label: 'Roofing', href: '/roofing/' }, { label: p.label }];
+  if (p.group === 'residential' || p.group === 'commercial') return [home, { label: 'Services', href: '/services/' }, { label: p.label }];
+  if (p.group === 'areas') return [home, { label: 'Service areas' }, { label: p.label }];
+  return [home, { label: p.label }];
+}
+
+function jsonLd(f, crumbs) {
+  const url = `${SITE_URL}${f.path}`;
+  const graph = [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: c.href ? `${SITE_URL}${c.href}` : url })),
+    },
+  ];
+  if (f.kind === 'post') {
+    graph.push({
+      '@type': 'BlogPosting',
+      headline: f.post.title,
+      description: f.post.description,
+      datePublished: f.post.date,
+      image: f.post.image,
+      url,
+      author: { '@type': 'Organization', name: BUSINESS.legalName, url: `${SITE_URL}/` },
+      publisher: { '@id': `${SITE_URL}/#business` },
+    });
+  } else if (f.kind === 'page' && ['roofing', 'residential', 'commercial', 'areas'].includes(f.page.group)) {
+    graph.push({
+      '@type': 'Service',
+      name: f.page.group === 'areas' ? `Roofing in ${f.page.label}, CA` : f.page.label,
+      description: f.page.description,
+      url,
+      provider: { '@id': `${SITE_URL}/#business` },
+      areaServed: f.page.group === 'areas' ? { '@type': 'City', name: f.page.label } : undefined,
+    });
+  } else {
+    graph.push({ '@type': 'WebPage', name: f.meta.title, description: f.meta.description, url, about: { '@id': `${SITE_URL}/#business` } });
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+const fmtDate = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+// /services/: one block per menu group, each service as a card with its own photo and name (no line since December 15 2026: shorter pages)
+function ServicesHub() {
+  const groups = MENU.filter((g) => g.items && ['Roofing', 'Residential', 'Commercial'].includes(g.label));
+  return (
+    <div className="container hub">
+      {groups.map((g) => (
+        <section key={g.label} className="hub-group">
+          <h2 className="sub-h2" data-reveal>
+            {g.label === 'Roofing' ? 'Roofing' : `${g.label} services`}
+          </h2>
+          <ul className="card-grid">
+            {g.items
+              .filter((i) => PAGES[i.href])
+              .map((i, n) => {
+                const p = PAGES[i.href];
+                const img = firstImage(p);
+                return (
+                  <li key={i.href} data-reveal data-reveal-delay={(n % 3) * 0.06}>
+                    <a className="card" href={i.href}>
+                      <span className="card-photo">{img ? <Image src={img} alt="" fill sizes="(min-width: 1200px) 400px, (min-width: 810px) 45vw, 100vw" quality={70} /> : null}</span>
+                      <span className="card-title">{p.path === '/roofing/' ? 'Roofing overview' : p.label}</span>
+                    </a>
+                  </li>
+                );
+              })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+// /blogs/: every post, newest first
+function BlogIndex() {
+  return (
+    <div className="container hub">
+      <ul className="card-grid">
+        {POSTS.map((p, n) => (
+          <li key={p.slug} data-reveal data-reveal-delay={(n % 3) * 0.06}>
+            <a className="card" href={p.path}>
+              <span className="card-photo">
+                <Image src={p.image} alt="" fill sizes="(min-width: 1200px) 400px, (min-width: 810px) 45vw, 100vw" quality={70} />
+              </span>
+              <span className="card-meta">
+                {p.category} · <time dateTime={p.date}>{fmtDate(p.date)}</time>
+              </span>
+              <span className="card-title">{p.title}</span>
+              <span className="card-text">{p.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Post({ post, crumbs }) {
+  const link = makeLinker(post.path);
+  const related = POSTS.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 4);
+  const more = related.length >= 2 ? related : POSTS.filter((p) => p.slug !== post.slug).slice(0, 4);
+  return (
+    <>
+      <PageHero crumbs={crumbs} badge={post.category} title={post.title} meta={<time dateTime={post.date}>{fmtDate(post.date)}</time>} text={post.description} image={post.image} imageAlt={post.imageAlt} actions={false} />
+      <div className="container sub-body">
+        <article className="prose">
+          <div className="prose-section">
+            <Blocks blocks={post.intro} link={link} />
+          </div>
+          {post.sections.map((s, i) => (
+            <section className="prose-section" key={i}>
+              <h2>{s.heading}</h2>
+              <Blocks blocks={s.blocks} link={link} />
+            </section>
+          ))}
+        </article>
+        <Aside
+          path={post.path}
+          extra={
+            <nav className="aside-card aside-links" aria-label="More articles">
+              <h2>More articles</h2>
+              <ul>
+                {more.map((p) => (
+                  <li key={p.slug}>
+                    <a href={p.path}>{p.title}</a>
+                  </li>
+                ))}
+              </ul>
+              <a className="aside-all" href="/blogs/">
+                All articles
+              </a>
+            </nav>
+          }
+        />
+      </div>
+    </>
+  );
+}
+
+export default async function Page({ params }) {
+  const { slug } = await params;
+  const f = find(slug);
+  if (!f) notFound();
+  const crumbs = crumbsFor(f);
+  const ld = <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(f, crumbs)).replace(/</g, '\\u003c') }} />;
+
+  if (f.kind === 'page') {
+    const p = f.page;
+    const gallery = p.group === 'areas' ? `Our work near ${p.label}` : p.group === 'company' ? 'Our work' : `${p.label} projects`;
+    return (
+      <>
+        {ld}
+        <ContentPage page={p} crumbs={crumbs} badge={BADGE[p.group]} galleryTitle={gallery} />
+      </>
+    );
+  }
+
+  return (
+    <>
+      {ld}
+      <PageShell path={f.path}>
+        {f.kind === 'post' ? (
+          <Post post={f.post} crumbs={crumbs} />
+        ) : f.kind === 'services' ? (
+          <>
+            <PageHero crumbs={crumbs} badge="Services" title="Roofing, painting and remodeling from one team." text="Roofing, painting and remodeling for homes and commercial buildings, from one licensed general contractor. Pick a service to see how we do it." />
+            <ServicesHub />
+          </>
+        ) : f.kind === 'blogs' ? (
+          <>
+            <PageHero crumbs={crumbs} badge="Blog" title="Roofing and remodeling, explained." text="How roofs work, the signs that one needs attention, and the materials and projects we take on, explained by our team." actions={false} />
+            <BlogIndex />
+          </>
+        ) : f.kind === 'contact-us' ? (
+          <PageHero crumbs={crumbs} badge="Contact" title="Talk to the people who do the work." text={`${CONTACT.text} Each of our three offices has its own line; the main office picks up at ${BUSINESS.phone}.`} />
+        ) : (
+          <PageHero crumbs={crumbs} badge="Free estimate" title="Get a free estimate, priced on site." text="Every estimate is free and done on site, so the price reflects your actual project. Send us a few details below and we will call you to pick a time." />
+        )}
+      </PageShell>
+    </>
+  );
+}

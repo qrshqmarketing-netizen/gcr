@@ -1,0 +1,3 @@
+General Sans by Indian Type Foundry, distributed by Fontshare (https://www.fontshare.com/fonts/general-sans).
+Licensed under the ITF Free Font License (FFL), which allows free personal and commercial use, including on websites.
+File: GeneralSans-Variable.woff2, downloaded from Fontshare's official CSS API on December 3 2026.

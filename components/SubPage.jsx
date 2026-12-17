@@ -1,0 +1,175 @@
+import Image from 'next/image';
+import { BUSINESS, ESTIMATE, MENU } from '@/data/site';
+import ArrowButton from './ArrowButton';
+import Blocks, { makeLinker } from './Blocks';
+import { Contact, Footer } from './Contact';
+import Header from './Header';
+import { RevealRoot } from './Motion';
+
+// The frame every page other than the home page shares: the header on its own dark band, a page hero, the page, the contact panel with the
+// form, the footer. The hero is a dark rounded card like the home hero: breadcrumbs, a badge, the headline, a line, the two actions, and a
+// photo at the right when the page has one.
+
+export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions = true, meta }) {
+  return (
+    <section className={'sub-hero' + (image ? '' : ' no-media')}>
+      <div className="sub-hero-copy">
+        <nav aria-label="Breadcrumb" className="crumbs">
+          <ol>
+            {crumbs.map((c, i) => (
+              <li key={i}>{c.href && i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{c.label}</span>}</li>
+            ))}
+          </ol>
+        </nav>
+        {badge ? <p className="badge badge-light">{badge}</p> : null}
+        <h1>{title}</h1>
+        {meta ? <p className="sub-hero-meta">{meta}</p> : null}
+        {text ? <p className="sub-hero-text">{text}</p> : null}
+        {actions ? (
+          <div className="sub-hero-actions">
+            <ArrowButton href="#contact" tone="gold">
+              Get a free estimate
+            </ArrowButton>
+            <a className="sub-hero-call" href={BUSINESS.tel}>
+              or call {BUSINESS.phone}
+            </a>
+          </div>
+        ) : null}
+      </div>
+      {image ? (
+        <div className="sub-hero-media">
+          <Image src={image} alt={imageAlt || ''} fill priority sizes="(min-width: 810px) 45vw, 100vw" quality={80} />
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+// The side column: the free estimate card, then the other pages in the same menu group
+export function Aside({ path, group, extra }) {
+  const g = MENU.find((m) => m.items && m.items.some((i) => i.href === path)) || (group && MENU.find((m) => m.label === group));
+  const siblings = g ? g.items.filter((i) => !i.external) : [];
+  return (
+    <aside className="sub-aside">
+      <div className="aside-card aside-estimate">
+        <h2>Free in-person estimates</h2>
+        <p>One of our team visits, looks at the job and gives you a clear price that covers materials, installation and cleanup. No charge, no obligation.</p>
+        <ArrowButton href={ESTIMATE.href} tone="dark">
+          Request an estimate
+        </ArrowButton>
+        <a className="aside-phone" href={BUSINESS.tel}>
+          {BUSINESS.phone}
+        </a>
+        <p className="aside-license">
+          Licensed, bonded and insured · CSLB #{BUSINESS.license} ({BUSINESS.licenseClasses})
+        </p>
+      </div>
+      {siblings.length ? (
+        <nav className="aside-card aside-links" aria-label={`${g.label} pages`}>
+          <h2>{g.label === 'About' ? 'More about us' : g.label === 'Service Areas' ? 'Areas we serve' : `${g.label} services`}</h2>
+          <ul>
+            {siblings.map((s) => (
+              <li key={s.href}>
+                <a href={s.href} aria-current={s.href === path ? 'page' : undefined}>
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
+      {extra}
+    </aside>
+  );
+}
+
+export function Gallery({ photos, title }) {
+  if (!photos?.length) return null;
+  return (
+    <section className="sub-gallery" aria-label={title}>
+      <div className="container">
+        <h2 className="sub-h2" data-reveal>
+          {title}
+        </h2>
+        <ul className="gallery-grid">
+          {photos.slice(0, 12).map((p, i) => (
+            <li key={p.src} data-reveal data-reveal-delay={(i % 4) * 0.06}>
+              <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1200px) 320px, (min-width: 810px) 33vw, 50vw" quality={70} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+// Shorter pages (owner, December 15 2026, after franciscosroofinginc.co): the intro keeps its first paragraph; each section keeps its
+// heading and first paragraph, and a section built from "Label: text" points becomes a list of the labels alone. Lists and photos stay.
+// Legal pages keep their full text (LONG). The full text stays in data/pages.js. Blog posts are not shortened (they render elsewhere).
+const LONG = ['/privacy-policy/', '/terms-and-conditions/', '/accessibility/'];
+const LABEL = /^([A-Z][^:.!?]{1,48}):\s+(.+)$/;
+const labelOf = (b) => {
+  const m = b.p && LABEL.exec(b.p);
+  return m && m[1].split(' ').length <= 7 ? m[1] : null;
+};
+function shortBlocks(blocks, intro) {
+  const paras = blocks.filter((b) => b.p);
+  const labelled = paras.filter(labelOf);
+  const keep = [];
+  const firstPlain = paras.find((b) => !labelOf(b));
+  if (firstPlain) keep.push(firstPlain);
+  if (!intro && labelled.length >= 2) keep.push({ list: labelled.map(labelOf) });
+  else if (!firstPlain && paras[0]) keep.push(paras[0]);
+  for (const b of blocks) if (b.list || b.img) keep.push(b);
+  return keep;
+}
+
+// A whole content page from data/pages.js: the first photo becomes the hero photo (and leaves the text), the intro and sections fill the
+// main column, the project photos follow.
+export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, children }) {
+  const short = !LONG.includes(page.path);
+  const trim = (blocks, intro) => (short ? shortBlocks(blocks, intro) : blocks);
+  const all = [...page.intro, ...page.sections.flatMap((s) => s.blocks)];
+  const first = all.find((b) => b.img);
+  const hero = first ? { src: first.img, alt: first.alt } : page.image ? { src: page.image, alt: page.imageAlt } : page.gallery[0] ? { src: page.gallery[0].src, alt: page.gallery[0].alt } : null;
+  const drop = (blocks) => blocks.filter((b) => b !== first);
+  const gallery = hero && !first && !page.image ? page.gallery.slice(1) : page.gallery;
+  const link = makeLinker(page.path);
+  return (
+    <PageShell path={page.path}>
+      <PageHero crumbs={crumbs} badge={badge} title={page.h1} text={heroText ?? page.description} image={hero?.src} imageAlt={hero?.alt} />
+      <div className="container sub-body">
+        <article className="prose">
+          {page.intro.length ? (
+            <div className="prose-section" data-reveal>
+              <Blocks blocks={trim(drop(page.intro), true)} link={link} />
+            </div>
+          ) : null}
+          {page.sections.map((s, i) => (
+            <section className="prose-section" key={i} data-reveal>
+              <h2>{s.heading}</h2>
+              <Blocks blocks={trim(drop(s.blocks))} link={link} />
+            </section>
+          ))}
+          {children}
+        </article>
+        <Aside path={page.path} />
+      </div>
+      <Gallery photos={gallery} title={galleryTitle || 'Project photos'} />
+    </PageShell>
+  );
+}
+
+export function PageShell({ children, path, year = 2026 }) {
+  return (
+    <>
+      <Header solid path={path} />
+      <main className="sub">
+        {children}
+        <Contact />
+      </main>
+      <Footer year={year} />
+      <RevealRoot />
+    </>
+  );
+}

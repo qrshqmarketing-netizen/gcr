@@ -1,69 +1,88 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import About from '@/components/About';
+import { Contact, Footer } from '@/components/Contact';
+import Header from '@/components/Header';
+import Hero from '@/components/Hero';
+import { RevealRoot } from '@/components/Motion';
+import Services from '@/components/Services';
+import Testimonials from '@/components/Testimonials';
+import Trust from '@/components/Trust';
+import { BUSINESS, HERO, META, OFFICES, SERVICES, SITE_URL } from '@/data/site';
 
-export default function Home() {
+// The home page, short (owner, December 15 2026, after franciscosroofinginc.co): hero, trust strip, about (intro, numbers, photo row),
+// three Google reviews, services, contact, footer. The longer sections (Roofing, Tiles, Expertise, Approach, Locations, Journal, Faq) stay in
+// components/, unused here.
+// All wording and facts are in data/site.js. The year in the footer is fixed here (update it each January): reading the clock while the
+// page is prerendered isn't allowed with Cache Components on.
+const YEAR = 2026;
+
+const DAYS = { 'Monday – Thursday': ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], Friday: ['Friday'], Sunday: ['Sunday'] };
+const TIME = (t) => {
+  const [, h, ap] = t.match(/(\d+) (AM|PM)/);
+  return `${String((Number(h) % 12) + (ap === 'PM' ? 12 : 0)).padStart(2, '0')}:00`;
+};
+
+// Structured data: the business (with its offices, hours and services), and the site, from the same data the page shows
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['GeneralContractor', 'RoofingContractor'],
+      '@id': `${SITE_URL}/#business`,
+      name: BUSINESS.legalName,
+      alternateName: [BUSINESS.name, BUSINESS.short],
+      url: `${SITE_URL}/`,
+      telephone: BUSINESS.phoneIntl,
+      image: HERO.image,
+      description: META.description,
+      foundingDate: String(BUSINESS.founded),
+      address: { '@type': 'PostalAddress', streetAddress: OFFICES[0].street, addressLocality: OFFICES[0].city, addressRegion: OFFICES[0].region, postalCode: OFFICES[0].zip, addressCountry: 'US' },
+      geo: { '@type': 'GeoCoordinates', latitude: OFFICES[0].geo[0], longitude: OFFICES[0].geo[1] },
+      location: OFFICES.slice(1).map((o) => ({
+        '@type': 'Place',
+        name: `${BUSINESS.name}, ${o.name}`,
+        telephone: o.tel.replace('tel:', ''),
+        address: { '@type': 'PostalAddress', streetAddress: o.street, addressLocality: o.city, addressRegion: o.region, postalCode: o.zip, addressCountry: 'US' },
+      })),
+      openingHoursSpecification: BUSINESS.hours
+        .filter((h) => h.time !== 'Closed')
+        .map((h) => {
+          const [opens, closes] = h.time.split(' – ');
+          return { '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS[h.days], opens: TIME(opens), closes: TIME(closes) };
+        }),
+      hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'license', name: `CSLB License #${BUSINESS.license} (${BUSINESS.licenseClasses})` },
+      makesOffer: SERVICES.items.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })),
+      sameAs: BUSINESS.social.map((s) => s.href),
+    },
+    { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: BUSINESS.name, publisher: { '@id': `${SITE_URL}/#business` }, inLanguage: 'en-US' },
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
+      name: META.title,
+      description: META.description,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#business` },
+      primaryImageOfPage: HERO.image,
+      inLanguage: 'en-US',
+    },
+  ],
+};
+
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <Header />
+      <main>
+        <Hero />
+        <Trust />
+        <About />
+        <Testimonials />
+        <Services />
+        <Contact />
       </main>
-    </div>
+      <Footer year={YEAR} />
+      <RevealRoot />
+    </>
   );
 }
