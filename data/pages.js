@@ -1222,6 +1222,22 @@ export const PAGES = {
       "p": "Our team handles the design, permits and construction. We review the scope with you before work begins and walk through the finished rooms together."
      }
     ]
+   },
+   {
+    "heading": "What can we keep to control costs?",
+    "blocks": [
+     {
+      "p": "We ask which features you’d miss if they were gone. Keeping a good hardwood floor or a kitchen layout you like can leave more of your budget for changes that matter to you. We check how each choice affects the rest of the work."
+     }
+    ]
+   },
+   {
+    "heading": "Can we stay home during the remodel?",
+    "blocks": [
+     {
+      "p": "We look at when you’ll lose access to your kitchen, bathrooms and entrances. If the only bathroom needs work or the whole house will be open at once, we’ll talk through a temporary move before you settle on a schedule."
+     }
+    ]
    }
   ],
   "gallery": []
@@ -1256,6 +1272,22 @@ export const PAGES = {
       "p": "We plan the foundation, roof connection and exterior finishes together. Inside, we look at floor levels, trim and door placement so the transition feels natural."
      }
     ]
+   },
+   {
+    "heading": "What affects the price of a room addition?",
+    "blocks": [
+     {
+      "p": "A bedroom and a bathroom of the same size involve different work. We look at how far new plumbing would travel, where the foundation meets the house and whether we need to move existing windows or doors."
+     }
+    ]
+   },
+   {
+    "heading": "What should we check before choosing a location?",
+    "blocks": [
+     {
+      "p": "Show us the part of the yard you want to keep. We’ll look at access for construction, the distance to property lines and the path from the new room to the nearest bathroom. We also review local planning requirements before finalizing the layout."
+     }
+    ]
    }
   ],
   "gallery": []
@@ -1288,6 +1320,22 @@ export const PAGES = {
     "blocks": [
      {
       "p": "If you want to keep the garage, we can explore a detached accessory dwelling unit. We look at access from the street, privacy between windows and how much outdoor space each household would have."
+     }
+    ]
+   },
+   {
+    "heading": "What affects the cost of a garage conversion?",
+    "blocks": [
+     {
+      "p": "An existing garage gives us walls to start with. We check the floor level, condition of the structure and distance to water, sewer and electrical connections. A bathroom close to existing plumbing can change how much of the floor we need to open."
+     }
+    ]
+   },
+   {
+    "heading": "How do we plan for privacy?",
+    "blocks": [
+     {
+      "p": "We walk the route from the street to the new front door. Then we look at where the main house faces the ADU. Shifting a window or turning the entrance toward a side path can give both households more privacy."
      }
     ]
    }

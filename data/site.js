@@ -98,7 +98,7 @@ export const HEADER_MENU = [
 export const HERO = {
   badge: 'Golden City Remodeling · General Contractor',
   title: 'Home Remodeling in San Jose',
-  text: 'At Golden City Remodeling, we specialize in home remodeling in San Jose. We remodel whole homes, build room additions and convert garages into ADUs.',
+  text: 'We’re Golden City Remodeling, a family-run general contractor for home remodeling in San Jose. We build room additions, remodel whole homes and convert garages into ADUs.',
   cta: { label: 'Get a free estimate', href: '/free-estimates/' },
   image: img('2021/05/Home-Remodeling.png'),
   imageAlt: 'A remodeled two-story home at dusk, its rooms lit, with a pool in the back yard',
@@ -216,14 +216,20 @@ export const ROOFING = {
 // The services accordion: the first one is open; each has its own photo beside the list
 export const SERVICES = {
   badge: 'Services',
-  title: 'How we can change the way your home works',
+  title: 'What would you change about your home?',
   text: 'Our residential remodeling services',
   items: [
-    { href: primary[0].href, icon: 'window', title: primary[0].label, text: 'We plan the kitchen, bathrooms and living spaces together so the layout works from one room to the next.', image: HERO.image, alt: HERO.imageAlt },
-    { href: primary[1].href, icon: 'foundation', title: primary[1].label, text: 'We build the extra bedroom, family room or office and tie it into the existing house.', image: HERO.slides[1].image, alt: HERO.slides[1].alt },
+    { href: primary[0].href, icon: 'window', title: primary[0].label, text: 'If you have enough space but the layout gets in the way, we can rework the kitchen, bathrooms and living areas together.', image: img('2020/08/rsz_amsterdam-home-renovation-project-livingroom-scaled.jpg'), alt: 'A living room with wood floors' },
+    { href: primary[1].href, icon: 'foundation', title: primary[1].label, text: 'If you need another bedroom or a larger family room, we plan where to add space and how to connect it to the rest of your home.', image: HERO.slides[1].image, alt: HERO.slides[1].alt },
     { href: primary[2].href, icon: 'roof', title: primary[2].label, text: 'We design a separate living space with its own entrance, kitchen and bathroom, either in your garage or in a new building.', image: HERO.slides[2].image, alt: HERO.slides[2].alt },
   ],
-  more: 'We start with a free visit to your home to discuss your plans.',
+  questions: [
+    ['What changes the cost of a remodel?', 'Two kitchens of the same size can require very different work. Keeping the sink and appliances in place limits utility changes. Moving them to an island can mean opening floors, moving plumbing and adding electrical work. We review those choices with you on site.'],
+    ['Should we remodel or add a room?', 'We start with the rooms you already have. An unused dining room might give you enough space for a home office. If every room is in use, we’ll look at where an addition could fit and how much yard you want to keep.'],
+    ['What should I bring to the first visit?', 'A short list of what you want to change is a good start. If you have floor plans, photos of finishes you like or a target budget, bring those along so we can discuss priorities.'],
+    ['What happens after the estimate?', 'We review the proposed work, materials, labor and cleanup with you. Once you decide to proceed, we coordinate planning, permits and inspections. Your project manager walks through the finished work with you.'],
+    ['Do you work outside San Jose?', 'Yes. From our Redwood City office we serve the South Bay, the Peninsula, the East Bay and Santa Cruz. Call (650) 610-2484 or include your city in the form below to discuss a visit.'],
+  ],
 
 };
 
@@ -301,8 +307,8 @@ export const FAQS = {
 
 export const CONTACT = {
   badge: 'Contact',
-  title: 'Ready to start? Get in touch',
-  text: 'Tell us about the project or ask us anything. Call the office nearest you or use the form, and we’ll set up a free estimate.',
+  title: 'Request a free in-home estimate',
+  text: 'Tell us your city and what you want to change. We’ll call to arrange a time to walk through your home.',
   services: [...primary.map(item => item.label), 'Exterior painting', 'Commercial exterior painting', 'Heat-resistant (lifetime) paint', 'Windows', 'Patio covers', 'Pavers and cement', 'Foundation retrofitting', 'Solar', 'Other'],
 };
 
