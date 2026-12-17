@@ -1,29 +1,40 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
 import { ESTIMATE, SERVICES } from '@/data/site';
 import { ArrowUpRight } from './icons';
 
 export default function Services() {
+  const [active, setActive] = useState(0);
+  const service = SERVICES.items[active];
   return (
     <section className="project-choice" id="services" aria-labelledby="project-title">
-      <div className="container">
-        <p className="eyebrow">{SERVICES.badge}</p>
-        <h2 className="h2" id="project-title">{SERVICES.title}</h2>
-        <div className="project-options">
-          {SERVICES.items.map((s, i) => (
-            <article key={s.href} data-reveal>
-              <a className="project-detail" href={s.href}>
-                <div className="project-photo">
-                  <Image src={s.image} alt={s.alt} fill sizes="(min-width: 960px) 33vw, 100vw" quality={75} />
-                  <span aria-hidden="true">0{i + 1}</span>
-                </div>
-                <h3>{s.title}<ArrowUpRight /></h3>
-              </a>
-              <p>{s.text}</p>
-              <a className="project-estimate" href={ESTIMATE.href + '?service=' + encodeURIComponent(s.title) + '#contact'}>
-                Get a free estimate<span className="sr-only"> for {s.title}</span>
-              </a>
-            </article>
+      <div className="container project-gallery">
+        <div className="project-intro">
+          <p className="eyebrow">{SERVICES.badge}</p>
+          <h2 className="h2" id="project-title">{SERVICES.title}</h2>
+          <div className="project-picker" role="group" aria-label="Choose a remodeling service">
+            {SERVICES.items.map((item, index) => (
+              <button key={item.href} type="button" aria-pressed={active === index}
+                aria-controls="project-info" onClick={() => setActive(index)}>
+                {item.title}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="project-view">
+          {SERVICES.items.map((item, index) => (
+            <Image key={item.href} src={item.image} alt={active === index ? item.alt : ''}
+              aria-hidden={active !== index} fill sizes="(min-width: 960px) 65vw, 100vw" quality={80} />
           ))}
+        </div>
+        <div id="project-info" aria-live="polite" aria-atomic="true">
+          <h3><a href={service.href}>{service.title} <ArrowUpRight /></a></h3>
+          <p>{service.text}</p>
+          <a className="project-estimate" href={ESTIMATE.href + '?service=' + encodeURIComponent(service.title) + '#contact'}>
+            Get a free estimate<span className="sr-only"> for {service.title}</span>
+          </a>
         </div>
       </div>
     </section>
