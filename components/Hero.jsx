@@ -149,6 +149,7 @@ export default function Hero() {
               <ArrowRight />
             </button>
           </form>
+          <a className="hero-explore hero-late" style={{ "--late": 3 }} href="#services">Explore services <ArrowRight /></a>
         </div>
 
       </div>
