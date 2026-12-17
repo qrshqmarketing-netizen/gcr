@@ -1195,73 +1195,99 @@ export const PAGES = {
  "/residential-remodeling/": {
   "path": "/residential-remodeling/",
   "group": "residential",
-  "label": "Residential Remodeling",
-  "title": "Residential remodeling — every room, planned and built",
-  "description": "Plan a kitchen, bathroom, room addition, sunroom or deck with Golden City Remodeling: we design, permit and build it. Book your free estimate.",
+  "label": "Full Home Remodel",
+  "title": "Full Home Remodel in San Jose | Golden City Remodeling",
+  "description": "Planning a full home remodel in San Jose? We coordinate design, permits and construction at Golden City Remodeling. Schedule a free in-person estimate.",
   "image": "https://gcr-socal.com/wp-content/uploads/2021/05/Home-Remodeling.png",
-  "imageAlt": "A modern two-story home lit up at dusk beside a backyard pool",
-  "h1": "Residential remodeling for every room you live in.",
+  "imageAlt": "Two-story home beside a backyard pool",
+  "h1": "Full Home Remodel in San Jose",
   "intro": [
    {
-    "p": "A remodel is the most direct way to make a house fit the way you live now. Golden City Remodeling works as a licensed general contractor, so one team can take on a kitchen, a bathroom, a living room or the whole house and carry it from the first sketch to the last coat of paint."
-   },
-   {
-    "p": "Changing a room adds to how your home looks and to what it is worth. Our crews bring more than 30 years of experience to each project, and we treat your house with the care we would want in our own."
+    "p": "When we plan a full home remodel in San Jose, we walk through the house with you. Show us where everyone crowds into the kitchen, which rooms sit empty and where you need more storage. Those details shape the floor plan."
    }
   ],
   "sections": [
    {
-    "heading": "Remodeling projects we take on",
+    "heading": "We plan the rooms together",
     "blocks": [
      {
-      "p": "Some homeowners call us about a dated kitchen or a cramped bathroom. Others want to take out a wall, rework how a room is laid out or add square footage. Because we hold a General B license, we can coordinate the different trades a project needs under one contract."
-     },
-     {
-      "p": "Here are the projects we are asked about most often:"
-     },
-     {
-      "list": [
-       "Kitchen remodels",
-       "Bathroom remodels",
-       "Master suites, bedroom and bath",
-       "Bedroom makeovers",
-       "Living room updates",
-       "Whole-home remodels",
-       "Converting a room to a new use",
-       "Room additions and house additions",
-       "Sunrooms",
-       "Patios and decks"
-      ]
-     },
-     {
-      "p": "Don’t see your project here? Ask us. The list covers our most frequent work, not the limit of what we do. Whatever the size of the job, we use quality materials and stay with you until you are happy with the result."
+      "p": "Moving a kitchen doorway can give you a longer counter and change how you reach the dining room. We look at both sides of each wall before we settle on a layout."
      }
     ]
    },
    {
-    "heading": "From plan to finished room",
+    "heading": "We coordinate the work",
     "blocks": [
      {
-      "p": "No two remodels are identical, yet they all pass through the same basic stages. A project manager explains each one before it begins, so you always know what is happening in your home and whom to ask when a question comes up."
-     },
+      "p": "Our team handles the design, permits and construction. We review the scope with you before work begins and walk through the finished rooms together."
+     }
+    ]
+   }
+  ],
+  "gallery": []
+ },
+ "/room-additions/": {
+  "path": "/room-additions/",
+  "group": "residential",
+  "label": "Room Additions",
+  "title": "Room Additions in San Jose | Golden City Remodeling",
+  "description": "We build room additions in San Jose, from bedrooms to family rooms. Contact Golden City Remodeling for a free estimate at your home.",
+  "image": "https://gcr-socal.com/wp-content/uploads/2020/08/marvin-ultimate-lift-and-slide-doors-2-1024x683-1.jpg",
+  "imageAlt": "Wide sliding doors facing a patio",
+  "h1": "Room Additions in San Jose",
+  "intro": [
+   {
+    "p": "At Golden City Remodeling, we design and build room additions in San Jose. We start where the new room meets the house. A bedroom needs a quiet approach, while a family room might open directly off the kitchen."
+   }
+  ],
+  "sections": [
+   {
+    "heading": "Where the addition fits",
+    "blocks": [
      {
-      "list": [
-       "Design and planning: You sit down with a project manager and a designer to talk through what you want from the space, whether it is a bathroom, a kitchen or a sunroom. We draw up a design, you tell us what to change, and we revise it until you approve it. If the work needs permits, we apply for them; some smaller remodels need none.",
-       "Demolition and site prep: Indoors, this means removing the old walls, fixtures or finishes that are being replaced. For a deck or patio, it means getting the ground ready for the new structure and its materials.",
-       "Building and installation: Our crews put in what the design calls for. In a room, that can include drywall, plumbing, electrical work, appliances and paint. Outside, it may be pavers or deck boards.",
-       "Inspection and walkthrough: Where an inspection is required, we walk the building inspector through the finished work. Then we tour it with you before we call the project complete, and your new space is ready to use."
-      ]
+      "p": "We walk the property with you and consider how much yard you want to keep, which windows bring daylight into existing rooms and where a new doorway makes sense."
      }
     ]
    },
    {
-    "heading": "Start with a free estimate",
+    "heading": "How we connect the new room",
     "blocks": [
      {
-      "p": "The simplest way to learn what your remodel involves is to have a project manager see the space. The estimate is free and in person, and it gives you a clear starting point for scope and budget."
-     },
+      "p": "We plan the foundation, roof connection and exterior finishes together. Inside, we look at floor levels, trim and door placement so the transition feels natural."
+     }
+    ]
+   }
+  ],
+  "gallery": []
+ },
+ "/adu-garage-conversions/": {
+  "path": "/adu-garage-conversions/",
+  "group": "residential",
+  "label": "ADU & Garage Conversions",
+  "title": "ADU & Garage Conversions in San Jose | Golden City Remodeling",
+  "description": "Golden City Remodeling handles ADU & garage conversions in San Jose. We help you compare converting a garage with building a separate backyard home.",
+  "image": "https://gcr-socal.com/wp-content/uploads/2020/08/rsz_exterior-11-1024x683-1.jpg",
+  "imageAlt": "A garage below a wide deck",
+  "h1": "ADU & Garage Conversions in San Jose",
+  "intro": [
+   {
+    "p": "We plan ADU & garage conversions in San Jose around the person who will live there. For a parent moving closer to family, a short path to the main house and a private entrance can both matter."
+   }
+  ],
+  "sections": [
+   {
+    "heading": "Can your garage become a home?",
+    "blocks": [
      {
-      "p": "Ask about financing, and about our discounts for seniors, veterans, active duty military, police and front-line medical workers. Call us at (310) 361-3271 or (818) 647-9595."
+      "p": "We look at the garage floor, ceiling, windows and utility connections. Then we work through where the kitchen, bathroom and sleeping area could fit and what storage you would lose."
+     }
+    ]
+   },
+   {
+    "heading": "When a separate ADU makes sense",
+    "blocks": [
+     {
+      "p": "If you want to keep the garage, we can explore a detached accessory dwelling unit. We look at access from the street, privacy between windows and how much outdoor space each household would have."
      }
     ]
    }

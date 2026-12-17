@@ -42,26 +42,12 @@ export const FINANCING_URL = 'https://www.mysynchrony.com/MMC/P1200514502';
 export const ESTIMATE = { label: 'Free estimate', href: '/free-estimates/' };
 export const MENU = [
   {
-    label: 'Roofing',
-    href: '/roofing/',
-    items: [
-      { label: 'Roofing overview', href: '/roofing/' },
-      { label: 'Roof Inspections', href: '/roofing/roof-inspections/' },
-      { label: 'Roof Repair', href: '/roofing/roof-repair/' },
-      { label: 'Roof Replacement / Re-Roofing', href: '/roofing/roof-replacement/' },
-      { label: 'New Roof Installation', href: '/roofing/new-roof-installation/' },
-      { label: 'Storm Damage Roof Repair', href: '/roofing/storm-damage-roof-repair/' },
-      { label: 'Wind Damage Roof Repair', href: '/roofing/wind-damage-roof-repair/' },
-      { label: 'Roof Leak Repair', href: '/roofing/roof-leak-repair/' },
-      { label: 'Emergency Roof Repair', href: '/roofing/emergency-roof-repair/' },
-      { label: 'Roof Insurance Claim', href: '/roofing/roof-insurance-claim/' },
-    ],
-  },
-  {
     label: 'Residential',
     href: '/services/',
     items: [
-      { label: 'Residential Remodeling', href: '/residential-remodeling/' },
+      { label: 'Full Home Remodel', href: '/residential-remodeling/' },
+      { label: 'Room Additions', href: '/room-additions/' },
+      { label: 'ADU & Garage Conversions', href: '/adu-garage-conversions/' },
       { label: 'Lifetime Paint', href: '/lifetime-paint/' },
       { label: 'Exterior Painting', href: '/exterior-painting/' },
       { label: 'Window Replacement', href: '/window-replacement/' },
@@ -77,7 +63,6 @@ export const MENU = [
     label: 'Commercial',
     href: '/services/',
     items: [
-      { label: 'Commercial Roofing Services', href: '/commercial-roofing-services/' },
       { label: 'Commercial Exterior Painting', href: '/commercial-exterior-services/' },
       { label: 'Commercial Remodeling', href: '/commercial-remodeling/' },
     ],
@@ -96,26 +81,42 @@ export const MENU = [
   { label: 'Contact', href: '/contact-us/' },
 ];
 
+// Keep the service directory and footer grouped while prioritizing remodeling in the header.
+const residential = MENU.find(group => group.label === 'Residential').items;
+const primary = residential.slice(0, 3);
+export const HEADER_MENU = [
+  ...primary,
+  { label: 'Other Services', href: '/services/', items: [
+    { label: 'All Services', href: '/services/' },
+    ...residential.slice(3),
+    ...MENU.find(group => group.label === 'Commercial').items,
+  ] },
+  { label: 'About Us', href: '/about-us/' },
+  { label: 'Contact', href: '/contact-us/' },
+];
+
 export const HERO = {
-  badge: 'Remodeling and roofing',
-  title: 'Home remodeling, from the roof to every room.', // owner, December 15 2026: a remodeling hero heading, no place name
-  text: 'A family-run general contractor for remodels, roofs and exterior paint. Licensed, bonded and insured, and every estimate is free and done in person.',
+  badge: 'Golden City Remodeling · General Contractor',
+  title: 'Home Remodeling in San Jose',
+  text: 'At Golden City Remodeling, we specialize in home remodeling in San Jose. We remodel whole homes, build room additions and convert garages into ADUs.',
   cta: { label: 'Get a free estimate', href: '/free-estimates/' },
   image: img('2021/05/Home-Remodeling.png'),
   imageAlt: 'A remodeled two-story home at dusk, its rooms lit, with a pool in the back yard',
   // The photo slider behind the headline (the first one is the page's main photo). Each slide names the kind of work and links to its page.
   slides: [
-    { image: img('2021/05/Home-Remodeling.png'), alt: 'A remodeled two-story home at dusk, its rooms lit, with a pool in the back yard', title: 'Home remodeling', tag: 'Residential', href: '/residential-remodeling/' },
-    // A video slide (December 11 2026): drone footage of our roofing jobs, from the old site's hero video, silent, 17 seconds. The poster is
-    // its first frame and shows until the video plays; the slide stays up for the length of the clip (ms).
-    { image: '/images/hero-old-site-poster.webp', video: { webm: '/videos/hero-old-site.webm', mp4: '/videos/hero-old-site-h264.mp4' }, ms: 17000, alt: 'Drone footage of our roofing jobs: an apartment building, new shingle roofs, a crew laying shingles and a flat roof being redone', title: 'Roofing on the job', tag: 'Roofing', href: '/roofing/' },
-    { image: img('2021/01/clay-tile-roofing.png'), alt: 'A Spanish-style home with a terracotta clay tile roof under palm trees', title: 'Tile roofing', tag: 'Roofing', href: '/roofing/' },
-    { image: img('2020/08/roofing.jpg'), alt: 'A stone and brick home with a new dimensional shingle roof', title: 'Roof replacement', tag: 'Roofing', href: '/roofing/roof-replacement/' },
+    {
+      image: '/images/gcr-hero.webp',
+      video: { webm: '/videos/gcr-hero.webm', mp4: '/videos/gcr-hero.mp4' },
+      ms: 16100,
+      alt: 'A landscaped front walk leading to a two-story home with stone siding',
+      title: 'Full home remodel', tag: 'Residential', href: '/residential-remodeling/' },
+    { image: img('2020/08/marvin-ultimate-lift-and-slide-doors-2-1024x683-1.jpg'), alt: 'Sliding doors opening onto a covered patio', title: 'Room additions', tag: 'Residential', href: '/room-additions/' },
+    { image: img('2020/08/rsz_exterior-11-1024x683-1.jpg'), alt: 'A home with a deck above the garage', title: 'ADU & garage conversions', tag: 'Residential', href: '/adu-garage-conversions/' },
   ],
   // The bar under the headline: pick the work and the area, and the estimate form opens with both filled in
   finder: { service: 'What do you need?', area: 'Where is the property?', otherArea: 'Somewhere else', button: 'Get a free estimate' },
   // The block at the right of the hero, under the newest article
-  work: { label: 'Work with us', text: 'Book a free, in-person estimate for your roof, paint or remodel.', button: 'Start your project' },
+  work: { label: 'Work with us', text: 'Book a free, in-person estimate for your remodel, addition or ADU.', button: 'Start your project' },
   review: {
     text: 'Their team is really friendly and polite. They kept the project clean and got it done in the allotted time.',
     name: 'Glynis Folse',
@@ -125,10 +126,10 @@ export const HERO = {
 
 export const ABOUT = {
   badge: 'About us',
-  title: 'Meet the family behind every roof, wall and room',
-  text: 'We started Golden City Remodeling in 2014, but our family has been in the building trades for more than three decades. That experience goes into every roof, paint job and remodel we take on, for homeowners and business owners alike. We get to know the building and the people in it before we quote, and a project isn’t finished until a manager has walked it with you and you’re happy with the result.',
+  title: 'Our family has been in the building trades for over 30 years',
+  text: 'We founded Golden City Remodeling in 2014. From our Redwood City office, we serve homeowners in San Jose and across the South Bay, the Peninsula and the East Bay, as well as Santa Cruz. We visit your home to prepare a free estimate, and our project manager walks through the finished work with you.',
   // the second paragraph beside it (December 2026 design), from the license and office facts above
-  text2: 'We hold three California contractor licenses under CSLB #1011228: General B, C-39 Roofing and C-33 Painting. That lets one licensed team carry a project from the roof to the paint to the remodel, from our three offices.',
+  text2: 'We’re a licensed general contractor serving San Jose and the surrounding communities.',
   // the moving row of photos under the intro
   photos: [
     { src: img('2020/08/55-1024x683-1.jpg'), alt: 'A craftsman-style home with a new roof and a wide driveway' },
@@ -141,7 +142,7 @@ export const ABOUT = {
   stats: [
     { value: 30, suffix: '+', title: 'Years of experience', text: 'Three decades of hands-on building experience in the family behind GCR' },
     { value: 70, suffix: '%', title: 'Returning and referred clients', text: 'Roughly seven in ten jobs come from repeat clients or people they sent our way' },
-    { value: 3, suffix: '', title: 'Contractor licenses', text: 'General B, C-39 Roofing and C-33 Painting, CSLB #1011228' },
+    { value: 3, suffix: '', title: 'Contractor licenses', text: 'CSLB #1011228 · B, C-39 and C-33' },
     { value: 100, suffix: '%', title: 'Satisfaction', text: 'A manager signs off with you in person before any job is called done' },
   ],
 };
@@ -215,75 +216,15 @@ export const ROOFING = {
 // The services accordion: the first one is open; each has its own photo beside the list
 export const SERVICES = {
   badge: 'Services',
-  title: 'One team for your roof, your paint and your remodel',
-  text: 'One licensed team for the roof, the paint and the remodel, on homes and commercial property',
+  title: 'How we can change the way your home works',
+  text: 'Our residential remodeling services',
   items: [
-    {
-      href: '/roofing/',
-      icon: 'roof',
-      title: 'Roofing',
-      text: 'We repair sections or replace the whole roof, on homes and commercial buildings, and handle inspections, leaks and storm damage.',
-      image: img('2020/08/rsz_re-roofing-scaled.jpg'),
-      alt: 'Close view of new dark architectural shingles on a roof',
-    },
-    {
-      href: '/exterior-painting/',
-      icon: 'paint',
-      title: 'Exterior painting',
-      text: 'Our painters prep every surface first, so the new finish protects your siding and trim and lasts.',
-      image: img('2020/08/IMG_3671.jpg'),
-      alt: 'A large two-story home painted blue with white trim',
-    },
-    {
-      href: '/lifetime-paint/',
-      icon: 'sun',
-      title: 'Heat-resistant paint',
-      text: 'Elastomeric coating that stays flexible and keeps more of the sun’s heat out of the house.',
-      image: img('2020/08/rsz_1painting-windows-1024x683-1.jpg'),
-      alt: 'A home painted deep green with crisp white window trim',
-    },
-    {
-      href: '/window-replacement/',
-      icon: 'window',
-      title: 'Windows',
-      text: 'New windows replaced and installed, and scheduled alongside your roof, paint or remodel if you like.',
-      image: img('2020/08/Windows-1-1024x683-1.jpg'),
-      alt: 'A bright breakfast room with new floor-to-ceiling windows',
-    },
-    {
-      href: '/patio-covers/',
-      icon: 'patio',
-      title: 'Patio covers',
-      text: 'Custom patio covers, designed and built to fit your house.',
-      image: img('2020/08/Patio-2-1024x683-1.jpg'),
-      alt: 'A white patio cover with ceiling fans over a furnished patio',
-    },
-    {
-      href: '/pavers-and-cement/',
-      icon: 'pavers',
-      title: 'Pavers and cement',
-      text: 'Stone pavers or poured concrete for patios, driveways, pool decks and garden paths.',
-      image: img('2020/08/brick-pavers-tampa-1024x683-1.jpg'),
-      alt: 'A front entry paved in a circular stone paver pattern',
-    },
-    {
-      href: '/earthquake-retrofitting/',
-      icon: 'foundation',
-      title: 'Foundation retrofitting',
-      text: 'Foundation repairs and earthquake retrofits for homes and buildings.',
-      image: img('2020/08/Foundation-2-1-1024x683-1.jpg'),
-      alt: 'A foundation vent set in new framing above a concrete footing',
-    },
-    {
-      href: '/solar-panel/',
-      icon: 'solar',
-      title: 'Solar panels',
-      text: 'Solar panels installed by the same licensed team that looks after your roof.',
-      image: img('2020/08/solar2-1024x683-1.jpg'),
-      alt: 'Solar panels installed on a dark shingle roof',
-    },
+    { href: primary[0].href, icon: 'window', title: primary[0].label, text: 'We plan the kitchen, bathrooms and living spaces together so the layout works from one room to the next.', image: HERO.image, alt: HERO.imageAlt },
+    { href: primary[1].href, icon: 'foundation', title: primary[1].label, text: 'We build the extra bedroom, family room or office and tie it into the existing house.', image: HERO.slides[1].image, alt: HERO.slides[1].alt },
+    { href: primary[2].href, icon: 'roof', title: primary[2].label, text: 'We design a separate living space with its own entrance, kitchen and bathroom, either in your garage or in a new building.', image: HERO.slides[2].image, alt: HERO.slides[2].alt },
   ],
-  more: 'Kitchens, bathrooms, driveways, electric panels, stucco and siding are on our list too, and business owners can call us for commercial roofing, painting and remodeling.',
+  more: 'We start with a free visit to your home to discuss your plans.',
+
 };
 
 // "How we work": three cards in the template's project-card layout. Each pairs a part of our approach (our own words) with a Google review.
@@ -362,12 +303,12 @@ export const CONTACT = {
   badge: 'Contact',
   title: 'Ready to start? Get in touch',
   text: 'Tell us about the project or ask us anything. Call the office nearest you or use the form, and we’ll set up a free estimate.',
-  services: ['Roofing', 'Commercial roofing', 'Exterior painting', 'Commercial exterior painting', 'Heat-resistant (lifetime) paint', 'Windows', 'Patio covers', 'Pavers and cement', 'Foundation retrofitting', 'Solar', 'Other'],
+  services: [...primary.map(item => item.label), 'Exterior painting', 'Commercial exterior painting', 'Heat-resistant (lifetime) paint', 'Windows', 'Patio covers', 'Pavers and cement', 'Foundation retrofitting', 'Solar', 'Other'],
 };
 
 export const META = {
-  title: 'Golden City Remodeling, Inc.', // owner, December 15 2026 (the legal name, as the home page title)
-  description: 'Get roofing, painting and remodeling from a family-run contractor. Licensed, bonded and insured, with free in-person estimates.',
+  title: 'Home Remodeling in San Jose | General Contractor | Golden City Remodeling',
+  description: 'Golden City Remodeling provides home remodeling in San Jose. We handle full home remodels, room additions and ADUs. Request a free in-person estimate.',
 };
 
 // Home page sections added with the December 2026 design (the layout follows the reference the owner chose; headings are sentence case in
@@ -400,6 +341,6 @@ export const HOME = {
   },
   testimonyImage: { src: img('2020/08/Patio-2-1024x683-1.jpg'), alt: 'A white patio cover with ceiling fans over a furnished patio' },
   journal: { title: 'Read our journal', link: { label: 'View all articles', href: '/blogs/' } },
-  cta: { image: img('2021/05/Home-Remodeling.png'), text: 'Planning a roof, a paint job or a remodel? Tell us about it and we’ll set up a free, in-person estimate.' },
-  footer: 'Roofing, painting and remodeling for homes and businesses, from a family-run, licensed team.',
+  cta: { image: img('2021/05/Home-Remodeling.png'), text: 'Planning a remodel, room addition or ADU? Tell us about it and we’ll set up a free, in-person estimate.' },
+  footer: 'We remodel homes, build room additions and create ADUs in San Jose, the Peninsula, the East Bay and Santa Cruz.',
 };

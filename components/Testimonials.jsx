@@ -65,7 +65,7 @@ export default function Testimonials() {
       </div>
       <div className="container">
         <ul className="testimony-grid">
-          {[0, 1, 2].map((r) => (
+          {[5, 3].map((r) => (
             <Card item={{ r }} i={r} key={r} />
           ))}
         </ul>

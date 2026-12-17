@@ -26,7 +26,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': ['GeneralContractor', 'RoofingContractor'],
+      '@type': 'GeneralContractor',
       '@id': `${SITE_URL}/#business`,
       name: BUSINESS.legalName,
       alternateName: [BUSINESS.name, BUSINESS.short],
@@ -34,6 +34,7 @@ const jsonLd = {
       telephone: BUSINESS.phoneIntl,
       image: HERO.image,
       description: META.description,
+      areaServed: ['San Jose', 'South Bay', 'San Francisco Peninsula', 'East Bay', 'Santa Cruz'],
       foundingDate: String(BUSINESS.founded),
       address: { '@type': 'PostalAddress', streetAddress: OFFICES[0].street, addressLocality: OFFICES[0].city, addressRegion: OFFICES[0].region, postalCode: OFFICES[0].zip, addressCountry: 'US' },
       geo: { '@type': 'GeoCoordinates', latitude: OFFICES[0].geo[0], longitude: OFFICES[0].geo[1] },

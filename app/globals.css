@@ -1146,7 +1146,7 @@ html[data-js] .footer-word.is-in span { transform: none; }
 /* Short home page (owner, December 15 2026): three Google reviews side by side, one hero column */
 .testimony-grid{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:1fr}
 .testimony-grid .tcard{width:auto;height:auto;min-height:0}
-@media (min-width:810px){.testimony-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:810px){.testimony-grid{grid-template-columns:repeat(2,1fr)}}
 /* Finder with the service only (no area: no place names, owner December 15 2026) */
 @media (min-width: 810px) { .finder { grid-template-columns: minmax(0, 1fr) auto; width: min(560px, 100%); } }
 
@@ -1154,7 +1154,17 @@ html[data-js] .footer-word.is-in span { transform: none; }
 .header-bar { border-bottom-color: rgb(255 255 255 / 20%); }
 .header-links { display: none; }
 @media (min-width: 1200px) {
-  .header-links { display: flex; gap: clamp(22px, 2.4vw, 44px); font: 450 15px var(--head); }
+  .header-bar { padding-inline: 2vw; gap: 12px; }
+  .header-links { display: flex; align-items: center; white-space: nowrap; gap: clamp(14px, 1.3vw, 26px); font: 500 clamp(13px, 1vw, 16px) var(--head); }
+  .header-bar .header-toggle, .header-bar .header-phone { display: none; }
+  .header-other { position: relative; }
+  .header-other summary { list-style: none; cursor: pointer; padding-block: 14px; }
+  .header-other summary::-webkit-details-marker { display: none; }
+  .header-other summary::after { content: ''; display: inline-block; margin: 0 2px 3px 9px; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .header-other[open] summary::after { transform: rotate(225deg); margin-bottom: 0; }
+  .header-other > div { position: absolute; top: 100%; left: -18px; padding: 6px 18px; background: var(--white); color: var(--ink); border-radius: 12px; max-height: 72svh; overflow-y: auto; box-shadow: 0 12px 36px #0003; }
+  .header-other a { display: block; }
+  @media (min-width: 1580px) { .header-bar .header-phone { display: inline-flex; } }
   .header-links a { position: relative; padding-block: 14px; }
   .header-links a::after { content: ''; position: absolute; inset: auto 0 6px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
   .header-links a:is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1); }

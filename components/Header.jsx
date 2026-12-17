@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { BUSINESS, ESTIMATE, HERO, MENU } from '@/data/site';
+import { BUSINESS, ESTIMATE, HERO, HEADER_MENU as MENU } from '@/data/site';
 import { Logo, Plus } from './icons';
 import Flip from './Flip';
 
@@ -67,14 +67,27 @@ export default function Header({ path = '/' }) {
         <a className="header-logo" href="/" aria-label={`${BUSINESS.name}, home`}>
           <Logo />
         </a>
-        <nav className="header-links" aria-label="Quick links">
-          {[
-            ['/services/', 'Services'],
-            ['/roofing/', 'Roofing'],
-            ['/about-us/', 'About us'],
-            ['/contact-us/', 'Contact'],
-          ].map(([href, label]) => (
-            <a key={href} href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+        <nav className="header-links" aria-label="Services and company">
+          {MENU.map((item) => item.items ? (
+            <details className="header-other" key={item.label}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  e.currentTarget.open = false;
+                  e.currentTarget.querySelector('summary').focus();
+                }
+              }}>
+              <summary>{item.label}</summary>
+              <div>
+                {item.items.map(({ href, label }) => (
+                  <a key={href} href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+                ))}
+              </div>
+            </details>
+          ) : (
+            <a key={item.href} href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
           ))}
         </nav>
         <div className="header-actions">

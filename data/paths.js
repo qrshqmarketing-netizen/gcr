@@ -39,6 +39,8 @@ export const PATHS = [
  "/patio-roof-vs-pergola/",
  "/pavers-and-cement/",
  "/privacy-policy/",
+ "/adu-garage-conversions/",
+ "/room-additions/",
  "/residential-remodeling/",
  "/roofing/",
  "/roofing/accurate-roof-quote/",

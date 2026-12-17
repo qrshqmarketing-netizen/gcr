@@ -14,14 +14,14 @@ import { BUSINESS, CONTACT, MENU, SITE_URL } from '@/data/site';
 
 const SPECIAL = {
   'services': {
-    title: 'Our services — roofing, painting and remodeling in one team',
+    title: 'Home Remodeling Services in San Jose | Golden City Remodeling',
     crumb: 'Services',
-    description: 'Explore every service we offer: roofing, exterior and lifetime paint, windows, patio covers, pavers, foundations, solar and commercial work.',
+    description: 'Our home remodeling services in San Jose include full home remodels, room additions, ADUs and garage conversions.',
   },
   'blogs': {
-    title: 'Golden City Remodeling blog — roofing and remodeling, explained',
+    title: 'Golden City Remodeling Blog | Project Guides',
     crumb: 'Blog',
-    description: 'Learn how roofs work, spot the signs you need a repair and compare materials, with roofing, painting, windows, solar and remodeling articles.',
+    description: 'Read our project guides for advice on planning home improvements and comparing materials.',
   },
   'contact-us': {
     title: 'Contact Golden City Remodeling — offices, phones and hours',
@@ -29,9 +29,9 @@ const SPECIAL = {
     description: 'Call or message Golden City Remodeling. Find our three offices, office hours and a quick contact form.',
   },
   'free-estimates': {
-    title: 'Free estimates — roofing and remodeling, priced in person',
+    title: 'Free Remodeling Estimate in San Jose | Golden City Remodeling',
     crumb: 'Free estimates',
-    description: 'Request a free, in-person estimate for roofing, painting or remodeling on your home or business. Send a few details and we’ll call to set up a visit.',
+    description: 'Request a free remodeling estimate in San Jose for a full home remodel, room addition or ADU. Send a few details and we’ll call to set up a visit.',
   },
 };
 
@@ -124,7 +124,7 @@ const fmtDate = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { y
 
 // /services/: one block per menu group, each service as a card with its own photo and name (no line since December 15 2026: shorter pages)
 function ServicesHub() {
-  const groups = MENU.filter((g) => g.items && ['Roofing', 'Residential', 'Commercial'].includes(g.label));
+  const groups = MENU.filter((g) => g.items && ['Residential', 'Commercial'].includes(g.label));
   return (
     <div className="container hub">
       {groups.map((g) => (
@@ -246,18 +246,18 @@ export default async function Page({ params }) {
           <Post post={f.post} crumbs={crumbs} />
         ) : f.kind === 'services' ? (
           <>
-            <PageHero crumbs={crumbs} badge="Services" title="Roofing, painting and remodeling from one team." text="Roofing, painting and remodeling for homes and commercial buildings, from one licensed general contractor. Pick a service to see how we do it." />
+            <PageHero crumbs={crumbs} badge="Services" title="Home Remodeling Services in San Jose" text="Our home remodeling services in San Jose include whole-home renovations, room additions, ADUs and garage conversions." />
             <ServicesHub />
           </>
         ) : f.kind === 'blogs' ? (
           <>
-            <PageHero crumbs={crumbs} badge="Blog" title="Roofing and remodeling, explained." text="How roofs work, the signs that one needs attention, and the materials and projects we take on, explained by our team." actions={false} />
+            <PageHero crumbs={crumbs} badge="Blog" title="Golden City Remodeling Blog" text="Our team shares practical advice on home improvement projects and materials." actions={false} />
             <BlogIndex />
           </>
         ) : f.kind === 'contact-us' ? (
           <PageHero crumbs={crumbs} badge="Contact" title="Talk to the people who do the work." text={`${CONTACT.text} Each of our three offices has its own line; the main office picks up at ${BUSINESS.phone}.`} />
         ) : (
-          <PageHero crumbs={crumbs} badge="Free estimate" title="Get a free estimate, priced on site." text="Every estimate is free and done on site, so the price reflects your actual project. Send us a few details below and we will call you to pick a time." />
+          <PageHero crumbs={crumbs} badge="Free estimate" title="Free Remodeling Estimate in San Jose" text="For a free remodeling estimate in San Jose, we visit your home and discuss the work you have in mind. Send us a few details below and we will call you to pick a time." />
         )}
       </PageShell>
     </>
