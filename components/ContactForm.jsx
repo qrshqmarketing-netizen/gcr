@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { BUSINESS, CONTACT } from '@/data/site';
+import { BUSINESS, CONTACT, SERVICES } from '@/data/site';
 
 // The contact form. It posts to /api/contact, which emails the request to the office when email delivery is set up (see that route). If
 // the request can't be delivered, the visitor is told so and given the phone number: it never claims a message was sent when it wasn't.
@@ -13,7 +13,7 @@ export default function ContactForm() {
   // The home hero's finder opens this page with ?service=…&area=…: fill those in (only a listed service, and the area as the start of the message)
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const service = q.get('service');
+    const service = q.get('service') || SERVICES.items.find(item => item.href === window.location.pathname)?.title;
     const area = (q.get('area') || '').slice(0, 60);
     if (!service && !area) return;
     setF((v) => ({
@@ -74,7 +74,7 @@ export default function ContactForm() {
       </label>
       <label>
         <span>Message<b aria-hidden="true">*</b></span>
-        <textarea name="message" rows={5} placeholder="Hello, I’d like to ask about…" required value={f.message} onChange={set('message')} />
+        <textarea name="message" rows={5} placeholder="We’re in San Jose and want to…" required value={f.message} onChange={set('message')} />
       </label>
       {/* Spam trap: hidden from people, bots fill it in and the server drops the request */}
       <label className="sr-only" aria-hidden="true">

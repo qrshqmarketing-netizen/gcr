@@ -1,3 +1,4 @@
+import ArrowButton from '@/components/ArrowButton';
 import About from '@/components/About';
 import { Contact, Footer } from '@/components/Contact';
 import Header from '@/components/Header';
@@ -77,9 +78,27 @@ export default function HomePage() {
       <main>
         <Hero />
         <Trust />
-        <About />
-        <Testimonials />
         <Services />
+        <About />
+        <section className="visit-guide" aria-labelledby="visit-title">
+          <div className="container visit-columns">
+            <div>
+              <p className="eyebrow light">Your first visit</p>
+              <h2 className="h2" id="visit-title">What we look at before we price your remodel</h2>
+              <p>Walk us through a typical day at home. Show us the kitchen doorway everyone squeezes through or the garage you’d like to turn into a place for a parent. That’s where we start.</p>
+              <ArrowButton href="#contact" tone="gold">Request a free visit</ArrowButton>
+            </div>
+            <div>
+              {SERVICES.questions.map(([question, answer], i) => (
+                <details key={question} open={i === 0}>
+                  <summary>{question}</summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+        <Testimonials />
         <Contact />
       </main>
       <Footer year={YEAR} />
