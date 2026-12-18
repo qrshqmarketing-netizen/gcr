@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import RemodelIcon from './RemodelIcon';
 
 // Renders a page's content blocks (data/pages.js, data/posts.js): { p }, { h3 }, { h4 }, { list }, { img, alt }.
 // Two small touches on the way: a paragraph or list item that opens with a short label ("Save Money: …") gets that label in bold, and the
@@ -78,6 +79,7 @@ export default function Blocks({ blocks, link }) {
         <ul key={k} className="checks">
           {b.list.map((t, j) => (
             <li key={j}>
+              <RemodelIcon name="check" className="check-icon" />
               <Labelled text={t} link={link} k={`${k}-${j}`} />
             </li>
           ))}

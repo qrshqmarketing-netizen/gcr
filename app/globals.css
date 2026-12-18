@@ -1634,3 +1634,40 @@ html body .aside-area h3 { display: flex; flex-wrap: wrap; justify-content: spac
 html body .aside-area h3 a { letter-spacing: 0.04em; font-weight: 600; text-transform: none; }
 html body .aside-area p { margin-top: 6px; font: 400 14px/1.6 var(--body); color: var(--lux-grey); }
 html body .prose .prose-areas { margin-top: 14px; font-size: 15px; line-height: 1.7; color: var(--lux-grey); }
+
+/* ---------- Remodeling icons (owner, December 18 2026): Phosphor Icons, light weight, components/RemodelIcon.jsx ----------
+   Thin line icons in the luxury theme's voice: ink on light grounds, white on dark, never coloured fills. */
+.ricon { display: inline-block; flex: none; width: 1em; height: 1em; vertical-align: -0.14em; }
+/* Service cards on /services/: the icon in a hairline circle above the name */
+html body .card-title { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+html body .card-icon { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--lux-line); border-radius: 50%; background: #fff; color: var(--lux-ink); transition: background 0.3s ease, color 0.3s ease; }
+html body .card-icon .ricon { width: 24px; height: 24px; }
+@media (hover: hover) { html body .card:hover .card-icon { background: var(--lux-ink); color: #fff; } }
+/* Home page picker: an icon before each service */
+html body .picker-label { display: inline-flex; align-items: center; gap: 14px; }
+html body .picker-icon .ricon { width: 22px; height: 22px; }
+/* Page heroes: the page's icon in front of its label */
+html body .sub-hero .badge { display: inline-flex; align-items: center; gap: 10px; }
+html body .badge-icon { width: 22px; height: 22px; }
+/* Side column: icons before the links, the estimate card heading and each area */
+html body .aside-links li a { display: flex; align-items: center; gap: 12px; }
+html body .link-icon { width: 18px; height: 18px; color: var(--lux-grey); }
+html body .aside-links li a[aria-current] .link-icon, html body .aside-links li a:hover .link-icon { color: var(--lux-ink); }
+html body .aside-area h3 > span { display: inline-flex; align-items: center; gap: 8px; }
+html body .aside-icon { display: block; width: 30px; height: 30px; margin-bottom: 14px; }
+/* About numbers: a thin icon over each */
+html body .stat-icon { display: block; width: 34px; height: 34px; margin-bottom: 18px; color: var(--lux-ink); }
+/* Checklists in page text: a thin check instead of the filled square */
+html body .checks li { padding-left: 34px; }
+html body .checks li::before { content: none; }
+html body .check-icon { position: absolute; left: 0; top: 0.28em; width: 20px; height: 20px; color: var(--lux-ink); }
+
+/* Hero slider controls (owner, December 18 2026: "fix the contrast"): the luxury theme's ink labels must not reach the controls on the dark
+   photo. The step labels are white (the one playing full white, the others slightly softer, still above 4.5:1 over the bottom shade), with a
+   faint shadow so a bright patch of photo never washes them out. */
+html body .hero-bar, html body .hero-bar :is(.mono, button, span) { color: #fff; }
+html body .hero-steps button { color: rgb(255 255 255 / 82%); text-shadow: 0 1px 8px rgb(0 0 0 / 55%); }
+html body .hero-steps button .mono { color: inherit; }
+html body .hero-steps button:is(.on, [aria-current], [aria-pressed=true]), html body .hero-steps button:hover { color: #fff; }
+html body .hero-current, html body .hero-current .mono { text-shadow: 0 1px 8px rgb(0 0 0 / 55%); }
+html body .hero-slides::after { background: linear-gradient(180deg, rgb(0 0 0 / 55%) 0%, rgb(0 0 0 / 18%) 30%, rgb(0 0 0 / 30%) 60%, rgb(0 0 0 / 80%) 100%); }

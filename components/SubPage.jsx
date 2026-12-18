@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { AREA_OFFICES, BUSINESS, ESTIMATE, MENU, SERVICE_GROUPS, areaSentence, pageTopic } from '@/data/site';
 import ArrowButton from './ArrowButton';
 import Blocks, { makeLinker } from './Blocks';
+import RemodelIcon, { iconForPath } from './RemodelIcon';
 import { Contact, Footer } from './Contact';
 import Header from './Header';
 import { RevealRoot } from './Motion';
@@ -10,7 +11,7 @@ import { RevealRoot } from './Motion';
 // form, the footer. The hero is a dark rounded card like the home hero: breadcrumbs, a badge, the headline, a line, the two actions, and a
 // photo at the right when the page has one.
 
-export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions = true, meta }) {
+export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions = true, meta, icon }) {
   return (
     <section className={'sub-hero' + (image ? '' : ' no-media')}>
       <div className="sub-hero-copy">
@@ -21,7 +22,12 @@ export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions 
             ))}
           </ol>
         </nav>
-        {badge ? <p className="badge badge-light">{badge}</p> : null}
+        {badge ? (
+          <p className="badge badge-light">
+            {icon ? <RemodelIcon name={icon} className="badge-icon" /> : null}
+            {badge}
+          </p>
+        ) : null}
         <h1>{title}</h1>
         {meta ? <p className="sub-hero-meta">{meta}</p> : null}
         {text ? <p className="sub-hero-text">{text}</p> : null}
@@ -52,7 +58,10 @@ export function Aside({ path, group, extra, areas = false }) {
   return (
     <aside className="sub-aside">
       <div className="aside-card aside-estimate">
-        <h2>Free in-person estimates</h2>
+        <h2>
+          <RemodelIcon name="calendar-check" className="aside-icon" />
+          Free in-person estimates
+        </h2>
         <p>One of our team visits, looks at the job and gives you a clear price that covers materials, installation and cleanup. No charge, no obligation.</p>
         <ArrowButton href={ESTIMATE.href} tone="dark">
           Request an estimate
@@ -71,6 +80,7 @@ export function Aside({ path, group, extra, areas = false }) {
             {siblings.map((s) => (
               <li key={s.href}>
                 <a href={s.href} aria-current={s.href === path ? 'page' : undefined}>
+                  {iconForPath(s.href) ? <RemodelIcon name={iconForPath(s.href)} className="link-icon" /> : null}
                   {s.label}
                 </a>
               </li>
@@ -92,7 +102,11 @@ export function AreasCard() {
       {AREA_OFFICES.map((o) => (
         <div className="aside-area" key={o.name}>
           <h3>
-            {o.area} <a href={o.tel}>{o.phone}</a>
+            <span>
+              <RemodelIcon name="map-pin" className="link-icon" />
+              {o.area}
+            </span>{' '}
+            <a href={o.tel}>{o.phone}</a>
           </h3>
           <p>{o.nearby.join(' · ')}</p>
         </div>
@@ -204,7 +218,7 @@ export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, child
   const [introBlocks, ...sectionBlocks] = short ? fitBlocks(groups) : groups.map((g) => g.blocks);
   return (
     <PageShell path={page.path}>
-      <PageHero crumbs={crumbs} badge={badge} title={page.h1} text={heroText ?? page.description} image={hero?.src} imageAlt={hero?.alt} />
+      <PageHero crumbs={crumbs} badge={badge} icon={iconForPath(page.path)} title={page.h1} text={heroText ?? page.description} image={hero?.src} imageAlt={hero?.alt} />
       <div className="container sub-body">
         <article className="prose">
           {page.intro.length ? (

@@ -179,10 +179,10 @@ export const ABOUT = {
     { src: img('2020/08/rsz_94bd4c2d18a9772f3aaa385c1138920a-1024x683-1.jpg'), alt: 'A freshly painted single-story home with a white porch railing' },
   ],
   stats: [
-    { value: 30, suffix: '+', title: 'Years of experience', text: 'Three decades of hands-on building experience in the family behind GCR' },
-    { value: 70, suffix: '%', title: 'Returning and referred clients', text: 'Roughly seven in ten jobs come from repeat clients or people they sent our way' },
-    { value: 3, suffix: '', title: 'Contractor licenses', text: 'CSLB #1011228 · B, C-39 and C-33' },
-    { value: 100, suffix: '%', title: 'Satisfaction', text: 'A manager signs off with you in person before any job is called done' },
+    { value: 30, suffix: '+', icon: 'hard-hat', title: 'Years of experience', text: 'Three decades of hands-on building experience in the family behind GCR' },
+    { value: 70, suffix: '%', icon: 'handshake', title: 'Returning and referred clients', text: 'Roughly seven in ten jobs come from repeat clients or people they sent our way' },
+    { value: 3, suffix: '', icon: 'certificate', title: 'Contractor licenses', text: 'CSLB #1011228 · B, C-39 and C-33' },
+    { value: 100, suffix: '%', icon: 'shield-check', title: 'Satisfaction', text: 'A manager signs off with you in person before any job is called done' },
   ],
 };
 

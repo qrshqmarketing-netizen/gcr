@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Blocks, { makeLinker } from '@/components/Blocks';
 import { Aside, ContentPage, PageHero, PageShell } from '@/components/SubPage';
+import RemodelIcon, { iconForPath } from '@/components/RemodelIcon';
 import { PAGES } from '@/data/pages';
 import { PATHS } from '@/data/paths';
 import { POSTS } from '@/data/posts';
@@ -151,7 +152,10 @@ function ServicesHub() {
                   <li key={i.href} data-reveal data-reveal-delay={(n % 3) * 0.06}>
                     <a className="card" href={i.href}>
                       <span className="card-photo">{img ? <Image src={img} alt="" fill sizes="(min-width: 1200px) 400px, (min-width: 810px) 45vw, 100vw" quality={70} /> : null}</span>
-                      <span className="card-title">{p.path === '/roofing/' ? 'Roofing overview' : p.label}</span>
+                      <span className="card-title">
+                        <span className="card-icon"><RemodelIcon name={iconForPath(i.href)} /></span>
+                        {p.path === '/roofing/' ? 'Roofing overview' : p.label}
+                      </span>
                     </a>
                   </li>
                 );

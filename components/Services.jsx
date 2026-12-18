@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { ESTIMATE, SERVICES } from '@/data/site';
 import { ArrowUpRight } from './icons';
 
-export default function Services() {
+export default function Services({ icons = [] }) {
   const [active, setActive] = useState(0);
   const service = SERVICES.items[active];
   return (
@@ -18,7 +18,10 @@ export default function Services() {
             {SERVICES.items.map((item, index) => (
               <button key={item.href} type="button" aria-pressed={active === index}
                 aria-controls="project-info" onClick={() => setActive(index)}>
-                {item.title}
+                <span className="picker-label">
+                  {icons[index] ? <span className="picker-icon">{icons[index]}</span> : null}
+                  {item.title}
+                </span>
               </button>
             ))}
           </div>

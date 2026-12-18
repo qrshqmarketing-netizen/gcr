@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { ABOUT } from '@/data/site';
 import { Counter } from './Motion';
+import RemodelIcon from './RemodelIcon';
 
 // About, as the reference's intro: a large heading across the left, then two short paragraphs side by side under it at the right, and the
 // numbers that count up as they scroll in. Under it, a row of photos drifts sideways (a second copy closes the loop; it pauses under the
@@ -23,6 +24,7 @@ export default function About() {
         <div className="stats">
           {ABOUT.stats.map((s, i) => (
             <div className="stat" key={s.title} data-reveal data-reveal-delay={i * 0.08}>
+              {s.icon ? <RemodelIcon name={s.icon} className="stat-icon" /> : null}
               <p className="stat-number">
                 <Counter value={s.value} suffix={s.suffix} />
               </p>
