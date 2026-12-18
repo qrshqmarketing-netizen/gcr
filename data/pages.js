@@ -1205,13 +1205,14 @@ export const PAGES = {
   "group": "residential",
   "label": "Full Home Remodel",
   "title": "Whole-home remodeling — layouts, permits and construction",
-  "description": "Plan your kitchen, bathrooms and living spaces as one project. We coordinate design, permits and construction for your whole-home remodel.",
+  "metaTopic": "Home remodeling contractor",
+  "description": "Hire one home remodeling contractor for your kitchen, bathrooms and living spaces. We coordinate the design, permits and construction of your remodel.",
   "image": "https://gcr-socal.com/wp-content/uploads/2021/05/Home-Remodeling.png",
   "imageAlt": "Two-story home beside a backyard pool",
-  "h1": "Make your rooms work better together.",
+  "h1": "One home remodeling contractor for every room.",
   "intro": [
    {
-    "p": "When we plan a full home remodel, we walk through the house with you. Show us where everyone crowds into the kitchen, which rooms sit empty and where you need more storage. Those details shape the floor plan."
+    "p": "As your home remodeling contractor, we walk through the house with you before we plan a full remodel. Show us where everyone crowds into the kitchen, which rooms sit empty and where you need more storage. Those details shape the floor plan."
    },
    {
     "p": "A full remodel treats the kitchen, bathrooms and living spaces as one project instead of a string of separate jobs. Planning them together means the layout, the plumbing and the wiring are decided once, and each room is built to fit the others."
@@ -1230,7 +1231,7 @@ export const PAGES = {
     "heading": "We coordinate the work",
     "blocks": [
      {
-      "p": "Our team handles the design, permits and construction. We review the scope with you before work begins and walk through the finished rooms together."
+      "p": "As a licensed general contractor, we handle the design, permits and construction, so the whole remodel runs through one contractor. We review the scope with you before work begins and walk through the finished rooms together."
      }
     ]
    },
@@ -1275,6 +1276,23 @@ export const PAGES = {
     "blocks": [
      {
       "p": "We look at when you’ll lose access to your kitchen, bathrooms and entrances. If the only bathroom needs work or the whole house will be open at once, we’ll talk through a temporary move before you settle on a schedule."
+     }
+    ]
+   },
+   {
+    "heading": "How to choose a home remodeling contractor",
+    "blocks": [
+     {
+      "p": "When you compare contractors for a home remodel, these questions sort them quickly. We answer each of them at every estimate."
+     },
+     {
+      "list": [
+       "Is the contractor licensed? Look the number up with the Contractors State License Board (ours is #1011228)",
+       "Who runs the job day to day? With us, it’s your project manager",
+       "Who prepares the plans and applies for the permits? We do",
+       "Is the estimate written after a visit to your home?",
+       "Who walks through the finished rooms with you at the end?"
+      ]
      }
     ]
    },
@@ -2104,7 +2122,7 @@ export const PAGES = {
   "group": "residential",
   "label": "Siding Replacement",
   "title": "Siding replacement — vinyl and stucco options",
-  "description": "Replace damaged or aging vinyl and stucco siding to restore your home’s looks and protection. Call Golden City Remodeling for a free estimate.",
+  "description": "Replace damaged vinyl or stucco siding with an exterior home remodeling contractor. Free estimates.",
   "image": "https://gcr-socal.com/wp-content/uploads/2021/05/Siding-Replacement.png",
   "imageAlt": "A two-story home with cream siding and a brick and stone entry",
   "h1": "Replace cracked stucco or worn vinyl siding.",
@@ -2473,7 +2491,7 @@ export const PAGES = {
   "group": "company",
   "label": "About Us",
   "title": "About Golden City Remodeling — our family and licenses",
-  "description": "Meet Golden City Remodeling, a family-owned contractor founded in 2014 and licensed General B, C-39 and C-33, with in-person estimates and clear quotes.",
+  "description": "Meet Golden City Remodeling, a family-owned home remodeling contractor founded in 2014 and licensed General B, C-39 and C-33, with in-person estimates.",
   "h1": "Meet the family behind your remodel.",
   "intro": [],
   "sections": [

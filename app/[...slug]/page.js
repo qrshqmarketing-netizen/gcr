@@ -17,7 +17,7 @@ const SPECIAL = {
   'services': {
     title: 'Home remodeling services — remodel, add on or build an ADU',
     crumb: 'Services',
-    description: 'Compare a whole-home remodel, a room addition and a garage conversion. See which option fits the space you have and the way you want to use it.',
+    description: 'Compare a whole-home remodel, a room addition and a garage conversion with one home remodeling contractor.',
   },
   'blogs': {
     title: 'Home improvement guides — roofing, paint and windows',
@@ -32,7 +32,7 @@ const SPECIAL = {
   'free-estimates': {
     title: 'Free remodeling estimate — schedule an in-home visit',
     crumb: 'Free estimates',
-    description: 'Tell us about your remodel, addition or ADU. We’ll call to schedule a free visit and walk through the project with you.',
+    description: 'Find a home remodeling contractor near you and book a free in-home visit for your remodel, addition or ADU.',
   },
 };
 
@@ -51,7 +51,7 @@ function find(slug) {
   if (page) {
     // Service pages name the cities around the offices in their title and description (owner, December 18 2026; data/site.js)
     const local = SERVICE_GROUPS.includes(page.group);
-    return { kind: 'page', page, path: page.path, meta: { title: local ? placeTitle(page.title) : page.title, description: local ? placeDescription(page.description) : page.description } };
+    return { kind: 'page', page, path: page.path, meta: { title: local ? placeTitle(page.metaTopic ?? page.title) : page.title, description: local ? placeDescription(page.description) : page.description } };
   }
   const post = slug.length === 1 && POST_BY_SLUG[key];
   if (post) return { kind: 'post', post, path: post.path, meta: { title: post.metaTitle, description: post.description } };

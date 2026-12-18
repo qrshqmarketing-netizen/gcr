@@ -137,7 +137,7 @@ export const HEADER_MENU = [
 export const HERO = {
   badge: 'Golden City Remodeling · General Contractor',
   title: 'Home remodeling that fits your life.',
-  text: 'We’re a family of builders. We remodel whole homes, add rooms and turn garages into independent living spaces.',
+  text: 'We’re a family-run home remodeling contractor. We remodel whole homes, add rooms and turn garages into independent living spaces.',
   cta: { label: 'Get a free estimate', href: '/free-estimates/' },
   image: img('2021/05/Home-Remodeling.png'),
   imageAlt: 'A remodeled two-story home at dusk, its rooms lit, with a pool in the back yard',
@@ -352,8 +352,8 @@ export const CONTACT = {
 };
 
 export const META = {
-  title: 'Home remodeling, room additions and ADUs',
-  description: 'Plan a whole-home remodel, room addition or garage conversion with Golden City Remodeling. Request a free in-home estimate from our family-run team.',
+  title: 'Home remodeling contractor for additions, ADUs and roofs',
+  description: 'Hire a family-run home remodeling contractor for whole-home remodels, room additions, garage conversions and roofing. Request a free in-home estimate.',
 };
 
 // Home page sections added with the December 2026 design (the layout follows the reference the owner chose; headings are sentence case in
