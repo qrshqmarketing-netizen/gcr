@@ -1686,3 +1686,20 @@ html body .hero-slides::after { background: linear-gradient(180deg, rgb(0 0 0 / 
 @media (hover: hover) { .page-faq summary:hover { color: var(--ink-3); } }
 @media (max-width: 809px) { .page-faq summary { font-size: 16px; padding: 18px 0; } }
 @media (prefers-reduced-motion: reduce) { .page-faq summary::after { transition: none; } }
+
+/* ---------- Related links (owner, December 18 2026: interlinking pass, data/links.js) ----------
+   "Plan your next step" (related services) and "Learn more before you decide" (posts) at the end of a page's text, and "Get help with
+   this" at the end of a post: rows between hairlines, a thin icon, the page name in the text font and its headline or summary in grey. */
+.related-links h2 { margin-bottom: 8px; }
+.related-links ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.related-links li { border-top: 1px solid var(--line); }
+.related-links li:last-child { border-bottom: 1px solid var(--line); }
+.related-links a { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; color: var(--ink); text-decoration: none; transition: padding 0.4s var(--expo, ease); }
+.related-links a > span { display: grid; gap: 4px; }
+.related-links strong { font: 600 16px/1.4 var(--body); }
+.related-links a > span > span { font-size: 15px; line-height: 1.5; color: var(--lux-grey, #676565); }
+.related-links .related-icon { flex: none; width: 24px; height: 24px; margin-top: 1px; color: var(--ink); }
+.related-links a::after { content: '→'; margin-left: auto; padding-left: 12px; font-family: var(--body); color: var(--lux-gold, var(--gold)); transition: transform 0.3s var(--ease, ease); }
+.related-links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (hover: hover) { .related-links a:hover { padding-left: 6px; } .related-links a:hover::after { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .related-links a, .related-links a::after { transition: none; } }

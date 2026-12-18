@@ -1,6 +1,9 @@
 import Image from 'next/image';
 import { AREA_OFFICES, BUSINESS, ESTIMATE, MENU, SERVICE_GROUPS, areaSentence, pageTopic } from '@/data/site';
 import { PAGE_FAQS } from '@/data/faqs';
+import { RELATED, navFor, postsForService } from '@/data/links';
+import { PAGES } from '@/data/pages';
+import { POSTS } from '@/data/posts';
 import ArrowButton from './ArrowButton';
 import Blocks, { makeLinker } from './Blocks';
 import RemodelIcon, { iconForPath } from './RemodelIcon';
@@ -52,9 +55,10 @@ export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions 
   );
 }
 
-// The side column: the free estimate card, then the other pages in the same menu group
-export function Aside({ path, group, extra, areas = false }) {
-  const g = MENU.find((m) => m.items && m.items.some((i) => i.href === path)) || (group && MENU.find((m) => m.label === group));
+// The side column: the free estimate card, then the other pages in the same menu group (roofing and commercial pages, which aren't in the
+// header menu, get their own list from data/links.js)
+export function Aside({ path, group, extra, areas = false, nav }) {
+  const g = nav || MENU.find((m) => m.items && m.items.some((i) => i.href === path)) || (group && MENU.find((m) => m.label === group));
   const siblings = g ? g.items.filter((i) => !i.external) : [];
   return (
     <aside className="sub-aside">
@@ -215,6 +219,7 @@ export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, child
   const gallery = hero && !first && !page.image ? page.gallery.slice(1) : page.gallery;
   const link = makeLinker(page.path);
   const local = SERVICE_GROUPS.includes(page.group);
+  const services = local && RELATED[page.path];
   const groups = [{ blocks: drop(page.intro), intro: true }, ...page.sections.map((s) => ({ blocks: drop(s.blocks), intro: false }))];
   const [introBlocks, ...sectionBlocks] = short ? fitBlocks(groups) : groups.map((g) => g.blocks);
   return (
@@ -235,12 +240,60 @@ export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, child
             </section>
           ))}
           <PageFaq items={PAGE_FAQS[page.path]} />
+          {services ? <RelatedServices paths={RELATED[page.path]} /> : null}
+          {services ? <RelatedPosts posts={postsForService(page.path, POSTS)} /> : null}
           {children}
         </article>
-        <Aside path={page.path} areas={local} />
+        <Aside path={page.path} areas={local} nav={navFor(page.path, page.group)} />
       </div>
       <Gallery photos={gallery} title={galleryTitle || 'Project photos'} />
     </PageShell>
+  );
+}
+
+// Internal links (data/links.js): the services to look at next, with each page's own headline as its line
+export function RelatedServices({ paths, heading = 'Plan your next step' }) {
+  const pages = (paths || []).map((h) => PAGES[h]).filter(Boolean);
+  if (!pages.length) return null;
+  return (
+    <section className="prose-section related-links" data-reveal>
+      <h2>{heading}</h2>
+      <ul>
+        {pages.map((p) => (
+          <li key={p.path}>
+            <a href={p.path}>
+              {iconForPath(p.path) ? <RemodelIcon name={iconForPath(p.path)} className="related-icon" /> : null}
+              <span>
+                <strong>{p.path === '/roofing/' ? 'Roofing services' : p.label}</strong>
+                <span>{p.h1}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// The blog posts written for a service page
+export function RelatedPosts({ posts, heading = 'Learn more before you decide' }) {
+  if (!posts?.length) return null;
+  return (
+    <section className="prose-section related-links related-posts" data-reveal>
+      <h2>{heading}</h2>
+      <ul>
+        {posts.map((p) => (
+          <li key={p.slug}>
+            <a href={p.path}>
+              <span>
+                <strong>{p.title}</strong>
+                <span>{p.description}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

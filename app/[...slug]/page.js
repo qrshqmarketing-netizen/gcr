@@ -1,11 +1,12 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Blocks, { makeLinker } from '@/components/Blocks';
-import { Aside, ContentPage, PageHero, PageShell } from '@/components/SubPage';
+import { Aside, ContentPage, PageHero, PageShell, RelatedServices } from '@/components/SubPage';
 import RemodelIcon, { iconForPath } from '@/components/RemodelIcon';
 import { PAGES } from '@/data/pages';
 import { PATHS } from '@/data/paths';
 import { POSTS } from '@/data/posts';
+import { COMMERCIAL_NAV, POST_SERVICES, ROOFING_NAV, morePosts } from '@/data/links';
 import { PAGE_FAQS } from '@/data/faqs';
 import { AREA_CITIES, BUSINESS, MENU, SERVICE_GROUPS, SITE_URL, placeDescription, placeTitle } from '@/data/site';
 
@@ -139,7 +140,8 @@ const fmtDate = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { y
 
 // /services/: one block per menu group, each service as a card with its own photo and name (no line since December 15 2026: shorter pages)
 function ServicesHub() {
-  const groups = MENU.filter((g) => g.items && ['Residential', 'Commercial'].includes(g.label));
+  // remodeling first (the header menu leads with it), then commercial and roofing, which have no header group (data/links.js)
+  const groups = [MENU.find((g) => g.label === 'Residential'), COMMERCIAL_NAV, ROOFING_NAV];
   return (
     <div className="container hub">
       {groups.map((g) => (
@@ -198,8 +200,7 @@ function BlogIndex() {
 
 function Post({ post, crumbs }) {
   const link = makeLinker(post.path);
-  const related = POSTS.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 4);
-  const more = related.length >= 2 ? related : POSTS.filter((p) => p.slug !== post.slug).slice(0, 4);
+  const more = morePosts(post, POSTS);
   return (
     <>
       <PageHero crumbs={crumbs} badge={post.category} title={post.title} meta={<time dateTime={post.date}>{fmtDate(post.date)}</time>} text={post.description} image={post.image} imageAlt={post.imageAlt} actions={false} />
@@ -214,6 +215,7 @@ function Post({ post, crumbs }) {
               <Blocks blocks={s.blocks} link={link} />
             </section>
           ))}
+          <RelatedServices paths={POST_SERVICES[post.slug]} heading="Get help with this" />
         </article>
         <Aside
           path={post.path}

@@ -4,18 +4,24 @@ import RemodelIcon from './RemodelIcon';
 // Renders a page's content blocks (data/pages.js, data/posts.js): { p }, { h3 }, { h4 }, { list }, { img, alt }.
 // Two small touches on the way: a paragraph or list item that opens with a short label ("Save Money: …") gets that label in bold, and the
 // first mention of another service on the page links to that service's page (at most one link per service, never to the page itself).
+// The phrases were widened on December 18 2026 (interlinking pass, data/links.js) so the remodeling, ADU, commercial roof and quote pages
+// are reachable from the text too; a phrase is a regular expression fragment, matched case-insensitively from a word start.
 
 const LINKS = [
   ['new roof installation', '/roofing/new-roof-installation/'],
   ['emergency roof repair', '/roofing/emergency-roof-repair/'],
-  ['roof leak repair', '/roofing/roof-leak-repair/'],
+  ['roof leak', '/roofing/roof-leak-repair/'],
   ['storm damage', '/roofing/storm-damage-roof-repair/'],
   ['wind damage', '/roofing/wind-damage-roof-repair/'],
   ['roof inspection', '/roofing/roof-inspections/'],
   ['roof replacement', '/roofing/roof-replacement/'],
   ['roof repair', '/roofing/roof-repair/'],
   ['insurance claim', '/roofing/roof-insurance-claim/'],
+  ['accurate roof quote', '/roofing/accurate-roof-quote/'],
+  ['roof quote', '/roofing/accurate-roof-quote/'],
+  ['roofing contractor', '/roofing/'],
   ['commercial roofing', '/commercial-roofing-services/'],
+  ['commercial roof\\b', '/commercial-roofing-services/'],
   ['commercial remodeling', '/commercial-remodeling/'],
   ['exterior painting', '/exterior-painting/'],
   ['elastomeric paint', '/lifetime-paint/'],
@@ -23,10 +29,19 @@ const LINKS = [
   ['window replacement', '/window-replacement/'],
   ['patio cover', '/patio-covers/'],
   ['pavers and cement', '/pavers-and-cement/'],
-  ['solar panels', '/solar-panel/'],
+  ['solar panel', '/solar-panel/'],
+  ['room addition', '/room-additions/'],
+  ['home addition', '/room-additions/'],
+  ['garage conversion', '/adu-garage-conversions/'],
+  ['ADUs?\\b', '/adu-garage-conversions/'],
+  ['whole-home remodel', '/residential-remodeling/'],
+  ['home remodel', '/residential-remodeling/'],
+  ['pavers', '/pavers-and-cement/'],
+  ['house siding', '/siding-replacement/'],
   ['foundation repair', '/foundation-repair/'],
   ['earthquake retrofitting', '/earthquake-retrofitting/'],
   ['foundation retrofitting', '/earthquake-retrofitting/'],
+  ['retrofit', '/earthquake-retrofitting/'],
   ['siding replacement', '/siding-replacement/'],
   ['free estimate', '/free-estimates/'],
 ];
