@@ -121,32 +121,78 @@ export function Gallery({ photos, title }) {
   );
 }
 
-// Shorter pages (owner, December 15 2026, after franciscosroofinginc.co): the intro keeps its first paragraph; each section keeps its
-// heading and first paragraph, and a section built from "Label: text" points becomes a list of the labels alone. Lists and photos stay.
-// Legal pages keep their full text (LONG). The full text stays in data/pages.js. Blog posts are not shortened (they render elsewhere).
+// Page length (owner, December 18 2026: "enough content not to be seen as thin, but not long"; replaces the December 15 first-paragraph-only
+// cut): every page first keeps its core (the intro's first paragraph; each section's heading and first paragraph, a section of "Label: text"
+// points as a list of the labels, its lists and photos), then the rest of its text in page order while the page stays within WORD_BUDGET
+// words, so a page with more written shows more and none runs long. Legal pages (LONG) keep their full text; blog posts render elsewhere.
 const LONG = ['/privacy-policy/', '/terms-and-conditions/', '/accessibility/'];
+const WORD_BUDGET = 620;
 const LABEL = /^([A-Z][^:.!?]{1,48}):\s+(.+)$/;
 const labelOf = (b) => {
   const m = b.p && LABEL.exec(b.p);
   return m && m[1].split(' ').length <= 7 ? m[1] : null;
 };
-function shortBlocks(blocks, intro) {
-  const paras = blocks.filter((b) => b.p);
-  const labelled = paras.filter(labelOf);
-  const keep = [];
-  const firstPlain = paras.find((b) => !labelOf(b));
-  if (firstPlain) keep.push(firstPlain);
-  if (!intro && labelled.length >= 2) keep.push({ list: labelled.map(labelOf) });
-  else if (!firstPlain && paras[0]) keep.push(paras[0]);
-  for (const b of blocks) if (b.list || b.img) keep.push(b);
-  return keep;
+const wordsOf = (b) => ((b.p || b.h3 || b.h4 || (b.list || []).join(' ')).match(/\S+/g) || []).length;
+
+// groups: [{ blocks, intro }]; returns the blocks to show for each group, in their own order
+function fitBlocks(groups) {
+  const shown = groups.map(() => new Set());
+  const extra = groups.map(() => []);
+  let total = 0;
+  const add = (g, b) => {
+    shown[g].add(b);
+    total += wordsOf(b);
+  };
+  groups.forEach(({ blocks, intro }, g) => {
+    const paras = blocks.filter((b) => b.p);
+    const labelled = paras.filter(labelOf);
+    const firstPlain = paras.find((b) => !labelOf(b));
+    if (firstPlain) add(g, firstPlain);
+    if (!intro && labelled.length >= 2) {
+      const list = { list: labelled.map(labelOf) };
+      extra[g].push(list);
+      total += wordsOf(list);
+    } else if (!firstPlain && paras[0]) add(g, paras[0]);
+    for (const b of blocks) if (b.list || b.img) add(g, b);
+  });
+  // then the rest, in page order, while it fits: a subheading only together with the paragraph after it
+  groups.forEach(({ blocks, intro }, g) => {
+    const listed = !intro && blocks.filter(labelOf).length >= 2;
+    blocks.forEach((b, i) => {
+      if (shown[g].has(b) || b.img || b.list) return;
+      if (b.h3 || b.h4) {
+        const next = blocks[i + 1];
+        if (next?.p && !shown[g].has(next) && !(listed && labelOf(next)) && total + wordsOf(b) + wordsOf(next) <= WORD_BUDGET) {
+          add(g, b);
+          add(g, next);
+        }
+        return;
+      }
+      if (b.p && !(listed && labelOf(b)) && total + wordsOf(b) <= WORD_BUDGET) add(g, b);
+    });
+  });
+  // a section shown as a list of its labels gets its full points back when they fit
+  groups.forEach(({ blocks }, g) => {
+    if (!extra[g].length) return;
+    const points = blocks.filter((b) => labelOf(b) && !shown[g].has(b));
+    const more = points.reduce((n, b) => n + wordsOf(b), 0) - wordsOf(extra[g][0]);
+    if (total + more > WORD_BUDGET) return;
+    extra[g] = [];
+    points.forEach((b) => shown[g].add(b));
+    total += more;
+  });
+  return groups.map(({ blocks }, g) => {
+    const keep = blocks.filter((b) => shown[g].has(b));
+    // a section turned into a list of its labels shows the list after its first paragraph
+    if (extra[g].length) keep.splice(Math.min(1, keep.length), 0, ...extra[g]);
+    return keep;
+  });
 }
 
 // A whole content page from data/pages.js: the first photo becomes the hero photo (and leaves the text), the intro and sections fill the
 // main column, the project photos follow.
 export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, children }) {
   const short = !LONG.includes(page.path);
-  const trim = (blocks, intro) => (short ? shortBlocks(blocks, intro) : blocks);
   const all = [...page.intro, ...page.sections.flatMap((s) => s.blocks)];
   const first = all.find((b) => b.img);
   const hero = first ? { src: first.img, alt: first.alt } : page.image ? { src: page.image, alt: page.imageAlt } : page.gallery[0] ? { src: page.gallery[0].src, alt: page.gallery[0].alt } : null;
@@ -154,6 +200,8 @@ export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, child
   const gallery = hero && !first && !page.image ? page.gallery.slice(1) : page.gallery;
   const link = makeLinker(page.path);
   const local = SERVICE_GROUPS.includes(page.group);
+  const groups = [{ blocks: drop(page.intro), intro: true }, ...page.sections.map((s) => ({ blocks: drop(s.blocks), intro: false }))];
+  const [introBlocks, ...sectionBlocks] = short ? fitBlocks(groups) : groups.map((g) => g.blocks);
   return (
     <PageShell path={page.path}>
       <PageHero crumbs={crumbs} badge={badge} title={page.h1} text={heroText ?? page.description} image={hero?.src} imageAlt={hero?.alt} />
@@ -161,14 +209,14 @@ export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, child
         <article className="prose">
           {page.intro.length ? (
             <div className="prose-section" data-reveal>
-              <Blocks blocks={trim(drop(page.intro), true)} link={link} />
+              <Blocks blocks={introBlocks} link={link} />
               {local ? <p className="prose-areas">{areaSentence(pageTopic(page.title))}</p> : null}
             </div>
           ) : null}
           {page.sections.map((s, i) => (
             <section className="prose-section" key={i} data-reveal>
               <h2>{s.heading}</h2>
-              <Blocks blocks={trim(drop(s.blocks))} link={link} />
+              <Blocks blocks={sectionBlocks[i]} link={link} />
             </section>
           ))}
           {children}

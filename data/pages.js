@@ -1056,6 +1056,14 @@ export const PAGES = {
     ]
    },
    {
+    "heading": "What to do right after the damage",
+    "blocks": [
+     {
+      "p": "Take photos of the damage you can see from the ground and inside the house, such as stains on a ceiling or water in the attic, and write down the date of the storm. Stay off the roof. Then call your insurance company to open the claim and ask what they need from you, and call us to set up a damage assessment."
+     }
+    ]
+   },
+   {
     "heading": "What we can and can’t do",
     "blocks": [
      {
@@ -1204,6 +1212,9 @@ export const PAGES = {
   "intro": [
    {
     "p": "When we plan a full home remodel, we walk through the house with you. Show us where everyone crowds into the kitchen, which rooms sit empty and where you need more storage. Those details shape the floor plan."
+   },
+   {
+    "p": "A full remodel treats the kitchen, bathrooms and living spaces as one project instead of a string of separate jobs. Planning them together means the layout, the plumbing and the wiring are decided once, and each room is built to fit the others."
    }
   ],
   "sections": [
@@ -1224,6 +1235,34 @@ export const PAGES = {
     ]
    },
    {
+    "heading": "From the first visit to the final walkthrough",
+    "blocks": [
+     {
+      "p": "Every remodel follows the same path, and your project manager keeps you posted at each step."
+     },
+     {
+      "list": [
+       "We visit, listen and measure the rooms",
+       "We draw the new layout and review it with you",
+       "We prepare the plans and apply for the permits",
+       "We build, with the city’s inspections along the way",
+       "We walk through the finished rooms with you"
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Start with the kitchen and bathrooms",
+    "blocks": [
+     {
+      "p": "Kitchens and bathrooms hold most of a home’s plumbing, wiring and ventilation, so they shape the rest of the plan. Keeping a sink or a toilet close to where the pipes already run can leave more of the budget for the finishes you’ll see every day."
+     },
+     {
+      "p": "Living rooms and bedrooms come next. Opening a wall, adding a window or moving a closet changes how light and people move through the house, and we check what each wall carries before we suggest taking it out."
+     }
+    ]
+   },
+   {
     "heading": "What can we keep to control costs?",
     "blocks": [
      {
@@ -1236,6 +1275,22 @@ export const PAGES = {
     "blocks": [
      {
       "p": "We look at when you’ll lose access to your kitchen, bathrooms and entrances. If the only bathroom needs work or the whole house will be open at once, we’ll talk through a temporary move before you settle on a schedule."
+     }
+    ]
+   },
+   {
+    "heading": "Bring these to your estimate",
+    "blocks": [
+     {
+      "p": "A few notes make the first visit more useful, and they help us price the work you actually want."
+     },
+     {
+      "list": [
+       "The rooms that feel crowded, and when",
+       "What you want to keep, from flooring to built-ins",
+       "How long you could manage without a kitchen or a bathroom",
+       "Anything you know about the house, such as past repairs or additions"
+      ]
      }
     ]
    }
@@ -1270,6 +1325,43 @@ export const PAGES = {
     "blocks": [
      {
       "p": "We plan the foundation, roof connection and exterior finishes together. Inside, we look at floor levels, trim and door placement so the transition feels natural."
+     }
+    ]
+   },
+   {
+    "heading": "Plans and permits come first",
+    "blocks": [
+     {
+      "p": "Before anything is built, we prepare plans for the new room and apply for the permits your city requires. Local rules set how close an addition can sit to the property lines and how much of the lot it can cover, so we check them early, while the layout is still easy to change."
+     }
+    ]
+   },
+   {
+    "heading": "How a room addition is built",
+    "blocks": [
+     {
+      "p": "The work follows the same order the house itself was built in."
+     },
+     {
+      "list": [
+       "A foundation for the new room",
+       "Framing for the walls and the roof",
+       "A roof tied into the existing roofline",
+       "Plumbing and electrical, inspected before the walls close",
+       "Insulation, drywall and finishes",
+       "Opening the wall into the house"
+      ]
+     },
+     {
+      "p": "The wall into the house usually opens near the end, so most of the work happens outside your living space."
+     }
+    ]
+   },
+   {
+    "heading": "Make it look like it was always there",
+    "blocks": [
+     {
+      "p": "Outside, we match the roofline, the siding or stucco, the windows and the trim. Inside, we match the floor height, the door style and the paint, so the new room reads as part of the home rather than an add-on."
      }
     ]
    },
@@ -1320,6 +1412,33 @@ export const PAGES = {
     "blocks": [
      {
       "p": "If you want to keep the garage, we can explore a detached accessory dwelling unit. We look at access from the street, privacy between windows and how much outdoor space each household would have."
+     }
+    ]
+   },
+   {
+    "heading": "Garage conversion or detached ADU?",
+    "blocks": [
+     {
+      "p": "A garage conversion starts with walls, a roof and a floor that are already there, which can make it the simpler path. A detached ADU is built new from the foundation up, which gives you more freedom over its size, its layout and where it sits on the lot, and it lets you keep the garage."
+     },
+     {
+      "p": "We walk through both options with you on site, so you can see what each one would mean for your yard, your parking and the person moving in."
+     }
+    ]
+   },
+   {
+    "heading": "Plans and permits for an ADU",
+    "blocks": [
+     {
+      "p": "An ADU is a home of its own, so it goes through your city’s plan review before construction starts. We prepare the drawings and handle the permit application, and your project manager keeps you updated while the city reviews them."
+     }
+    ]
+   },
+   {
+    "heading": "Utilities for a second home",
+    "blocks": [
+     {
+      "p": "Water, sewer and electrical service decide much of the layout. We check where the lines run today, whether the main electrical panel can carry a second kitchen and bathroom, and how far new lines would need to travel, before the floor plan is final."
      }
     ]
    },
