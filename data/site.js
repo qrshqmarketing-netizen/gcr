@@ -31,10 +31,49 @@ export const BUSINESS = {
 };
 
 export const OFFICES = [
-  { name: 'Main office', street: '171 5th Ave, Suite 104', city: 'Redwood City', region: 'CA', zip: '94063', phone: '(650) 610-2484', tel: 'tel:+16506102484', geo: [37.4693928, -122.2073279] },
-  { name: 'Catalina St office', street: '611 S Catalina St, Suite 208', city: 'Los Angeles', region: 'CA', zip: '90005', phone: '(310) 361-3271', tel: 'tel:+13103613271' },
-  { name: 'Vanowen St office', street: '23705 Vanowen St, #211', city: 'West Hills', region: 'CA', zip: '91307', phone: '(818) 647-9595', tel: 'tel:+18186479595' },
+  { name: 'Main office', street: '171 5th Ave, Suite 104', city: 'Redwood City', region: 'CA', zip: '94063', phone: '(650) 610-2484', tel: 'tel:+16506102484', geo: [37.4693928, -122.2073279],
+    area: 'the Peninsula', nearby: ['Redwood City', 'San Carlos', 'Belmont', 'San Mateo', 'Menlo Park', 'Palo Alto'] },
+  { name: 'Catalina St office', street: '611 S Catalina St, Suite 208', city: 'Los Angeles', region: 'CA', zip: '90005', phone: '(310) 361-3271', tel: 'tel:+13103613271',
+    area: 'Los Angeles', nearby: ['Los Angeles', 'West Hollywood', 'Beverly Hills', 'Glendale', 'Burbank', 'Pasadena'] },
+  { name: 'Vanowen St office', street: '23705 Vanowen St, #211', city: 'West Hills', region: 'CA', zip: '91307', phone: '(818) 647-9595', tel: 'tel:+18186479595',
+    area: 'the West San Fernando Valley', nearby: ['West Hills', 'Woodland Hills', 'Canoga Park', 'Chatsworth', 'Northridge', 'Calabasas'] },
 ];
+
+// Page targeting by the cities around the offices (owner, December 18 2026; reverses the December 15 "no city names" rule for these):
+// every service page's meta title and description name the office cities, its text names the cities near each office, and its
+// structured data lists them in areaServed. `nearby` above holds each office's cities (the office's own city first).
+export const SERVICE_GROUPS = ['roofing', 'residential', 'commercial'];
+export const AREA_CITIES = OFFICES.flatMap((o) => o.nearby);
+const joinAnd = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
+// Los Angeles first (the largest market), then West Hills, then Redwood City
+const ORDER = [1, 2, 0].map((i) => OFFICES[i]);
+const TITLE_PLACES = [' in Los Angeles, West Hills & Redwood City', ' in Los Angeles & Redwood City', ' in Los Angeles'];
+const DESC_PLACES = [' Serving Los Angeles, West Hills, Redwood City and nearby cities.', ' Offices in Los Angeles, West Hills and Redwood City.', ' In Los Angeles, West Hills and Redwood City.', ' In Los Angeles and Redwood City.', ' In Los Angeles.'];
+
+// "Roof repair for leaks, broken tiles and missing shingles" -> "Roof repair"; "Roof inspections — get a written report" -> "Roof inspections"
+export function pageTopic(title) {
+  const t = title.split(' — ')[0];
+  return t.includes(' for ') ? t.split(' for ')[0] : t;
+}
+// The topic with the office cities, keeping the title within 65 characters (the longest variant that fits)
+export function placeTitle(title, max = 65) {
+  const topic = pageTopic(title);
+  return topic + (TITLE_PLACES.find((p) => (topic + p).length <= max) ?? '');
+}
+// The page's own description with the cities added within 160 characters; when the whole description leaves no room, its first sentence
+export function placeDescription(description, max = 160) {
+  const fit = (d) => DESC_PLACES.find((p) => (d + p).length <= max);
+  if (fit(description)) return description + fit(description);
+  const first = description.match(/^.+?[.!?](?=\s|$)/)?.[0];
+  return first && fit(first) ? first + fit(first) : description;
+}
+// One sentence for the top of a service page's text, naming the cities around each office, grouped by area
+const COUNT = ['no', 'one', 'two', 'three', 'four', 'five'];
+export function areaSentence(topic) {
+  const what = topic ? `${topic.charAt(0).toLowerCase()}${topic.slice(1)} projects` : 'projects';
+  return `We take on ${what} from our ${COUNT[OFFICES.length] ?? OFFICES.length} offices, in ${joinAnd(ORDER.map((o) => `${o.area} (${o.nearby.filter((c) => !o.area.includes(c)).join(', ')})`))}.`;
+}
+export const AREA_OFFICES = ORDER;
 
 // The main menu, the same groups as the current site's header. Paths match the current site's addresses (trailing slash).
 // Labels only: the pages themselves are in data/pages.js and data/posts.js (kept out of the header so the browser doesn't load them).
@@ -97,8 +136,8 @@ export const HEADER_MENU = [
 
 export const HERO = {
   badge: 'Golden City Remodeling · General Contractor',
-  title: 'Home Remodeling in San Jose',
-  text: 'We’re Golden City Remodeling, a family-run general contractor for home remodeling in San Jose. We build room additions, remodel whole homes and convert garages into ADUs.',
+  title: 'Home remodeling that fits your life.',
+  text: 'We’re a family of builders. We remodel whole homes, add rooms and turn garages into independent living spaces.',
   cta: { label: 'Get a free estimate', href: '/free-estimates/' },
   image: img('2021/05/Home-Remodeling.png'),
   imageAlt: 'A remodeled two-story home at dusk, its rooms lit, with a pool in the back yard',
@@ -126,10 +165,10 @@ export const HERO = {
 
 export const ABOUT = {
   badge: 'About us',
-  title: 'Our family has been in the building trades for over 30 years',
-  text: 'We founded Golden City Remodeling in 2014. From our Redwood City office, we serve homeowners in San Jose and across the South Bay, the Peninsula and the East Bay, as well as Santa Cruz. We visit your home to prepare a free estimate, and our project manager walks through the finished work with you.',
+  title: 'Building runs in our family.',
+  text: 'Our family has worked in the building trades for over 30 years. We started Golden City Remodeling in 2014. We visit your home for a free estimate, and your project manager walks through the finished work with you.',
   // the second paragraph beside it (December 2026 design), from the license and office facts above
-  text2: 'We’re a licensed general contractor serving San Jose and the surrounding communities.',
+  text2: 'We’re a licensed general contractor.',
   // the moving row of photos under the intro
   photos: [
     { src: img('2020/08/55-1024x683-1.jpg'), alt: 'A craftsman-style home with a new roof and a wide driveway' },
@@ -216,7 +255,7 @@ export const ROOFING = {
 // The services accordion: the first one is open; each has its own photo beside the list
 export const SERVICES = {
   badge: 'Services',
-  title: 'What would you change about your home?',
+  title: 'Where could you use more room?',
   text: 'Our residential remodeling services',
   items: [
     { href: primary[0].href, icon: 'window', title: primary[0].label, text: 'If you have enough space but the layout gets in the way, we can rework the kitchen, bathrooms and living areas together.', image: img('2020/08/rsz_amsterdam-home-renovation-project-livingroom-scaled.jpg'), alt: 'A living room with wood floors' },
@@ -228,7 +267,7 @@ export const SERVICES = {
     ['Should we remodel or add a room?', 'We start with the rooms you already have. An unused dining room might give you enough space for a home office. If every room is in use, we’ll look at where an addition could fit and how much yard you want to keep.'],
     ['What should I bring to the first visit?', 'A short list of what you want to change is a good start. If you have floor plans, photos of finishes you like or a target budget, bring those along so we can discuss priorities.'],
     ['What happens after the estimate?', 'We review the proposed work, materials, labor and cleanup with you. Once you decide to proceed, we coordinate planning, permits and inspections. Your project manager walks through the finished work with you.'],
-    ['Do you work outside San Jose?', 'Yes. From our Redwood City office we serve the South Bay, the Peninsula, the East Bay and Santa Cruz. Call (650) 610-2484 or include your city in the form below to discuss a visit.'],
+    ['Do you serve my area?', 'Call (650) 610-2484 or include your city in the form below so we can confirm whether we can visit your home.'],
   ],
 
 };
@@ -273,7 +312,7 @@ export const APPROACH = {
 // longer review is left out; never reword a review.
 export const REVIEWS = {
   badge: 'Testimonials',
-  title: 'Hear it from our clients',
+  title: 'What homeowners remember about the work',
   text: 'What homeowners say about working with Golden City Remodeling, in their own words on Google.',
   items: [
     { name: 'Camron Cortez', text: 'Called for a quick repair to my tile roof and the responsiveness was unbelievable. They got me in the next day and it was fixed like that. I’d recommend them to anyone looking for roof repairs …' },
@@ -307,14 +346,14 @@ export const FAQS = {
 
 export const CONTACT = {
   badge: 'Contact',
-  title: 'Request a free in-home estimate',
-  text: 'Tell us your city and what you want to change. We’ll call to arrange a time to walk through your home.',
+  title: 'Let’s walk through your project.',
+  text: 'Tell us what you’d like to change. We’ll call to arrange a free estimate at your home.',
   services: [...primary.map(item => item.label), 'Exterior painting', 'Commercial exterior painting', 'Heat-resistant (lifetime) paint', 'Windows', 'Patio covers', 'Pavers and cement', 'Foundation retrofitting', 'Solar', 'Other'],
 };
 
 export const META = {
-  title: 'Home Remodeling in San Jose | General Contractor | Golden City Remodeling',
-  description: 'Golden City Remodeling provides home remodeling in San Jose. We handle full home remodels, room additions and ADUs. Request a free in-person estimate.',
+  title: 'Home remodeling, room additions and ADUs',
+  description: 'Plan a whole-home remodel, room addition or garage conversion with Golden City Remodeling. Request a free in-home estimate from our family-run team.',
 };
 
 // Home page sections added with the December 2026 design (the layout follows the reference the owner chose; headings are sentence case in
@@ -348,5 +387,5 @@ export const HOME = {
   testimonyImage: { src: img('2020/08/Patio-2-1024x683-1.jpg'), alt: 'A white patio cover with ceiling fans over a furnished patio' },
   journal: { title: 'Read our journal', link: { label: 'View all articles', href: '/blogs/' } },
   cta: { image: img('2021/05/Home-Remodeling.png'), text: 'Planning a remodel, room addition or ADU? Tell us about it and we’ll set up a free, in-person estimate.' },
-  footer: 'We remodel homes, build room additions and create ADUs in San Jose, the Peninsula, the East Bay and Santa Cruz.',
+  footer: 'We remodel homes, build room additions and convert garages into ADUs.',
 };

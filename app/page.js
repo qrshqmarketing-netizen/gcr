@@ -7,7 +7,7 @@ import { RevealRoot } from '@/components/Motion';
 import Services from '@/components/Services';
 import Testimonials from '@/components/Testimonials';
 import Trust from '@/components/Trust';
-import { BUSINESS, HERO, META, OFFICES, SERVICES, SITE_URL } from '@/data/site';
+import { AREA_CITIES, BUSINESS, HERO, META, OFFICES, SERVICES, SITE_URL } from '@/data/site';
 
 // The home page, short (owner, December 15 2026, after franciscosroofinginc.co): hero, trust strip, about (intro, numbers, photo row),
 // three Google reviews, services, contact, footer. The longer sections (Roofing, Tiles, Expertise, Approach, Locations, Journal, Faq) stay in
@@ -35,7 +35,7 @@ const jsonLd = {
       telephone: BUSINESS.phoneIntl,
       image: HERO.image,
       description: META.description,
-      areaServed: ['San Jose', 'South Bay', 'San Francisco Peninsula', 'East Bay', 'Santa Cruz'],
+      areaServed: AREA_CITIES.map((name) => ({ '@type': 'City', name })), // the cities around the three offices (data/site.js)
       foundingDate: String(BUSINESS.founded),
       address: { '@type': 'PostalAddress', streetAddress: OFFICES[0].street, addressLocality: OFFICES[0].city, addressRegion: OFFICES[0].region, postalCode: OFFICES[0].zip, addressCountry: 'US' },
       geo: { '@type': 'GeoCoordinates', latitude: OFFICES[0].geo[0], longitude: OFFICES[0].geo[1] },
@@ -84,7 +84,7 @@ export default function HomePage() {
           <div className="container visit-columns">
             <div>
               <p className="eyebrow light">Your first visit</p>
-              <h2 className="h2" id="visit-title">What we look at before we price your remodel</h2>
+              <h2 className="h2" id="visit-title">What goes into your remodeling estimate?</h2>
               <p>Walk us through a typical day at home. Show us the kitchen doorway everyone squeezes through or the garage you’d like to turn into a place for a parent. That’s where we start.</p>
               <ArrowButton href="#contact" tone="gold">Request a free visit</ArrowButton>
             </div>

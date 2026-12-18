@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { BUSINESS, ESTIMATE, MENU } from '@/data/site';
+import { AREA_OFFICES, BUSINESS, ESTIMATE, MENU, SERVICE_GROUPS, areaSentence, pageTopic } from '@/data/site';
 import ArrowButton from './ArrowButton';
 import Blocks, { makeLinker } from './Blocks';
 import { Contact, Footer } from './Contact';
@@ -46,7 +46,7 @@ export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions 
 }
 
 // The side column: the free estimate card, then the other pages in the same menu group
-export function Aside({ path, group, extra }) {
+export function Aside({ path, group, extra, areas = false }) {
   const g = MENU.find((m) => m.items && m.items.some((i) => i.href === path)) || (group && MENU.find((m) => m.label === group));
   const siblings = g ? g.items.filter((i) => !i.external) : [];
   return (
@@ -78,8 +78,26 @@ export function Aside({ path, group, extra }) {
           </ul>
         </nav>
       ) : null}
+      {areas ? <AreasCard /> : null}
       {extra}
     </aside>
+  );
+}
+
+// The cities around each office (owner, December 18 2026: service pages target them), with the office's own number
+export function AreasCard() {
+  return (
+    <section className="aside-card aside-areas" aria-label="Where we work">
+      <h2>Where we work</h2>
+      {AREA_OFFICES.map((o) => (
+        <div className="aside-area" key={o.name}>
+          <h3>
+            {o.area} <a href={o.tel}>{o.phone}</a>
+          </h3>
+          <p>{o.nearby.join(' · ')}</p>
+        </div>
+      ))}
+    </section>
   );
 }
 
@@ -135,6 +153,7 @@ export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, child
   const drop = (blocks) => blocks.filter((b) => b !== first);
   const gallery = hero && !first && !page.image ? page.gallery.slice(1) : page.gallery;
   const link = makeLinker(page.path);
+  const local = SERVICE_GROUPS.includes(page.group);
   return (
     <PageShell path={page.path}>
       <PageHero crumbs={crumbs} badge={badge} title={page.h1} text={heroText ?? page.description} image={hero?.src} imageAlt={hero?.alt} />
@@ -143,6 +162,7 @@ export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, child
           {page.intro.length ? (
             <div className="prose-section" data-reveal>
               <Blocks blocks={trim(drop(page.intro), true)} link={link} />
+              {local ? <p className="prose-areas">{areaSentence(pageTopic(page.title))}</p> : null}
             </div>
           ) : null}
           {page.sections.map((s, i) => (
@@ -153,7 +173,7 @@ export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, child
           ))}
           {children}
         </article>
-        <Aside path={page.path} />
+        <Aside path={page.path} areas={local} />
       </div>
       <Gallery photos={gallery} title={galleryTitle || 'Project photos'} />
     </PageShell>

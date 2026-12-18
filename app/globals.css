@@ -1412,3 +1412,225 @@ body:has(.hero) .header-links {
   .hero-inner { align-items: end; }
   .project-intro .h2 { margin-bottom: 24px; }
 }
+
+/* ======================================================================================================================================
+   Luxury theme (owner, December 18 2026, after mazdausa.com). Restyles everything above; the sections, data and motion are unchanged.
+   The reference: one wide, quiet typeface in tracked capitals for headings, labels and buttons (Mazda Type; here Tenor Sans, app/layout.js),
+   an airy text face for paragraphs (Mulish, 16/28), an old-style serif for editorial lines (Cormorant Garamond italic: the review quotes),
+   a monochrome palette (#f5f5f5 page, white panels, #101010 ink, #676565 grey), full-bleed photography with centred titles, square photos,
+   and small rectangular buttons in bold tracked capitals. GCR's gold stays, but only as a thin accent (rules, the active marker, stars).
+   To go back to the earlier look, delete this block and restore the Geist fonts in app/layout.js (backup of both files from before the
+   change: /private/tmp/claude-503/s/605760992920/scratchpad/gcr-lux-backup/).
+   ====================================================================================================================================== */
+:root {
+  --lux-ink: #101010;
+  --lux-ink-2: #2b2b2b;
+  --lux-grey: #676565;
+  --lux-page: #f5f5f5;
+  --lux-panel: #ffffff;
+  --lux-line: #10101024;
+  --lux-line-light: #ffffff2e;
+  --lux-gold: #c9a227;      /* GCR's gold, toned down a step for thin accents on light grounds */
+  --head: var(--font-lux), 'Tenor Sans', 'Optima', 'Segoe UI', sans-serif;
+  --body: var(--font-text), 'Mulish', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: var(--font-text), 'Mulish', system-ui, sans-serif;
+  --serif: var(--font-serif), 'Cormorant Garamond', Georgia, serif;
+  --display-serif: var(--head);
+  --paper: var(--lux-page);
+  --ink: var(--lux-ink);
+  --ink-3: var(--lux-grey);
+  --line: var(--lux-line);
+  --line-light: var(--lux-line-light);
+}
+main:has(.hero) { --display-serif: var(--head); }
+
+/* ---------- Type ---------- */
+html body { background: var(--lux-page); color: var(--lux-ink); font: 400 16px/1.75 var(--body); letter-spacing: 0.005em; }
+html body :is(h1, h2, .h2, .sub-h2) { font-family: var(--head); font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.25; text-wrap: balance; }
+html body :is(h3, h4) { font-family: var(--head); font-weight: 400; text-transform: uppercase; letter-spacing: 0.14em; line-height: 1.4; }
+html body :is(.h2, .sub-h2, main h2) { font-size: clamp(24px, 1.2rem + 1.1vw, 36px); max-width: 26ch; }
+html body main p, html body .lead { font-family: var(--body); font-weight: 400; color: inherit; }
+html body .lead { font-size: 17px; line-height: 1.75; color: var(--lux-grey); }
+strong, b { font-weight: 700; }
+::selection { background: var(--lux-ink); color: #fff; }
+
+/* Labels: small bold tracked capitals, no section numbers or decode brackets */
+html body :is(.eyebrow, .badge, .mono, .hero-kicker) { font: 700 12px/1.4 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--lux-ink); }
+html body :is(.eyebrow, .badge)::before { content: none; counter-increment: none; }
+html body :is(.eyebrow.light, .badge-light) { color: #fff; }
+
+/* No corner brackets or gold plus marks: the reference is plain */
+.bk-all::after, .bk-br::after, .bk-tl::before, .form::after, .aside-card::after, .services-media::after, .fcard-inset::after,
+.hero-frame::after, .hero-work::before, .plus-cluster, .about::before, .trust-logos li::before, .trust-logos li:first-child::after { display: none !important; }
+
+/* Photos: square corners, full colour */
+html body :is(.project-view, .tcard, .aside-card, .form, .finder, .finder-field select, .finder-go, .hero select, img) { border-radius: 0; }
+.ticker img, .about img { filter: none; }
+
+/* ---------- Buttons: small rectangles in bold tracked capitals; ink on light, white on dark ---------- */
+html body :is(.btn, .header-cta, .finder-go, .form button, .hero-explore, .project-estimate, .service-link, .arrow-link) {
+  font: 700 12px/1 var(--mono) !important; letter-spacing: 0.2em; text-transform: uppercase;
+}
+html body .btn, html body .form button, html body .finder-go {
+  min-height: 48px; padding: 0 28px; border-radius: 3px; gap: 14px; box-shadow: none;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+html body :is(.btn, .header-cta, .form button)::before { display: none; }
+html body .btn i { display: none; }
+html body .btn-dark, html body .form button { background: var(--lux-ink); color: #fff; border: 1px solid var(--lux-ink); }
+html body .btn-light { background: #fff; color: var(--lux-ink); border: 1px solid #fff; }
+html body .btn-gold, html body .visit-guide .btn { background: #fff; color: var(--lux-ink); border: 1px solid #fff; border-radius: 3px; }
+@media (hover: hover) {
+  html body .btn-dark:hover, html body .form button:not(:disabled):hover { background: transparent; color: var(--lux-ink); }
+  html body :is(.btn-light, .btn-gold, .visit-guide .btn):hover { background: transparent; color: #fff; }
+}
+html body .arrow-link i { color: inherit; }
+html body :is(.project-estimate, .service-link, .hero-explore) { display: inline-flex; align-items: center; gap: 10px; padding-block: 10px 8px; border-bottom: 1px solid currentColor; }
+
+/* ---------- Header: transparent over the hero with white type, white bar with ink type once scrolled ---------- */
+html body .header .header-bar { background: #fff; color: var(--lux-ink); border-bottom: 1px solid var(--lux-line); box-shadow: none; }
+html body:has(.hero) .header:not(.is-scrolled, .is-open) .header-bar { background: transparent; color: #fff; border-color: transparent; }
+html body .header.is-scrolled .header-bar { background: rgb(255 255 255 / 96%); box-shadow: none; }
+html body .header-links, html body:has(.hero) .header-links { padding: 0; background: none; border-radius: 0; backdrop-filter: none; -webkit-backdrop-filter: none;
+  gap: clamp(14px, 1.4vw, 26px); font: 700 11px/1 var(--mono); letter-spacing: 0.15em; text-transform: uppercase; }
+html body .header-links a::after { height: 1px; bottom: 8px; background: currentColor; }
+html body .header-other > div { border-radius: 0; box-shadow: 0 18px 40px #0000001f; text-transform: none; letter-spacing: 0.04em; font-weight: 600; }
+html body .header-logo .logo, html body .logo { font: 400 16px/1 var(--head); letter-spacing: 0.12em; text-transform: uppercase; }
+html body .logo-text span { font-weight: 400; opacity: 0.7; }
+html body .header-bar .header-cta { height: 40px; padding: 0 20px; border-radius: 3px; background: var(--lux-ink); color: #fff; border: 1px solid var(--lux-ink); }
+html body:has(.hero) .header:not(.is-scrolled, .is-open) .header-cta { background: #fff; color: var(--lux-ink); border-color: #fff; }
+@media (hover: hover) {
+  html body .header-bar .header-cta:hover { background: transparent; color: var(--lux-ink); }
+  html body:has(.hero) .header:not(.is-scrolled, .is-open) .header-cta:hover { background: transparent; color: #fff; }
+}
+/* The link row in tracked capitals needs about 1440px; narrower desktops use the Menu button, as tablets do */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  html body .header-links { display: none; }
+  html body .header-bar .header-toggle { display: inline-flex; }
+}
+html body :is(.header-toggle, .header-phone, .menu-close) { font: 700 12px/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; }
+html body .menu { background: var(--lux-ink); }
+html body .menu-nav summary, html body .menu-link { font-family: var(--head); font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; }
+html body .menu-nav summary::before, html body .menu-link::before { content: none; }
+html body .menu-nav details a, html body .menu-bottom p, html body .menu-media p { font: 600 13px/1.5 var(--mono); letter-spacing: 0.1em; }
+
+/* ---------- Hero: full-bleed photo, a soft even shade, the title centred in tracked capitals ---------- */
+html body .hero-slides::after { background: linear-gradient(180deg, rgb(0 0 0 / 55%) 0%, rgb(0 0 0 / 18%) 30%, rgb(0 0 0 / 26%) 62%, rgb(0 0 0 / 72%) 100%); }
+html body .hero-inner { align-items: center; }
+html body .hero-copy { text-align: center; }
+html body .hero h1 { max-width: 20ch; margin-inline: auto; font: 400 clamp(30px, 1rem + 3vw, 58px)/1.2 var(--head); letter-spacing: 0.1em; text-transform: uppercase; text-wrap: balance; }
+html body .hero .hw { font: inherit !important; letter-spacing: inherit !important; }
+html body .hero-text { max-width: 34em; margin: 26px auto 0; font-size: 17px; line-height: 1.75; color: rgb(255 255 255 / 92%); text-wrap: balance; }
+html body .hero .finder { margin: 36px auto 0; padding: 0; border: 1px solid rgb(255 255 255 / 55%); border-radius: 3px; background: rgb(16 16 16 / 35%); backdrop-filter: blur(10px); }
+html body .hero .finder-field select { font: 600 14px/1 var(--body); letter-spacing: 0.04em; border-radius: 0; }
+html body .hero .finder-go { border-radius: 0; background: #fff; color: var(--lux-ink); }
+@media (hover: hover) { html body .hero .finder-go:hover { background: var(--lux-ink); color: #fff; } }
+html body .hero-explore { margin-top: 22px; color: #fff; }
+html body .hero-steps .mono, html body .hero-current { font: 700 11px/1.3 var(--mono) !important; letter-spacing: 0.2em; text-transform: uppercase; }
+html body .hero-current .mono { color: #fff; }
+html body .hero-arrows button { border-radius: 50%; border-color: rgb(255 255 255 / 60%); }
+
+/* ---------- Sections: white and light grey grounds, generous air ---------- */
+html body :is(.project-choice, .about, .testimony, .trust) { padding-block: clamp(64px, 8vw, 128px); }
+html body .trust { padding-block: 40px; background: #fff; border-bottom: 1px solid var(--lux-line); }
+html body .trust-text, html body .trust-text * { font: 700 11px/1.8 var(--mono) !important; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lux-grey); }
+html body .trust-logos img { filter: grayscale(1); opacity: 0.75; transition: filter 0.3s, opacity 0.3s; }
+html body .trust-logos a:hover img { filter: none; opacity: 1; }
+html body .project-choice { background: var(--lux-page); }
+html body .project-intro .h2, html body .about .about-title { font: 400 clamp(26px, 1rem + 1.6vw, 42px)/1.25 var(--head); letter-spacing: 0.1em; text-transform: uppercase; max-width: 18ch; }
+html body .project-picker { border-top-color: var(--lux-line); }
+html body .project-picker button { min-height: 62px; border-bottom-color: var(--lux-line); font: 700 12px/1.3 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--lux-grey); }
+html body .project-picker button:is(:hover, [aria-pressed=true]) { color: var(--lux-ink); }
+html body .project-picker button::after { width: 8px; height: 8px; }
+html body .project-picker button[aria-pressed=true]::after { background: var(--lux-ink); border-color: var(--lux-ink); }
+html body #project-info h3 a { font: 400 18px/1.3 var(--head); letter-spacing: 0.14em; text-transform: uppercase; }
+html body #project-info p { font: 400 16px/1.75 var(--body); color: var(--lux-grey); }
+html body .project-view { border-radius: 0; }
+
+html body .about { background: #fff; }
+html body .about .about-cols, html body .about .about-cols p { color: var(--lux-grey); font-size: 17px; line-height: 1.75; }
+html body .stats { border-top: 1px solid var(--lux-line); }
+html body .stat { border-color: var(--lux-line); }
+html body .stat-number { font: 400 clamp(40px, 1rem + 3vw, 64px)/1 var(--head); letter-spacing: 0.04em; }
+html body .stat h3 { font: 700 12px/1.4 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; }
+html body .stat p:not(.stat-number) { color: var(--lux-grey); font-size: 15px; line-height: 1.65; }
+
+/* The estimate walkthrough: the reference's dark band */
+html body .visit-guide { background: var(--lux-ink); }
+html body .visit-guide .h2 { color: #fff; }
+html body .visit-guide p:not(.eyebrow) { font: 400 16px/1.75 var(--body); color: #c9c9c9; }
+html body .visit-guide details { border-top-color: var(--lux-line-light); }
+html body .visit-guide summary { font: 400 clamp(15px, 0.7rem + 0.5vw, 19px)/1.45 var(--head); letter-spacing: 0.08em; text-transform: uppercase; }
+html body .visit-guide summary::after { color: #fff; font-family: var(--body); }
+
+/* Reviews: white cards, square, the quote in the old-style serif */
+html body .testimony { background: var(--lux-page); }
+html body .testimony .section-head .h2 { max-width: 22ch; margin-inline: auto; }
+html body .testimony-grid .tcard { background: #fff; border: 0; border-top: 1px solid var(--lux-ink); border-radius: 0; box-shadow: none; padding: clamp(28px, 3vw, 52px); }
+html body .testimony-grid blockquote { font: italic 400 clamp(20px, 0.9rem + 0.7vw, 25px)/1.5 var(--serif); letter-spacing: 0; color: var(--lux-ink); }
+html body .tcard-mark { color: var(--lux-ink); }
+html body .stars { color: var(--lux-gold); }
+html body .avatar { border-radius: 50%; background: var(--lux-ink); color: #fff; font: 400 14px var(--head); }
+html body figcaption { font: 700 12px/1.4 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; }
+html body figcaption small { font: 600 12px var(--body); letter-spacing: 0.04em; text-transform: none; }
+
+/* Contact: the photo under an even dark shade, a white form with hairline fields */
+html body .contact-bg::after { background: rgb(10 10 10 / 72%); }
+html body .contact .h2 { color: #fff; }
+html body .details dt, html body .details h3 { font: 700 11px/1.4 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; }
+html body .form { background: #fff; border-radius: 0; box-shadow: none; }
+html body .form label { font: 700 11px/1.4 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--lux-ink); }
+html body .form :is(input, select, textarea) { border: 0; border-bottom: 1px solid var(--lux-line); border-radius: 0; background: transparent; font: 400 16px/1.5 var(--body); padding-inline: 0; }
+html body .form :is(input, select, textarea):focus { border-bottom-color: var(--lux-ink); outline: none; }
+html body .form button { width: 100%; }
+
+/* Footer: the reference's quiet black footer; the name in wide tracked capitals along the bottom */
+html body .footer { background: var(--lux-ink); }
+html body .footer-big a { font: 400 clamp(18px, 0.8rem + 0.8vw, 26px)/1.6 var(--head); letter-spacing: 0.12em; text-transform: uppercase; }
+html body :is(.footer-side h2, .footer-cols h2) { font: 700 11px/1.4 var(--mono); letter-spacing: 0.22em; color: rgb(255 255 255 / 55%); }
+html body .footer-side a { font: 600 16px/1.5 var(--body); letter-spacing: 0.02em; }
+html body .footer-cols a, html body .footer-side li { font-size: 14px; letter-spacing: 0.02em; }
+html body .footer-bottom { font: 700 10px/1.8 var(--mono); letter-spacing: 0.2em; }
+html body .footer-word { font: 400 12.4vw/1 var(--head); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 64px; }
+html body .footer-word span { background: linear-gradient(180deg, #2e2e2e 0%, #141414 90%); -webkit-background-clip: text; background-clip: text; }
+@media (hover: hover) { html body .footer a:hover { color: #fff; opacity: 0.7; } }
+
+/* ---------- Pages other than the home page ---------- */
+html body .sub-hero:not(.no-media)::after { background: linear-gradient(180deg, rgb(0 0 0 / 55%) 0%, rgb(0 0 0 / 25%) 40%, rgb(0 0 0 / 78%) 100%); }
+html body .sub-hero h1 { font: 400 clamp(28px, 1rem + 2.4vw, 50px)/1.25 var(--head); letter-spacing: 0.1em; text-transform: uppercase; }
+html body .crumbs, html body .crumbs a { font: 700 11px/1.4 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; }
+html body .prose { font: 400 17px/1.8 var(--body); }
+html body .prose :is(h2, h3) { margin-top: 1.8em; }
+html body .aside-card { background: #fff; border: 1px solid var(--lux-line); border-radius: 0; box-shadow: none; }
+html body .aside-card h2 { font-size: 17px; letter-spacing: 0.12em; text-wrap: pretty; max-width: none; }
+html body .aside-estimate { background: var(--lux-ink); color: #fff; border-color: var(--lux-ink); }
+html body .aside-estimate p { color: #c9c9c9; }
+html body .aside-estimate .btn, html body .aside-estimate .btn-dark { background: #fff; color: var(--lux-ink); border-color: #fff; }
+@media (hover: hover) { html body .aside-estimate .btn:hover { background: transparent; color: #fff; } }
+html body .prose > .prose-section:first-child > p:first-child { font: 400 clamp(19px, 0.9rem + 0.5vw, 22px)/1.6 var(--head); letter-spacing: 0.02em; color: var(--lux-ink); }
+html body .sub-hero-copy::after, html body .sub-hero .bk-br::after { display: none !important; }
+html body .sub-hero-text, html body .sub-hero-meta { font-family: var(--body); }
+
+/* The thin progress line along the top stays, in ink on light pages */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) { body::before { height: 2px; background: var(--lux-gold); } }
+}
+
+/* ---------- Phone: below 810px ---------- */
+@media (max-width: 809px) {
+  html body .hero h1 { font-size: clamp(26px, 7.4vw, 36px); letter-spacing: 0.08em; }
+  html body .hero-text { font-size: 16px; }
+  html body .hero-inner { align-items: end; }
+  html body :is(.h2, .sub-h2, main h2) { font-size: clamp(22px, 6.2vw, 28px); letter-spacing: 0.08em; }
+  html body .footer-word { font-size: 11.4vw; letter-spacing: 0.04em; }
+  html body .header-logo .logo { font-size: 15px; letter-spacing: 0.12em; }
+}
+
+/* Where we work (service pages, owner December 18 2026): the cities around each office, in the side column */
+html body .aside-areas h2 { font-size: 17px; letter-spacing: 0.12em; margin-bottom: 6px; }
+html body .aside-area { padding: 14px 0; border-bottom: 1px solid var(--lux-line); }
+html body .aside-area:last-child { border-bottom: 0; padding-bottom: 0; }
+html body .aside-area h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font: 700 11px/1.5 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; }
+html body .aside-area h3 a { letter-spacing: 0.04em; font-weight: 600; text-transform: none; }
+html body .aside-area p { margin-top: 6px; font: 400 14px/1.6 var(--body); color: var(--lux-grey); }
+html body .prose .prose-areas { margin-top: 14px; font-size: 15px; line-height: 1.7; color: var(--lux-grey); }

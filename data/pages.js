@@ -7,9 +7,9 @@ export const PAGES = {
   "path": "/roofing/",
   "group": "roofing",
   "label": "Roofing",
-  "title": "Roofing — one team, first visit to final check",
-  "description": "Get roof repair, replacement and new roofs for your home, built with CertainTeed and Owens Corning and run by one project manager.",
-  "h1": "Roofing that keeps your home dry.",
+  "title": "Roofing services — repairs, replacements and new roofs",
+  "description": "Compare roof repair and replacement with a project manager who oversees the work from the first visit through the final check.",
+  "h1": "Get the right work for your roof.",
   "intro": [
    {
     "p": "A good roof is the part of your house you think about least, until it lets you down. Golden City Remodeling repairs, replaces and installs roofs for homeowners, and we take on commercial roofing work as well."
@@ -190,9 +190,9 @@ export const PAGES = {
   "path": "/roofing/roof-inspections/",
   "group": "roofing",
   "label": "Roof Inspections",
-  "title": "Roof inspections — know what your roof needs",
-  "description": "Get a professional roof inspection of your attic, decking, flashing and more, with a clear written report. Book a free estimate.",
-  "h1": "Roof inspections that find problems while they’re small.",
+  "title": "Roof inspections — get a written condition report",
+  "description": "Get a written roof inspection report covering your attic, roof deck and flashing so you can decide what needs attention.",
+  "h1": "See what’s happening beneath your shingles.",
   "intro": [
    {
     "p": "Sun, wind and rain work on your roof every day, and the wear builds up quietly. A professional roof inspection from Golden City Remodeling is designed to find that wear while it is still small. We inspect roofs for homeowners and commercial property owners."
@@ -319,9 +319,9 @@ export const PAGES = {
   "path": "/roofing/roof-repair/",
   "group": "roofing",
   "label": "Roof Repair",
-  "title": "Roof repair — we find the cause and fix it",
-  "description": "Missing shingles, broken tiles or a leak? Get the cause found and fixed before it spreads. Book a free roof repair estimate.",
-  "h1": "Roof repair that fixes the cause, not just the stain.",
+  "title": "Roof repair for leaks, broken tiles and missing shingles",
+  "description": "Get a free repair estimate for a leaking roof, cracked tiles or missing shingles. We check what caused the damage before recommending repairs.",
+  "h1": "Roof repairs start with finding the cause.",
   "intro": [
    {
     "p": "A roof that gets looked after lasts longer and keeps the weather out. One that doesn’t will eventually start to leak, and the water damage that follows almost always costs more to fix than the original repair, sometimes more than a whole new roof."
@@ -447,9 +447,9 @@ export const PAGES = {
   "path": "/roofing/roof-replacement/",
   "group": "roofing",
   "label": "Roof Replacement / Re-Roofing",
-  "title": "Roof replacement — shingle or tile, you choose",
-  "description": "Find out when a roof is due for replacing, choose shingles or tile and get a free re-roofing estimate from Golden City Remodeling.",
-  "h1": "Roof replacement in shingle or tile, your choice.",
+  "title": "Roof replacement — compare shingles and tile",
+  "description": "Compare shingles and tile, learn when repairs stop making sense and request a free roof replacement estimate.",
+  "h1": "Choose your next roof with confidence.",
   "intro": [
    {
     "p": "No roof lasts forever. Sooner or later every house needs a full re-roof, and the material on top decides when. An asphalt shingle roof typically lasts somewhere around 15 to 30 years, and good care can push it toward the longer end. Clay or terracotta tile can go 50 years or more."
@@ -553,9 +553,9 @@ export const PAGES = {
   "path": "/roofing/new-roof-installation/",
   "group": "roofing",
   "label": "New Roof Installation",
-  "title": "New roof installation — five steps, done right",
+  "title": "New roof installation — from decking to flashing",
   "description": "See how we install a new roof in five steps, from tear-off to flashing, and get a free estimate for your home or business.",
-  "h1": "New roof installation, built from the deck up.",
+  "h1": "A new roof starts with the deck.",
   "intro": [
    {
     "p": "Whether you need a new roof comes down to two things: how old your current one is and what shape it’s in. Asphalt shingle roofs usually last about 15 to 30 years, and some shingles can reach 50 with good maintenance. Tile can hold up for anywhere from half a century to a hundred years, depending on the material."
@@ -671,9 +671,9 @@ export const PAGES = {
   "path": "/roofing/storm-damage-roof-repair/",
   "group": "roofing",
   "label": "Storm Damage Roof Repair",
-  "title": "Storm damage roof repair — what to check",
+  "title": "Storm damage roof repair — signs to look for",
   "description": "Learn the signs of storm damage on your roof and how to check for it safely, then get a free storm damage repair estimate from GCR.",
-  "h1": "Storm damage roof repair before the next rain.",
+  "h1": "Find the roof damage a storm left behind.",
   "intro": [
    {
     "p": "Thunderstorms don’t come often here, but when they do, your roof takes the brunt of it. Its most important job is keeping you and your family safe from the weather, and a severe storm can compromise that in a single afternoon."
@@ -771,9 +771,9 @@ export const PAGES = {
   "path": "/roofing/wind-damage-roof-repair/",
   "group": "roofing",
   "label": "Wind Damage Roof Repair",
-  "title": "Wind damage roof repair — spot the signs",
+  "title": "Wind damage roof repair — lifted and missing shingles",
   "description": "See how wind speed affects a roof, spot the signs of wind damage safely and get a free repair estimate from Golden City Remodeling.",
-  "h1": "Wind damage roof repair for lifted and missing shingles.",
+  "h1": "Wind lifted your shingles. What comes next?",
   "intro": [
    {
     "p": "Here, strong wind is a bigger threat to your roof than thunderstorms, because windstorms happen far more often. Fire officials describe red flag conditions as times when humidity falls below 15% and winds top 25 miles per hour. During those events, power lines can be damaged, brush fires move faster and homes can take minor damage."
@@ -886,11 +886,11 @@ export const PAGES = {
   "path": "/roofing/roof-leak-repair/",
   "group": "roofing",
   "label": "Roof Leak Repair",
-  "title": "Roof leak repair — we find the real source",
-  "description": "Water stains or a damp attic? Find out where roof leaks start, then let GCR track yours down and repair it. Get a free leak repair estimate.",
+  "title": "Roof leak repair — tracing water back to its source",
+  "description": "Find out how water travels from the roof to your ceiling. We trace the leak to its entry point and estimate the repair.",
   "image": "https://gcr-socal.com/wp-content/uploads/2020/09/shingles-representing-slate.jpg",
   "imageAlt": "Close view of gray asphalt shingles laid in neat rows",
-  "h1": "Roof leak repair that finds the real source.",
+  "h1": "We follow the leak beyond the ceiling stain.",
   "intro": [
    {
     "p": "Almost every homeowner deals with a leaking roof at some point. Leaks are the most common roof problem there is, because water is good at finding its way through roofing and into the house. The trouble can start in nearly any part of the roof."
@@ -958,11 +958,11 @@ export const PAGES = {
   "path": "/roofing/emergency-roof-repair/",
   "group": "roofing",
   "label": "Emergency Roof Repair",
-  "title": "Emergency roof repair — when it can’t wait",
+  "title": "Emergency roof repair for sudden leaks and storm damage",
   "description": "Blown-off shingles, cracked tiles or a sudden leak? Call Golden City Remodeling for emergency roof repair and keep water out of your home.",
   "image": "https://gcr-socal.com/wp-content/uploads/2020/09/cracked-shingles.jpg",
   "imageAlt": "Cracked and curling asphalt shingles on a roof slope",
-  "h1": "Emergency roof repair when damage can’t wait.",
+  "h1": "A sudden roof leak needs quick attention.",
   "intro": [
    {
     "p": "Roof damage should never sit and wait. Every rain or gust of wind after the damage happens gives water another chance to get inside, which is why Golden City Remodeling offers emergency roof repair. Call us the moment you notice a problem, and we’ll get to work on the repairs needed to stop the damage from spreading."
@@ -1024,11 +1024,11 @@ export const PAGES = {
   "path": "/roofing/roof-insurance-claim/",
   "group": "roofing",
   "label": "Roof Insurance Claim",
-  "title": "Roof insurance claim help — we document it",
-  "description": "Filing a roof insurance claim? Get the damage documented, help with the paperwork and an itemized estimate to submit, from Golden City Remodeling.",
+  "title": "Roof insurance claims — photos and itemized estimates",
+  "description": "Get photos, an itemized repair estimate and help organizing the paperwork for your roof insurance claim.",
   "image": "https://gcr-socal.com/wp-content/uploads/2020/12/damaged-chimney-flashing.png",
   "imageAlt": "Torn shingles and loose flashing at the base of a stone chimney",
-  "h1": "Roof insurance claim help, with the photos to back it up.",
+  "h1": "Document the damage behind your roof claim.",
   "intro": [
    {
     "p": "If storm or wind damage has hit your home, a roof insurance claim can help cover the cost of the repairs that keep the damage from spreading to the rest of the roof and the house. The catch is that the claim process can take a while and involves a fair amount of detail."
@@ -1081,9 +1081,9 @@ export const PAGES = {
   "path": "/roofing/accurate-roof-quote/",
   "group": "roofing",
   "label": "Accurate Roof Quote",
-  "title": "Accurate roof quote — priced on your actual roof",
-  "description": "Get a roof quote based on your actual roof: its size, the material you want and what’s under the old one. Itemized, no hidden fees, and free.",
-  "h1": "An accurate roof quote, based on your real roof.",
+  "title": "Free roof quote — materials, measurements and labor",
+  "description": "Get an itemized estimate based on your roof’s size, the materials you choose and the condition of the deck underneath.",
+  "h1": "See what goes into your roof quote.",
   "intro": [
    {
     "p": "A roof quote is only useful if it matches the job you actually need done. At Golden City Remodeling, your quote comes from a project manager who has looked at your roof, not from a guess, and it lists every cost so you know exactly what you’re paying for."
@@ -1196,14 +1196,14 @@ export const PAGES = {
   "path": "/residential-remodeling/",
   "group": "residential",
   "label": "Full Home Remodel",
-  "title": "Full Home Remodel in San Jose | Golden City Remodeling",
-  "description": "Planning a full home remodel in San Jose? We coordinate design, permits and construction at Golden City Remodeling. Schedule a free in-person estimate.",
+  "title": "Whole-home remodeling — layouts, permits and construction",
+  "description": "Plan your kitchen, bathrooms and living spaces as one project. We coordinate design, permits and construction for your whole-home remodel.",
   "image": "https://gcr-socal.com/wp-content/uploads/2021/05/Home-Remodeling.png",
   "imageAlt": "Two-story home beside a backyard pool",
-  "h1": "Full Home Remodel in San Jose",
+  "h1": "Make your rooms work better together.",
   "intro": [
    {
-    "p": "When we plan a full home remodel in San Jose, we walk through the house with you. Show us where everyone crowds into the kitchen, which rooms sit empty and where you need more storage. Those details shape the floor plan."
+    "p": "When we plan a full home remodel, we walk through the house with you. Show us where everyone crowds into the kitchen, which rooms sit empty and where you need more storage. Those details shape the floor plan."
    }
   ],
   "sections": [
@@ -1246,14 +1246,14 @@ export const PAGES = {
   "path": "/room-additions/",
   "group": "residential",
   "label": "Room Additions",
-  "title": "Room Additions in San Jose | Golden City Remodeling",
-  "description": "We build room additions in San Jose, from bedrooms to family rooms. Contact Golden City Remodeling for a free estimate at your home.",
+  "title": "Room additions — bedrooms, family rooms and more",
+  "description": "Explore where a new bedroom or family room could fit. We plan how it connects to your home and what it means for your yard.",
   "image": "https://gcr-socal.com/wp-content/uploads/2020/08/marvin-ultimate-lift-and-slide-doors-2-1024x683-1.jpg",
   "imageAlt": "Wide sliding doors facing a patio",
-  "h1": "Room Additions in San Jose",
+  "h1": "Add a room that feels like it belongs.",
   "intro": [
    {
-    "p": "At Golden City Remodeling, we design and build room additions in San Jose. We start where the new room meets the house. A bedroom needs a quiet approach, while a family room might open directly off the kitchen."
+    "p": "At Golden City Remodeling, we design and build room additions. We start where the new room meets the house. A bedroom needs a quiet approach, while a family room might open directly off the kitchen."
    }
   ],
   "sections": [
@@ -1296,14 +1296,14 @@ export const PAGES = {
   "path": "/adu-garage-conversions/",
   "group": "residential",
   "label": "ADU & Garage Conversions",
-  "title": "ADU & Garage Conversions in San Jose | Golden City Remodeling",
-  "description": "Golden City Remodeling handles ADU & garage conversions in San Jose. We help you compare converting a garage with building a separate backyard home.",
+  "title": "ADUs and garage conversions — compare your options",
+  "description": "Compare a garage conversion with a detached backyard ADU. Plan a private entrance, kitchen and bathroom around the person who’ll live there.",
   "image": "https://gcr-socal.com/wp-content/uploads/2020/08/rsz_exterior-11-1024x683-1.jpg",
   "imageAlt": "A garage below a wide deck",
-  "h1": "ADU & Garage Conversions in San Jose",
+  "h1": "Give family a home of their own.",
   "intro": [
    {
-    "p": "We plan ADU & garage conversions in San Jose around the person who will live there. For a parent moving closer to family, a short path to the main house and a private entrance can both matter."
+    "p": "We plan ADU & garage conversions around the person who will live there. For a parent moving closer to family, a short path to the main house and a private entrance can both matter."
    }
   ],
   "sections": [
@@ -1346,9 +1346,9 @@ export const PAGES = {
   "path": "/lifetime-paint/",
   "group": "residential",
   "label": "Lifetime Paint",
-  "title": "Lifetime paint — a thick, UV-reflective coat for your home",
+  "title": "Cool Life exterior paint — a heat-reflective coating",
   "description": "Protect your home’s exterior with Cool Life lifetime paint, a thick UV-reflective coating applied by factory-trained crews. Get a free estimate.",
-  "h1": "Lifetime paint that keeps the sun’s heat out.",
+  "h1": "Help your exterior walls reflect the sun’s heat.",
   "intro": [
    {
     "p": "Your house is probably the largest purchase you will ever make, and its exterior takes the full force of the weather year after year. Lifetime paint lets you protect that surface for the long run instead of planning on another repaint every few years."
@@ -1426,9 +1426,9 @@ export const PAGES = {
   "path": "/exterior-painting/",
   "group": "residential",
   "label": "Exterior Painting",
-  "title": "Exterior house painting — full prep, primer and premium paint",
+  "title": "Exterior house painting — prep, primer and finish coats",
   "description": "Refresh your home with exterior painting that starts with full prep and a complete primer coat, in Cool Life or Dunn-Edwards paint. Free estimates.",
-  "h1": "Exterior painting that protects as well as it looks.",
+  "h1": "Exterior painting starts before the first coat.",
   "intro": [
    {
     "p": "New exterior paint changes how your house looks from the street, but its value goes beyond curb appeal. It adds a protective layer against sun and weather and helps your property value. For many homeowners, it is the update that makes them love the house all over again."
@@ -1518,9 +1518,9 @@ export const PAGES = {
   "path": "/window-replacement/",
   "group": "residential",
   "label": "Window Replacement",
-  "title": "Window replacement — swap drafty panes for double-pane",
+  "title": "Window replacement — compare double-pane options",
   "description": "Swap drafty single-pane windows for argon-filled double-pane units from Milgard, Crystal and Value Windows. Get a free quote from GCR.",
-  "h1": "Window replacement that lets the light in.",
+  "h1": "Keep the daylight and cut the drafts.",
   "intro": [
    {
     "p": "Windows let in light, warmth and fresh air, and they shape how your house looks inside and out. When yours fall short on more than one of those jobs, it is worth thinking about new ones, and the payoff often goes further than homeowners expect."
@@ -1614,9 +1614,9 @@ export const PAGES = {
   "path": "/earthquake-retrofitting/",
   "group": "residential",
   "label": "Foundation Retrofitting",
-  "title": "Earthquake retrofitting — tie your house to its foundation",
+  "title": "Earthquake retrofitting — securing your foundation",
   "description": "Bolt your house to its foundation with seismic retrofitting before the next California earthquake. Get a free foundation retrofit estimate from GCR.",
-  "h1": "Foundation retrofitting, ready for the next earthquake.",
+  "h1": "Connect your home to its foundation.",
   "intro": [
    {
     "p": "Our area sits in one of the world’s most active earthquake zones. The next big California earthquake is a question of when, not if, and the U.S. Geological Survey expects it within the next 100 years."
@@ -1685,9 +1685,9 @@ export const PAGES = {
   "path": "/patio-covers/",
   "group": "residential",
   "label": "Patio Covers",
-  "title": "Patio covers — shade built for your home",
+  "title": "Patio covers — insulated, lattice and Alumawood options",
   "description": "Choose an Alumawood, insulated or lattice patio cover, designed, permitted and built by Golden City Remodeling. Carports too. Request a free estimate.",
-  "h1": "Patio covers that turn a hot slab into a room.",
+  "h1": "Bring shade to your favorite outdoor spot.",
   "intro": [
    {
     "p": "A patio cover turns your backyard into a room you can use whatever the weather, rain included. Whether you want a first patio cover or a replacement for a worn one, you get a space for cooking, reading, hosting friends or simply spending time with family."
@@ -1761,9 +1761,9 @@ export const PAGES = {
   "path": "/pavers-and-cement/",
   "group": "residential",
   "label": "Pavers and Cement",
-  "title": "Pavers and cement — driveways, walkways and patios",
+  "title": "Pavers and concrete for driveways, paths and patios",
   "description": "Lay interlocking Angelus Paving Stones or concrete for your driveway, walkway or patio, installed by Golden City Remodeling. Ask about financing.",
-  "h1": "Pavers and cement for the driveway, path or patio you want.",
+  "h1": "Plan a path from driveway to doorstep.",
   "intro": [
    {
     "p": "If your concrete driveway or walkway looks tired, interlocking paving stones are one of the most noticeable upgrades you can make. They dress up the front of your house, stand up to years of use and add to what your property is worth."
@@ -1840,9 +1840,9 @@ export const PAGES = {
   "path": "/solar-panel/",
   "group": "residential",
   "label": "Solar Panels",
-  "title": "Solar panels — a low-profile system with Powerwall storage",
+  "title": "Solar panels and Tesla Powerwall battery storage",
   "description": "Go solar with a low-profile panel system and Tesla Powerwall storage, with upfront pricing and financing options from Golden City Remodeling.",
-  "h1": "Solar panels planned together with the roof under them.",
+  "h1": "Plan solar around the roof you have.",
   "intro": [
    {
     "p": "More homeowners are turning to solar panels to make their own power from sunlight. The appeal is simple: lower energy costs, a lighter footprint on the environment and a home that is worth more."
@@ -1928,11 +1928,11 @@ export const PAGES = {
   "path": "/foundation-repair/",
   "group": "residential",
   "label": "Foundation Repair",
-  "title": "Foundation repair — know the signs and fix them early",
+  "title": "Foundation repair — cracks, uneven floors and sticking doors",
   "description": "Spot zig-zag cracks, uneven floors and doors out of square early, then have Golden City Remodeling inspect and repair your home’s foundation.",
   "image": "https://gcr-socal.com/wp-content/uploads/2021/05/Foundation-repair.png",
   "imageAlt": "A crack running through a painted brick wall",
-  "h1": "Foundation repair before small cracks become big ones.",
+  "h1": "Could a sticking door signal foundation trouble?",
   "intro": [
    {
     "p": "Your foundation carries the load of the whole house and passes it down into the ground. When the foundation is damaged, that weight can shift, and the rest of your home can be seriously harmed as a result. That is the point where a foundation repair becomes necessary."
@@ -1984,11 +1984,11 @@ export const PAGES = {
   "path": "/siding-replacement/",
   "group": "residential",
   "label": "Siding Replacement",
-  "title": "Siding replacement — new vinyl or stucco for your home",
+  "title": "Siding replacement — vinyl and stucco options",
   "description": "Replace damaged or aging vinyl and stucco siding to restore your home’s looks and protection. Call Golden City Remodeling for a free estimate.",
   "image": "https://gcr-socal.com/wp-content/uploads/2021/05/Siding-Replacement.png",
   "imageAlt": "A two-story home with cream siding and a brick and stone entry",
-  "h1": "Siding replacement that gives your house a fresh face.",
+  "h1": "Replace cracked stucco or worn vinyl siding.",
   "intro": [
    {
     "p": "Siding is your home’s outer shell. It keeps the weather out, and it makes up much of what people see when they look at your house. Once it is damaged or badly aged, it can no longer do either job well, and the value of the property drops along with it."
@@ -2048,9 +2048,9 @@ export const PAGES = {
   "path": "/commercial-exterior-services/",
   "group": "commercial",
   "label": "Commercial Exterior Painting",
-  "title": "Commercial exterior painting — a fresh face for your business",
+  "title": "Commercial exterior painting for offices, shops and apartments",
   "description": "Repaint offices, retail, industrial and apartment buildings with careful prep, a full primer coat and a clear price with no hidden fees.",
-  "h1": "Commercial exterior painting for offices, retail and apartments.",
+  "h1": "Give your storefront a fresh coat.",
   "intro": [
    {
     "p": "The outside of your building is the first thing a customer, client or tenant judges. Golden City Remodeling paints offices, storefronts, industrial sites and apartment buildings, and our crews also take on projects for government properties."
@@ -2153,9 +2153,9 @@ export const PAGES = {
   "path": "/commercial-roofing-services/",
   "group": "commercial",
   "label": "Commercial Roofing Services",
-  "title": "Commercial roofing — repair to replacement",
+  "title": "Commercial roofing — inspections, repairs and replacement",
   "description": "Get commercial roof repair, replacement, inspections and maintenance for apartment, retail, office, hotel and industrial buildings.",
-  "h1": "Commercial roofing that keeps your business running.",
+  "h1": "Plan roof work around your business.",
   "intro": [
    {
     "p": "Your building’s roof stands between your business and the weather all year. When it’s sound, it protects your staff, customers, tenants and the long-term value of the property. When it’s ignored, it puts all of them at risk and turns small problems into costly ones."
@@ -2267,11 +2267,11 @@ export const PAGES = {
   "path": "/commercial-remodeling/",
   "group": "commercial",
   "label": "Commercial Remodeling",
-  "title": "Commercial remodeling — expand or update",
+  "title": "Commercial remodeling for offices, restaurants and hotels",
   "description": "Expand or update your office, restaurant, bar, hotel or apartment building with commercial remodeling. Get a free estimate.",
   "image": "https://gcr-socal.com/wp-content/uploads/2021/05/Commercial-office-building.png",
   "imageAlt": "A modern glass and metal office building",
-  "h1": "Commercial remodeling built around how your business works.",
+  "h1": "Make your space work for your staff.",
   "intro": [
    {
     "p": "A business can outgrow its building. Staff run out of room, daily operations slow down, or the space looks so dated that customers keep walking. A commercial remodel or expansion deals with those problems at the source."
@@ -2353,9 +2353,9 @@ export const PAGES = {
   "path": "/about-us/",
   "group": "company",
   "label": "About Us",
-  "title": "About Golden City Remodeling — family-owned since 2014",
+  "title": "About Golden City Remodeling — our family and licenses",
   "description": "Meet Golden City Remodeling, a family-owned contractor founded in 2014 and licensed General B, C-39 and C-33, with in-person estimates and clear quotes.",
-  "h1": "Meet the family behind Golden City Remodeling.",
+  "h1": "Meet the family behind your remodel.",
   "intro": [],
   "sections": [
    {
@@ -2477,9 +2477,9 @@ export const PAGES = {
   "path": "/careers/",
   "group": "company",
   "label": "Careers",
-  "title": "Careers at Golden City Remodeling — build your roofing career",
-  "description": "Join Golden City Remodeling: we’re hiring a roofer and a roofing crew manager, with on-the-job training, health benefits and a 401(k).",
-  "h1": "Build your career with Golden City Remodeling.",
+  "title": "Roofing jobs at Golden City Remodeling",
+  "description": "Explore roofer and crew manager roles at Golden City Remodeling. Learn about training, benefits and how to apply.",
+  "h1": "Build your roofing career with our team.",
   "intro": [],
   "sections": [
    {
@@ -2684,8 +2684,8 @@ export const PAGES = {
   "path": "/privacy-policy/",
   "group": "company",
   "label": "Privacy Policy",
-  "title": "Privacy policy — how we handle what you send us",
-  "description": "See how Golden City Remodeling handles what you send through our contact form: what we collect, why we use it and how to ask us to see or delete it.",
+  "title": "Golden City Remodeling privacy policy",
+  "description": "Learn what Golden City Remodeling collects through the contact form, how we use it and how to request a copy or deletion of your information.",
   "h1": "Privacy policy",
   "intro": [
    {

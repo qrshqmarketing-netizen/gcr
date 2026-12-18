@@ -5,7 +5,7 @@ import { Aside, ContentPage, PageHero, PageShell } from '@/components/SubPage';
 import { PAGES } from '@/data/pages';
 import { PATHS } from '@/data/paths';
 import { POSTS } from '@/data/posts';
-import { BUSINESS, CONTACT, MENU, SITE_URL } from '@/data/site';
+import { AREA_CITIES, BUSINESS, MENU, SERVICE_GROUPS, SITE_URL, placeDescription, placeTitle } from '@/data/site';
 
 // Metadata follows gemini.google's pattern (owner, December 15 2026): "Topic — what it does for you" titles with no brand suffix,
 // verb-led descriptions, and the same title and description in Open Graph and the X card. Every page other than the home page, at the same address it has on the current site (next.config.mjs adds the trailing slash):
@@ -14,24 +14,24 @@ import { BUSINESS, CONTACT, MENU, SITE_URL } from '@/data/site';
 
 const SPECIAL = {
   'services': {
-    title: 'Home Remodeling Services in San Jose | Golden City Remodeling',
+    title: 'Home remodeling services — remodel, add on or build an ADU',
     crumb: 'Services',
-    description: 'Our home remodeling services in San Jose include full home remodels, room additions, ADUs and garage conversions.',
+    description: 'Compare a whole-home remodel, a room addition and a garage conversion. See which option fits the space you have and the way you want to use it.',
   },
   'blogs': {
-    title: 'Golden City Remodeling Blog | Project Guides',
+    title: 'Home improvement guides — roofing, paint and windows',
     crumb: 'Blog',
-    description: 'Read our project guides for advice on planning home improvements and comparing materials.',
+    description: 'Compare roofing materials, learn when to replace windows and see how to choose exterior paint before you start your next project.',
   },
   'contact-us': {
-    title: 'Contact Golden City Remodeling — offices, phones and hours',
+    title: 'Contact Golden City Remodeling — phone and office hours',
     crumb: 'Contact us',
-    description: 'Call or message Golden City Remodeling. Find our three offices, office hours and a quick contact form.',
+    description: 'Find office hours and phone numbers or send our team a question about your remodeling project.',
   },
   'free-estimates': {
-    title: 'Free Remodeling Estimate in San Jose | Golden City Remodeling',
+    title: 'Free remodeling estimate — schedule an in-home visit',
     crumb: 'Free estimates',
-    description: 'Request a free remodeling estimate in San Jose for a full home remodel, room addition or ADU. Send a few details and we’ll call to set up a visit.',
+    description: 'Tell us about your remodel, addition or ADU. We’ll call to schedule a free visit and walk through the project with you.',
   },
 };
 
@@ -40,9 +40,18 @@ const POST_BY_SLUG = Object.fromEntries(POSTS.map((p) => [p.slug, p]));
 
 function find(slug) {
   const key = slug.join('/');
-  if (SPECIAL[key]) return { kind: key, meta: SPECIAL[key], path: `/${key}/` };
+  if (SPECIAL[key]) {
+    // The services list and the estimate page name the office cities too
+    const m = SPECIAL[key];
+    const meta = ['services', 'free-estimates'].includes(key) ? { ...m, title: placeTitle(m.title), description: placeDescription(m.description) } : m;
+    return { kind: key, meta, path: `/${key}/` };
+  }
   const page = PAGES[`/${key}/`];
-  if (page) return { kind: 'page', page, path: page.path, meta: { title: page.title, description: page.description } };
+  if (page) {
+    // Service pages name the cities around the offices in their title and description (owner, December 18 2026; data/site.js)
+    const local = SERVICE_GROUPS.includes(page.group);
+    return { kind: 'page', page, path: page.path, meta: { title: local ? placeTitle(page.title) : page.title, description: local ? placeDescription(page.description) : page.description } };
+  }
   const post = slug.length === 1 && POST_BY_SLUG[key];
   if (post) return { kind: 'post', post, path: post.path, meta: { title: post.metaTitle, description: post.description } };
   return null;
@@ -112,7 +121,7 @@ function jsonLd(f, crumbs) {
       description: f.page.description,
       url,
       provider: { '@id': `${SITE_URL}/#business` },
-      areaServed: f.page.group === 'areas' ? { '@type': 'City', name: f.page.label } : undefined,
+      areaServed: f.page.group === 'areas' ? { '@type': 'City', name: f.page.label } : AREA_CITIES.map((name) => ({ '@type': 'City', name })),
     });
   } else {
     graph.push({ '@type': 'WebPage', name: f.meta.title, description: f.meta.description, url, about: { '@id': `${SITE_URL}/#business` } });
@@ -246,18 +255,18 @@ export default async function Page({ params }) {
           <Post post={f.post} crumbs={crumbs} />
         ) : f.kind === 'services' ? (
           <>
-            <PageHero crumbs={crumbs} badge="Services" title="Home Remodeling Services in San Jose" text="Our home remodeling services in San Jose include whole-home renovations, room additions, ADUs and garage conversions." />
+            <PageHero crumbs={crumbs} badge="Services" title="Remodel, add a room or build an ADU." text={f.meta.description} />
             <ServicesHub />
           </>
         ) : f.kind === 'blogs' ? (
           <>
-            <PageHero crumbs={crumbs} badge="Blog" title="Golden City Remodeling Blog" text="Our team shares practical advice on home improvement projects and materials." actions={false} />
+            <PageHero crumbs={crumbs} badge="Blog" title="Plan your next home improvement." text={f.meta.description} actions={false} />
             <BlogIndex />
           </>
         ) : f.kind === 'contact-us' ? (
-          <PageHero crumbs={crumbs} badge="Contact" title="Talk to the people who do the work." text={`${CONTACT.text} Each of our three offices has its own line; the main office picks up at ${BUSINESS.phone}.`} />
+          <PageHero crumbs={crumbs} badge="Contact" title="Talk through your plans with our team." text={f.meta.description} />
         ) : (
-          <PageHero crumbs={crumbs} badge="Free estimate" title="Free Remodeling Estimate in San Jose" text="For a free remodeling estimate in San Jose, we visit your home and discuss the work you have in mind. Send us a few details below and we will call you to pick a time." />
+          <PageHero crumbs={crumbs} badge="Free estimate" title="Get a free estimate at home." text={f.meta.description} />
         )}
       </PageShell>
     </>
