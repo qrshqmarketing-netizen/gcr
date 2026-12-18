@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { AREA_OFFICES, BUSINESS, ESTIMATE, MENU, SERVICE_GROUPS, areaSentence, pageTopic } from '@/data/site';
+import { PAGE_FAQS } from '@/data/faqs';
 import ArrowButton from './ArrowButton';
 import Blocks, { makeLinker } from './Blocks';
 import RemodelIcon, { iconForPath } from './RemodelIcon';
@@ -233,12 +234,30 @@ export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, child
               <Blocks blocks={sectionBlocks[i]} link={link} />
             </section>
           ))}
+          <PageFaq items={PAGE_FAQS[page.path]} />
           {children}
         </article>
         <Aside path={page.path} areas={local} />
       </div>
       <Gallery photos={gallery} title={galleryTitle || 'Project photos'} />
     </PageShell>
+  );
+}
+
+// The page's FAQs (data/faqs.js) as native disclosure rows: every answer is in the HTML, so the FAQPage structured data matches the page,
+// and no script is needed to open them.
+function PageFaq({ items }) {
+  if (!items?.length) return null;
+  return (
+    <section className="prose-section page-faq" data-reveal>
+      <h2>Frequently asked questions</h2>
+      {items.map((f) => (
+        <details key={f.q}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </section>
   );
 }
 

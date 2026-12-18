@@ -6,6 +6,7 @@ import RemodelIcon, { iconForPath } from '@/components/RemodelIcon';
 import { PAGES } from '@/data/pages';
 import { PATHS } from '@/data/paths';
 import { POSTS } from '@/data/posts';
+import { PAGE_FAQS } from '@/data/faqs';
 import { AREA_CITIES, BUSINESS, MENU, SERVICE_GROUPS, SITE_URL, placeDescription, placeTitle } from '@/data/site';
 
 // Metadata follows gemini.google's pattern (owner, December 15 2026): "Topic — what it does for you" titles with no brand suffix,
@@ -126,6 +127,10 @@ function jsonLd(f, crumbs) {
     });
   } else {
     graph.push({ '@type': 'WebPage', name: f.meta.title, description: f.meta.description, url, about: { '@id': `${SITE_URL}/#business` } });
+  }
+  const faqs = f.kind === 'page' ? PAGE_FAQS[f.path] : null;
+  if (faqs?.length) {
+    graph.push({ '@type': 'FAQPage', url, mainEntity: faqs.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) });
   }
   return { '@context': 'https://schema.org', '@graph': graph };
 }

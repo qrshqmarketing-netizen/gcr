@@ -8,11 +8,12 @@ export const PAGES = {
   "group": "roofing",
   "label": "Roofing",
   "title": "Roofing services — repairs, replacements and new roofs",
-  "description": "Compare roof repair and replacement with a project manager who oversees the work from the first visit through the final check.",
-  "h1": "Get the right work for your roof.",
+    "metaTopic": "Roof contractor",
+  "description": "Hire a roof contractor for residential and commercial roofs. Compare repair and replacement with a project manager who oversees every step.",
+  "h1": "One roof contractor from estimate to final check.",
   "intro": [
    {
-    "p": "A good roof is the part of your house you think about least, until it lets you down. Golden City Remodeling repairs, replaces and installs roofs for homeowners, and we take on commercial roofing work as well."
+    "p": "A good roof is the part of your house you think about least, until it lets you down. As a roof contractor, Golden City Remodeling repairs, replaces and installs residential roofs, and we take on commercial roofing work as well."
    },
    {
     "p": "This page walks you through how we approach a roofing job: the materials we install, the two roof types we offer for homes, what happens on the day your old roof comes off, and how to tell whether a repair will do."
@@ -448,7 +449,8 @@ export const PAGES = {
   "group": "roofing",
   "label": "Roof Replacement / Re-Roofing",
   "title": "Roof replacement — compare shingles and tile",
-  "description": "Compare shingles and tile, learn when repairs stop making sense and request a free roof replacement estimate.",
+    "metaTopic": "Roof replacement contractor",
+  "description": "Compare shingles and tile before replacing your roof, see when repairs stop making sense and get a free roof replacement estimate.",
   "h1": "Choose your next roof with confidence.",
   "intro": [
    {
@@ -1215,7 +1217,7 @@ export const PAGES = {
     "p": "As your home remodeling contractor, we walk through the house with you before we plan a full remodel. Show us where everyone crowds into the kitchen, which rooms sit empty and where you need more storage. Those details shape the floor plan."
    },
    {
-    "p": "A full remodel treats the kitchen, bathrooms and living spaces as one project instead of a string of separate jobs. Planning them together means the layout, the plumbing and the wiring are decided once, and each room is built to fit the others."
+    "p": "A whole-home remodel treats the kitchen, bathrooms and living spaces as one project instead of a string of separate jobs. Planning them together means the layout, the plumbing and the wiring are decided once, and each room is built to fit the others."
    }
   ],
   "sections": [
@@ -1253,10 +1255,10 @@ export const PAGES = {
     ]
    },
    {
-    "heading": "Start with the kitchen and bathrooms",
+    "heading": "Start with kitchen and bathroom remodeling",
     "blocks": [
      {
-      "p": "Kitchens and bathrooms hold most of a home’s plumbing, wiring and ventilation, so they shape the rest of the plan. Keeping a sink or a toilet close to where the pipes already run can leave more of the budget for the finishes you’ll see every day."
+      "p": "Most full home remodels begin with kitchen remodeling. Kitchens and bathrooms hold most of a home’s plumbing, wiring and ventilation, so they shape the rest of the plan. Keeping a sink or a toilet close to where the pipes already run can leave more of the budget for the finishes you’ll see every day."
      },
      {
       "p": "Living rooms and bedrooms come next. Opening a wall, adding a window or moving a closet changes how light and people move through the house, and we check what each wall carries before we suggest taking it out."
@@ -1320,13 +1322,14 @@ export const PAGES = {
   "group": "residential",
   "label": "Room Additions",
   "title": "Room additions — bedrooms, family rooms and more",
-  "description": "Explore where a new bedroom or family room could fit. We plan how it connects to your home and what it means for your yard.",
+    "metaTopic": "Home addition contractor",
+  "description": "Plan a home addition with one contractor for design, permits and construction. See where a new bedroom or family room could fit on your lot.",
   "image": "https://gcr-socal.com/wp-content/uploads/2020/08/marvin-ultimate-lift-and-slide-doors-2-1024x683-1.jpg",
   "imageAlt": "Wide sliding doors facing a patio",
-  "h1": "Add a room that feels like it belongs.",
+  "h1": "A home addition that feels like it belongs.",
   "intro": [
    {
-    "p": "At Golden City Remodeling, we design and build room additions. We start where the new room meets the house. A bedroom needs a quiet approach, while a family room might open directly off the kitchen."
+    "p": "As a home addition contractor, Golden City Remodeling designs and builds room additions, from bedrooms to family rooms. We start where the new room meets the house. A bedroom needs a quiet approach, while a family room might open directly off the kitchen."
    }
   ],
   "sections": [
@@ -1407,18 +1410,19 @@ export const PAGES = {
   "group": "residential",
   "label": "ADU & Garage Conversions",
   "title": "ADUs and garage conversions — compare your options",
-  "description": "Compare a garage conversion with a detached backyard ADU. Plan a private entrance, kitchen and bathroom around the person who’ll live there.",
+    "metaTopic": "ADU contractor & garage conversions",
+  "description": "Convert your garage into living space or build a backyard ADU. Compare both with an ADU contractor who plans the entrance, kitchen and bath.",
   "image": "https://gcr-socal.com/wp-content/uploads/2020/08/rsz_exterior-11-1024x683-1.jpg",
   "imageAlt": "A garage below a wide deck",
-  "h1": "Give family a home of their own.",
+  "h1": "An ADU or garage conversion with its own door.",
   "intro": [
    {
-    "p": "We plan ADU & garage conversions around the person who will live there. For a parent moving closer to family, a short path to the main house and a private entrance can both matter."
+    "p": "As an ADU contractor, we plan ADUs and garage conversions around the person who will live there. For a parent moving closer to family, a short path to the main house and a private entrance can both matter."
    }
   ],
   "sections": [
    {
-    "heading": "Can your garage become a home?",
+    "heading": "Can you convert your garage into living space?",
     "blocks": [
      {
       "p": "We look at the garage floor, ceiling, windows and utility connections. Then we work through where the kitchen, bathroom and sleeping area could fit and what storage you would lose."
@@ -1564,6 +1568,7 @@ export const PAGES = {
   "group": "residential",
   "label": "Exterior Painting",
   "title": "Exterior house painting — prep, primer and finish coats",
+    "metaTopic": "Exterior painting contractor",
   "description": "Refresh your home with exterior painting that starts with full prep and a complete primer coat, in Cool Life or Dunn-Edwards paint. Free estimates.",
   "h1": "Exterior painting starts before the first coat.",
   "intro": [
@@ -1657,7 +1662,7 @@ export const PAGES = {
   "label": "Window Replacement",
   "title": "Window replacement — compare double-pane options",
   "description": "Swap drafty single-pane windows for argon-filled double-pane units from Milgard, Crystal and Value Windows. Get a free quote from GCR.",
-  "h1": "Keep the daylight and cut the drafts.",
+  "h1": "Window replacement that keeps the light, not the drafts.",
   "intro": [
    {
     "p": "Windows let in light, warmth and fresh air, and they shape how your house looks inside and out. When yours fall short on more than one of those jobs, it is worth thinking about new ones, and the payoff often goes further than homeowners expect."
@@ -1752,7 +1757,7 @@ export const PAGES = {
   "group": "residential",
   "label": "Foundation Retrofitting",
   "title": "Earthquake retrofitting — securing your foundation",
-  "description": "Bolt your house to its foundation with seismic retrofitting before the next California earthquake. Get a free foundation retrofit estimate from GCR.",
+  "description": "Bolt your house to its foundation with seismic retrofitting before the next California earthquake. Get a free foundation retrofitting estimate from GCR.",
   "h1": "Connect your home to its foundation.",
   "intro": [
    {
@@ -1824,7 +1829,7 @@ export const PAGES = {
   "label": "Patio Covers",
   "title": "Patio covers — insulated, lattice and Alumawood options",
   "description": "Choose an Alumawood, insulated or lattice patio cover, designed, permitted and built by Golden City Remodeling. Carports too. Request a free estimate.",
-  "h1": "Bring shade to your favorite outdoor spot.",
+  "h1": "Patio covers that bring shade to your yard.",
   "intro": [
    {
     "p": "A patio cover turns your backyard into a room you can use whatever the weather, rain included. Whether you want a first patio cover or a replacement for a worn one, you get a space for cooking, reading, hosting friends or simply spending time with family."
@@ -1978,7 +1983,7 @@ export const PAGES = {
   "group": "residential",
   "label": "Solar Panels",
   "title": "Solar panels and Tesla Powerwall battery storage",
-  "description": "Go solar with a low-profile panel system and Tesla Powerwall storage, with upfront pricing and financing options from Golden City Remodeling.",
+  "description": "Go solar with low-profile solar panels for your roof and Tesla Powerwall storage, with upfront pricing and financing options from Golden City Remodeling.",
   "h1": "Plan solar around the roof you have.",
   "intro": [
    {
@@ -2066,10 +2071,11 @@ export const PAGES = {
   "group": "residential",
   "label": "Foundation Repair",
   "title": "Foundation repair — cracks, uneven floors and sticking doors",
+    "metaTopic": "Foundation repair contractor",
   "description": "Spot zig-zag cracks, uneven floors and doors out of square early, then have Golden City Remodeling inspect and repair your home’s foundation.",
   "image": "https://gcr-socal.com/wp-content/uploads/2021/05/Foundation-repair.png",
   "imageAlt": "A crack running through a painted brick wall",
-  "h1": "Could a sticking door signal foundation trouble?",
+  "h1": "Foundation repair before small cracks spread.",
   "intro": [
    {
     "p": "Your foundation carries the load of the whole house and passes it down into the ground. When the foundation is damaged, that weight can shift, and the rest of your home can be seriously harmed as a result. That is the point where a foundation repair becomes necessary."
@@ -2122,7 +2128,7 @@ export const PAGES = {
   "group": "residential",
   "label": "Siding Replacement",
   "title": "Siding replacement — vinyl and stucco options",
-  "description": "Replace damaged vinyl or stucco siding with an exterior home remodeling contractor. Free estimates.",
+  "description": "Repair or replace damaged vinyl or stucco house siding with an exterior home remodeling contractor. Free estimates.",
   "image": "https://gcr-socal.com/wp-content/uploads/2021/05/Siding-Replacement.png",
   "imageAlt": "A two-story home with cream siding and a brick and stone entry",
   "h1": "Replace cracked stucco or worn vinyl siding.",

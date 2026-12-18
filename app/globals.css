@@ -1671,3 +1671,18 @@ html body .hero-steps button .mono { color: inherit; }
 html body .hero-steps button:is(.on, [aria-current], [aria-pressed=true]), html body .hero-steps button:hover { color: #fff; }
 html body .hero-current, html body .hero-current .mono { text-shadow: 0 1px 8px rgb(0 0 0 / 55%); }
 html body .hero-slides::after { background: linear-gradient(180deg, rgb(0 0 0 / 55%) 0%, rgb(0 0 0 / 18%) 30%, rgb(0 0 0 / 30%) 60%, rgb(0 0 0 / 80%) 100%); }
+
+/* ---------- Page FAQs (owner, December 18 2026): data/faqs.js, PageFaq in components/SubPage.jsx ----------
+   Native <details> rows between hairlines; the question in the text font, a thin gold plus that turns into a cross when open. */
+.page-faq h2 { margin-bottom: 8px; }
+.page-faq details { border-top: 1px solid var(--line); }
+.page-faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.page-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; cursor: pointer; list-style: none; font: 600 17px/1.45 var(--body); color: var(--ink); }
+.page-faq summary::-webkit-details-marker { display: none; }
+.page-faq summary::after { content: '+'; flex: none; font-weight: 300; font-size: 26px; line-height: 1; color: var(--gold); transition: transform 0.3s var(--ease); }
+.page-faq details[open] summary::after { transform: rotate(45deg); }
+.page-faq summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.page-faq details p { margin: 0 0 22px; max-width: 40em; }
+@media (hover: hover) { .page-faq summary:hover { color: var(--ink-3); } }
+@media (max-width: 809px) { .page-faq summary { font-size: 16px; padding: 18px 0; } }
+@media (prefers-reduced-motion: reduce) { .page-faq summary::after { transition: none; } }
