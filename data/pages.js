@@ -1225,6 +1225,10 @@ export const PAGES = {
     "heading": "We plan the rooms together",
     "blocks": [
      {
+      "img": "/images/oak-kitchen.webp",
+      "alt": "Open kitchen with oak cabinets and a waterfall island"
+     },
+     {
       "p": "Moving a kitchen doorway can give you a longer counter and change how you reach the dining room. We look at both sides of each wall before we settle on a layout."
      }
     ]
@@ -1437,6 +1441,10 @@ export const PAGES = {
     "heading": "When a separate ADU makes sense",
     "blocks": [
      {
+      "img": "/images/adu-kitchenette.webp",
+      "alt": "Compact ADU with a skylight, oak kitchenette and garden doors"
+     },
+     {
       "p": "If you want to keep the garage, we can explore a detached accessory dwelling unit. We look at access from the street, privacy between windows and how much outdoor space each household would have."
      },
      {
@@ -1555,16 +1563,16 @@ export const PAGES = {
       "p": "Call us at (310) 361-3271 or (818) 647-9595 to get started."
      },
      {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/rsz_1painting-windows-1024x683-1.jpg",
-      "alt": "A painter working around the windows of a house"
+      "img": "/images/lifetime-paint.webp",
+      "alt": "Ivory stucco around an arched oak entry beneath a clay tile roof"
      },
      {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/rsz_94bd4c2d18a9772f3aaa385c1138920a-1024x683-1.jpg",
-      "alt": "A home exterior with a fresh coat of paint"
+      "img": "/images/sage-ranch.webp",
+      "alt": "Sage green ranch house with white trim and a garden path"
      },
      {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/architecture-building-driveway-186077-1024x683-1.jpg",
-      "alt": "A painted house with a driveway in front"
+      "img": "/images/stucco-at-dusk.webp",
+      "alt": "Two-story stucco home with a wood garage door at dusk"
      }
     ]
    }
@@ -1648,16 +1656,16 @@ export const PAGES = {
       "p": "We offer competitive pricing and easy financing, and we aim to finish on time and within the budget we set together. Call us at (310) 361-3271 or (818) 647-9595 to schedule your free estimate."
      },
      {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/55-1024x683-1.jpg",
-      "alt": "A brown house with white trim and a matching garage door"
+      "img": "/images/exterior-painting.webp",
+      "alt": "Blue-green Craftsman bungalow with bright white trim and porch columns"
      },
      {
       "img": "https://gcr-socal.com/wp-content/uploads/2020/08/rsz_fillo-painting-contractors_the-importance-of-exterior-painting_image-2-1024x683-1.jpg",
       "alt": "A painter brushing green paint onto wood siding"
      },
      {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/rsz_exterior-11-1024x683-1.jpg",
-      "alt": "A house with sage green siding, a wood patio and a stone facade"
+      "img": "/images/cedar-entry.webp",
+      "alt": "Two-story home with cedar cladding and a recessed entry"
      }
     ]
    }
@@ -1740,8 +1748,8 @@ export const PAGES = {
       "p": "Call us at (310) 361-3271 or (818) 647-9595 to set up a free in-person estimate."
      },
      {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/house-plans-with-lots-of-windows-best-of-house-plans-with-lots-windows-awesome-amusing-house-plans-with-of-house-plans-with-lots-of-windows-1024x683-1.jpg",
-      "alt": "A bright kitchen nook lined with tall windows"
+      "img": "/images/window-replacement.webp",
+      "alt": "Black-framed casement and picture windows overlooking a garden"
      },
      {
       "img": "https://gcr-socal.com/wp-content/uploads/2020/08/Assorted-tint-and-boating-2012-2013-56431-1024x683-1.jpg",
@@ -1891,8 +1899,8 @@ export const PAGES = {
       "p": "Flexible financing can help you enjoy the backyard you want now. Call us at (310) 361-3271 or (818) 647-9595 for a free estimate."
      },
      {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/Patio-2-1024x683-1.jpg",
-      "alt": "A white patio cover over outdoor furniture"
+      "img": "/images/garden-lounge.webp",
+      "alt": "White timber patio cover above a garden seating area"
      },
      {
       "img": "https://gcr-socal.com/wp-content/uploads/2020/08/Patio-5-1024x683-1.jpg",
@@ -1978,8 +1986,8 @@ export const PAGES = {
       "alt": "Concrete pavers laid in a pattern"
      },
      {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/regaling-patio-design-ideas-patio-design-ideas-tips-in-an-outdoor-garden-as-wells-as-advice-patio-design-ideas_1-1024x683-1.jpg",
-      "alt": "A paver patio in a backyard garden"
+      "img": "/images/adu-pergola.webp",
+      "alt": "Backyard ADU opening onto a stone dining patio under a pergola"
      }
     ]
    }
@@ -2530,8 +2538,8 @@ export const PAGES = {
       "p": "GCR is a licensed General B contractor, and we also hold a C-39 roofing license and a C-33 painting license (CSLB #1011228). Those licenses, along with crews who specialize in different trades, let us take on small repairs and large projects alike and solve problems right on the job site."
      },
      {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/55-1024x683-1.jpg",
-      "alt": "Two-story home with a freshly painted brown exterior and white trim"
+      "img": "/images/craftsman-garden.webp",
+      "alt": "White Craftsman bungalow with a charcoal roof and landscaped entry"
      }
     ]
    },

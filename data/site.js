@@ -139,8 +139,8 @@ export const HERO = {
   title: 'Home remodeling that fits your life.',
   text: 'We’re a family-run home remodeling contractor. We remodel whole homes, add rooms and turn garages into independent living spaces.',
   cta: { label: 'Get a free estimate', href: '/free-estimates/' },
-  image: img('2021/05/Home-Remodeling.png'),
-  imageAlt: 'A remodeled two-story home at dusk, its rooms lit, with a pool in the back yard',
+  image: '/images/oak-kitchen.webp',
+  imageAlt: 'Open kitchen with oak cabinets and a waterfall island',
   // The photo slider behind the headline (the first one is the page's main photo). Each slide names the kind of work and links to its page.
   slides: [
     {
@@ -171,12 +171,12 @@ export const ABOUT = {
   text2: 'We’re a licensed general contractor.',
   // the moving row of photos under the intro
   photos: [
-    { src: img('2020/08/55-1024x683-1.jpg'), alt: 'A craftsman-style home with a new roof and a wide driveway' },
-    { src: img('2020/08/architecture-building-driveway-186077-1024x683-1.jpg'), alt: 'A two-story home at dusk with lit windows and a clean driveway' },
+    { src: '/images/craftsman-garden.webp', alt: 'White Craftsman bungalow with a charcoal roof and landscaped entry' },
+    { src: '/images/stucco-at-dusk.webp', alt: 'Two-story stucco home with a wood garage door at dusk' },
     { src: '/images/adu-backyard-wood-stucco.webp', alt: 'A backyard ADU with wood siding and wide glass doors under a deep roof overhang' },
     { src: '/images/whole-home-remodel-living-room-kitchen.webp', alt: 'An open living room and kitchen with wood beams and glass doors to the garden' },
-    { src: img('2020/08/regaling-patio-design-ideas-patio-design-ideas-tips-in-an-outdoor-garden-as-wells-as-advice-patio-design-ideas_1-1024x683-1.jpg'), alt: 'An outdoor patio with a stone fireplace and seating on pavers' },
-    { src: img('2020/08/rsz_94bd4c2d18a9772f3aaa385c1138920a-1024x683-1.jpg'), alt: 'A freshly painted single-story home with a white porch railing' },
+    { src: '/images/adu-pergola.webp', alt: 'Backyard ADU opening onto a stone dining patio under a pergola' },
+    { src: '/images/sage-ranch.webp', alt: 'Sage green ranch house with white trim and a garden path' },
   ],
   stats: [
     { value: 30, suffix: '+', icon: 'hard-hat', title: 'Years of experience', text: 'Three decades of hands-on building experience in the family behind GCR' },
@@ -377,14 +377,14 @@ export const HOME = {
   areas: {
     label: 'Areas we serve',
     items: [
-      { name: 'Los Angeles', href: '/roofing-company-in-los-angeles/', image: img('2020/08/55-1024x683-1.jpg') },
-      { name: 'Pasadena', href: '/roofing-in-pasadena-ca/', image: img('2020/08/architecture-building-driveway-186077-1024x683-1.jpg') },
-      { name: 'Whittier', href: '/roofing-contractors-in-whittier-ca/', image: img('2020/08/rsz_94bd4c2d18a9772f3aaa385c1138920a-1024x683-1.jpg') },
-      { name: 'Burbank', href: '/roofing-contractors-in-burbank-ca/', image: img('2020/08/rsz_exterior-11-1024x683-1.jpg') },
+      { name: 'Los Angeles', href: '/roofing-company-in-los-angeles/', image: '/images/craftsman-garden.webp' },
+      { name: 'Pasadena', href: '/roofing-in-pasadena-ca/', image: '/images/stucco-at-dusk.webp' },
+      { name: 'Whittier', href: '/roofing-contractors-in-whittier-ca/', image: '/images/sage-ranch.webp' },
+      { name: 'Burbank', href: '/roofing-contractors-in-burbank-ca/', image: '/images/cedar-entry.webp' },
     ],
     note: 'Three offices',
   },
-  testimonyImage: { src: img('2020/08/Patio-2-1024x683-1.jpg'), alt: 'A white patio cover with ceiling fans over a furnished patio' },
+  testimonyImage: { src: '/images/garden-lounge.webp', alt: 'White timber patio cover above a garden seating area' },
   journal: { title: 'Read our journal', link: { label: 'View all articles', href: '/blogs/' } },
   cta: { image: '/images/room-addition-two-story-home.webp', text: 'Planning a remodel, room addition or ADU? Tell us about it and we’ll set up a free, in-person estimate.' },
   footer: 'We remodel homes, build room additions and convert garages into ADUs.',
