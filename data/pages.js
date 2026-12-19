@@ -2066,16 +2066,16 @@ export const PAGES = {
       "p": "Call us at (310) 361-3271 or (818) 647-9595 to schedule a consultation and a free estimate."
      },
      {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/solar2-1024x683-1.jpg",
-      "alt": "Solar panels on the roof of a home"
+      "img": "/images/solar-panel-home.webp",
+      "alt": "Two rows of solar panels on the shingle roof of a single-story stucco home"
      },
      {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/alternative-energy-building-clouds-356036_0-1024x683-1.jpg",
-      "alt": "Rows of solar panels under a cloudy sky"
+      "img": "/images/solar-panel-aerial.webp",
+      "alt": "Aerial view of rooftop solar panels above a landscaped backyard"
      },
      {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/rsz_colorado-solar-energy-systems-eligible-for-tax-exemptions-1024x683-1.jpg",
-      "alt": "Solar panels installed on a roof"
+      "img": "/images/solar-panel-detail.webp",
+      "alt": "Close view of black-framed solar panels on charcoal shingles"
      }
     ]
    }
