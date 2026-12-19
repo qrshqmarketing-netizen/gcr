@@ -1831,8 +1831,8 @@ export const PAGES = {
       "p": "Your quote spells out materials, labor and cleanup before we start, and financing is available if you would like to spread out the cost. Call us at (310) 361-3271 or (818) 647-9595 to schedule a free estimate."
      },
      {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/Foundation-2-1-1024x683-1.jpg",
-      "alt": "A concrete foundation under a house"
+      "img": "/images/earthquake-retrofitting.webp",
+      "alt": "Steel plates connecting wood framing to a concrete foundation in a crawl space"
      }
     ]
    }
@@ -1978,16 +1978,16 @@ export const PAGES = {
       "p": "A project manager can look at your property, talk through colors and layouts and give you a price during a free in-person estimate. Call us at (310) 361-3271 or (818) 647-9595, or ask us about flexible financing."
      },
      {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/brick-pavers-tampa-1024x683-1.jpg",
-      "alt": "A brick paver driveway"
+      "img": "/images/paver-driveway.webp",
+      "alt": "Interlocking paver driveway leading to a wood garage door"
      },
      {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/rsz_concrete-paver-ideas-1024x683-1.jpg",
-      "alt": "Concrete pavers laid in a pattern"
+      "img": "/images/paver-path.webp",
+      "alt": "Rectangular concrete pavers with a dark border along a garden path"
      },
      {
-      "img": "/images/adu-pergola.webp",
-      "alt": "Backyard ADU opening onto a stone dining patio under a pergola"
+      "img": "/images/paver-patio.webp",
+      "alt": "Large square patio pavers beside an olive tree and outdoor seating"
      }
     ]
    }
@@ -2089,8 +2089,8 @@ export const PAGES = {
   "title": "Foundation repair — cracks, uneven floors and sticking doors",
     "metaTopic": "Foundation repair contractor",
   "description": "Spot zig-zag cracks, uneven floors and doors out of square early, then have Golden City Remodeling inspect and repair your home’s foundation.",
-  "image": "https://gcr-socal.com/wp-content/uploads/2021/05/Foundation-repair.png",
-  "imageAlt": "A crack running through a painted brick wall",
+  "image": "/images/foundation-repair.webp",
+  "imageAlt": "Diagonal crack in a concrete foundation beneath a stucco wall",
   "h1": "Foundation repair before small cracks spread.",
   "intro": [
    {
