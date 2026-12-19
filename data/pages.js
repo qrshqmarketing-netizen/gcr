@@ -1831,8 +1831,8 @@ export const PAGES = {
       "p": "Your quote spells out materials, labor and cleanup before we start, and financing is available if you would like to spread out the cost. Call us at (310) 361-3271 or (818) 647-9595 to schedule a free estimate."
      },
      {
-      "img": "/images/earthquake-retrofitting.webp",
-      "alt": "Steel plates connecting wood framing to a concrete foundation in a crawl space"
+      "img": "/images/retrofit-post-and-beam.webp",
+      "alt": "Metal brackets securing wood posts to a beam in a crawl space"
      }
     ]
    }
