@@ -1209,8 +1209,8 @@ export const PAGES = {
   "title": "Whole-home remodeling — layouts, permits and construction",
   "metaTopic": "Home remodeling contractor",
   "description": "Hire one home remodeling contractor for your kitchen, bathrooms and living spaces. We coordinate the design, permits and construction of your remodel.",
-  "image": "https://gcr-socal.com/wp-content/uploads/2021/05/Home-Remodeling.png",
-  "imageAlt": "Two-story home beside a backyard pool",
+  "image": "/images/whole-home-remodel-living-room-kitchen.webp",
+  "imageAlt": "An open living room and kitchen under wood ceiling beams, with glass doors onto a garden patio",
   "h1": "One home remodeling contractor for every room.",
   "intro": [
    {
@@ -1324,8 +1324,8 @@ export const PAGES = {
   "title": "Room additions — bedrooms, family rooms and more",
     "metaTopic": "Home addition contractor",
   "description": "Plan a home addition with one contractor for design, permits and construction. See where a new bedroom or family room could fit on your lot.",
-  "image": "https://gcr-socal.com/wp-content/uploads/2020/08/marvin-ultimate-lift-and-slide-doors-2-1024x683-1.jpg",
-  "imageAlt": "Wide sliding doors facing a patio",
+  "image": "/images/room-addition-two-story-home.webp",
+  "imageAlt": "A two-story home with a wood-clad entry, a second-floor balcony and a drought-tolerant front yard",
   "h1": "A home addition that feels like it belongs.",
   "intro": [
    {
@@ -1412,8 +1412,8 @@ export const PAGES = {
   "title": "ADUs and garage conversions — compare your options",
     "metaTopic": "ADU contractor & garage conversions",
   "description": "Convert your garage into living space or build a backyard ADU. Compare both with an ADU contractor who plans the entrance, kitchen and bath.",
-  "image": "https://gcr-socal.com/wp-content/uploads/2020/08/rsz_exterior-11-1024x683-1.jpg",
-  "imageAlt": "A garage below a wide deck",
+  "image": "/images/adu-backyard-wood-stucco.webp",
+  "imageAlt": "A detached backyard ADU with wood siding, white stucco and wide glass doors onto a patio",
   "h1": "An ADU or garage conversion with its own door.",
   "intro": [
    {
@@ -1426,6 +1426,10 @@ export const PAGES = {
     "blocks": [
      {
       "p": "We look at the garage floor, ceiling, windows and utility connections. Then we work through where the kitchen, bathroom and sleeping area could fit and what storage you would lose."
+     },
+     {
+      "img": "/images/adu-backyard-wood-stucco.webp",
+      "alt": "A detached backyard ADU with wood siding, white stucco and wide glass doors onto a patio"
      }
     ]
    },
@@ -1434,6 +1438,10 @@ export const PAGES = {
     "blocks": [
      {
       "p": "If you want to keep the garage, we can explore a detached accessory dwelling unit. We look at access from the street, privacy between windows and how much outdoor space each household would have."
+     },
+     {
+      "img": "/images/adu-backyard-patio-olive-tree.webp",
+      "alt": "A detached ADU in a back yard, its sliding doors open to a stone patio with two chairs and an olive tree"
      }
     ]
    },

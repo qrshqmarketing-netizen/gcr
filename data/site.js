@@ -149,8 +149,8 @@ export const HERO = {
       ms: 16100,
       alt: 'A landscaped front walk leading to a two-story home with stone siding',
       title: 'Full home remodel', tag: 'Residential', href: '/residential-remodeling/' },
-    { image: img('2020/08/marvin-ultimate-lift-and-slide-doors-2-1024x683-1.jpg'), alt: 'Sliding doors opening onto a covered patio', title: 'Room additions', tag: 'Residential', href: '/room-additions/' },
-    { image: img('2020/08/rsz_exterior-11-1024x683-1.jpg'), alt: 'A home with a deck above the garage', title: 'ADU & garage conversions', tag: 'Residential', href: '/adu-garage-conversions/' },
+    { image: '/images/room-addition-two-story-home.webp', alt: 'A two-story home with a wood-clad entry and a second-floor balcony', title: 'Room additions', tag: 'Residential', href: '/room-additions/' },
+    { image: '/images/adu-backyard-patio-olive-tree.webp', alt: 'A detached backyard ADU with its sliding doors open to a patio', title: 'ADU & garage conversions', tag: 'Residential', href: '/adu-garage-conversions/' },
   ],
   // The bar under the headline: pick the work and the area, and the estimate form opens with both filled in
   finder: { service: 'What do you need?', area: 'Where is the property?', otherArea: 'Somewhere else', button: 'Get a free estimate' },
@@ -173,8 +173,8 @@ export const ABOUT = {
   photos: [
     { src: img('2020/08/55-1024x683-1.jpg'), alt: 'A craftsman-style home with a new roof and a wide driveway' },
     { src: img('2020/08/architecture-building-driveway-186077-1024x683-1.jpg'), alt: 'A two-story home at dusk with lit windows and a clean driveway' },
-    { src: img('2020/08/marvin-ultimate-lift-and-slide-doors-2-1024x683-1.jpg'), alt: 'A modern home with a deep wood-clad roof overhang above a patio' },
-    { src: img('2020/08/rsz_exterior-11-1024x683-1.jpg'), alt: 'A blue two-story home with a wide wood deck above its garage' },
+    { src: '/images/adu-backyard-wood-stucco.webp', alt: 'A backyard ADU with wood siding and wide glass doors under a deep roof overhang' },
+    { src: '/images/whole-home-remodel-living-room-kitchen.webp', alt: 'An open living room and kitchen with wood beams and glass doors to the garden' },
     { src: img('2020/08/regaling-patio-design-ideas-patio-design-ideas-tips-in-an-outdoor-garden-as-wells-as-advice-patio-design-ideas_1-1024x683-1.jpg'), alt: 'An outdoor patio with a stone fireplace and seating on pavers' },
     { src: img('2020/08/rsz_94bd4c2d18a9772f3aaa385c1138920a-1024x683-1.jpg'), alt: 'A freshly painted single-story home with a white porch railing' },
   ],
@@ -386,6 +386,6 @@ export const HOME = {
   },
   testimonyImage: { src: img('2020/08/Patio-2-1024x683-1.jpg'), alt: 'A white patio cover with ceiling fans over a furnished patio' },
   journal: { title: 'Read our journal', link: { label: 'View all articles', href: '/blogs/' } },
-  cta: { image: img('2021/05/Home-Remodeling.png'), text: 'Planning a remodel, room addition or ADU? Tell us about it and we’ll set up a free, in-person estimate.' },
+  cta: { image: '/images/room-addition-two-story-home.webp', text: 'Planning a remodel, room addition or ADU? Tell us about it and we’ll set up a free, in-person estimate.' },
   footer: 'We remodel homes, build room additions and convert garages into ADUs.',
 };
