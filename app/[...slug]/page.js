@@ -6,14 +6,14 @@ import RemodelIcon, { iconForPath } from '@/components/RemodelIcon';
 import { PAGES } from '@/data/pages';
 import { PATHS } from '@/data/paths';
 import { POSTS } from '@/data/posts';
-import { COMMERCIAL_NAV, POST_SERVICES, ROOFING_NAV, morePosts } from '@/data/links';
+import { COMMERCIAL_NAV, POST_SERVICES, morePosts } from '@/data/links';
 import { PAGE_FAQS } from '@/data/faqs';
 import { AREA_CITIES, BUSINESS, MENU, SERVICE_GROUPS, SITE_URL, placeDescription, placeTitle } from '@/data/site';
 
 // Metadata follows gemini.google's pattern (owner, December 15 2026): "Topic — what it does for you" titles with no brand suffix,
 // verb-led descriptions, and the same title and description in Open Graph and the X card. Every page other than the home page, at the same address it has on the current site (next.config.mjs adds the trailing slash):
-// the service, city and company pages (data/pages.js), the blog posts (data/posts.js), and four pages built here: /services/ (every
-// service), /blogs/ (every post), /contact-us/ and /free-estimates/ (the contact panel and form). Anything else is a 404.
+// the service, city and company pages (data/pages.js), the blog posts (data/posts.js), and four pages built here: /services/ (residential
+// and commercial services), /blogs/ (every post), /contact-us/ and /free-estimates/ (the contact panel and form). Anything else is a 404.
 
 const SPECIAL = {
   'services': {
@@ -138,16 +138,14 @@ function jsonLd(f, crumbs) {
 
 const fmtDate = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
-// /services/: one block per menu group, each service as a card with its own photo and name (no line since December 15 2026: shorter pages)
 function ServicesHub() {
-  // remodeling first (the header menu leads with it), then commercial and roofing, which have no header group (data/links.js)
-  const groups = [MENU.find((g) => g.label === 'Residential'), COMMERCIAL_NAV, ROOFING_NAV];
+  const groups = [MENU.find((g) => g.label === 'Residential'), COMMERCIAL_NAV];
   return (
     <div className="container hub">
       {groups.map((g) => (
         <section key={g.label} className="hub-group">
           <h2 className="sub-h2" data-reveal>
-            {g.label === 'Roofing' ? 'Roofing' : `${g.label} services`}
+            {g.label} services
           </h2>
           <ul className="card-grid">
             {g.items
@@ -161,7 +159,7 @@ function ServicesHub() {
                       <span className="card-photo">{img ? <Image src={img} alt="" fill sizes="(min-width: 1200px) 400px, (min-width: 810px) 45vw, 100vw" quality={70} /> : null}</span>
                       <span className="card-title">
                         <span className="card-icon"><RemodelIcon name={iconForPath(i.href)} /></span>
-                        {p.path === '/roofing/' ? 'Roofing overview' : p.label}
+                        {p.label}
                       </span>
                     </a>
                   </li>

@@ -4,7 +4,7 @@
 //   (POST_SERVICES inverted, newest first, topped up from its related services' posts);
 // - every post ends with the service pages it supports, and its "More articles" list starts with posts about the same service;
 // - roofing and commercial pages get their own side-column list (they aren't in the header menu, which leads with remodeling);
-// - /services/ lists the roofing and commercial roofing pages too.
+// - /services/ lists residential and commercial services.
 // A new service page needs a RELATED row; a new post a POST_SERVICES row. Only link to pages that exist (data/paths.js).
 
 export const ROOFING_NAV = {
