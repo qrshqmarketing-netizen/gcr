@@ -1,13 +1,13 @@
-import { Cormorant_Garamond, Mulish, Tenor_Sans } from 'next/font/google';
+import { Mulish, Old_Standard_TT, Poppins } from 'next/font/google';
 import { BUSINESS, HERO, META, SITE_URL } from '@/data/site';
 import './globals.css';
 
-// Fonts for the luxury theme (owner, December 18 2026, after mazdausa.com, whose own face, Mazda Type, is licensed to Mazda only): Tenor Sans,
-// a wide, quiet sans in the same spirit, for headings and the small tracked capitals of labels, links and buttons; Mulish for running text;
-// Cormorant Garamond italic for the review quotes (the reference sets its editorial lines in an old-style serif). All SIL Open Font License.
-const tenor = Tenor_Sans({ subsets: ['latin'], weight: '400', variable: '--font-lux', display: 'swap' });
+// Fonts for the warm gold theme (owner, December 21 2026, after dream-home-remodeling.com): Poppins for headings, labels and buttons, Mulish
+// for running text, as on the reference. Both SIL Open Font License. (The luxury theme's Tenor Sans and Cormorant Garamond are no longer loaded.)
+const poppins = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-pop', display: 'swap' });
 const mulish = Mulish({ subsets: ['latin'], variable: '--font-text', display: 'swap' });
-const cormorant = Cormorant_Garamond({ subsets: ['latin'], weight: ['400', '500'], style: ['italic'], variable: '--font-serif', display: 'swap', preload: false });
+// Old Standard TT italic for the accent words in headings and the About numbers (devart8.com idea, December 21 2026; SIL Open Font License)
+const oldStandard = Old_Standard_TT({ subsets: ['latin'], weight: '400', style: ['italic'], variable: '--font-accent', display: 'swap' });
 
 // Only the live site is indexed: preview deployments and local builds are noindex
 const INDEXABLE = process.env.VERCEL_ENV === 'production';
@@ -32,7 +32,7 @@ export const metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#101010' };
+export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#3c3c3b' };
 
 // Runs before the first paint: marks the page as scripted, so the scroll reveals (globals.css, [data-reveal]) only hide content when
 // JavaScript is there to show it again
@@ -40,10 +40,10 @@ const BOOT = `document.documentElement.dataset.js='1'`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${tenor.variable} ${mulish.variable} ${cormorant.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${poppins.variable} ${mulish.variable} ${oldStandard.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
-        <link rel="preload" href="/images/gcr-logo-white.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/images/gcr-logo-white.webp" as="image" type="image/webp" crossOrigin="anonymous" />
       </head>
       <body>{children}</body>
     </html>

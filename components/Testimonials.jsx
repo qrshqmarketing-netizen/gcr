@@ -1,5 +1,6 @@
 import { ABOUT, REVIEWS } from '@/data/site';
 import { Stars } from './icons';
+import Accent from './Accent';
 
 // Testimonials (December 11 2026 design, after formed.framer.media): two rows of square cards drifting sideways in opposite directions, the
 // Google reviews on white cards (quoted word for word) mixed with the company's numbers on black and gold cards. A second copy of each row
@@ -58,8 +59,8 @@ export default function Testimonials() {
     <section className="testimony" id="testimonials" aria-labelledby="testimony-title">
       <div className="container section-head">
         <p className="eyebrow center" data-reveal>{REVIEWS.badge}</p>
-        <h2 className="h2" id="testimony-title" data-split>
-          {REVIEWS.title}
+        <h2 className="h2" id="testimony-title" data-ghost="Reviews" data-split>
+          <Accent text={REVIEWS.title} accent={REVIEWS.accent} />
         </h2>
         <p className="lead" data-reveal>{REVIEWS.text}</p>
       </div>

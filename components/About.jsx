@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { ABOUT } from '@/data/site';
 import { Counter } from './Motion';
 import RemodelIcon from './RemodelIcon';
+import Accent from './Accent';
 
 // About, as the reference's intro: a large heading across the left, then two short paragraphs side by side under it at the right, and the
 // numbers that count up as they scroll in. Under it, a row of photos drifts sideways (a second copy closes the loop; it pauses under the
@@ -17,7 +18,7 @@ export default function About() {
     <section className="about" id="about">
       <div className="container">
         <p className="eyebrow" data-reveal>{ABOUT.badge}</p>
-        <h2 className="h2 about-title" data-split>{ABOUT.title}</h2>
+        <h2 className="h2 about-title" data-ghost="About" data-split><Accent text={ABOUT.title} accent={ABOUT.accent} /></h2>
         <div className="about-cols">
           <p data-reveal>{ABOUT.text}</p>
         </div>

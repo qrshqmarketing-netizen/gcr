@@ -1774,3 +1774,217 @@ html body .footer { padding-bottom: 48px; }
   html body .footer { padding-bottom: 32px; }
 }
 @media print { html body .brand-panel { display: none; } }
+
+/* ======================================================================================================================================
+   Warm gold theme (owner, December 21 2026, after dream-home-remodeling.com: "analyze the theme colors and match them"). Restyles the luxury
+   theme above; sections, data and motion are unchanged. Measured on the reference: gold #c9961a (bands, buttons, icons) with a deep gold
+   #916e0e, charcoal #3c3c3b for dark bands and buttons, slate blue #3c5164 for headings, #666 for text, white and #ededed grounds with a
+   cream tint (#ebd6aa at 20%: #fbf7ee) and sand bands drawn over house plans, Poppins for headings and buttons, Mulish for text.
+   Taken over: the palette, Poppins, gold labels, wide-tracked capital buttons, the cream and sand bands (a drawn plan grid here, no images
+   copied), big outline words behind the section headings (data-ghost), white review cards with rounded corners and a soft shadow, gold
+   number boxes, and a floating call button (CallButton in components/Contact.jsx). Contrast: gold text on light grounds uses #8a680d (4.8:1
+   on cream), gold buttons #916e0e behind white (4.7:1); the bright gold is kept for surfaces, icons, stars and lines.
+   To go back: delete this block and restore app/layout.js and the components from /private/tmp/claude-503/s/591278005530/scratchpad/gcr-dream-backup/.
+   ====================================================================================================================================== */
+:root {
+  --gold: #c9961a;
+  --gold-2: #b5861a;
+  --dh-gold: #c9961a;
+  --dh-gold-deep: #916e0e;
+  --dh-gold-text: #8a680d;
+  --dh-gold-light: #e6c26a;   /* gold on charcoal: 6.6:1 */
+  --dh-charcoal: #3c3c3b;
+  --dh-charcoal-2: #2f2f2e;
+  --dh-slate: #3c5164;
+  --dh-text: #5f5f5f;
+  --dh-cream: #fbf7ee;
+  --dh-sand: #f2e8d2;
+  --dh-grey: #ededed;
+  --lux-ink: var(--dh-charcoal);
+  --lux-grey: var(--dh-text);
+  --lux-page: #ffffff;
+  --lux-line: #3c3c3b26;
+  --lux-gold: var(--dh-gold);
+  --head: var(--font-pop), 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  --serif: var(--body);
+  --r-dh: 10px;
+}
+
+/* ---------- Type: Poppins headings in slate, sentence case (the owner's voice); the hero title in bold capitals as on the reference ---------- */
+html body { background: #fff; color: var(--dh-text); }
+html body :is(h1, h2, .h2, .sub-h2) { font-family: var(--head); font-weight: 600; text-transform: none; letter-spacing: -0.01em; line-height: 1.2; color: var(--dh-slate); }
+html body :is(h3, h4) { font-family: var(--head); font-weight: 600; text-transform: none; letter-spacing: 0; line-height: 1.35; color: var(--dh-slate); }
+html body :is(.h2, .sub-h2, main h2) { font-size: clamp(28px, 1.2rem + 1.4vw, 44px); max-width: 22ch; }
+html body .project-intro .h2, html body .about .about-title { font: 600 clamp(30px, 1.2rem + 1.6vw, 46px)/1.2 var(--head); letter-spacing: -0.01em; text-transform: none; }
+html body :is(.visit-guide, .contact, .footer, .menu, .sub-hero:not(.no-media), .aside-estimate) :is(h1, h2, h3, .h2) { color: #fff; }
+html body .lead, html body .about .about-cols, html body .about .about-cols p, html body #project-info p { color: var(--dh-text); }
+html body .contact .lead { color: rgb(255 255 255 / 88%); }
+::selection { background: var(--dh-gold); color: #fff; }
+
+/* Labels: Poppins in bold capitals, deep gold on light grounds and light gold on dark ones */
+html body :is(.eyebrow, .badge, .hero-kicker) { font: 600 13px/1.4 var(--head); letter-spacing: 0.14em; color: var(--dh-gold-text); }
+html body :is(.eyebrow.light, .badge-light) { color: var(--dh-gold-light); }
+html body .mono { font-family: var(--head); }
+
+/* Outline words behind the section headings (the reference's "Our Process"): the word from data-ghost, hidden from screen readers */
+html body [data-ghost] { position: relative; isolation: isolate; }
+html body [data-ghost]::before {
+  content: attr(data-ghost) / ''; position: absolute; z-index: -1; left: -0.04em; bottom: 0.15em; pointer-events: none; white-space: nowrap;
+  font: 800 clamp(84px, 2rem + 7vw, 150px)/0.8 var(--head); letter-spacing: -0.02em; text-transform: none;
+  color: transparent; -webkit-text-stroke: 1.5px rgb(201 150 26 / 32%);
+}
+html body .testimony [data-ghost]::before { left: 50%; translate: -50% 0; }
+html body :is(.visit-guide, .contact) [data-ghost]::before { -webkit-text-stroke-color: rgb(230 194 106 / 22%); }
+html body :is(.project-choice, .about, .testimony, .visit-guide, .contact) { overflow-x: clip; }
+
+/* Photos and cards: softly rounded, as on the reference */
+html body :is(.project-view, .ticker img, .aside-card, .form, .card, .card img, .gallery-grid img, .sub-hero-media img) { border-radius: var(--r-dh); }
+
+/* ---------- Buttons: square, wide-tracked capitals; deep gold with white type, charcoal, or white on dark ---------- */
+html body :is(.btn, .header-cta, .finder-go, .form button, .hero-explore, .project-estimate, .service-link, .arrow-link) { font: 600 12px/1 var(--head) !important; letter-spacing: 0.22em; }
+html body .btn, html body .form button, html body .finder-go { border-radius: 0; min-height: 50px; padding: 0 30px; }
+html body .btn-dark, html body .form button, html body .header-bar .header-cta { background: var(--dh-gold-deep); color: #fff; border: 1px solid var(--dh-gold-deep); border-radius: 0; }
+html body .btn-light, html body .btn-gold, html body .visit-guide .btn { background: var(--dh-gold-deep); color: #fff; border: 1px solid var(--dh-gold-deep); border-radius: 0; }
+html body:has(.hero) .header:not(.is-scrolled, .is-open) .header-cta { background: var(--dh-gold-deep); color: #fff; border-color: var(--dh-gold-deep); }
+html body .hero .finder-go { background: var(--dh-gold-deep); color: #fff; }
+@media (hover: hover) {
+  html body :is(.btn-dark, .btn-light, .btn-gold, .visit-guide .btn, .header-bar .header-cta, .hero .finder-go):hover,
+  html body .form button:not(:disabled):hover,
+  html body:has(.hero) .header:not(.is-scrolled, .is-open) .header-cta:hover { background: var(--dh-charcoal); border-color: var(--dh-charcoal); color: #fff; }
+  html body :is(.visit-guide, .contact, .aside-estimate) .btn:hover { background: #fff; border-color: #fff; color: var(--dh-charcoal); }
+}
+html body .aside-estimate .btn, html body .aside-estimate .btn-dark { background: var(--dh-gold-deep); color: #fff; border-color: var(--dh-gold-deep); }
+html body :is(.project-estimate, .service-link) { color: var(--dh-gold-text); }
+
+/* ---------- Header: the logo and links in Poppins; white bar once scrolled ---------- */
+html body .header-logo .logo, html body .logo { font: 600 16px/1 var(--head); letter-spacing: 0.08em; }
+html body .logo-text span { font-weight: 400; opacity: 0.75; }
+html body .header-links, html body:has(.hero) .header-links { font: 500 12px/1 var(--head); letter-spacing: 0.1em; }
+html body .header-links a::after { background: var(--dh-gold); height: 2px; }
+html body .header.is-scrolled .header-bar, html body .header .header-bar { --mark: var(--dh-gold); }
+html body :is(.header-toggle, .header-phone, .menu-close) { font: 600 12px/1 var(--head); letter-spacing: 0.16em; }
+html body .menu { background: var(--dh-charcoal); }
+html body .menu-nav summary, html body .menu-link { font-family: var(--head); font-weight: 600; text-transform: none; letter-spacing: -0.01em; }
+html body .menu-nav .current, html body .menu-nav details a[aria-current='page'] { color: var(--dh-gold-light); }
+
+/* ---------- Hero: the title in bold Poppins capitals, as on the reference ---------- */
+html body .hero h1 { font: 700 clamp(32px, 1rem + 3.2vw, 62px)/1.12 var(--head); letter-spacing: 0.01em; text-transform: uppercase; color: #fff; max-width: 18ch; }
+html body .hero .finder { border-radius: 0; }
+html body .hero-explore { color: #fff; }
+
+/* ---------- Sections: white, cream and sand grounds; the sand band carries a drawn house-plan grid ---------- */
+html body .trust { background: #fff; border-bottom: 0; }
+html body .trust-text, html body .trust-text * { font: 600 11px/1.8 var(--head) !important; letter-spacing: 0.14em; }
+html body .project-choice { background: var(--dh-cream); }
+html body .project-picker { border-top-color: var(--lux-line); }
+html body .project-picker button { font: 600 13px/1.3 var(--head); letter-spacing: 0.1em; color: var(--dh-text); }
+html body .project-picker button:is(:hover, [aria-pressed=true]) { color: var(--dh-slate); }
+html body .project-picker button[aria-pressed=true]::after { background: var(--dh-gold); border-color: var(--dh-gold); }
+html body .picker-icon, html body .stat-icon, html body .card-icon { color: var(--dh-gold-deep); }
+html body #project-info h3 a { font: 600 22px/1.3 var(--head); letter-spacing: 0; text-transform: none; color: var(--dh-slate); }
+
+html body .about { background: #fff; }
+html body .stat-number { font: 700 clamp(44px, 1rem + 3vw, 68px)/1 var(--head); letter-spacing: -0.02em; color: var(--dh-gold-text); }
+html body .stat h3 { font: 600 13px/1.4 var(--head); letter-spacing: 0.12em; text-transform: uppercase; color: var(--dh-slate); }
+
+html body .visit-guide { background: var(--dh-charcoal); }
+html body .visit-guide p:not(.eyebrow) { color: #d6d6d4; }
+html body .visit-guide summary { font: 500 clamp(16px, 0.8rem + 0.4vw, 19px)/1.45 var(--head); letter-spacing: 0; text-transform: none; }
+html body .visit-guide summary::after { color: var(--dh-gold-light); }
+
+/* Reviews: sand band over a plan grid, white rounded cards with a soft shadow, gold stars */
+html body .testimony {
+  background-color: var(--dh-sand);
+  background-image:
+    linear-gradient(rgb(145 110 14 / 9%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(145 110 14 / 9%) 1px, transparent 1px),
+    linear-gradient(rgb(145 110 14 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(145 110 14 / 5%) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+html body .testimony-grid .tcard { background: #fff; border: 0; border-radius: var(--r-dh); box-shadow: 0 14px 40px rgb(60 60 59 / 12%); }
+html body .testimony-grid blockquote { font: 400 17px/1.7 var(--body); color: #444; }
+html body .testimony .tcard-mark { display: block; height: 0.5em; font: 700 64px/1 var(--head); letter-spacing: 0; color: var(--dh-gold); }
+html body .stars { color: var(--dh-gold); }
+html body .avatar { background: var(--dh-gold-deep); color: #fff; font: 600 15px var(--head); }
+html body figcaption { font: 600 13px/1.4 var(--head); letter-spacing: 0.04em; text-transform: none; color: var(--dh-slate); }
+
+/* Contact: a charcoal shade over the photo, gold office labels, a white form */
+html body .contact-bg::after { background: linear-gradient(180deg, rgb(60 60 59 / 92%) 0%, rgb(47 47 46 / 70%) 100%); }
+html body .details dt, html body .details h3 { font: 600 12px/1.4 var(--head); letter-spacing: 0.14em; color: var(--dh-gold-light); }
+html body .form label { font: 600 11px/1.4 var(--head); letter-spacing: 0.14em; color: var(--dh-slate); }
+html body .form :is(input, select, textarea):focus { border-bottom-color: var(--dh-gold-deep); }
+
+/* Footer: charcoal, gold headings, the main number in a gold box (the reference's footer numbers) */
+html body .footer { background: var(--dh-charcoal); }
+html body .footer-big a { font: 600 clamp(20px, 0.9rem + 0.8vw, 28px)/1.5 var(--head); letter-spacing: -0.01em; text-transform: none; }
+html body :is(.footer-side h2, .footer-cols h2) { font: 600 12px/1.4 var(--head); letter-spacing: 0.16em; color: var(--dh-gold-light); }
+html body .footer-side a[href^="tel:"] { display: inline-block; padding: 10px 16px; background: var(--dh-gold-deep); color: #fff; font: 600 17px/1 var(--head); letter-spacing: 0.02em; }
+@media (hover: hover) { html body .footer-side a[href^="tel:"]:hover { background: #fff; color: var(--dh-charcoal); opacity: 1; } }
+html body .footer-bottom { font: 500 10px/1.8 var(--head); letter-spacing: 0.14em; }
+html body .brand-panel .footer-word { font-family: var(--head); font-weight: 700; letter-spacing: 0.02em; }
+html body .brand-panel .footer-word span span { background-image: linear-gradient(180deg, #fff 0%, #f3dfa6 100%); }
+
+/* ---------- Pages other than the home page ---------- */
+html body .sub-hero h1 { font: 700 clamp(30px, 1rem + 2.4vw, 52px)/1.15 var(--head); letter-spacing: -0.01em; text-transform: none; }
+html body .crumbs, html body .crumbs a { font: 600 11px/1.4 var(--head); letter-spacing: 0.14em; }
+html body .sub-hero-meta { color: var(--dh-gold-light); }
+html body .prose > .prose-section:first-child > p:first-child { font: 400 clamp(19px, 0.9rem + 0.5vw, 22px)/1.6 var(--head); letter-spacing: 0; color: var(--dh-slate); }
+html body .prose :is(h2, h3) { color: var(--dh-slate); }
+html body .aside-card { border-color: var(--lux-line); background: var(--dh-cream); }
+html body .aside-estimate { background: var(--dh-charcoal); border-color: var(--dh-charcoal); }
+html body .aside-area h3, html body .aside-areas h2, html body .aside-card h2 { font-family: var(--head); letter-spacing: 0.02em; text-transform: none; }
+html body .aside-area h3 { font: 600 13px/1.5 var(--head); letter-spacing: 0.08em; text-transform: uppercase; }
+html body .card-icon { border-color: rgb(201 150 26 / 45%); }
+@media (hover: hover) { html body .card:hover .card-icon { background: var(--dh-gold-deep); border-color: var(--dh-gold-deep); color: #fff; } }
+html body .page-faq summary, html body .related-links a { font-family: var(--head); }
+
+/* ---------- Floating call button (the reference's "Contact us" bubble): a gold circle with the main number, bottom right ---------- */
+.call-fab {
+  position: fixed; z-index: 60; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: 12px; color: var(--dh-charcoal); text-decoration: none;
+}
+.call-fab-label { padding: 9px 16px; border-radius: 99px; background: #fff; font: 600 13px/1 var(--head); letter-spacing: 0.02em; box-shadow: 0 6px 22px rgb(0 0 0 / 18%); }
+.call-fab-icon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--dh-gold); color: #fff; box-shadow: 0 8px 26px rgb(145 110 14 / 45%); transition: transform 0.3s ease, background 0.3s ease; }
+.call-fab-icon .ricon { width: 26px; height: 26px; }
+@media (hover: hover) { .call-fab:hover .call-fab-icon { transform: scale(1.06); background: var(--dh-gold-deep); } }
+@media (prefers-reduced-motion: no-preference) {
+  .call-fab-icon::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--dh-gold); animation: callPulse 2.4s ease-out infinite; }
+  .call-fab-icon { position: relative; }
+}
+@keyframes callPulse { from { opacity: 0.7; scale: 1; } to { opacity: 0; scale: 1.5; } }
+@media print { .call-fab { display: none; } }
+
+/* ---------- Phone: below 810px ---------- */
+@media (max-width: 809px) {
+  html body .hero h1 { font-size: clamp(28px, 8vw, 38px); letter-spacing: 0; }
+  html body :is(.h2, .sub-h2, main h2) { font-size: clamp(26px, 7vw, 32px); letter-spacing: -0.01em; }
+  html body [data-ghost]::before { font-size: 22vw; }
+  .call-fab-label { display: none; }
+  .call-fab-icon { width: 52px; height: 52px; }
+}
+/* On the home page the call button waits until the hero has scrolled away, so it never covers the slider's arrows; browsers without
+   scroll-driven animations keep it above the slide bar instead */
+@supports (animation-timeline: scroll()) {
+  html body:has(.hero) .call-fab { animation: callFabIn linear both; animation-timeline: scroll(root); animation-range: 55vh 75vh; }
+}
+@supports not (animation-timeline: scroll()) {
+  html body:has(.hero) .call-fab { bottom: 96px; }
+}
+@keyframes callFabIn { from { opacity: 0; visibility: hidden; translate: 0 16px; } to { opacity: 1; visibility: visible; translate: 0 0; } }
+@media (max-width: 809px) { html body [data-ghost]::before { -webkit-text-stroke-color: rgb(201 150 26 / 24%); } }
+
+/* ---------- Ideas from devart8.com (owner, December 21 2026: "adapt things we can use"), on top of the warm gold theme ----------
+   The reference sets the closing words of each heading in an italic serif next to the upright face ("… STARTS HERE"), its numbers in the
+   same serif, on a warm off-white (#f9f4ef) with a muted gold. Here: Old Standard TT italic (app/layout.js, --font-accent) for `accent`
+   words (data/site.js, components/Accent.jsx, the hero's .hw-accent) and the About numbers; the cream band takes the reference's
+   off-white; lists in page text get small gold dots. */
+:root { --accent: var(--font-accent), 'Old Standard TT', Georgia, serif; --dh-cream: #f9f4ef; }
+html body :is(h1, h2, h3) em.accent, html body .hero .hw-accent > span {
+  font-family: var(--accent) !important; font-style: italic; font-weight: 400 !important; letter-spacing: 0 !important; color: var(--dh-gold-text);
+}
+html body h2 em.accent { font-size: 1.08em; line-height: 1; }
+html body :is(.visit-guide, .contact) em.accent { color: var(--dh-gold-light); }
+html body .hero .hw-accent > span { color: #f3d98f; text-transform: uppercase; }
+html body .stat-number { font-family: var(--accent); font-style: italic; font-weight: 400; letter-spacing: 0; }
+html body .prose ul:not([class]) > li::marker { color: var(--dh-gold); }

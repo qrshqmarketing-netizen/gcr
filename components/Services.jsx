@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { ESTIMATE, SERVICES } from '@/data/site';
 import { ArrowUpRight } from './icons';
+import Accent from './Accent';
 
 export default function Services({ icons = [] }) {
   const [active, setActive] = useState(0);
@@ -13,7 +14,7 @@ export default function Services({ icons = [] }) {
       <div className="container project-gallery">
         <div className="project-intro">
           <p className="eyebrow">{SERVICES.badge}</p>
-          <h2 className="h2" id="project-title">{SERVICES.title}</h2>
+          <h2 className="h2" id="project-title" data-ghost="Services"><Accent text={SERVICES.title} accent={SERVICES.accent} /></h2>
           <div className="project-picker" role="group" aria-label="Choose a remodeling service">
             {SERVICES.items.map((item, index) => (
               <button key={item.href} type="button" aria-pressed={active === index}

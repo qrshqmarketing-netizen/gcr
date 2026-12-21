@@ -47,9 +47,12 @@ function SlideVideo({ video, on, ready, paused }) {
 }
 
 // The headline rises word by word from behind its own line (CSS, globals.css "Hero"). Screen readers get it whole.
-function Words({ text }) {
-  return text.split(' ').map((w, i) => (
-    <span className="hw" key={i}>
+// The title word by word for the entrance; the words of `accent` (the end of the title) are set in the italic serif
+function Words({ text, accent }) {
+  const words = text.split(' ');
+  const from = accent && text.endsWith(accent) ? words.length - accent.split(' ').length : words.length;
+  return words.map((w, i) => (
+    <span className={i >= from ? 'hw hw-accent' : 'hw'} key={i}>
       <span style={{ '--i': i }}>{w}</span>
     </span>
   ));
@@ -150,7 +153,7 @@ export default function Hero() {
           <div className="hero-frame">
             <h1 aria-label={HERO.title}>
               <span aria-hidden="true">
-                <Words text={HERO.title} />
+                <Words text={HERO.title} accent={HERO.accent} />
               </span>
             </h1>
           </div>

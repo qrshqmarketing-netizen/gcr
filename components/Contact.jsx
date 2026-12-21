@@ -4,6 +4,8 @@ import ContactForm from './ContactForm';
 import { Logo, SocialIcon } from './icons';
 import Flip from './Flip';
 import TiltLogo from './TiltLogo';
+import RemodelIcon from './RemodelIcon';
+import Accent from './Accent';
 
 // Contact, as the reference's closing call to action: a full-width photo under a dark shade, the heading ("Interested? Get in touch") with
 // the line, the three offices with their own numbers, the hours and the social profiles at the left, and the form on a white card at the right.
@@ -15,7 +17,7 @@ export function Contact() {
         <div className="container contact-grid">
           <div data-reveal>
             <p className="eyebrow light">{CONTACT.badge}</p>
-            <h2 className="h2" data-split>{CONTACT.title}</h2>
+            <h2 className="h2" data-ghost="Contact" data-split><Accent text={CONTACT.title} accent={CONTACT.accent} /></h2>
             <p className="lead">{CONTACT.text}</p>
             <dl className="details">
               {OFFICES.map((o) => (
@@ -156,6 +158,7 @@ export function Footer({ year }) {
       </div>
     </footer>
     <BrandPanel />
+      <CallButton />
     </>
   );
 }
@@ -190,5 +193,18 @@ function BrandPanel() {
         </p>
       </div>
     </div>
+  );
+}
+
+// A floating call button, bottom right on every page (the warm gold theme, after dream-home-remodeling.com's "Contact us" bubble): the main
+// office's number. On phones only the gold circle shows.
+function CallButton() {
+  return (
+    <a className="call-fab" href={BUSINESS.tel} aria-label={`Call us at ${BUSINESS.phone}`}>
+      <span className="call-fab-label" aria-hidden="true">Call {BUSINESS.phone}</span>
+      <span className="call-fab-icon" aria-hidden="true">
+        <RemodelIcon name="phone" />
+      </span>
+    </a>
   );
 }

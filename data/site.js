@@ -138,6 +138,7 @@ export const HERO = {
   logo: '/images/gcr-logo-gold-3d.webp', // the gold logo above the headline, transparent WebP cut from the owner's render (December 21 2026)
   badge: 'Golden City Remodeling · General Contractor',
   title: 'Home remodeling that fits your life.',
+  accent: 'fits your life.', // set in the italic serif (devart8.com idea, December 21 2026); must be the end of the title
   text: 'We’re a family-run home remodeling contractor. We remodel whole homes, add rooms and turn garages into independent living spaces.',
   cta: { label: 'Get a free estimate', href: '/free-estimates/' },
   image: '/images/oak-kitchen.webp',
@@ -167,6 +168,7 @@ export const HERO = {
 export const ABOUT = {
   badge: 'About us',
   title: 'Building runs in our family.',
+  accent: 'our family.',
   text: 'Our family has worked in the building trades for over 30 years. We started Golden City Remodeling in 2014. We visit your home for a free estimate, and your project manager walks through the finished work with you.',
   // the second paragraph beside it (December 2026 design), from the license and office facts above
   text2: 'We’re a licensed general contractor.',
@@ -257,6 +259,7 @@ export const ROOFING = {
 export const SERVICES = {
   badge: 'Services',
   title: 'Where could you use more room?',
+  accent: 'more room?',
   text: 'Our residential remodeling services',
   items: [
     { href: primary[0].href, icon: 'window', title: primary[0].label, text: 'If you have enough space but the layout gets in the way, we can rework the kitchen, bathrooms and living areas together.', image: img('2020/08/rsz_amsterdam-home-renovation-project-livingroom-scaled.jpg'), alt: 'A living room with wood floors' },
@@ -314,6 +317,7 @@ export const APPROACH = {
 export const REVIEWS = {
   badge: 'Testimonials',
   title: 'What homeowners remember about the work',
+  accent: 'about the work',
   text: 'What homeowners say about working with Golden City Remodeling, in their own words on Google.',
   items: [
     { name: 'Camron Cortez', text: 'Called for a quick repair to my tile roof and the responsiveness was unbelievable. They got me in the next day and it was fixed like that. I’d recommend them to anyone looking for roof repairs …' },
@@ -348,6 +352,7 @@ export const FAQS = {
 export const CONTACT = {
   badge: 'Contact',
   title: 'Let’s walk through your project.',
+  accent: 'your project.',
   text: 'Tell us what you’d like to change. We’ll call to arrange a free estimate at your home.',
   services: [...primary.map(item => item.label), 'Exterior painting', 'Commercial exterior painting', 'Heat-resistant (lifetime) paint', 'Windows', 'Patio covers', 'Pavers and cement', 'Foundation retrofitting', 'Solar', 'Other'],
 };
