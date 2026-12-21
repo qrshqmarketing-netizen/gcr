@@ -2274,31 +2274,13 @@ html body .header.is-scrolled:not(.is-open) .header-bar {
   html body .header.is-scrolled:not(.is-open) .header-bar { background: rgb(255 255 255 / 97%); }
 }
 
-/* ---------- Dramatic hero fade-in (owner, December 21 2026: "add a fade in heros on all pages for a dramatic effect") ----------
-   On every page the hero opens from black: a dark veil between the photo and the words lifts over 2.4s to a light shade while the photo comes into focus
-   (from a slight blur and 1.12x scale); on the page heroes the breadcrumbs, label, headline, line and buttons then rise in one after another.
-   The home hero's own word-by-word entrance runs on top. CSS only, so it plays on the first paint; off for reduced motion. */
-/* The veil stays on at --hero-veil once it has faded (owner: "after it fades in it needs a little opacity to see the content overlay"),
-   so the words always sit on a light shade; with reduced motion it is simply there. It is ::before because the page heroes' own
-   top-to-bottom shade is their ::after. */
+/* ---------- Hero shade (owner, December 21 2026) ----------
+   A light dark layer over every hero photo so the words read ("after it fades in it needs a little opacity to see the content
+   overlay"). The dramatic fade-in it came with was removed the same day at the owner's request ("remove the fade in effect for the
+   heros"); the heroes open as they did before. It is ::before because the page heroes' own top-to-bottom shade is their ::after. */
 :root { --hero-veil: 0.25; }
 html body :is(.hero, .sub-hero)::before {
   content: ''; position: absolute; inset: 0; pointer-events: none; background: #0d0d0c; opacity: var(--hero-veil);
 }
 html body .hero::before { z-index: 0; }   /* above the slides (z -1), below the words (z 1) and the slide bar (z 2) */
 html body .sub-hero::before { z-index: -1; } /* above the photo (z -2), under the page hero's own shade (::after), below the words */
-@media (prefers-reduced-motion: no-preference) {
-  html body :is(.hero, .sub-hero)::before { animation: heroVeil 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both; }
-  html body .hero-slide { animation: heroFocus 2.8s cubic-bezier(0.16, 1, 0.3, 1) both; } /* on each slide, so the slides' scroll parallax (heroSink) keeps running */
-  html body .sub-hero-media img { animation: heroFocus 2.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  html body .sub-hero-copy > * { animation: heroRise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  html body .sub-hero-copy > :nth-child(1) { animation-delay: 0.7s; }
-  html body .sub-hero-copy > :nth-child(2) { animation-delay: 0.85s; }
-  html body .sub-hero-copy > :nth-child(3) { animation-delay: 1s; }
-  html body .sub-hero-copy > :nth-child(4) { animation-delay: 1.15s; }
-  html body .sub-hero-copy > :nth-child(5) { animation-delay: 1.3s; }
-  html body .sub-hero-copy > :nth-child(n+6) { animation-delay: 1.45s; }
-}
-@keyframes heroVeil { from { opacity: 1; } to { opacity: var(--hero-veil); } }
-@keyframes heroFocus { from { scale: 1.12; filter: blur(10px) brightness(0.6); } to { scale: 1; filter: none; } }
-@keyframes heroRise { from { opacity: 0; translate: 0 36px; filter: blur(6px); } to { opacity: 1; translate: 0 0; filter: none; } }
