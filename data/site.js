@@ -84,7 +84,7 @@ export const MENU = [
     label: 'Residential',
     href: '/services/',
     items: [
-      { label: 'Full Home Remodel', href: '/residential-remodeling/' },
+      { label: 'Full Home Remodel', href: '/residential-remodeling/', cardImage: '/images/full-home-remodeling-drone.webp' },
       { label: 'Room Additions', href: '/room-additions/' },
       { label: 'ADU & Garage Conversions', href: '/adu-garage-conversions/' },
       { label: 'Kitchen Remodeling', href: '/kitchen-remodeling/' },

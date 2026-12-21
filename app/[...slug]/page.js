@@ -152,7 +152,7 @@ function ServicesHub() {
               .filter((i) => PAGES[i.href])
               .map((i, n) => {
                 const p = PAGES[i.href];
-                const img = firstImage(p);
+                const img = i.cardImage || firstImage(p);
                 return (
                   <li key={i.href} data-reveal data-reveal-delay={(n % 3) * 0.06}>
                     <a className="card" href={i.href}>

@@ -1638,6 +1638,8 @@ export const PAGES = {
  },
  "/bathroom-remodeling/": {
   "path": "/bathroom-remodeling/",
+  "image": "/images/bathroom-remodeling-vanity.webp",
+  "imageAlt": "Remodeled bathroom with a freestanding tub, marble walk-in shower and oak double vanity",
   "group": "residential",
   "label": "Bathroom Remodeling",
   "title": "Bathroom remodeling — showers, tubs, vanities and permits",
