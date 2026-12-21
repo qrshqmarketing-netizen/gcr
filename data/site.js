@@ -139,9 +139,9 @@ export const HEADER_MENU = [
 export const HERO = {
   logo: '/images/gcr-logo-gold-3d.webp', // the gold logo above the headline, transparent WebP cut from the owner's render (December 21 2026)
   badge: 'Golden City Remodeling · General Contractor',
-  title: 'Home remodeling that fits your life.',
-  accent: 'fits your life.', // set in the italic serif (devart8.com idea, December 21 2026); must be the end of the title
-  text: 'We’re a family-run home remodeling contractor. We remodel whole homes, add rooms and turn garages into independent living spaces.',
+  title: 'We remodel homes the way we’d build our own.',
+  accent: 'build our own.', // set in the italic serif (devart8.com idea, December 21 2026); must be the end of the title
+  text: 'Golden City Remodeling is a family-run home remodeling contractor. We plan, permit and build whole-home remodels, room additions and ADUs, with one project manager on every job.',
   cta: { label: 'Get a free estimate', href: '/free-estimates/' },
   image: '/images/oak-kitchen.webp',
   imageAlt: 'Open kitchen with oak cabinets and a waterfall island',
@@ -171,9 +171,9 @@ export const ABOUT = {
   badge: 'About us',
   title: 'Building runs in our family.',
   accent: 'our family.',
-  text: 'Our family has worked in the building trades for over 30 years. We started Golden City Remodeling in 2014. We visit your home for a free estimate, and your project manager walks through the finished work with you.',
+  text: 'Our family has worked in the building trades for more than 30 years, and in 2014 we put that experience into Golden City Remodeling. We price every job in person, we take care of the permits, and our project manager walks through the finished work with you before we call it done.',
   // the second paragraph beside it (December 2026 design), from the license and office facts above
-  text2: 'We’re a licensed general contractor.',
+  text2: 'We’re a licensed, bonded and insured general contractor, CSLB #1011228.',
   // the moving row of photos under the intro
   photos: [
     { src: '/images/craftsman-garden.webp', alt: 'White Craftsman bungalow with a charcoal roof and landscaped entry' },
@@ -184,10 +184,10 @@ export const ABOUT = {
     { src: '/images/sage-ranch.webp', alt: 'Sage green ranch house with white trim and a garden path' },
   ],
   stats: [
-    { value: 30, suffix: '+', icon: 'hard-hat', title: 'Years of experience', text: 'Three decades of hands-on building experience in the family behind GCR' },
-    { value: 70, suffix: '%', icon: 'handshake', title: 'Returning and referred clients', text: 'Roughly seven in ten jobs come from repeat clients or people they sent our way' },
+    { value: 30, suffix: '+', icon: 'hard-hat', title: 'Years of experience', text: 'Our family brings three decades of hands-on building to every job' },
+    { value: 70, suffix: '%', icon: 'handshake', title: 'Returning and referred clients', text: 'About seven in ten of our jobs come from returning clients and their referrals' },
     { value: 3, suffix: '', icon: 'certificate', title: 'Contractor licenses', text: 'CSLB #1011228 · B, C-39 and C-33' },
-    { value: 100, suffix: '%', icon: 'shield-check', title: 'Satisfaction', text: 'A manager signs off with you in person before any job is called done' },
+    { value: 100, suffix: '%', icon: 'shield-check', title: 'Satisfaction', text: 'Our manager signs off with you in person before we call a job done' },
   ],
 };
 
@@ -259,21 +259,21 @@ export const ROOFING = {
 
 // The services accordion: the first one is open; each has its own photo beside the list
 export const SERVICES = {
-  badge: 'Services',
-  title: 'Where could you use more room?',
-  accent: 'more room?',
+  badge: 'What we build',
+  title: 'Three ways we make more room.',
+  accent: 'more room.',
   text: 'Our residential remodeling services',
   items: [
-    { href: primary[0].href, icon: 'window', title: primary[0].label, text: 'If you have enough space but the layout gets in the way, we can rework the kitchen, bathrooms and living areas together.', image: img('2020/08/rsz_amsterdam-home-renovation-project-livingroom-scaled.jpg'), alt: 'A living room with wood floors' },
-    { href: primary[1].href, icon: 'foundation', title: primary[1].label, text: 'If you need another bedroom or a larger family room, we plan where to add space and how to connect it to the rest of your home.', image: HERO.slides[1].image, alt: HERO.slides[1].alt },
-    { href: primary[2].href, icon: 'roof', title: primary[2].label, text: 'We design a separate living space with its own entrance, kitchen and bathroom, either in your garage or in a new building.', image: HERO.slides[2].image, alt: HERO.slides[2].alt },
+    { href: primary[0].href, icon: 'window', title: primary[0].label, text: 'When the layout, not the size, is the problem, we rework the kitchen, bathrooms and living areas together.', image: img('2020/08/rsz_amsterdam-home-renovation-project-livingroom-scaled.jpg'), alt: 'A living room with wood floors' },
+    { href: primary[1].href, icon: 'foundation', title: primary[1].label, text: 'We add the bedroom or family room you need, plan where it goes and tie it into the rest of your house.', image: HERO.slides[1].image, alt: HERO.slides[1].alt },
+    { href: primary[2].href, icon: 'roof', title: primary[2].label, text: 'We design and build a separate living space with its own entrance, kitchen and bathroom, in your garage or as a new building.', image: HERO.slides[2].image, alt: HERO.slides[2].alt },
   ],
   questions: [
-    ['What changes the cost of a remodel?', 'Two kitchens of the same size can require very different work. Keeping the sink and appliances in place limits utility changes. Moving them to an island can mean opening floors, moving plumbing and adding electrical work. We review those choices with you on site.'],
-    ['Should we remodel or add a room?', 'We start with the rooms you already have. An unused dining room might give you enough space for a home office. If every room is in use, we’ll look at where an addition could fit and how much yard you want to keep.'],
-    ['What should I bring to the first visit?', 'A short list of what you want to change is a good start. If you have floor plans, photos of finishes you like or a target budget, bring those along so we can discuss priorities.'],
-    ['What happens after the estimate?', 'We review the proposed work, materials, labor and cleanup with you. Once you decide to proceed, we coordinate planning, permits and inspections. Your project manager walks through the finished work with you.'],
-    ['Do you serve my area?', 'Call (650) 610-2484 or include your city in the form below so we can confirm whether we can visit your home.'],
+    ['What changes the cost of a remodel?', 'We price the work, not the square footage. Keeping the sink and appliances where they are limits utility changes; moving them to an island can mean opening floors, rerouting plumbing and adding electrical work. We go over those choices with you on site.'],
+    ['Should we remodel or add a room?', 'We always start with the rooms you already have. An unused dining room might be enough for a home office. If every room is in use, we look at where an addition could fit and how much yard you want to keep.'],
+    ['What should I bring to the first visit?', 'We ask for a short list of what you want to change. Floor plans, photos of finishes you like or a target budget help too, so we can set priorities together.'],
+    ['What happens after the estimate?', 'We go over the proposed work, materials, labor and cleanup with you. Once you decide to go ahead, we handle the planning, permits and inspections, and our project manager walks through the finished work with you.'],
+    ['Do you serve my area?', 'We work around our three offices. Call (650) 610-2484 or add your city to the form below and we’ll confirm a visit.'],
   ],
 
 };
@@ -318,9 +318,9 @@ export const APPROACH = {
 // longer review is left out; never reword a review.
 export const REVIEWS = {
   badge: 'Testimonials',
-  title: 'What homeowners remember about the work',
-  accent: 'about the work',
-  text: 'What homeowners say about working with Golden City Remodeling, in their own words on Google.',
+  title: 'We let our clients do the talking.',
+  accent: 'do the talking.',
+  text: 'Reviews of Golden City Remodeling, word for word from Google.',
   items: [
     { name: 'Camron Cortez', text: 'Called for a quick repair to my tile roof and the responsiveness was unbelievable. They got me in the next day and it was fixed like that. I’d recommend them to anyone looking for roof repairs …' },
     { name: 'Abdiel Thaddeus', text: 'I originally called for an estimate, but after speaking to them about the many different options, I was confident they could get the job done. … The quality of roofing services they provide is unrivaled by others. I would recommend them for your next home roofing project.' },
@@ -355,7 +355,7 @@ export const CONTACT = {
   badge: 'Contact',
   title: 'Let’s walk through your project.',
   accent: 'your project.',
-  text: 'Tell us what you’d like to change. We’ll call to arrange a free estimate at your home.',
+  text: 'Tell us what you’d like to change, and we’ll call to set up a free estimate at your home.',
   services: [...primary.map(item => item.label), 'Exterior painting', 'Commercial exterior painting', 'Heat-resistant (lifetime) paint', 'Windows', 'Patio covers', 'Pavers and cement', 'Foundation retrofitting', 'Solar', 'Other'],
 };
 
@@ -429,17 +429,17 @@ export const ESTIMATE_FLOW = {
 
 // "From your first visit to the final walkthrough": the remodel steps on the home page (components/ProcessSteps.jsx, owner December 21 2026,
 // after buildcover.com's scroll-lit process panel). The steps are the ones the Full Home Remodel page lists (data/pages.js); the photos are
-// illustrations from public/images, not GCR jobs, apart from the crawl space retrofit.
+// illustrations from public/images, not GCR jobs.
 export const PROCESS = {
   badge: 'How it works',
-  title: 'From your first visit to the final walkthrough.',
-  accent: 'the final walkthrough.',
-  text: 'Every remodel follows the same path, and your project manager keeps you posted at each step.',
+  title: 'We run every remodel the same way.',
+  accent: 'the same way.',
+  text: 'Five steps and one project manager, who keeps you posted at each one.',
   steps: [
     { title: 'First visit', text: 'We visit your home for a free estimate, listen to how you use it and measure the rooms.', image: '/images/craftsman-garden.webp', alt: 'A white craftsman house with a wood front door behind a planted garden' },
     { title: 'Design', text: 'We draw the new layout and review it with you before anything is built.', image: '/images/oak-kitchen.webp', alt: 'A bright kitchen with oak cabinets, a stone island and bar stools' },
     { title: 'Plans and permits', text: 'We prepare the plans and apply for the permits your city requires.', image: '/images/cedar-entry.webp', alt: 'A modern two-story home with white siding and a cedar-clad upper floor' },
-    { title: 'Construction', text: 'We build, with the city’s inspections along the way, and your project manager keeps you posted.', image: '/images/retrofit-post-and-beam.webp', alt: 'New steel connectors fastening a post to a beam in a crawl space' },
-    { title: 'Final walkthrough', text: 'Your project manager walks through the finished rooms with you.', image: '/images/whole-home-remodel-living-room-kitchen.webp', alt: 'An open living room and kitchen under a vaulted beamed ceiling' },
+    { title: 'Construction', text: 'We build, the city inspects along the way, and our project manager keeps you posted.', image: '/images/remodel-kitchen-wall-opening.webp', alt: 'Two workers fitting a header beam into a new opening between a kitchen and a living room, the floor covered for protection' },
+    { title: 'Final walkthrough', text: 'Our project manager walks through the finished rooms with you before we call the job done.', image: '/images/whole-home-remodel-living-room-kitchen.webp', alt: 'An open living room and kitchen under a vaulted beamed ceiling' },
   ],
 };

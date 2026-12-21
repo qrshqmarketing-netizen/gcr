@@ -87,9 +87,9 @@ export default function HomePage() {
         <section className="visit-guide" aria-labelledby="visit-title">
           <div className="container visit-columns">
             <div>
-              <p className="eyebrow light">Your first visit</p>
-              <h2 className="h2" id="visit-title" data-ghost="Estimate">What goes into your <em className="accent">remodeling estimate?</em></h2>
-              <p>Walk us through a typical day at home. Show us the kitchen doorway everyone squeezes through or the garage you’d like to turn into a place for a parent. That’s where we start.</p>
+              <p className="eyebrow light">Our first visit</p>
+              <h2 className="h2" id="visit-title" data-ghost="Estimate">What we look at in your <em className="accent">free estimate.</em></h2>
+              <p>We start by walking your home with you. Show us the kitchen doorway everyone squeezes through or the garage you’d like to turn into a place for a parent, and we plan from there.</p>
               <ArrowButton href="#contact" tone="gold">Request a free visit</ArrowButton>
             </div>
             <div>

@@ -11,6 +11,8 @@ export function Logo({ className = '' }) {
       <span className="logo-text">
         Golden City <span>Remodeling</span>
       </span>
+      {/* The short name, shown instead in the header bar on phones (app/globals.css, "Phone header logo") */}
+      <span className="logo-short" aria-hidden="true">GCR</span>
     </span>
   );
 }
