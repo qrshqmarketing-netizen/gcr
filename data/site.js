@@ -426,3 +426,20 @@ export const ESTIMATE_FLOW = {
   callTime: ['Morning', 'Afternoon', 'Evening'],
   reach: ['Phone call', 'Text message', 'Email'],
 };
+
+// "From your first visit to the final walkthrough": the remodel steps on the home page (components/ProcessSteps.jsx, owner December 21 2026,
+// after buildcover.com's scroll-lit process panel). The steps are the ones the Full Home Remodel page lists (data/pages.js); the photos are
+// illustrations from public/images, not GCR jobs, apart from the crawl space retrofit.
+export const PROCESS = {
+  badge: 'How it works',
+  title: 'From your first visit to the final walkthrough.',
+  accent: 'the final walkthrough.',
+  text: 'Every remodel follows the same path, and your project manager keeps you posted at each step.',
+  steps: [
+    { title: 'First visit', text: 'We visit your home for a free estimate, listen to how you use it and measure the rooms.', image: '/images/craftsman-garden.webp', alt: 'A white craftsman house with a wood front door behind a planted garden' },
+    { title: 'Design', text: 'We draw the new layout and review it with you before anything is built.', image: '/images/oak-kitchen.webp', alt: 'A bright kitchen with oak cabinets, a stone island and bar stools' },
+    { title: 'Plans and permits', text: 'We prepare the plans and apply for the permits your city requires.', image: '/images/cedar-entry.webp', alt: 'A modern two-story home with white siding and a cedar-clad upper floor' },
+    { title: 'Construction', text: 'We build, with the city’s inspections along the way, and your project manager keeps you posted.', image: '/images/retrofit-post-and-beam.webp', alt: 'New steel connectors fastening a post to a beam in a crawl space' },
+    { title: 'Final walkthrough', text: 'Your project manager walks through the finished rooms with you.', image: '/images/whole-home-remodel-living-room-kitchen.webp', alt: 'An open living room and kitchen under a vaulted beamed ceiling' },
+  ],
+};

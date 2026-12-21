@@ -2157,3 +2157,96 @@ html body .footer { position: relative; z-index: 1; margin-top: -32px; border-ra
 /* Keyboard focus: one gold ring everywhere */
 html body :is(a, button, summary, select, input, textarea):focus-visible { outline: 2px solid var(--dh-gold-deep); outline-offset: 3px; }
 html body :is(.visit-guide, .contact, .footer, .menu, .hero) :is(a, button, summary, select):focus-visible { outline-color: var(--dh-gold-light); }
+
+/* ======================================================================================================================================
+   Ideas from buildcover.com (owner, December 21 2026: "Build those three", after an analysis of its buttons, frosted glass and components).
+   Patterns only, nothing copied. Buttons stay square (the owner turned pill shapes down the same day; the reference's hover turns its
+   buttons into pills, which is left out).
+   ====================================================================================================================================== */
+
+/* ---------- 1. Frosted buttons on photos: see-through, a heavy blur behind, white type; solid white with ink type on hover ----------
+   The hero's "Explore services" and the page heroes' "or call" link (the secondary actions; the gold buttons stay the primary ones). */
+html body :is(.hero-explore, .sub-hero-call) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 0; background: rgb(255 255 255 / 12%); color: #fff; text-decoration: none;
+  -webkit-backdrop-filter: blur(28px) saturate(1.3); backdrop-filter: blur(28px) saturate(1.3);
+  font: 600 12px/1 var(--head) !important; letter-spacing: 0.2em; text-transform: uppercase;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, scale 0.15s ease;
+}
+html body .hero-explore svg { width: 15px; }
+@media (hover: hover) {
+  html body :is(.hero-explore, .sub-hero-call):hover { background: #fff; border-color: #fff; color: var(--dh-charcoal); text-decoration: none; }
+}
+/* A press gives way a little on every button */
+html body :is(.btn, .header-cta, .finder-go, .form button, .hero-explore, .sub-hero-call):active { scale: 0.985; }
+@media (prefers-reduced-motion: reduce) { html body :is(.btn, .header-cta, .finder-go, .form button, .hero-explore, .sub-hero-call):active { scale: none; } }
+html body .sub-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+/* ---------- 2. Frosted tab bar on the services photo: the services as tabs in a dark glass strip, the photo cross-fades ---------- */
+.project-tabs {
+  position: absolute; z-index: 2; top: 20px; left: 50%; translate: -50% 0; display: flex; gap: 4px; max-width: calc(100% - 40px); padding: 6px;
+  background: rgb(30 30 29 / 42%); border: 1px solid rgb(255 255 255 / 14%); border-radius: 12px;
+  -webkit-backdrop-filter: blur(28px) saturate(1.3); backdrop-filter: blur(28px) saturate(1.3);
+}
+.project-tabs button {
+  padding: 10px 16px; border: 0; border-radius: 8px; background: none; color: rgb(255 255 255 / 62%); white-space: nowrap; cursor: pointer;
+  font: 500 14px/1 var(--head); transition: color 0.25s ease, background 0.25s ease;
+}
+.project-tabs button[aria-pressed=true] { background: rgb(255 255 255 / 16%); color: #fff; }
+@media (hover: hover) { .project-tabs button:hover { color: #fff; } }
+.project-tabs button:focus-visible { outline: 2px solid var(--dh-gold-light); outline-offset: 2px; }
+@media (max-width: 1199px) { .project-tabs button { padding: 9px 12px; font-size: 13px; } }
+@media (max-width: 809px) { .project-tabs { display: none; } } /* the list right above does the same job on a phone */
+
+/* ---------- 3. Scroll-lit steps: a charcoal card of steps beside a photo card; pinned from 1200px ---------- */
+.process { padding: clamp(80px, 9vw, 140px) 0; background: #fff; overflow-x: clip; }
+.process-head { display: grid; justify-items: center; gap: 0; margin-bottom: clamp(40px, 5vw, 64px); text-align: center; }
+html body .process .h2 { max-width: 20ch; margin-inline: auto; }
+html body .process [data-ghost]::before { left: 50%; translate: -50% 0; }
+.process-head .lead { max-width: 36em; margin-top: 18px; }
+.process-cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.process-panel {
+  display: flex; flex-direction: column; justify-content: center; gap: 32px; padding: clamp(32px, 5vw, 72px);
+  border-radius: var(--r-zen, 20px); background: var(--dh-charcoal); color: #fff;
+}
+.process-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.process-list button {
+  display: flex; align-items: baseline; gap: 18px; width: 100%; padding: 4px 0; border: 0; background: none; text-align: left; cursor: pointer;
+  color: rgb(255 255 255 / 24%); font: 500 clamp(26px, 1rem + 1.6vw, 42px)/1.2 var(--head); letter-spacing: -0.02em; transition: color 0.35s ease;
+}
+.process-n { flex: none; min-width: 2em; font: 600 13px/1 var(--head); letter-spacing: 0.1em; }
+.process-list .on button { color: #fff; }
+.process-list .on .process-n { color: var(--dh-gold-light); }
+@media (hover: hover) { .process-list button:hover { color: rgb(255 255 255 / 62%); } .process-list .on button:hover { color: #fff; } }
+.process-list button:focus-visible { outline: 2px solid var(--dh-gold-light); outline-offset: 4px; }
+.process-list li > p { display: none; }
+.process-text { min-height: 3.4em; max-width: 30em; margin: 0; padding-left: calc(2em * 13 / 17 + 18px); font: 400 17px/1.65 var(--body); color: #d6d6d4; }
+.process-media { position: relative; min-height: 420px; overflow: hidden; border-radius: var(--r-zen, 20px); background: var(--dh-charcoal-2); }
+.process-media img { object-fit: cover; opacity: 0; scale: 1.04; transition: opacity 0.6s ease, scale 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.process-media img.on { opacity: 1; scale: 1; }
+
+/* Pinned from 1200px: the track is a screen per step; the cards stay in view while the scroll moves the highlight */
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .process-track { height: calc(var(--steps) * 60svh + 40svh); }
+  .process-pin { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; padding-top: 80px; }
+  .process-cards { width: 100%; height: min(640px, calc(100svh - 140px)); }
+  .process-media { min-height: 0; }
+}
+
+/* Below 1200px (and with reduced motion): every step shows its text; a click picks the photo */
+@media (max-width: 1199px), (prefers-reduced-motion: reduce) {
+  .process-list { gap: 18px; }
+  .process-list button { color: rgb(255 255 255 / 55%); }
+  .process-list li > p { display: block; margin: 6px 0 0; padding-left: calc(2em * 13 / 17 + 18px); font: 400 16px/1.6 var(--body); color: #d6d6d4; }
+  .process-text { display: none; }
+}
+@media (max-width: 1199px) {
+  .process-list button { font-size: clamp(22px, 1rem + 1.2vw, 30px); }
+}
+@media (max-width: 809px) {
+  .process-cards { grid-template-columns: 1fr; }
+  .process-media { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
+  .process-list li > p { padding-left: 0; }
+  .process-n { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .process-media img, .process-list button { transition: none; } }

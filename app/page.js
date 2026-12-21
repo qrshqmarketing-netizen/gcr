@@ -4,6 +4,7 @@ import { Contact, Footer } from '@/components/Contact';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import { RevealRoot } from '@/components/Motion';
+import ProcessSteps from '@/components/ProcessSteps';
 import Services from '@/components/Services';
 import RemodelIcon, { iconForPath } from '@/components/RemodelIcon';
 import Testimonials from '@/components/Testimonials';
@@ -82,6 +83,7 @@ export default function HomePage() {
         <Trust />
         <Services icons={SERVICES.items.map((s) => <RemodelIcon key={s.href} name={iconForPath(s.href)} />)} />
         <About />
+        <ProcessSteps />
         <section className="visit-guide" aria-labelledby="visit-title">
           <div className="container visit-columns">
             <div>
