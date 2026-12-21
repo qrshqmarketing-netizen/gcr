@@ -64,6 +64,44 @@ export default function Hero() {
   const [videoReady, setVideoReady] = useState(false);
   const slides = HERO.slides;
   const n = slides.length;
+  const logoRef = useRef(null);
+
+  // Hover tilt on the gold logo: with a mouse (not touch) and without reduced motion, it leans toward the pointer (up to 14 degrees) and a
+  // shine follows it across the gold (globals.css "Hero logo"); it settles back when the pointer leaves.
+  const onTilt = (e) => {
+    if (e.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--ry', `${((x - 0.5) * 28).toFixed(2)}deg`);
+    el.style.setProperty('--rx', `${((0.5 - y) * 28).toFixed(2)}deg`);
+    el.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
+    el.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
+    el.classList.add('is-tilting');
+  };
+  const endTilt = (e) => {
+    const el = e.currentTarget;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+    el.classList.remove('is-tilting');
+  };
+
+  // The gold logo above the headline fades out over the first third of a screen of scrolling. Browsers with scroll-driven animations do it
+  // in CSS (globals.css "Hero logo"); the others get this listener.
+  useEffect(() => {
+    const el = logoRef.current;
+    if (!el || CSS.supports('animation-timeline: scroll()')) return undefined;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      el.style.opacity = String(Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.35)));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+  }, []);
 
   useEffect(() => { elapsed.current = 0; }, [active]);
 
@@ -124,6 +162,11 @@ export default function Hero() {
           <p className="hero-kicker mono hero-late" style={{ '--late': 0 }}>
             {HERO.badge}
           </p>
+          <div className="hero-logo" ref={logoRef} aria-hidden="true">
+            <div className="hero-logo-tilt" onPointerMove={onTilt} onPointerLeave={endTilt}>
+              <Image className="hero-late" style={{ '--late': 0 }} src={HERO.logo} alt="" width={384} height={414} priority sizes="(max-width: 809px) 100px, 150px" quality={80} />
+            </div>
+          </div>
           <div className="hero-frame">
             <h1 aria-label={HERO.title}>
               <span aria-hidden="true">

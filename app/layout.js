@@ -43,6 +43,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${tenor.variable} ${mulish.variable} ${cormorant.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+        <link rel="preload" href="/images/gcr-logo-white.webp" as="image" type="image/webp" />
       </head>
       <body>{children}</body>
     </html>

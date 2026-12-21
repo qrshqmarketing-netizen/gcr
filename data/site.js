@@ -135,6 +135,7 @@ export const HEADER_MENU = [
 ];
 
 export const HERO = {
+  logo: '/images/gcr-logo-gold-3d.webp', // the gold logo above the headline, transparent WebP cut from the owner's render (December 21 2026)
   badge: 'Golden City Remodeling · General Contractor',
   title: 'Home remodeling that fits your life.',
   text: 'We’re a family-run home remodeling contractor. We remodel whole homes, add rooms and turn garages into independent living spaces.',

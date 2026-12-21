@@ -35,6 +35,7 @@ const jsonLd = {
       url: `${SITE_URL}/`,
       telephone: BUSINESS.phoneIntl,
       image: HERO.image,
+      logo: `${SITE_URL}/images/gcr-logo-ink.webp`, // search results show it on white
       description: META.description,
       areaServed: AREA_CITIES.map((name) => ({ '@type': 'City', name })), // the cities around the three offices (data/site.js)
       foundingDate: String(BUSINESS.founded),

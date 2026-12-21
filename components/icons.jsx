@@ -1,12 +1,13 @@
-// Small inline SVGs: the wordmark's roof mark, arrows, stars, plus signs and one line icon per service.
+// Small inline SVGs: the logo, arrows, stars, plus signs and one line icon per service.
+
+// The mark is the owner's logo (house, sun and bridge in a frame), drawn as a mask over the text colour so it follows the ground: gold on
+// dark (the header over the hero, the menu, the footer), ink on the white bar. The WebP files in public/images/ come in gold, ink and white.
+export const LOGO_MASK = '/images/gcr-logo-white.webp';
 
 export function Logo({ className = '' }) {
   return (
     <span className={`logo ${className}`}>
-      <svg className="logo-mark" viewBox="0 0 40 32" aria-hidden="true">
-        <path d="M3 18 20 4l17 14" fill="none" stroke="var(--gold)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M9 19v10h22V19" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+      <span className="logo-mark" aria-hidden="true" />
       <span className="logo-text">
         Golden City <span>Remodeling</span>
       </span>
