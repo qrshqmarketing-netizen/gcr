@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { CONTACT, ESTIMATE, HERO } from '@/data/site';
 import { ArrowLeft, ArrowRight } from './icons';
 import Flip from './Flip';
+import TiltLogo from './TiltLogo';
 
 const SLIDE_MS = 7000;
 const msOf = (slide) => slide.ms || SLIDE_MS;
@@ -65,27 +66,6 @@ export default function Hero() {
   const slides = HERO.slides;
   const n = slides.length;
   const logoRef = useRef(null);
-
-  // Hover tilt on the gold logo: with a mouse (not touch) and without reduced motion, it leans toward the pointer (up to 14 degrees) and a
-  // shine follows it across the gold (globals.css "Hero logo"); it settles back when the pointer leaves.
-  const onTilt = (e) => {
-    if (e.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    el.style.setProperty('--ry', `${((x - 0.5) * 28).toFixed(2)}deg`);
-    el.style.setProperty('--rx', `${((0.5 - y) * 28).toFixed(2)}deg`);
-    el.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
-    el.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
-    el.classList.add('is-tilting');
-  };
-  const endTilt = (e) => {
-    const el = e.currentTarget;
-    el.style.setProperty('--rx', '0deg');
-    el.style.setProperty('--ry', '0deg');
-    el.classList.remove('is-tilting');
-  };
 
   // The gold logo above the headline fades out over the first third of a screen of scrolling. Browsers with scroll-driven animations do it
   // in CSS (globals.css "Hero logo"); the others get this listener.
@@ -163,9 +143,9 @@ export default function Hero() {
             {HERO.badge}
           </p>
           <div className="hero-logo" ref={logoRef} aria-hidden="true">
-            <div className="hero-logo-tilt" onPointerMove={onTilt} onPointerLeave={endTilt}>
+            <TiltLogo>
               <Image className="hero-late" style={{ '--late': 0 }} src={HERO.logo} alt="" width={384} height={414} priority sizes="(max-width: 809px) 100px, 150px" quality={80} />
-            </div>
+            </TiltLogo>
           </div>
           <div className="hero-frame">
             <h1 aria-label={HERO.title}>

@@ -1724,15 +1724,6 @@ html body :is(.footer, .menu), html body:has(.hero) .header:not(.is-scrolled, .i
    screen of scrolling. Without scroll-driven animations, Hero.jsx sets its opacity from the scroll position instead. */
 html body .hero-logo { display: flex; justify-content: center; margin: 0 auto 30px; }
 html body .hero-logo img { display: block; width: 150px; height: auto; filter: drop-shadow(0 12px 28px rgb(0 0 0 / 45%)); }
-/* Hover tilt (Hero.jsx sets --rx/--ry and the shine position --gx/--gy from the mouse): a 3D lean with a soft light, masked to the gold. */
-html body .hero-logo-tilt { position: relative; transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.6s var(--spring, cubic-bezier(.2,.8,.2,1)); will-change: transform; }
-html body .hero-logo-tilt.is-tilting { transition-duration: 0.12s; }
-html body .hero-logo-tilt::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgb(255 248 220 / 85%), rgb(255 230 160 / 0%) 55%); mix-blend-mode: screen;
-  -webkit-mask: url(/images/gcr-logo-gold-3d.webp) center / 100% 100% no-repeat; mask: url(/images/gcr-logo-gold-3d.webp) center / 100% 100% no-repeat; }
-html body .hero-logo-tilt.is-tilting::after { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { html body .hero-logo-tilt { transform: none; } html body .hero-logo-tilt::after { display: none; } }
 @keyframes heroLogoFade { to { opacity: 0; transform: translateY(-28px) scale(0.94); } }
 @keyframes heroLogoFadeFlat { to { opacity: 0; } }
 @supports (animation-timeline: scroll()) {
@@ -1743,3 +1734,43 @@ html body .hero-logo-tilt.is-tilting::after { opacity: 1; }
   html body .hero-logo { margin-bottom: 22px; }
   html body .hero-logo img { width: 100px; }
 }
+
+/* Tilt logo (components/TiltLogo.jsx sets --rx/--ry from the mouse): a 3D lean toward the pointer, no shine. */
+html body .tilt-logo { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.6s var(--spring, cubic-bezier(.2,.8,.2,1)); will-change: transform; }
+html body .tilt-logo.is-tilting { transition-duration: 0.12s; }
+html body .tilt-logo img { display: block; }
+@media (prefers-reduced-motion: reduce) { html body .tilt-logo { transform: none; } }
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------
+   Brand panel (owner, December 21 2026): one screen under the footer on every page; components/Contact.jsx BrandPanel. The curtain: the
+   panel is exactly one screen tall, so moving its content from -100% to 0 over the panel's entry keeps the photo still on screen while the
+   footer slides up off it. Without scroll-driven animations (or with reduced motion) the panel simply scrolls in. */
+html body .brand-panel { position: relative; height: 100svh; min-height: 520px; overflow: hidden; background: var(--lux-ink); color: #fff; view-timeline: --brand-panel block; }
+html body .brand-panel-inner { position: absolute; inset: 0; display: grid; place-items: center; }
+html body .brand-panel-photo { object-fit: cover; object-position: 45% 50%; }
+html body .brand-panel-inner::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgb(16 16 16 / 85%) 0%, rgb(16 16 16 / 25%) 30%, rgb(16 16 16 / 30%) 55%, rgb(16 16 16 / 92%) 100%); }
+html body .brand-panel-logo { position: relative; z-index: 1; margin-bottom: 14vh; filter: drop-shadow(0 24px 50px rgb(0 0 0 / 55%)); }
+html body .brand-panel-logo img { width: clamp(200px, 22vw, 300px); height: auto; }
+html body .brand-panel .footer-word { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; margin: 0; padding: 0 2vw 4vh; gap: 0 0.32em;
+  flex-wrap: wrap; font-size: 6vw; letter-spacing: 0.04em; line-height: 1.05; }
+html body .footer-word-w { display: inline-flex; overflow: hidden; }
+html body .brand-panel .footer-word .footer-word-w { transform: none; transition: none; padding: 0; background: none; color: inherit; } /* the word wraps; only its letters rise */
+html body .brand-panel .footer-word span { background: linear-gradient(180deg, #fff 10%, #e9d7a2 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html[data-js] .brand-panel.is-in .footer-word span { transform: none; }
+html body .footer { padding-bottom: 48px; }
+@keyframes brandCurtain { from { transform: translateY(-100%); } to { transform: none; } }
+@keyframes brandLogoIn { from { opacity: 0; transform: translateY(40px) scale(0.82); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html body .brand-panel-inner { animation: brandCurtain linear both; animation-timeline: --brand-panel; animation-range: entry 0% entry 100%; }
+    html body .brand-panel-logo { animation: brandLogoIn linear both; animation-timeline: --brand-panel; animation-range: entry 35% entry 100%; }
+  }
+}
+@media (max-width: 809px) {
+  html body .brand-panel-logo { margin-bottom: 10vh; }
+  html body .brand-panel-logo img { width: 180px; }
+  html body .brand-panel .footer-word { font-size: 10.8vw; letter-spacing: 0.03em; gap: 0 0.28em; padding-bottom: 5vh; } /* two lines: GOLDEN CITY / REMODELING */
+  html body .footer { padding-bottom: 32px; }
+}
+@media print { html body .brand-panel { display: none; } }

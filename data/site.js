@@ -359,6 +359,10 @@ export const META = {
 
 // Home page sections added with the December 2026 design (the layout follows the reference the owner chose; headings are sentence case in
 // Gemini's inviting, second-person voice since December 15 2026: short three large photo tiles, the service areas as a line of city names, a journal row). Facts only from the sections above.
+// The brand panel under the footer on every page (owner, December 21 2026): this photo, the gold logo (HERO.logo) and the full name as a
+// wordmark. The photo is the owner's, not a GCR job, so it carries no caption.
+export const BRAND_PANEL = { image: '/images/adu-backyard-wood-stucco.webp', word: 'Golden City Remodeling' };
+
 export const HOME = {
   listingLink: { label: 'View all roofing', href: '/roofing/' },
   tiles: {
