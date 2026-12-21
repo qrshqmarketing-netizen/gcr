@@ -41,6 +41,8 @@ export const PATHS = [
  "/privacy-policy/",
  "/adu-garage-conversions/",
  "/room-additions/",
+ "/kitchen-remodeling/",
+ "/bathroom-remodeling/",
  "/residential-remodeling/",
  "/roofing/",
  "/roofing/accurate-roof-quote/",

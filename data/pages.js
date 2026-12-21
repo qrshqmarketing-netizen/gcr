@@ -1354,6 +1354,22 @@ export const PAGES = {
     ]
    },
    {
+    "heading": "A bump-out or a full room addition?",
+    "blocks": [
+     {
+      "p": "A bump-out pushes one wall of an existing room outward to give a kitchen, a bathroom or a living room more space. A full room addition adds a new room, with its own foundation and roof, that connects to the house through a new doorway. We look at both on your lot and show you what each would change inside and out."
+     },
+     {
+      "list": [
+       "Bedroom or primary suite: a quiet corner of the house, often with its own bathroom",
+       "Family room: usually off the kitchen, where the household already gathers",
+       "Kitchen extension: a bump-out that makes room for an island or a dining area",
+       "Home office: a room with its own door, away from the busiest part of the house"
+      ]
+     }
+    ]
+   },
+   {
     "heading": "Plans and permits come first",
     "blocks": [
      {
@@ -1465,6 +1481,22 @@ export const PAGES = {
     ]
    },
    {
+    "heading": "Which kind of ADU fits your lot?",
+    "blocks": [
+     {
+      "p": "Accessory dwelling units come in a few forms. Your city’s rules decide which of them your lot allows and how large each can be, so we check them on the first visit."
+     },
+     {
+      "list": [
+       "Detached ADU: a separate small home in the back yard",
+       "Attached ADU: built onto the side or back of the house, with its own entrance",
+       "Garage conversion: an existing garage turned into living space",
+       "Junior ADU: a smaller unit made from space inside the house, with its own entrance"
+      ]
+     }
+    ]
+   },
+   {
     "heading": "Plans and permits for an ADU",
     "blocks": [
      {
@@ -1493,6 +1525,223 @@ export const PAGES = {
     "blocks": [
      {
       "p": "We walk the route from the street to the new front door. Then we look at where the main house faces the ADU. Shifting a window or turning the entrance toward a side path can give both households more privacy."
+     }
+    ]
+   }
+  ],
+  "gallery": []
+ },
+ "/kitchen-remodeling/": {
+  "path": "/kitchen-remodeling/",
+  "group": "residential",
+  "label": "Kitchen Remodeling",
+  "title": "Kitchen remodeling — layouts, cabinets and permits",
+  "metaTopic": "Kitchen remodeling contractor",
+  "description": "Plan your kitchen remodel with one contractor for the layout, cabinets, plumbing, wiring and permits.",
+  "image": "/images/oak-kitchen.webp",
+  "imageAlt": "Open kitchen with oak cabinets and a waterfall island",
+  "h1": "Kitchen remodeling planned around how you cook.",
+  "intro": [
+   {
+    "p": "As a kitchen remodeling contractor, we start with how your household uses the room: who cooks, where the groceries land and where everyone gathers while dinner is made. Those habits tell us where the sink, the range and the refrigerator belong."
+   },
+   {
+    "p": "A kitchen holds more plumbing, wiring and ventilation than almost any other room, so a remodel reaches into the walls and the floor as much as the cabinets. We plan all of it as one project, and your project manager runs it from the first visit to the final walkthrough."
+   }
+  ],
+  "sections": [
+   {
+    "heading": "Choose a layout that fits the room",
+    "blocks": [
+     {
+      "p": "The shape of the room narrows the choice. We draw the options to scale so you can compare the walking paths and the counter space before a single wall changes."
+     },
+     {
+      "list": [
+       "Galley: two facing runs of counter, efficient in a narrow room",
+       "L-shape: counters along two walls, which leaves the room open to a table",
+       "U-shape: counters on three sides, with the most storage and work surface",
+       "Island: a work surface or seating in the middle, where the room is wide enough to walk around it"
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Keep the plumbing or move it?",
+    "blocks": [
+     {
+      "p": "Moving the sink to an island means new supply and drain lines under the floor, and moving the range can mean a new gas line or circuit and a new route for the hood to vent outside. Keeping them close to where the lines already run can leave more of the budget for the cabinets and counters you will see every day. We show you what each move involves before you decide."
+     }
+    ]
+   },
+   {
+    "heading": "Pick the appliances before the cabinets",
+    "blocks": [
+     {
+      "p": "Cabinet sizes, outlets and circuits all depend on the appliances, so we ask you to choose them early. A wider refrigerator or a range with a larger hood changes the cabinet plan, and an induction cooktop or a second oven may need its own circuit."
+     }
+    ]
+   },
+   {
+    "heading": "Which permits does a kitchen remodel need?",
+    "blocks": [
+     {
+      "p": "Work that changes plumbing, wiring, gas lines, ventilation or walls generally needs a permit, and the city inspects it before the walls are closed. We check what your city requires, prepare the plans, apply for the permits and arrange the inspections, so you are not left to deal with the building department yourself."
+     }
+    ]
+   },
+   {
+    "heading": "From the first visit to the final walkthrough",
+    "blocks": [
+     {
+      "p": "Every kitchen remodel follows the same path, and your project manager keeps you posted at each step."
+     },
+     {
+      "list": [
+       "We visit, listen and measure the kitchen",
+       "We draw the layout and review it with you",
+       "You choose the cabinets, counters and appliances",
+       "We prepare the plans and apply for the permits",
+       "We open the walls and run the plumbing and wiring, inspected before they close",
+       "We install the cabinets, counters, fixtures and finishes",
+       "We walk through the finished kitchen with you"
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Living without a kitchen for a while",
+    "blocks": [
+     {
+      "p": "For part of the remodel the kitchen is out of use. We tell you ahead of time which stretch of the work that is and which days the water or power will be off, so you can set up a small temporary kitchen elsewhere in the house."
+     }
+    ]
+   },
+   {
+    "heading": "Bring these to your estimate",
+    "blocks": [
+     {
+      "p": "A few notes make the first visit more useful and help us price the kitchen you actually want."
+     },
+     {
+      "list": [
+       "What frustrates you about the kitchen today",
+       "Photos of kitchens you like",
+       "The appliances you want to keep or buy",
+       "How many people cook at once, and how often"
+      ]
+     }
+    ]
+   }
+  ],
+  "gallery": []
+ },
+ "/bathroom-remodeling/": {
+  "path": "/bathroom-remodeling/",
+  "group": "residential",
+  "label": "Bathroom Remodeling",
+  "title": "Bathroom remodeling — showers, tubs, vanities and permits",
+  "metaTopic": "Bathroom remodeling contractor",
+  "description": "Remodel your bathroom with one contractor for the shower or tub, vanity, tile, plumbing and permits.",
+  "h1": "Bathroom remodeling that starts behind the walls.",
+  "intro": [
+   {
+    "p": "Most of a bathroom remodel is about water, from where it comes in and drains to where it must never reach. As a bathroom remodeling contractor, we open the walls and the floor where we need to, so the new tile goes over sound framing, updated plumbing and a proper waterproof layer."
+   },
+   {
+    "p": "We start by asking who uses the room and when. A bathroom shared by children before school is planned differently from a primary bath or a guest bath that sees use a few nights a month."
+   }
+  ],
+  "sections": [
+   {
+    "heading": "Shower, tub or both?",
+    "blocks": [
+     {
+      "p": "A walk-in shower is easier to step into and to clean, while a tub suits small children and long soaks. If this is the only tub in the house, we talk through who still needs one before we take it out."
+     }
+    ]
+   },
+   {
+    "heading": "Waterproofing and ventilation come first",
+    "blocks": [
+     {
+      "p": "Tile and grout are not waterproof on their own. Behind a new shower we install a waterproof membrane and slope the floor to the drain, and we make sure the exhaust fan vents outside rather than into the attic, so moisture leaves the room instead of feeding mold."
+     }
+    ]
+   },
+   {
+    "heading": "Vanity, storage and lighting",
+    "blocks": [
+     {
+      "p": "We size the vanity to the room and the people using it: one sink or two, drawers or doors, a medicine cabinet or open shelves. Light at the mirror matters as much as the ceiling light, so we plan the wiring for both before the walls close."
+     }
+    ]
+   },
+   {
+    "heading": "Planning for easier access",
+    "blocks": [
+     {
+      "p": "If anyone in the house moves less easily, or you plan to stay for years, a few choices make the room safer now and later."
+     },
+     {
+      "list": [
+       "Curbless shower: no ledge to step over",
+       "Blocking in the walls: solid backing where grab bars can go, now or later",
+       "Wider doorway: room for a walker or a wheelchair",
+       "Comfort-height toilet and a handheld shower head"
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Which permits does a bathroom remodel need?",
+    "blocks": [
+     {
+      "p": "Moving a toilet, shower or sink, adding a circuit or a fan, or changing a wall generally needs a permit, and the city inspects the plumbing and wiring before the walls are closed. We check what your city requires, prepare the plans, apply for the permits and arrange the inspections."
+     }
+    ]
+   },
+   {
+    "heading": "From the first visit to the final walkthrough",
+    "blocks": [
+     {
+      "p": "Every bathroom remodel follows the same path, and your project manager keeps you posted at each step."
+     },
+     {
+      "list": [
+       "We visit, listen and measure the bathroom",
+       "We plan the layout and review it with you",
+       "You choose the tile, fixtures and vanity",
+       "We prepare the plans and apply for the permits",
+       "We remove the old finishes and check the framing and pipes",
+       "We run the plumbing and wiring, inspected before the walls close",
+       "We waterproof, tile and install the fixtures",
+       "We walk through the finished bathroom with you"
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "If it is your only bathroom",
+    "blocks": [
+     {
+      "p": "When the house has one bathroom, the schedule matters most. We tell you ahead of time which days the toilet and shower will be out of use, and we talk through the options before you settle on a start date."
+     }
+    ]
+   },
+   {
+    "heading": "Bring these to your estimate",
+    "blocks": [
+     {
+      "p": "A few notes make the first visit more useful and help us price the work you want."
+     },
+     {
+      "list": [
+       "What bothers you about the bathroom today",
+       "Photos of bathrooms you like",
+       "Who uses the room, and at what times of day",
+       "Any leaks, soft spots or mold you have noticed"
+      ]
      }
     ]
    }

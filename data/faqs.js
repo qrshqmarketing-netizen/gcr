@@ -73,6 +73,16 @@ export const PAGE_FAQS = {
     { q: 'Do you handle the permits for an ADU?', a: 'Yes. We prepare the drawings and handle the permit application, and your project manager keeps you updated during the city’s plan review.' },
     { q: 'Can an ADU have its own entrance?', a: 'Yes. We plan the route from the street to a private front door and look at where the windows face, so both households have privacy.' },
   ],
+  '/kitchen-remodeling/': [
+    { q: 'Do you remodel kitchens on their own, or only as part of a full home remodel?', a: 'Both. We take on kitchen remodels on their own, and we can plan the kitchen together with the bathrooms and living spaces when you are remodeling more of the house.' },
+    { q: 'Do you handle the permits for a kitchen remodel?', a: 'Yes. We check what your city requires, prepare the plans, apply for the permits and arrange the inspections.' },
+    { q: 'Is the kitchen remodel estimate free?', a: 'Yes. We visit your home, measure the kitchen and talk through what you want before we price the work.' },
+  ],
+  '/bathroom-remodeling/': [
+    { q: 'Can you replace a tub with a walk-in shower?', a: 'Yes. We remove the tub, waterproof the new shower and slope its floor to the drain. If it is the only tub in the house, we talk through who still needs one first.' },
+    { q: 'Do you handle the permits for a bathroom remodel?', a: 'Yes. We check what your city requires, prepare the plans, apply for the permits and arrange the inspections of the plumbing and wiring.' },
+    { q: 'Who runs my bathroom remodel day to day?', a: 'Your project manager. They meet you for the estimate, explain the plan and keep you posted until the final walkthrough.' },
+  ],
   '/lifetime-paint/': [
     { q: 'What is Cool Life lifetime paint?', a: 'A thick, elastic exterior coating that reflects the sun’s UV rays. It is made locally and applied only by installers with factory training.' },
     { q: 'Does reflective exterior paint keep a house cooler?', a: 'It helps. Because UV rays are reflected instead of absorbed, the walls take in less heat and the rooms behind them can stay cooler for longer.' },

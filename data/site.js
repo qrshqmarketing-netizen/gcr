@@ -87,6 +87,8 @@ export const MENU = [
       { label: 'Full Home Remodel', href: '/residential-remodeling/' },
       { label: 'Room Additions', href: '/room-additions/' },
       { label: 'ADU & Garage Conversions', href: '/adu-garage-conversions/' },
+      { label: 'Kitchen Remodeling', href: '/kitchen-remodeling/' },
+      { label: 'Bathroom Remodeling', href: '/bathroom-remodeling/' },
       { label: 'Lifetime Paint', href: '/lifetime-paint/' },
       { label: 'Exterior Painting', href: '/exterior-painting/' },
       { label: 'Window Replacement', href: '/window-replacement/' },

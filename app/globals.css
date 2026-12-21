@@ -1988,3 +1988,5 @@ html body :is(.visit-guide, .contact) em.accent { color: var(--dh-gold-light); }
 html body .hero .hw-accent > span { color: #f3d98f; text-transform: uppercase; }
 html body .stat-number { font-family: var(--accent); font-style: italic; font-weight: 400; letter-spacing: 0; }
 html body .prose ul:not([class]) > li::marker { color: var(--dh-gold); }
+/* Page heroes without a photo sit on charcoal too: keep their headings white */
+html body .sub-hero :is(h1, h2, h3) { color: #fff; }

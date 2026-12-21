@@ -34,6 +34,8 @@ const LINKS = [
   ['home addition', '/room-additions/'],
   ['garage conversion', '/adu-garage-conversions/'],
   ['ADUs?\\b', '/adu-garage-conversions/'],
+  ['kitchen remodeling', '/kitchen-remodeling/'],
+  ['bathroom remodeling', '/bathroom-remodeling/'],
   ['whole-home remodel', '/residential-remodeling/'],
   ['home remodel', '/residential-remodeling/'],
   ['pavers', '/pavers-and-cement/'],
