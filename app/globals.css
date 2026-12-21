@@ -1990,3 +1990,170 @@ html body .stat-number { font-family: var(--accent); font-style: italic; font-we
 html body .prose ul:not([class]) > li::marker { color: var(--dh-gold); }
 /* Page heroes without a photo sit on charcoal too: keep their headings white */
 html body .sub-hero :is(h1, h2, h3) { color: #fff; }
+
+/* ---------- Free estimate steps (owner, December 21 2026): components/EstimateStepper.jsx, a <dialog> opened by every estimate link ----------
+   A charcoal side column with the four steps and what the visitor gets, the questions on white at the right; full screen on phones with a
+   progress bar along the top. Answer choices are cards (the project) and pills (everything else), in the warm gold theme. */
+html.est-locked { overflow: hidden; }
+.est { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: clamp(0px, 3vw, 40px); border: 0; background: transparent; color: var(--dh-text); display: none; place-items: center; overflow: auto; }
+.est[open] { display: grid; }
+.est::backdrop { background: rgb(30 30 29 / 62%); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.est-panel { display: grid; grid-template-columns: 300px minmax(0, 1fr); width: min(1040px, 100%); min-height: min(640px, 100%); background: #fff; border-radius: var(--r-dh); overflow: hidden; box-shadow: 0 40px 100px rgb(0 0 0 / 35%); }
+
+.est-side { display: flex; flex-direction: column; gap: 28px; padding: 40px 32px; background: var(--dh-charcoal); color: #d6d6d4; }
+.est-kicker { font: 600 12px/1.4 var(--head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--dh-gold-light); }
+.est-side-title { margin-top: -16px; font: 600 26px/1.2 var(--head); color: #fff; }
+.est-side-title em, .est h2 em { font: italic 400 1.08em/1 var(--accent); color: var(--dh-gold-light); }
+.est h2 em { color: var(--dh-gold-text); }
+.est-steps { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0; counter-reset: none; }
+.est-steps li { display: flex; align-items: center; gap: 14px; padding: 10px 0; font: 500 15px/1.3 var(--head); color: rgb(255 255 255 / 55%); }
+.est-steps li.is-now { color: #fff; }
+.est-steps li.is-done { color: #d6d6d4; }
+.est-n { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border: 1px solid rgb(255 255 255 / 30%); border-radius: 50%; font: 600 13px/1 var(--head); }
+.est-steps .is-now .est-n { background: var(--dh-gold); border-color: var(--dh-gold); color: var(--dh-charcoal); }
+.est-steps .is-done .est-n { border-color: var(--dh-gold-light); color: var(--dh-gold-light); }
+.est-promise { margin: auto 0 0; padding: 20px 0 0; list-style: none; border-top: 1px solid rgb(255 255 255 / 14%); display: grid; gap: 10px; font: 400 14px/1.5 var(--body); }
+.est-promise li { display: flex; gap: 10px; }
+.est-promise li::before { content: ''; flex: none; width: 6px; height: 6px; margin-top: 8px; border-radius: 50%; background: var(--dh-gold); }
+
+.est-main { display: flex; flex-direction: column; min-width: 0; padding: 28px clamp(20px, 4vw, 48px) 36px; }
+.est-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.est-count { font: 600 12px/1 var(--head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--dh-gold-text); }
+.est-close { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--lux-line); border-radius: 50%; background: #fff; color: var(--dh-charcoal); font: 300 26px/1 var(--head); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.est-close:hover { background: var(--dh-charcoal); color: #fff; }
+.est-bar { height: 3px; margin: 18px 0 30px; background: #eee9df; }
+.est-bar i { display: block; height: 100%; background: var(--dh-gold); transition: width 0.5s var(--spring, ease); }
+
+.est-body { display: flex; flex-direction: column; gap: 22px; flex: 1; }
+.est h2 { font: 600 clamp(26px, 1.2rem + 1vw, 34px)/1.2 var(--head); letter-spacing: -0.01em; color: var(--dh-slate); outline: none; max-width: 24ch; }
+.est-lead { margin-top: -12px; font: 400 16px/1.6 var(--body); color: var(--dh-text); }
+@media (prefers-reduced-motion: no-preference) {
+  .est-body { animation: estIn 0.45s var(--spring, ease) both; }
+  .est-body[data-dir='-1'] { animation-name: estBack; }
+}
+@keyframes estIn { from { opacity: 0; translate: 28px 0; } }
+@keyframes estBack { from { opacity: 0; translate: -28px 0; } }
+
+.est-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.est-cards button { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 18px; min-height: 108px; padding: 16px; border: 1px solid var(--lux-line); border-radius: 8px; background: #fff; color: var(--dh-slate); font: 500 14px/1.3 var(--head); text-align: left; cursor: pointer; transition: border-color 0.2s, background 0.2s, translate 0.2s; }
+.est-cards .ricon { width: 30px; height: 30px; color: var(--dh-gold-deep); }
+.est-cards button:hover { border-color: var(--dh-gold); background: var(--dh-cream); translate: 0 -2px; }
+.est-cards button.is-on { border-color: var(--dh-gold-deep); background: var(--dh-cream); box-shadow: inset 0 0 0 1px var(--dh-gold-deep); }
+
+.est-picked { display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; margin-top: -6px; padding: 8px 8px 8px 14px; border-radius: 99px; background: var(--dh-cream); font: 600 14px/1 var(--head); color: var(--dh-slate); }
+.est-picked .ricon { width: 20px; height: 20px; color: var(--dh-gold-deep); }
+.est-picked button { padding: 6px 12px; border: 0; border-radius: 99px; background: #fff; font: 600 12px/1 var(--head); color: var(--dh-gold-text); cursor: pointer; }
+
+.est-pills { margin: 0; padding: 0; border: 0; min-width: 0; }
+.est-pills legend, .est-field > span { display: block; margin-bottom: 10px; padding: 0; font: 600 14px/1.4 var(--head); color: var(--dh-slate); }
+.est-pills small, .est-field small { font-weight: 400; color: var(--dh-text); }
+.est-pills > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.est-pills label { position: relative; cursor: pointer; }
+.est-pills input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.est-pills span { display: inline-block; padding: 11px 18px; border: 1px solid var(--lux-line); border-radius: 99px; background: #fff; font: 500 14px/1.2 var(--body); color: var(--dh-charcoal); transition: border-color 0.2s, background 0.2s, color 0.2s; }
+.est-pills label:hover span { border-color: var(--dh-gold); }
+.est-pills label.is-on span { background: var(--dh-charcoal); border-color: var(--dh-charcoal); color: #fff; }
+.est-pills input:focus-visible + span { outline: 2px solid var(--dh-gold-deep); outline-offset: 2px; }
+
+.est-field { display: block; }
+.est-field :is(input, textarea) { width: 100%; padding: 14px 16px; border: 1px solid var(--lux-line); border-radius: 8px; background: #fff; font: 400 16px/1.5 var(--body); color: var(--dh-charcoal); transition: border-color 0.2s, box-shadow 0.2s; }
+.est-field textarea { resize: vertical; min-height: 92px; }
+.est-field :is(input, textarea):focus { outline: none; border-color: var(--dh-gold-deep); box-shadow: 0 0 0 3px rgb(201 150 26 / 22%); }
+.est-note { font: 400 13px/1.6 var(--body); color: var(--dh-text); }
+.est-note a, .est-error a, .est-done a { color: var(--dh-gold-text); text-decoration: underline; text-underline-offset: 3px; }
+.est-error { padding: 12px 16px; border-left: 3px solid #b3261e; background: #fbeeec; font: 500 14px/1.5 var(--body); color: #8c1d18; }
+
+.est-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 12px; }
+.est-back { padding: 12px 4px; border: 0; background: none; font: 600 12px/1 var(--head); letter-spacing: 0.18em; text-transform: uppercase; color: var(--dh-text); cursor: pointer; }
+.est-back:hover { color: var(--dh-charcoal); }
+html body .est-nav .btn { margin-left: auto; }
+.est-done { justify-content: center; align-items: flex-start; }
+.est-done p { font: 400 17px/1.7 var(--body); max-width: 46ch; }
+
+/* Tablets: the side column becomes a strip; phones: full screen, the step list and promises hidden (the count and bar say where you are) */
+@media (max-width: 1199px) {
+  .est-panel { grid-template-columns: 240px minmax(0, 1fr); }
+  .est-side { padding: 32px 24px; }
+}
+@media (max-width: 809px) {
+  .est { padding: 0; place-items: stretch; }
+  .est-panel { grid-template-columns: 1fr; min-height: 100%; border-radius: 0; }
+  .est-side { display: none; }
+  .est-main { padding: 18px 20px calc(24px + env(safe-area-inset-bottom)); }
+  .est-bar { margin: 14px 0 24px; }
+  .est-cards { grid-template-columns: 1fr 1fr; }
+  .est-cards button { min-height: 92px; padding: 14px; }
+  .est-nav { position: sticky; bottom: 0; margin-inline: -20px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / 96%); border-top: 1px solid var(--lux-line); }
+}
+@media print { .est { display: none !important; } }
+
+/* ======================================================================================================================================
+   Polish after zenarate.com (owner, December 21 2026: "analyze the styling patterns … and adapt them … for a more polished feel"). On top of
+   the warm gold theme and the devart8 ideas: palette, fonts, sections and data unchanged. Measured on the reference: a floating white nav
+   pill (80px radius, a 1px hairline, a 10px 5% shadow), pill buttons (200px radius), flat cards with 16-20px corners, small uppercase chips
+   for labels, FAQ rows between faint hairlines with a round grey plus, "Learn more →" text links, and a footer that is a rounded panel.
+   Taken over as patterns only (no text, images or code). The floating pill header and pill buttons were tried and dropped (owner: "i don't
+   like the floating pill or pill buttons"): the header stays a full-width bar and buttons stay the warm gold theme's square ones.
+   To go back: delete this block (backup of globals.css from before: /private/tmp/claude-503/s/591278005530/scratchpad/gcr-zen-backup/).
+   ====================================================================================================================================== */
+:root { --r-zen: 20px; --zen-shadow: 0 0 10px rgb(0 0 0 / 5%), 0 12px 32px rgb(60 60 59 / 7%); --zen-hair: rgb(60 60 59 / 9%); }
+
+/* "Learn more" links: sentence case, no rule, an arrow that steps forward on hover */
+/* `a:` matches the specificity of the warm gold rule, whose list holds `.form button` */
+html body a:is(.service-link, .project-estimate, .arrow-link) { font: 600 15px/1.3 var(--head) !important; letter-spacing: 0; text-transform: none; border-bottom: 0; color: var(--dh-gold-text); }
+html body :is(.project-estimate, .arrow-link)::after { content: ' →'; display: inline-block; transition: translate 0.25s ease; }
+@media (hover: hover) {
+  html body :is(.service-link, .project-estimate, .arrow-link):hover { color: var(--dh-charcoal); }
+  html body :is(.project-estimate, .arrow-link):hover::after, html body .service-link:hover svg { translate: 4px 0; }
+}
+html body .service-link svg { transition: translate 0.25s ease; }
+
+/* ---------- Labels: small chips with a gold dot (the reference's category tags) ---------- */
+html body :is(.eyebrow, .sub-hero .badge) {
+  display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 7px 14px 7px 12px; border-radius: 999px;
+  background: rgb(201 150 26 / 10%); border: 1px solid rgb(201 150 26 / 18%); font: 600 11px/1.3 var(--head); letter-spacing: 0.16em;
+}
+html body .eyebrow:not(.light) { color: #7a5c0b; } /* 4.8:1 or more on the chip over white, cream and sand */
+html body .eyebrow::before { content: ''; flex: none; width: 6px; height: 6px; margin: 0; border-radius: 50%; background: var(--dh-gold); }
+html body .eyebrow.center { display: flex; margin-inline: auto; }
+html body :is(.eyebrow.light, .sub-hero .badge) { background: rgb(255 255 255 / 8%); border-color: rgb(255 255 255 / 16%); color: var(--dh-gold-light); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+html body .sub-hero .badge-icon { width: 18px; height: 18px; }
+
+/* ---------- Type: a touch tighter headings, roomier lead paragraphs ---------- */
+html body :is(h1, h2, .h2, .sub-h2) { letter-spacing: -0.02em; }
+html body .lead { font-size: clamp(17px, 0.95rem + 0.3vw, 19px); line-height: 1.65; }
+
+/* ---------- Photos and cards: larger, softer corners; flat cards with a hairline in place of heavy shadows ---------- */
+html body :is(.project-view, .ticker img, .card, .card img, .gallery-grid img, .about-photos img, .form) { border-radius: var(--r-zen); }
+html body .aside-card { border-radius: var(--r-zen); border: 1px solid var(--zen-hair); }
+html body .card { border: 1px solid var(--zen-hair); transition: border-color 0.25s ease, box-shadow 0.25s ease, translate 0.25s ease; }
+@media (hover: hover) { html body .card:hover { border-color: rgb(201 150 26 / 35%); box-shadow: var(--zen-shadow); translate: 0 -3px; } }
+html body .testimony-grid .tcard { border-radius: var(--r-zen); border: 1px solid rgb(145 110 14 / 12%); box-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 16px 40px rgb(60 60 59 / 7%); transition: translate 0.3s ease, box-shadow 0.3s ease; }
+@media (hover: hover) { html body .testimony-grid .tcard:hover { translate: 0 -4px; box-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 24px 50px rgb(60 60 59 / 12%); } }
+html body .stat { border-radius: var(--r-zen); }
+
+/* ---------- FAQs: rows between faint hairlines, a round plus that turns into a cross ---------- */
+html body :is(.visit-guide, .page-faq) summary::after {
+  content: '+'; display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%;
+  font: 300 22px/1 var(--head); transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+html body .visit-guide summary::after { background: rgb(255 255 255 / 9%); color: var(--dh-gold-light); }
+html body .page-faq summary::after { background: #f3efe7; color: var(--dh-charcoal); }
+html body :is(.visit-guide, .page-faq) details[open] summary::after { content: '+'; transform: rotate(45deg); }
+html body .page-faq details[open] summary::after { background: var(--dh-gold-deep); color: #fff; }
+html body .visit-guide details[open] summary::after { background: var(--dh-gold-light); color: var(--dh-charcoal); }
+html body .page-faq details { border-color: var(--zen-hair); }
+html body .visit-guide details { border-top-color: rgb(255 255 255 / 12%); }
+@media (hover: hover) { html body .page-faq summary:hover::after { background: #ebe4d6; } html body .visit-guide summary:hover::after { background: rgb(255 255 255 / 16%); } }
+@media (prefers-reduced-motion: reduce) { html body :is(.visit-guide, .page-faq) summary::after { transition: none; } }
+
+/* ---------- Footer: a rounded charcoal panel that rises over the section above it ---------- */
+html body .footer { position: relative; z-index: 1; margin-top: -32px; border-radius: 32px 32px 0 0; }
+
+
+/* ---------- Floating call button label: the same white pill as the header ---------- */
+.call-fab-label { border: 1px solid var(--zen-hair); box-shadow: var(--zen-shadow); }
+
+/* Keyboard focus: one gold ring everywhere */
+html body :is(a, button, summary, select, input, textarea):focus-visible { outline: 2px solid var(--dh-gold-deep); outline-offset: 3px; }
+html body :is(.visit-guide, .contact, .footer, .menu, .hero) :is(a, button, summary, select):focus-visible { outline-color: var(--dh-gold-light); }

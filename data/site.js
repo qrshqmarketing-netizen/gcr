@@ -401,3 +401,28 @@ export const HOME = {
   cta: { image: '/images/room-addition-two-story-home.webp', text: 'Planning a remodel, room addition or ADU? Tell us about it and we’ll set up a free, in-person estimate.' },
   footer: 'We remodel homes, build room additions and convert garages into ADUs.',
 };
+
+// The free estimate steps (owner, December 21 2026: "click cta to a free estimate as an onboarding stepper form"). Every link to the
+// estimate page or to #contact opens components/EstimateStepper.jsx over the page; the answers are sent through /api/contact as one
+// message. `match` lists other names a service arrives under (the hero finder, the home picker's ?service=, the page the visitor is on).
+export const ESTIMATE_FLOW = {
+  services: [
+    { value: 'Full home remodel', icon: 'blueprint', match: ['Full Home Remodel', '/residential-remodeling/'] },
+    { value: 'Kitchen remodeling', icon: 'cooking-pot', match: ['/kitchen-remodeling/'] },
+    { value: 'Bathroom remodeling', icon: 'bathtub', match: ['/bathroom-remodeling/'] },
+    { value: 'Room addition', icon: 'bed', match: ['Room Additions', '/room-additions/'] },
+    { value: 'ADU or garage conversion', icon: 'garage', match: ['ADU & Garage Conversions', '/adu-garage-conversions/'] },
+    { value: 'Roofing', icon: 'house-line', match: ['/roofing/'] },
+    { value: 'Painting', icon: 'paint-roller', match: ['Exterior painting', 'Heat-resistant (lifetime) paint', '/exterior-painting/', '/lifetime-paint/'] },
+    { value: 'Windows or siding', icon: 'frame-corners', match: ['Windows', '/window-replacement/', '/siding-replacement/'] },
+    { value: 'Patio cover or pavers', icon: 'sun-horizon', match: ['Patio covers', 'Pavers and cement', '/patio-covers/', '/pavers-and-cement/'] },
+    { value: 'Foundation work', icon: 'pulse', match: ['Foundation retrofitting', '/earthquake-retrofitting/', '/foundation-repair/'] },
+    { value: 'Solar panels', icon: 'solar-panel', match: ['Solar', '/solar-panel/'] },
+    { value: 'Commercial project', icon: 'storefront', match: ['Commercial exterior painting', '/commercial-remodeling/', '/commercial-exterior-services/', '/commercial-roofing-services/'] },
+    { value: 'Something else', icon: 'toolbox', match: ['Other'] },
+  ],
+  property: ['House', 'Condo or townhouse', 'Rental property', 'Business property'],
+  timing: ['As soon as possible', 'In the next 1–3 months', 'In 3–6 months', 'Just exploring'],
+  callTime: ['Morning', 'Afternoon', 'Evening'],
+  reach: ['Phone call', 'Text message', 'Email'],
+};

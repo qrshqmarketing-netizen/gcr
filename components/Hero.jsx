@@ -126,6 +126,8 @@ export default function Hero() {
     e.preventDefault();
     const q = new URLSearchParams();
     if (service) q.set('service', service);
+    // The free estimate steps (components/EstimateStepper.jsx) open over the page when they are there; otherwise go to the estimate page
+    if (document.querySelector('dialog.est')) return void window.dispatchEvent(new CustomEvent('estimate:open', { detail: { service } }));
     window.location.href = `${ESTIMATE.href}${q.size ? '?' + q : ''}#contact`;
   };
 

@@ -1,5 +1,7 @@
 import { Mulish, Old_Standard_TT, Poppins } from 'next/font/google';
-import { BUSINESS, HERO, META, SITE_URL } from '@/data/site';
+import { BUSINESS, ESTIMATE_FLOW, HERO, META, SITE_URL } from '@/data/site';
+import EstimateStepper from '@/components/EstimateStepper';
+import RemodelIcon from '@/components/RemodelIcon';
 import './globals.css';
 
 // Fonts for the warm gold theme (owner, December 21 2026, after dream-home-remodeling.com): Poppins for headings, labels and buttons, Mulish
@@ -45,7 +47,11 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
         <link rel="preload" href="/images/gcr-logo-white.webp" as="image" type="image/webp" crossOrigin="anonymous" />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* The free estimate steps, opened by any estimate link; icons rendered here so the icon file stays off the browser bundle */}
+        <EstimateStepper icons={Object.fromEntries(ESTIMATE_FLOW.services.map((s) => [s.icon, <RemodelIcon key={s.icon} name={s.icon} />]))} />
+      </body>
     </html>
   );
 }
