@@ -8,7 +8,7 @@ import { PAGE_FAQS } from './faqs';
 import { BUSINESS, FAQS, META, OFFICES, SERVICE_GROUPS, SITE_URL, areaSentence, pageTopic } from './site';
 
 // The date the site's content last changed, for the sitemap and the OKF log (Cache Components: no clock reads while rendering).
-export const SITE_UPDATED = '2026-12-21';
+export const SITE_UPDATED = '2026-12-22';
 
 const GROUP_LABEL = { roofing: 'Roofing', residential: 'Residential remodeling and exteriors', commercial: 'Commercial' };
 const url = (path) => `${SITE_URL}${path}`;

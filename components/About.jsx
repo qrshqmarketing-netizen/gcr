@@ -4,23 +4,23 @@ import { Counter } from './Motion';
 import RemodelIcon from './RemodelIcon';
 import Accent from './Accent';
 
-// About, as the reference's intro: a large heading across the left, then two short paragraphs side by side under it at the right, and the
-// numbers that count up as they scroll in. Under it, a row of photos drifts sideways (a second copy closes the loop; it pauses under the
-// pointer and stands still for reduced motion).
+// About (December 22 2026, after roofreplacementca.com's welcome section): the heading and text with a gold rule at the left, one photo at the
+// right, and the numbers under them, counting up as they scroll in.
 export default function About() {
-  const row = (hidden) =>
-    ABOUT.photos.map((p, i) => (
-      <div className="ticker-item" key={(hidden ? 'b' : 'a') + i} aria-hidden={hidden || undefined}>
-        <Image src={p.src} alt={hidden ? '' : p.alt} fill sizes="(min-width: 810px) 420px, 80vw" quality={70} />
-      </div>
-    ));
+  const photo = ABOUT.photos[1];
   return (
     <section className="about" id="about">
       <div className="container">
-        <p className="eyebrow" data-reveal>{ABOUT.badge}</p>
-        <h2 className="h2 about-title" data-ghost="About" data-split><Accent text={ABOUT.title} accent={ABOUT.accent} /></h2>
-        <div className="about-cols">
-          <p data-reveal>{ABOUT.text}</p>
+        <div className="welcome">
+          <div>
+            <p className="eyebrow">{ABOUT.badge}</p>
+            <h2 className="h2 about-title" data-ghost="About" data-split><Accent text={ABOUT.title} accent={ABOUT.accent} /></h2>
+            <p className="ruled">{ABOUT.text}</p>
+            <p>{ABOUT.text2}</p>
+          </div>
+          <div className="welcome-photo" data-image-reveal="">
+            <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 810px) 760px, 110vw" quality={75} />
+          </div>
         </div>
         <div className="stats">
           {ABOUT.stats.map((s, i) => (
@@ -33,12 +33,6 @@ export default function About() {
               <p>{s.text}</p>
             </div>
           ))}
-        </div>
-      </div>
-      <div className="ticker" data-reveal>
-        <div className="ticker-track">
-          {row(false)}
-          {row(true)}
         </div>
       </div>
     </section>

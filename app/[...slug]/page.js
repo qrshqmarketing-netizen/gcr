@@ -2,6 +2,22 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Blocks, { makeLinker } from '@/components/Blocks';
 import { Aside, ContentPage, PageHero, PageShell, RelatedServices } from '@/components/SubPage';
+import AduPage from '@/components/AduPage';
+import AdditionsPage from '@/components/AdditionsPage';
+import CommercialPaintPage from '@/components/CommercialPaintPage';
+import CommercialRemodelPage from '@/components/CommercialRemodelPage';
+import SidingPage from '@/components/SidingPage';
+import SolarPage from '@/components/SolarPage';
+import PaversPage from '@/components/PaversPage';
+import PatioPage from '@/components/PatioPage';
+import FoundationPage from '@/components/FoundationPage';
+import RetrofitPage from '@/components/RetrofitPage';
+import WindowsPage from '@/components/WindowsPage';
+import ExteriorPage from '@/components/ExteriorPage';
+import PaintPage from '@/components/PaintPage';
+import BathroomPage from '@/components/BathroomPage';
+import KitchenPage from '@/components/KitchenPage';
+import RemodelPage from '@/components/RemodelPage';
 import RemodelIcon, { iconForPath } from '@/components/RemodelIcon';
 import { PAGES } from '@/data/pages';
 import { PATHS } from '@/data/paths';
@@ -38,6 +54,8 @@ const SPECIAL = {
   },
 };
 
+// Service pages with their own layout; every other page in data/pages.js uses ContentPage
+const OWN_LAYOUT = { '/residential-remodeling/': RemodelPage, '/room-additions/': AdditionsPage, '/adu-garage-conversions/': AduPage, '/kitchen-remodeling/': KitchenPage, '/bathroom-remodeling/': BathroomPage, '/lifetime-paint/': PaintPage, '/exterior-painting/': ExteriorPage, '/window-replacement/': WindowsPage, '/earthquake-retrofitting/': RetrofitPage, '/foundation-repair/': FoundationPage, '/patio-covers/': PatioPage, '/pavers-and-cement/': PaversPage, '/solar-panel/': SolarPage, '/siding-replacement/': SidingPage, '/commercial-exterior-services/': CommercialPaintPage, '/commercial-remodeling/': CommercialRemodelPage };
 const BADGE = { roofing: 'Roofing', residential: 'Residential services', commercial: 'Commercial services', areas: 'Service area' };
 const POST_BY_SLUG = Object.fromEntries(POSTS.map((p) => [p.slug, p]));
 
@@ -247,11 +265,12 @@ export default async function Page({ params }) {
 
   if (f.kind === 'page') {
     const p = f.page;
+    const Own = OWN_LAYOUT[p.path];
     const gallery = p.group === 'areas' ? `Our work near ${p.label}` : p.group === 'company' ? 'Our work' : `${p.label} projects`;
     return (
       <>
         {ld}
-        <ContentPage page={p} crumbs={crumbs} badge={BADGE[p.group]} galleryTitle={gallery} />
+        {Own ? <Own page={p} crumbs={crumbs} badge={BADGE[p.group]} /> : <ContentPage page={p} crumbs={crumbs} badge={BADGE[p.group]} galleryTitle={gallery} />}
       </>
     );
   }

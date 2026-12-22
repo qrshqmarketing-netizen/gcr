@@ -139,8 +139,8 @@ export const HEADER_MENU = [
 export const HERO = {
   logo: '/images/gcr-logo-gold-3d.webp', // the gold logo above the headline, transparent WebP cut from the owner's render (December 21 2026)
   badge: 'Golden City Remodeling · General Contractor',
-  title: 'We remodel homes the way we’d build our own.',
-  accent: 'build our own.', // set in the italic serif (devart8.com idea, December 21 2026); must be the end of the title
+  title: 'Build. Design. Create.', // owner, December 22 2026
+  accent: 'Create.', // set in the italic serif (devart8.com idea, December 21 2026); must be the end of the title
   text: 'Golden City Remodeling is a family-run home remodeling contractor. We plan, permit and build whole-home remodels, room additions and ADUs, with one project manager on every job.',
   cta: { label: 'Get a free estimate', href: '/free-estimates/' },
   image: '/images/oak-kitchen.webp',
@@ -160,6 +160,8 @@ export const HERO = {
   finder: { service: 'What do you need?', area: 'Where is the property?', otherArea: 'Somewhere else', button: 'Get a free estimate' },
   // The block at the right of the hero, under the newest article
   work: { label: 'Work with us', text: 'Book a free, in-person estimate for your remodel, addition or ADU.', button: 'Start your project' },
+  // The line of facts under the hero's buttons (after roofreplacementca.com, December 22 2026)
+  proof: ['Licensed, bonded and insured', 'Free in-person estimates', 'Financing available', '30+ years in the trades'],
   review: {
     text: 'Their team is really friendly and polite. They kept the project clean and got it done in the allotted time.',
     name: 'Glynis Folse',
@@ -268,6 +270,21 @@ export const SERVICES = {
     { href: primary[1].href, icon: 'foundation', title: primary[1].label, text: 'We add the bedroom or family room you need, plan where it goes and tie it into the rest of your house.', image: HERO.slides[1].image, alt: HERO.slides[1].alt },
     { href: primary[2].href, icon: 'roof', title: primary[2].label, text: 'We design and build a separate living space with its own entrance, kitchen and bathroom, in your garage or as a new building.', image: HERO.slides[2].image, alt: HERO.slides[2].alt },
   ],
+  // Every main service as a photo card on the home page (after roofreplacementca.com's service grid, December 22 2026)
+  gridTitle: 'We remodel the whole house, inside and out.',
+  gridAccent: 'inside and out.',
+  gridText: 'We take on one room, a new addition or the entire home, with design, permits and construction under one contractor.',
+  cards: [
+    { title: 'Full home remodel', href: '/residential-remodeling/', image: '/images/whole-home-remodel-living-room-kitchen.webp' },
+    { title: 'Kitchen remodeling', href: '/kitchen-remodeling/', image: '/images/oak-kitchen.webp' },
+    { title: 'Bathroom remodeling', href: '/bathroom-remodeling/', image: '/images/bathroom-remodel-tub-walk-in-shower.webp' },
+    { title: 'Room additions', href: '/room-additions/', image: '/images/room-addition-two-story-home.webp' },
+    { title: 'ADUs and garage conversions', href: '/adu-garage-conversions/', image: '/images/adu-backyard-patio-olive-tree.webp' },
+    { title: 'Window replacement', href: '/window-replacement/', image: '/images/window-replacement.webp' },
+    { title: 'Exterior painting', href: '/exterior-painting/', image: '/images/exterior-painting.webp' },
+    { title: 'Roofing', href: '/roofing/', image: img('2020/08/roofing.jpg') },
+  ],
+  strip: { title: 'Not sure where to start?', text: 'We’ll walk through your home with you and help you decide what to do first.' },
   questions: [
     ['What changes the cost of a remodel?', 'We price the work, not the square footage. Keeping the sink and appliances where they are limits utility changes; moving them to an island can mean opening floors, rerouting plumbing and adding electrical work. We go over those choices with you on site.'],
     ['Should we remodel or add a room?', 'We always start with the rooms you already have. An unused dining room might be enough for a home office. If every room is in use, we look at where an addition could fit and how much yard you want to keep.'],
@@ -397,6 +414,22 @@ export const HOME = {
     note: 'Three offices',
   },
   testimonyImage: { src: '/images/garden-lounge.webp', alt: 'White timber patio cover above a garden seating area' },
+  articles: {
+    badge: 'From our blog',
+    title: 'We share what we’ve learned on the job.',
+    accent: 'on the job.',
+    posts: ['/how-to-choose-the-right-exterior-house-paint-colors/', '/patio-roof-vs-pergola/', '/what-is-the-purpose-of-argon-gas-windows/'],
+  },
+  faq: {
+    badge: 'Answers',
+    title: 'What homeowners ask us first.',
+    accent: 'ask us first.',
+    items: [
+      ...SERVICES.questions.slice(0, 2).map(([q, a]) => ({ q, a })),
+      ...FAQS.items.slice(1, 4),
+      ...SERVICES.questions.slice(2).map(([q, a]) => ({ q, a })),
+    ],
+  },
   journal: { title: 'Read our journal', link: { label: 'View all articles', href: '/blogs/' } },
   cta: { image: '/images/room-addition-two-story-home.webp', text: 'Planning a remodel, room addition or ADU? Tell us about it and we’ll set up a free, in-person estimate.' },
   footer: 'We remodel homes, build room additions and convert garages into ADUs.',
@@ -442,4 +475,36 @@ export const PROCESS = {
     { title: 'Construction', text: 'We build, the city inspects along the way, and our project manager keeps you posted.', image: '/images/remodel-kitchen-wall-opening.webp', alt: 'Two workers fitting a header beam into a new opening between a kitchen and a living room, the floor covered for protection' },
     { title: 'Final walkthrough', text: 'Our project manager walks through the finished rooms with you before we call the job done.', image: '/images/whole-home-remodel-living-room-kitchen.webp', alt: 'An open living room and kitchen under a vaulted beamed ceiling' },
   ],
+};
+
+// Home page sections after roofreplacementca.com's layout (owner, December 22 2026), in our own words with facts already stated above:
+// the planner band under the hero, the reasons to hire us, and the text beside the quick facts card (components/HomeSections.jsx).
+export const PLANNER = {
+  badge: 'Remodel planner',
+  title: 'We start your plan with four quick steps.',
+  accent: 'four quick steps.',
+  points: [
+    { icon: 'blueprint', text: 'Pick your project' },
+    { icon: 'house-line', text: 'Tell us about your home' },
+    { icon: 'handshake', text: 'We call to set up a visit' },
+  ],
+  button: 'Plan my remodel',
+};
+export const WHY = {
+  badge: 'Why homeowners hire us',
+  title: 'We stay with your remodel from start to finish.',
+  accent: 'from start to finish.',
+  items: [
+    { icon: 'hard-hat', title: 'One project manager', text: 'Our project manager keeps you posted from the first visit to the final walkthrough.' },
+    { icon: 'blueprint', title: 'Plans and permits', text: 'We draw the plans, apply for the permits and book the inspections.' },
+    { icon: 'handshake', title: 'Clear estimates', text: 'We look at the job in person, then list the materials, labor and cleanup.' },
+    { icon: 'certificate', title: 'Licensed for the job', text: 'We hold general building, roofing and painting licenses, and we’re bonded and insured.' },
+  ],
+};
+export const FACTS = {
+  badge: 'Our first visit',
+  title: 'We start with what isn’t working.',
+  accent: 'isn’t working.',
+  text: 'We walk your home with you. Show us the kitchen doorway everyone squeezes through or the garage you’d like to turn into a place for a parent, and we plan from there.',
+  text2: 'Sometimes the answer is a better layout. Sometimes it’s a new room. We go over both with you before you decide.',
 };

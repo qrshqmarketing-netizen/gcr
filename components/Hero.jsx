@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { CONTACT, ESTIMATE, HERO } from '@/data/site';
+import { BUSINESS, CONTACT, ESTIMATE, HERO } from '@/data/site';
 import { ArrowLeft, ArrowRight } from './icons';
 import Flip from './Flip';
 import TiltLogo from './TiltLogo';
@@ -177,7 +177,13 @@ export default function Hero() {
               <ArrowRight />
             </button>
           </form>
-          <a className="hero-explore hero-late" style={{ "--late": 3 }} href="#services">Explore services <ArrowRight /></a>
+          <div className="hero-actions hero-late" style={{ '--late': 3 }}>
+            <a className="hero-explore hero-call" href={BUSINESS.tel}>Call {BUSINESS.phone}</a>
+            <a className="hero-explore" href="#services">Explore services <ArrowRight /></a>
+          </div>
+          <ul className="hero-proof hero-late" style={{ '--late': 4 }}>
+            {HERO.proof.map((p) => <li key={p}>{p}</li>)}
+          </ul>
         </div>
 
       </div>

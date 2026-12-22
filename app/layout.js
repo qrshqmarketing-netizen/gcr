@@ -1,13 +1,12 @@
-import { Mulish, Old_Standard_TT, Poppins } from 'next/font/google';
+import { Google_Sans, Old_Standard_TT } from 'next/font/google';
 import { BUSINESS, ESTIMATE_FLOW, HERO, META, SITE_URL } from '@/data/site';
 import EstimateStepper from '@/components/EstimateStepper';
 import RemodelIcon from '@/components/RemodelIcon';
 import './globals.css';
 
-// Fonts for the warm gold theme (owner, December 21 2026, after dream-home-remodeling.com): Poppins for headings, labels and buttons, Mulish
-// for running text, as on the reference. Both SIL Open Font License. (The luxury theme's Tenor Sans and Cormorant Garamond are no longer loaded.)
-const poppins = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-pop', display: 'swap' });
-const mulish = Mulish({ subsets: ['latin'], variable: '--font-text', display: 'swap' });
+// Google Sans for the whole site: headings, labels, buttons and text (owner, December 22 2026; it replaces Poppins and Mulish). Variable,
+// 400 to 700, SIL Open Font License. Next has no fallback metrics for it yet, hence adjustFontFallback: false (globals.css names the fallbacks).
+const googleSans = Google_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap', adjustFontFallback: false });
 // Old Standard TT italic for the accent words in headings and the About numbers (devart8.com idea, December 21 2026; SIL Open Font License)
 const oldStandard = Old_Standard_TT({ subsets: ['latin'], weight: '400', style: ['italic'], variable: '--font-accent', display: 'swap' });
 
@@ -42,7 +41,7 @@ const BOOT = `document.documentElement.dataset.js='1'`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${mulish.variable} ${oldStandard.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${googleSans.variable} ${oldStandard.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
         <link rel="preload" href="/images/gcr-logo-white.webp" as="image" type="image/webp" crossOrigin="anonymous" />

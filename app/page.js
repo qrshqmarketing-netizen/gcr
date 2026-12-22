@@ -1,19 +1,17 @@
-import ArrowButton from '@/components/ArrowButton';
 import About from '@/components/About';
 import { Contact, Footer } from '@/components/Contact';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
+import { Articles, HomeFaq, Planner, QuickFacts, ServiceGrid, Why } from '@/components/HomeSections';
 import { RevealRoot } from '@/components/Motion';
 import ProcessSteps from '@/components/ProcessSteps';
-import Services from '@/components/Services';
-import RemodelIcon, { iconForPath } from '@/components/RemodelIcon';
 import Testimonials from '@/components/Testimonials';
 import Trust from '@/components/Trust';
-import { AREA_CITIES, BUSINESS, HERO, META, OFFICES, SERVICES, SITE_URL } from '@/data/site';
+import { AREA_CITIES, BUSINESS, HERO, HOME, META, OFFICES, SERVICES, SITE_URL } from '@/data/site';
 
-// The home page, short (owner, December 15 2026, after franciscosroofinginc.co): hero, trust strip, about (intro, numbers, photo row),
-// three Google reviews, services, contact, footer. The longer sections (Roofing, Tiles, Expertise, Approach, Locations, Journal, Faq) stay in
-// components/, unused here.
+// The home page in the order of roofreplacementca.com's (owner, December 22 2026), adapted to remodeling: hero, planner
+// band, trust strip, about, service cards, why us, the process bento, first visit and quick facts, articles, reviews, FAQ, contact, footer.
+// Services.jsx (the picker with tabs) and the older sections (Roofing, Tiles, Expertise, Approach, Locations, Journal, Faq) are unused.
 // All wording and facts are in data/site.js. The year in the footer is fixed here (update it each January): reading the clock while the
 // page is prerendered isn't allowed with Cache Components on.
 const YEAR = 2026;
@@ -70,6 +68,11 @@ const jsonLd = {
       primaryImageOfPage: HERO.image,
       inLanguage: 'en-US',
     },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/#faq`,
+      mainEntity: HOME.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
   ],
 };
 
@@ -80,29 +83,16 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
+        <Planner />
         <Trust />
-        <Services icons={SERVICES.items.map((s) => <RemodelIcon key={s.href} name={iconForPath(s.href)} />)} />
         <About />
+        <ServiceGrid />
+        <Why />
         <ProcessSteps />
-        <section className="visit-guide" aria-labelledby="visit-title">
-          <div className="container visit-columns">
-            <div>
-              <p className="eyebrow light">Our first visit</p>
-              <h2 className="h2" id="visit-title" data-ghost="Estimate">What we look at in your <em className="accent">free estimate.</em></h2>
-              <p>We start by walking your home with you. Show us the kitchen doorway everyone squeezes through or the garage you’d like to turn into a place for a parent, and we plan from there.</p>
-              <ArrowButton href="#contact" tone="gold">Request a free visit</ArrowButton>
-            </div>
-            <div>
-              {SERVICES.questions.map(([question, answer], i) => (
-                <details key={question} open={i === 0}>
-                  <summary>{question}</summary>
-                  <p>{answer}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+        <QuickFacts />
+        <Articles />
         <Testimonials />
+        <HomeFaq />
         <Contact />
       </main>
       <Footer year={YEAR} />

@@ -2,6 +2,23 @@
 // photos come from the company's current site (gcr-socal.com, read November 30 2026); every word was rewritten for this site at the owner's
 // request (no copied text). Blocks: { p }, { h3 }, { h4 }, { list }, { img, alt }. A paragraph or list item may open with "Label: ", shown
 // in bold. "image" is the page photo for pages with no photo in their text, "gallery" holds the page's project photos (still served from the current site, see next.config.mjs).
+import { COMMERCIAL_PAINT_SECTIONS } from './commercialPaint';
+import { COMMERCIAL_REMODEL_SECTIONS } from './commercialRemodel';
+import { SIDING_SECTIONS } from './siding';
+import { SOLAR_SECTIONS } from './solar';
+import { PAVERS_SECTIONS } from './pavers';
+import { PATIO_SECTIONS } from './patio';
+import { FOUNDATION_SECTIONS } from './foundation';
+import { RETROFIT_SECTIONS } from './retrofit';
+import { WINDOWS_SECTIONS } from './windows';
+import { EXTERIOR_SECTIONS } from './exterior';
+import { PAINT_SECTIONS } from './paint';
+import { BATHROOM_SECTIONS } from './bathroom';
+import { KITCHEN_SECTIONS } from './kitchen';
+import { ADU_SECTIONS } from './adu';
+import { ADDITIONS_SECTIONS } from './additions';
+import { REMODEL_SECTIONS } from './remodel';
+
 export const PAGES = {
  "/roofing/": {
   "path": "/roofing/",
@@ -1220,105 +1237,7 @@ export const PAGES = {
     "p": "We treat a whole-home remodel as one project, from the kitchen and bathrooms to the living spaces, instead of a string of separate jobs. Because we plan them together, we decide the layout, the plumbing and the wiring once and build each room to fit the others."
    }
   ],
-  "sections": [
-   {
-    "heading": "We plan the rooms together",
-    "blocks": [
-     {
-      "img": "/images/oak-kitchen.webp",
-      "alt": "Open kitchen with oak cabinets and a waterfall island"
-     },
-     {
-      "p": "We know moving a kitchen doorway can give you a longer counter and change how you reach the dining room, so we look at both sides of each wall before we settle on a layout."
-     }
-    ]
-   },
-   {
-    "heading": "We coordinate the work",
-    "blocks": [
-     {
-      "p": "Golden City Remodeling is a licensed general contractor, so we handle the design, permits and construction and the whole remodel runs through one contractor. We review the scope with you before work begins and walk through the finished rooms together."
-     }
-    ]
-   },
-   {
-    "heading": "From the first visit to the final walkthrough",
-    "blocks": [
-     {
-      "p": "We run every remodel along the same path, and our project manager keeps you posted at each step."
-     },
-     {
-      "list": [
-       "We visit, listen and measure the rooms",
-       "We draw the new layout and review it with you",
-       "We prepare the plans and apply for the permits",
-       "We build, with the city’s inspections along the way",
-       "We walk through the finished rooms with you"
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "We start with kitchen and bathroom remodeling",
-    "blocks": [
-     {
-      "p": "We begin most full home remodels with kitchen remodeling. Kitchens and bathrooms hold most of a home’s plumbing, wiring and ventilation, so they shape the rest of the plan. When we keep a sink or a toilet close to where the pipes already run, more of the budget is left for the finishes you’ll see every day."
-     },
-     {
-      "p": "We move on to living rooms and bedrooms next. Opening a wall, adding a window or moving a closet changes how light and people move through the house, so we check what each wall carries before we suggest taking it out."
-     }
-    ]
-   },
-   {
-    "heading": "What can we keep to control costs?",
-    "blocks": [
-     {
-      "p": "We start by asking which features you’d miss if they were gone. Keeping a good hardwood floor or a kitchen layout you like can leave more of your budget for the changes that matter to you, and we check how each choice affects the rest of the work."
-     }
-    ]
-   },
-   {
-    "heading": "Can we stay home during the remodel?",
-    "blocks": [
-     {
-      "p": "We map out when you’ll lose access to your kitchen, bathrooms and entrances. If the only bathroom needs work or the whole house will be open at once, we talk through a temporary move with you before you settle on a schedule."
-     }
-    ]
-   },
-   {
-    "heading": "How to choose a home remodeling contractor",
-    "blocks": [
-     {
-      "p": "We answer each of these questions at every estimate, and they sort contractors quickly when you compare them for a home remodel."
-     },
-     {
-      "list": [
-       "Is the contractor licensed? Look the number up with the Contractors State License Board (ours is #1011228)",
-       "Who runs the job day to day? With us, it’s our project manager",
-       "Who prepares the plans and applies for the permits? We do",
-       "Is the estimate written after a visit to your home?",
-       "Who walks through the finished rooms with you at the end?"
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "What we ask you to bring to the estimate",
-    "blocks": [
-     {
-      "p": "We find a few notes make the first visit more useful, and they help us price the work you actually want."
-     },
-     {
-      "list": [
-       "The rooms that feel crowded, and when",
-       "What you want to keep, from flooring to built-ins",
-       "How long you could manage without a kitchen or a bathroom",
-       "Anything you know about the house, such as past repairs or additions"
-      ]
-     }
-    ]
-   }
-  ],
+  "sections": REMODEL_SECTIONS, // this page has its own layout: components/RemodelPage.jsx, words in data/remodel.js
   "gallery": []
  },
  "/room-additions/": {
@@ -1334,95 +1253,12 @@ export const PAGES = {
   "intro": [
    {
     "p": "Golden City Remodeling is a home addition contractor that designs and builds room additions, from bedrooms to family rooms. We start where the new room meets the house. A bedroom needs a quiet approach, while a family room might open directly off the kitchen."
+   },
+   {
+    "p": "Our team plans the foundation, the roof connection and the exterior finishes together. Inside, we look at floor levels, trim and door placement, so walking from the old part of the house to the new one feels natural."
    }
   ],
-  "sections": [
-   {
-    "heading": "Where we fit the addition",
-    "blocks": [
-     {
-      "p": "We walk the property with you and weigh how much yard you want to keep, which windows bring daylight into existing rooms and where a new doorway makes sense."
-     }
-    ]
-   },
-   {
-    "heading": "How we connect the new room",
-    "blocks": [
-     {
-      "p": "Our team plans the foundation, roof connection and exterior finishes together. Inside, we look at floor levels, trim and door placement so the transition feels natural."
-     }
-    ]
-   },
-   {
-    "heading": "A bump-out or a full room addition?",
-    "blocks": [
-     {
-      "p": "We plan two kinds of additions. A bump-out pushes one wall of an existing room outward to give a kitchen, a bathroom or a living room more space. A full room addition adds a new room, with its own foundation and roof, that connects to the house through a new doorway. We look at both on your lot and show you what each would change inside and out."
-     },
-     {
-      "list": [
-       "Bedroom or primary suite: we place it in a quiet corner of the house, often with its own bathroom",
-       "Family room: we usually put it off the kitchen, where the household already gathers",
-       "Kitchen extension: we bump out a wall to make room for an island or a dining area",
-       "Home office: we give it its own door, away from the busiest part of the house"
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "We start with plans and permits",
-    "blocks": [
-     {
-      "p": "We prepare plans for the new room and apply for the permits your city requires before anything is built. Local rules set how close an addition can sit to the property lines and how much of the lot it can cover, so we check them early, while the layout is still easy to change."
-     }
-    ]
-   },
-   {
-    "heading": "How we build a room addition",
-    "blocks": [
-     {
-      "p": "We follow the same order the house itself was built in."
-     },
-     {
-      "list": [
-       "A foundation for the new room",
-       "Framing for the walls and the roof",
-       "A roof tied into the existing roofline",
-       "Plumbing and electrical, inspected before the walls close",
-       "Insulation, drywall and finishes",
-       "Opening the wall into the house"
-      ]
-     },
-     {
-      "p": "We usually open the wall into the house near the end, so most of the work happens outside your living space."
-     }
-    ]
-   },
-   {
-    "heading": "We make it look like it was always there",
-    "blocks": [
-     {
-      "p": "Our crew matches the roofline, the siding or stucco, the windows and the trim outside. Inside, we match the floor height, the door style and the paint, so the new room reads as part of the home rather than an add-on."
-     }
-    ]
-   },
-   {
-    "heading": "What affects the price of a room addition?",
-    "blocks": [
-     {
-      "p": "We price a bedroom and a bathroom of the same size differently, because they involve different work. We look at how far new plumbing would travel, where the foundation meets the house and whether we need to move existing windows or doors."
-     }
-    ]
-   },
-   {
-    "heading": "What should we check before choosing a location?",
-    "blocks": [
-     {
-      "p": "We ask you to show us the part of the yard you want to keep. Then we look at access for construction, the distance to property lines and the path from the new room to the nearest bathroom, and we review local planning requirements before finalizing the layout."
-     }
-    ]
-   }
-  ],
+  "sections": ADDITIONS_SECTIONS, // this page has its own layout: components/AdditionsPage.jsx, words in data/additions.js
   "gallery": []
  },
  "/adu-garage-conversions/": {
@@ -1438,97 +1274,12 @@ export const PAGES = {
   "intro": [
    {
     "p": "Golden City Remodeling is an ADU contractor that plans ADUs and garage conversions around the person who will live there. For a parent moving closer to family, we know a short path to the main house and a private entrance can both matter."
+   },
+   {
+    "p": "ADU is short for accessory dwelling unit: a smaller second home on the same lot as yours. It can be a converted garage, a new building in the back yard, or space added to or made inside your house. We handle the design, the permits and the construction."
    }
   ],
-  "sections": [
-   {
-    "heading": "Can you convert your garage into living space?",
-    "blocks": [
-     {
-      "p": "We start with the garage floor, ceiling, windows and utility connections, then work through where the kitchen, bathroom and sleeping area could fit and what storage you would lose."
-     },
-     {
-      "img": "/images/adu-backyard-wood-stucco.webp",
-      "alt": "A detached backyard ADU with wood siding, white stucco and wide glass doors onto a patio"
-     }
-    ]
-   },
-   {
-    "heading": "When we suggest a separate ADU",
-    "blocks": [
-     {
-      "img": "/images/adu-kitchenette.webp",
-      "alt": "Compact ADU with a skylight, oak kitchenette and garden doors"
-     },
-     {
-      "p": "We explore a detached accessory dwelling unit when you want to keep the garage. We look at access from the street, privacy between windows and how much outdoor space each household would have."
-     },
-     {
-      "img": "/images/adu-backyard-patio-olive-tree.webp",
-      "alt": "A detached ADU in a back yard, its sliding doors open to a stone patio with two chairs and an olive tree"
-     }
-    ]
-   },
-   {
-    "heading": "Garage conversion or detached ADU?",
-    "blocks": [
-     {
-      "p": "A garage conversion starts with walls, a roof and a floor that are already there, which can make it the simpler path. We build a detached ADU new from the foundation up, which gives you more freedom over its size, its layout and where it sits on the lot, and lets you keep the garage."
-     },
-     {
-      "p": "Our team walks through both options with you on site, so you can see what each would mean for your yard, your parking and the person moving in."
-     }
-    ]
-   },
-   {
-    "heading": "Which kind of ADU fits your lot?",
-    "blocks": [
-     {
-      "p": "We check your city’s rules on the first visit, because accessory dwelling units come in a few forms and those rules decide which ones your lot allows and how large each can be."
-     },
-     {
-      "list": [
-       "Detached ADU: a separate small home in the back yard",
-       "Attached ADU: built onto the side or back of the house, with its own entrance",
-       "Garage conversion: an existing garage turned into living space",
-       "Junior ADU: a smaller unit made from space inside the house, with its own entrance"
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "How we handle ADU plans and permits",
-    "blocks": [
-     {
-      "p": "An ADU is a home of its own, so it goes through your city’s plan review before construction starts. We prepare the drawings and handle the permit application, and our project manager keeps you updated while the city reviews them."
-     }
-    ]
-   },
-   {
-    "heading": "How we plan utilities for a second home",
-    "blocks": [
-     {
-      "p": "We know water, sewer and electrical service decide much of the layout. Before the floor plan is final, we check where the lines run today, whether the main electrical panel can carry a second kitchen and bathroom, and how far new lines would need to travel."
-     }
-    ]
-   },
-   {
-    "heading": "What affects the cost of a garage conversion?",
-    "blocks": [
-     {
-      "p": "We start a garage conversion with the walls already standing. We check the floor level, condition of the structure and distance to water, sewer and electrical connections. Placing a bathroom close to existing plumbing can change how much of the floor we need to open."
-     }
-    ]
-   },
-   {
-    "heading": "How do we plan for privacy?",
-    "blocks": [
-     {
-      "p": "We walk the route from the street to the new front door, then look at where the main house faces the ADU. We may shift a window or turn the entrance toward a side path to give both households more privacy."
-     }
-    ]
-   }
-  ],
+  "sections": ADU_SECTIONS, // this page has its own layout: components/AduPage.jsx, words in data/adu.js
   "gallery": []
  },
  "/kitchen-remodeling/": {
@@ -1549,91 +1300,7 @@ export const PAGES = {
     "p": "A kitchen holds more plumbing, wiring and ventilation than almost any other room, so our remodels reach into the walls and the floor as much as the cabinets. We plan all of it as one project, and our project manager runs it from the first visit to the final walkthrough."
    }
   ],
-  "sections": [
-   {
-    "heading": "We fit the layout to the room",
-    "blocks": [
-     {
-      "p": "We let the shape of the room narrow the choice. Then we draw the options to scale, so you can compare the walking paths and the counter space before a single wall changes."
-     },
-     {
-      "list": [
-       "Galley: two facing runs of counter that make good use of a narrow room",
-       "L-shape: counters along two walls, leaving the room open to a table",
-       "U-shape: counters on three sides, for the most storage and work surface",
-       "Island: a work surface or seating in the middle, which we plan where the room is wide enough to walk around it"
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "Should we keep the plumbing or move it?",
-    "blocks": [
-     {
-      "p": "We show you what each move involves before you decide. Putting the sink in an island means we run new supply and drain lines under the floor, and moving the range can mean a new gas line or circuit and a new route for the hood to vent outside. When we keep them close to where the lines already run, more of the budget can go to the cabinets and counters you will see every day."
-     }
-    ]
-   },
-   {
-    "heading": "We ask for the appliances before the cabinets",
-    "blocks": [
-     {
-      "p": "We ask you to choose the appliances early, because the cabinet sizes, outlets and circuits all depend on them. A wider refrigerator or a range with a larger hood changes our cabinet plan, and an induction cooktop or a second oven may need its own circuit."
-     }
-    ]
-   },
-   {
-    "heading": "The permits we handle for your kitchen",
-    "blocks": [
-     {
-      "p": "Work that changes plumbing, wiring, gas lines, ventilation or walls generally needs a permit, and the city inspects it before we close the walls. We check what your city requires, prepare the plans, apply for the permits and arrange the inspections, so we deal with the building department and you don’t have to."
-     }
-    ]
-   },
-   {
-    "heading": "We run every kitchen remodel the same way",
-    "blocks": [
-     {
-      "p": "We take every kitchen remodel down the same path, and our project manager keeps you posted at each step."
-     },
-     {
-      "list": [
-       "We visit, listen and measure your kitchen",
-       "We draw the layout and go over it with you",
-       "You choose the cabinets, counters and appliances",
-       "We prepare the plans and apply for the permits",
-       "We open the walls and run the plumbing and wiring, inspected before we close them",
-       "We install the cabinets, counters, fixtures and finishes",
-       "We walk you through the finished kitchen"
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "We plan for the days without a kitchen",
-    "blocks": [
-     {
-      "p": "We take the kitchen out of use for part of the remodel, and we tell you ahead of time which stretch of the work that is and which days the water or power will be off. That gives you time to set up a small temporary kitchen elsewhere in the house."
-     }
-    ]
-   },
-   {
-    "heading": "What we ask you to bring to the estimate",
-    "blocks": [
-     {
-      "p": "A few notes from you make our first visit more useful and help us price the kitchen you actually want."
-     },
-     {
-      "list": [
-       "What frustrates you about the kitchen today",
-       "Photos of kitchens you like",
-       "The appliances you want to keep or buy",
-       "How many people cook at once, and how often"
-      ]
-     }
-    ]
-   }
-  ],
+  "sections": KITCHEN_SECTIONS, // this page has its own layout: components/KitchenPage.jsx, words in data/kitchen.js
   "gallery": []
  },
  "/bathroom-remodeling/": {
@@ -1654,100 +1321,7 @@ export const PAGES = {
     "p": "We start by asking who uses the room and when. We plan a bathroom shared by children before school differently from a primary bath, or from a guest bath that sees use a few nights a month."
    }
   ],
-  "sections": [
-   {
-    "heading": "We help you choose a shower, a tub or both",
-    "blocks": [
-     {
-      "p": "A walk-in shower is easier to step into and to clean, while a tub suits small children and long soaks. When it is the only tub in the house, we talk through who still needs one before our crew takes it out."
-     }
-    ]
-   },
-   {
-    "heading": "We waterproof and vent before we tile",
-    "blocks": [
-     {
-      "p": "We know tile and grout are not waterproof on their own. So behind a new shower we install a waterproof membrane and slope the floor to the drain, and we vent the exhaust fan outside rather than into the attic, so moisture leaves the room instead of feeding mold."
-     }
-    ]
-   },
-   {
-    "heading": "How we plan the vanity, storage and lighting",
-    "blocks": [
-     {
-      "p": "We size the vanity to the room and the people using it: one sink or two, drawers or doors, a medicine cabinet or open shelves. We treat light at the mirror as seriously as the ceiling light, and we plan the wiring for both before the walls close."
-     }
-    ]
-   },
-   {
-    "heading": "We plan for easier access",
-    "blocks": [
-     {
-      "p": "When anyone in the house moves less easily, or you plan to stay for years, we suggest a few choices that make the room safer now and later."
-     },
-     {
-      "list": [
-       "Curbless shower: no ledge to step over",
-       "Blocking in the walls: solid backing we add where grab bars can go, now or later",
-       "Wider doorway: room for a walker or a wheelchair",
-       "Comfort-height toilet and a handheld shower head"
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "The permits we handle for your bathroom",
-    "blocks": [
-     {
-      "p": "Moving a toilet, shower or sink, adding a circuit or a fan, or changing a wall generally needs a permit, and the city inspects the plumbing and wiring before we close the walls. We check what your city requires, prepare the plans, apply for the permits and arrange the inspections for you."
-     }
-    ]
-   },
-   {
-    "heading": "We run every bathroom remodel the same way",
-    "blocks": [
-     {
-      "p": "We take every bathroom remodel down the same path, and our project manager keeps you posted at each step."
-     },
-     {
-      "list": [
-       "We visit, listen and measure your bathroom",
-       "We plan the layout and go over it with you",
-       "You choose the tile, fixtures and vanity",
-       "We prepare the plans and apply for the permits",
-       "We remove the old finishes and check the framing and pipes",
-       "We run the plumbing and wiring, inspected before we close the walls",
-       "We waterproof, tile and install the fixtures",
-       "We walk you through the finished bathroom"
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "We schedule around your only bathroom",
-    "blocks": [
-     {
-      "p": "When the house has one bathroom, we put the schedule first. We tell you ahead of time which days the toilet and shower will be out of use, and we talk through the options with you before you settle on a start date."
-     }
-    ]
-   },
-   {
-    "heading": "What we ask you to bring to the estimate",
-    "blocks": [
-     {
-      "p": "A few notes from you make our first visit more useful and help us price the work you want."
-     },
-     {
-      "list": [
-       "What bothers you about the bathroom today",
-       "Photos of bathrooms you like",
-       "Who uses the room, and at what times of day",
-       "Any leaks, soft spots or mold you have noticed"
-      ]
-     }
-    ]
-   }
-  ],
+  "sections": BATHROOM_SECTIONS, // this page has its own layout: components/BathroomPage.jsx, words in data/bathroom.js
   "gallery": []
  },
  "/lifetime-paint/": {
@@ -1756,6 +1330,8 @@ export const PAGES = {
   "label": "Lifetime Paint",
   "title": "Cool Life exterior paint — a heat-reflective coating",
   "description": "Protect your home’s exterior with Cool Life lifetime paint, a thick UV-reflective coating applied by factory-trained crews. Get a free estimate.",
+  "image": "/images/lifetime-paint.webp",
+  "imageAlt": "Ivory stucco around an arched oak entry beneath a clay tile roof",
   "h1": "Our Cool Life coating reflects the sun’s heat.",
   "intro": [
    {
@@ -1765,69 +1341,7 @@ export const PAGES = {
     "p": "Golden City Remodeling recommends Cool Life™. The coating is made locally and formulated for the hot summers, dry and windy autumns and wet winters we see here."
    }
   ],
-  "sections": [
-   {
-    "heading": "Why we choose Cool Life over ordinary paint",
-    "blocks": [
-     {
-      "p": "We apply Cool Life far thicker than a standard exterior paint, and that body is where its staying power comes from. Here is what it gives the homeowners we paint for:"
-     },
-     {
-      "list": [
-       "Sun protection: The coating bounces the sun’s ultraviolet rays away from your walls. We call it sunscreen for the outside of your house, and it lets the color fade much more slowly.",
-       "A cooler house: UV rays bounce off instead of soaking in, so your walls take in less heat and the rooms behind them can stay cooler for longer.",
-       "Less upkeep: The coating is elastic, and the manufacturer stands behind it against defects that would cause early chipping, flaking, peeling or cracking. For you, that means fewer touch-ups over the years.",
-       "A lifetime warranty: Cool Life carries a lifetime warranty covering the look and integrity of your exterior. We are glad to give you the detailed warranty terms."
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "Why our factory training matters",
-    "blocks": [
-     {
-      "p": "We know a coating like this only performs the way it should when it goes on correctly. Cool Life is meant to be installed only by technicians trained on it, and our installers have that factory training."
-     },
-     {
-      "p": "Our crews learned both how to prepare your walls and how to apply the coating, so the finish bonds well and holds up the way the manufacturer intends."
-     }
-    ]
-   },
-   {
-    "heading": "We keep pricing and financing straightforward",
-    "blocks": [
-     {
-      "p": "We list the cost of materials, application and cleanup in your quote up front, so you know the full price before any work starts. If you would rather spread the cost out, we offer financing so you can protect your exterior now."
-     },
-     {
-      "p": "Most important, we stand behind the finished product with our warranties, so you can count on being satisfied with the result."
-     }
-    ]
-   },
-   {
-    "heading": "We’ll tell you if lifetime paint suits your home",
-    "blocks": [
-     {
-      "p": "Thousands of homeowners have already chosen Cool Life to protect and improve their homes. Our project manager can look at your exterior during a free in-person estimate and explain what the coating would involve."
-     },
-     {
-      "p": "Call us at (310) 361-3271 or (818) 647-9595 and we’ll get started."
-     },
-     {
-      "img": "/images/lifetime-paint.webp",
-      "alt": "Ivory stucco around an arched oak entry beneath a clay tile roof"
-     },
-     {
-      "img": "/images/sage-ranch.webp",
-      "alt": "Sage green ranch house with white trim and a garden path"
-     },
-     {
-      "img": "/images/stucco-at-dusk.webp",
-      "alt": "Two-story stucco home with a wood garage door at dusk"
-     }
-    ]
-   }
-  ],
+  "sections": PAINT_SECTIONS, // this page has its own layout: components/PaintPage.jsx, words in data/paint.js
   "gallery": []
  },
  "/exterior-painting/": {
@@ -1837,6 +1351,8 @@ export const PAGES = {
   "title": "Exterior house painting — prep, primer and finish coats",
     "metaTopic": "Exterior painting contractor",
   "description": "Refresh your home with exterior painting that starts with full prep and a complete primer coat, in Cool Life or Dunn-Edwards paint. Free estimates.",
+  "image": "/images/exterior-painting.webp",
+  "imageAlt": "Blue-green Craftsman bungalow with bright white trim and porch columns",
   "h1": "Our exterior painting starts before the first coat.",
   "intro": [
    {
@@ -1846,81 +1362,7 @@ export const PAGES = {
     "p": "Golden City Remodeling paints homes, and our painters concentrate on the steps that decide how long a paint job lasts. We treat every client as a neighbor, from the first estimate to the final inspection."
    }
   ],
-  "sections": [
-   {
-    "heading": "The exterior paints we recommend",
-    "blocks": [
-     {
-      "p": "We know a finish is only as good as the paint under it, so we choose exterior products made to stand up to the weather. We recommend two of them, Cool Life™ coating and Dunn-Edwards Paints."
-     },
-     {
-      "h3": "Cool Life™"
-     },
-     {
-      "p": "We apply this lifetime coating because it reflects UV light. By reflecting ultraviolet heat, it can lower the outside temperature of your walls by as much as 37°F. That helps the inside of your home stay cooler and can trim your energy bills, and the coating keeps its color and integrity for many years."
-     },
-     {
-      "h3": "Dunn-Edwards paints"
-     },
-     {
-      "p": "We rely on Dunn-Edwards for our residential and commercial painting jobs alike. The company has been making paint since 1925, built around a simple aim of fine paint, good service and fair prices."
-     }
-    ]
-   },
-   {
-    "heading": "How we paint your house, step by step",
-    "blocks": [
-     {
-      "p": "We keep you informed at each stage, and we give you the price before we begin."
-     },
-     {
-      "list": [
-       "Site visit and quote: Our experienced project manager visits your home, looks over the exterior and gives you the cost of the project. We add no hidden fees later.",
-       "Pressure wash: Our crew washes the entire exterior to strip away dirt and debris, so the new paint can grip the surface and protect it.",
-       "Surface check: Once the house is clean, our crews look for cracked or damaged areas that would show through and spoil the new finish.",
-       "Wood repair and sanding: We repair or replace damaged wood and sand the wood surfaces so they are sound and ready for primer.",
-       "Full primer coat: We prime the whole house, not only the bare spots, so the topcoat bonds evenly everywhere.",
-       "Finish coats: Our painters apply one or two coats of premium paint and take care around the trim and the other details of your home.",
-       "Final inspection: Our GCR manager inspects the completed job to make sure you are fully satisfied with how your house looks."
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "We fix whatever the prep uncovers",
-    "blocks": [
-     {
-      "p": "We are a licensed General B contractor, so we deal with problems a painting-only company would have to hand off. When prep turns up something that needs attention, our crews fix it on the spot and keep the project moving."
-     },
-     {
-      "p": "We agree on the budget and schedule with you at the start, so cost and timing stay clear throughout. Our crews follow current best practices, from assessing the exterior to choosing the right products for it."
-     }
-    ]
-   },
-   {
-    "heading": "Our clients call us back",
-    "blocks": [
-     {
-      "p": "We see preparing and painting a house as part science and part craft. About 70% of our projects come from returning clients or people they referred to us, and we take that as the best measure of our work."
-     },
-     {
-      "p": "We offer competitive pricing and easy financing, and we aim to finish on time and within the budget we set with you. Call us at (310) 361-3271 or (818) 647-9595 and we’ll schedule your free estimate."
-     },
-     {
-      "img": "/images/exterior-painting.webp",
-      "alt": "Blue-green Craftsman bungalow with bright white trim and porch columns"
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/rsz_fillo-painting-contractors_the-importance-of-exterior-painting_image-2-1024x683-1.jpg",
-      "alt": "A painter brushing green paint onto wood siding"
-     },
-     {
-      "img": "/images/cedar-entry.webp",
-      "alt": "Two-story home with cedar cladding and a recessed entry"
-     }
-    ]
-   }
-  ],
+  "sections": EXTERIOR_SECTIONS, // this page has its own layout: components/ExteriorPage.jsx, words in data/exterior.js
   "gallery": []
  },
  "/window-replacement/": {
@@ -1929,6 +1371,8 @@ export const PAGES = {
   "label": "Window Replacement",
   "title": "Window replacement — compare double-pane options",
   "description": "Swap drafty single-pane windows for argon-filled double-pane units from Milgard, Crystal and Value Windows. Get a free quote from GCR.",
+  "image": "/images/window-replacement.webp",
+  "imageAlt": "Black-framed casement and picture windows overlooking a garden",
   "h1": "Our window replacement keeps the light, not the drafts.",
   "intro": [
    {
@@ -1938,85 +1382,7 @@ export const PAGES = {
     "p": "Golden City Remodeling handles window replacement as a project on its own or as part of a larger home improvement job."
    }
   ],
-  "sections": [
-   {
-    "heading": "We start with a visit from our window specialist",
-    "blocks": [
-     {
-      "p": "First, we send one of our window specialists to your home. Our specialist explains your options, answers your questions and pins down exactly what your home needs, then gives you a complete quote."
-     },
-     {
-      "p": "Most of our calls are about swapping old single-pane windows for insulated double-pane windows filled with argon gas. We install brands known for quality and durability, including:"
-     },
-     {
-      "list": [
-       "Milgard Windows",
-       "Crystal®",
-       "Value Windows"
-      ]
-     },
-     {
-      "p": "We want to hear it if you have a different style in mind. Every client wants something a little different, and our specialists are glad to talk through any window you are considering, along with the rest of your renovation."
-     }
-    ]
-   },
-   {
-    "heading": "We schedule your installation around your project",
-    "blocks": [
-     {
-      "p": "We plan the next step after the quote around your project. Many of our clients replace their windows during another renovation, and then we fit the window work into the larger schedule. When windows are the only job, we can begin right away."
-     },
-     {
-      "p": "How long we take depends on how many windows you are replacing and what type they are. Once we have that information, our project manager can give you an estimated timeline."
-     }
-    ]
-   },
-   {
-    "heading": "What our new windows do for your home",
-    "blocks": [
-     {
-      "p": "When we upgrade your windows, we change how your home feels and what it is worth. Here is what to expect:"
-     },
-     {
-      "list": [
-       "Higher home value: Windows are easy to overlook during a renovation, yet buyers notice them. The new windows we install add to the value of your home, and our projects page shows how much they can change a room.",
-       "Safety and security: We replace old or damaged windows with broken seals, weak locks or cracked glass, which give an intruder an easy way in and can turn into a health concern after weather damage.",
-       "Cleaner indoor air: The well-sealed windows we install keep pollen, dust and dirt outside, so the air in your home stays cleaner.",
-       "Lower energy use: Sunlight brings heat with it. The energy-efficient windows we fit limit how much UV light gets in, which keeps rooms cooler and trims your energy bill.",
-       "A quieter house: Depending on the glass you pick, our new windows can block a lot of outside noise. Triple-pane and laminated glass are good at shutting out car horns, barking dogs and airplanes.",
-       "A more finished remodel: We often find that new windows are the touch a kitchen or bathroom remodel was missing."
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "We give you a clear, honest quote",
-    "blocks": [
-     {
-      "p": "We explain each step so you can make informed choices, and we put no hidden fees in our quote. We look after your windows and your budget alike."
-     },
-     {
-      "p": "Call us at (310) 361-3271 or (818) 647-9595 and we’ll set up a free in-person estimate."
-     },
-     {
-      "img": "/images/window-replacement.webp",
-      "alt": "Black-framed casement and picture windows overlooking a garden"
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/Assorted-tint-and-boating-2012-2013-56431-1024x683-1.jpg",
-      "alt": "A technician installing a new window"
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/Ocean-Front-Home-Windows-1024x683-1.jpg",
-      "alt": "New bedroom windows looking out over the ocean"
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/Windows-1-1024x683-1.jpg",
-      "alt": "Floor-to-ceiling windows in a breakfast nook"
-     }
-    ]
-   }
-  ],
+  "sections": WINDOWS_SECTIONS, // this page has its own layout: components/WindowsPage.jsx, words in data/windows.js
   "gallery": []
  },
  "/earthquake-retrofitting/": {
@@ -2025,69 +1391,18 @@ export const PAGES = {
   "label": "Foundation Retrofitting",
   "title": "Earthquake retrofitting — securing your foundation",
   "description": "Bolt your house to its foundation with seismic retrofitting before the next California earthquake. Get a free foundation retrofitting estimate from GCR.",
+  "image": "/images/retrofit-post-and-beam.webp",
+  "imageAlt": "Metal brackets securing wood posts to a beam in a crawl space",
   "h1": "We bolt your home to its foundation.",
   "intro": [
    {
-    "p": "We work in one of the world’s most active earthquake zones. The next big California earthquake is a question of when, not if, and the U.S. Geological Survey expects it within the next 100 years."
+    "p": "We work in one of the world’s most active earthquake zones. The U.S. Geological Survey puts the chance of a magnitude 6.7 earthquake in the next 30 years at 60% in the Los Angeles region and 72% in the San Francisco Bay Area."
    },
    {
     "p": "We know large quakes are not the only threat. The small tremors that happen far more often can wear on a house a little at a time. Our foundation earthquake retrofitting lets you know your home and family are better protected from both."
    }
   ],
-  "sections": [
-   {
-    "heading": "Why we retrofit so many older homes",
-    "blocks": [
-     {
-      "p": "We see many homes, especially those built before 1985, with no secure connection to their foundations."
-     },
-     {
-      "p": "We see more insurance companies encouraging, and in some cases requiring, homeowners to reinforce their houses, since nobody can predict when an earthquake will hit. Our seismic retrofitting and foundation bolting strengthen the connection between your house and its foundation, so you can rest easier."
-     }
-    ]
-   },
-   {
-    "heading": "We find the weak points first",
-    "blocks": [
-     {
-      "p": "Our team uses modern equipment to check whether your foundation is sound or needs reinforcing. We design the inspection to locate the vulnerable areas, so we put the retrofit exactly where it does the most good."
-     },
-     {
-      "p": "A house we have properly retrofitted is better prepared for the gradual wear of frequent small tremors as well as the sudden damage a major earthquake can cause."
-     }
-    ]
-   },
-   {
-    "heading": "How we retrofit your house",
-    "blocks": [
-     {
-      "list": [
-       "Assessment: We send a member of our crew to your property to evaluate the condition of your foundation.",
-       "Bolting: Our crews pinpoint damaged or weak areas and fasten your house to its foundation with specialized tools.",
-       "Finishing: Once the bolts are in place, we fill any cracks and add posts where they are needed so your house is properly secured."
-      ]
-     },
-     {
-      "p": "We finish many retrofits in only a few days. After that, your home is better protected against everyday tremors and a major quake alike."
-     }
-    ]
-   },
-   {
-    "heading": "Why homeowners trust us with structural work",
-    "blocks": [
-     {
-      "p": "Golden City Remodeling is known for quality roofing and structural work. We bring the same care, precision and service to earthquake retrofitting and foundation work, so your home is ready when the next major quake hits."
-     },
-     {
-      "p": "We spell out materials, labor and cleanup in your quote before we start, and we offer financing if you would like to spread out the cost. Call us at (310) 361-3271 or (818) 647-9595 and we’ll schedule a free estimate."
-     },
-     {
-      "img": "/images/retrofit-post-and-beam.webp",
-      "alt": "Metal brackets securing wood posts to a beam in a crawl space"
-     }
-    ]
-   }
-  ],
+  "sections": RETROFIT_SECTIONS, // this page has its own layout: components/RetrofitPage.jsx, words in data/retrofit.js
   "gallery": []
  },
  "/patio-covers/": {
@@ -2096,6 +1411,8 @@ export const PAGES = {
   "label": "Patio Covers",
   "title": "Patio covers — insulated, lattice and Alumawood options",
   "description": "Choose an Alumawood, insulated or lattice patio cover, designed, permitted and built by Golden City Remodeling. Carports too. Request a free estimate.",
+  "image": "/images/garden-lounge.webp",
+  "imageAlt": "White timber patio cover above a garden seating area",
   "h1": "We build patio covers that shade your yard.",
   "intro": [
    {
@@ -2105,65 +1422,7 @@ export const PAGES = {
     "p": "When the patio itself is too small or worn, we fix that first. Our pavers and cement crews lay a new patio with quality paving stones from a dealer we trust, and then we build the cover over it. As a General B contractor, we handle both parts of the job."
    }
   ],
-  "sections": [
-   {
-    "heading": "Three kinds of patio covers we build",
-    "blocks": [
-     {
-      "p": "Our patio specialists help you choose a cover that suits your house and the way you plan to use the space. We build three types:"
-     },
-     {
-      "list": [
-       "Solid Alumawood: Full shade and added appeal, without wiring or extra energy use.",
-       "Insulated: We build it to take electrical fittings, so you can add lights, a ceiling fan and decorative touches.",
-       "Lattice: Dappled shade during the day and an open view of the night sky after dark."
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "From our design to your first afternoon in the shade",
-    "blocks": [
-     {
-      "p": "Once we know which type suits you, we take care of everything else: the design, the permits, the construction and the cleanup. We finish many patio covers within a few days, and then the shade is yours."
-     },
-     {
-      "p": "Our specialists design every cover with your home in mind, so the finished structure looks like it belongs there and adds to the feel of your backyard."
-     }
-    ]
-   },
-   {
-    "heading": "We build carports the same way",
-    "blocks": [
-     {
-      "p": "We use our patio cover construction for carports too. The covered space keeps the sun’s harmful rays off your cars, your boat and anything else you would rather not leave exposed."
-     }
-    ]
-   },
-   {
-    "heading": "We stand behind every cover we build",
-    "blocks": [
-     {
-      "p": "Our crews build every cover to strict quality guidelines so it holds up for years, and we take pride in finishing on schedule and on budget. We give patio covers the same straightforward guarantee as all of our residential and commercial work."
-     },
-     {
-      "p": "We offer flexible financing so you can enjoy the backyard you want now. Call us at (310) 361-3271 or (818) 647-9595 for a free estimate."
-     },
-     {
-      "img": "/images/garden-lounge.webp",
-      "alt": "White timber patio cover above a garden seating area"
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/Patio-5-1024x683-1.jpg",
-      "alt": "A patio cover built to serve as a carport"
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/adult-architecture-candlesticks-238385-1024x683-1.jpg",
-      "alt": "Friends and family gathered on a covered patio"
-     }
-    ]
-   }
-  ],
+  "sections": PATIO_SECTIONS, // this page has its own layout: components/PatioPage.jsx, words in data/patio.js
   "gallery": []
  },
  "/pavers-and-cement/": {
@@ -2172,6 +1431,8 @@ export const PAGES = {
   "label": "Pavers and Cement",
   "title": "Pavers and concrete for driveways, paths and patios",
   "description": "Lay interlocking Angelus Paving Stones or concrete for your driveway, walkway or patio, installed by Golden City Remodeling. Ask about financing.",
+  "image": "/images/paver-driveway.webp",
+  "imageAlt": "Interlocking paver driveway leading to a wood garage door",
   "h1": "We lay pavers from driveway to doorstep.",
   "intro": [
    {
@@ -2181,68 +1442,7 @@ export const PAGES = {
     "p": "Golden City Remodeling installs pavers and cement for homeowners, and our crews give close attention to every detail that makes an installation last."
    }
   ],
-  "sections": [
-   {
-    "heading": "Why we install Angelus Paving Stones",
-    "blocks": [
-     {
-      "p": "We source our pavers from Angelus Paving Stones, a supplier of premium paving materials for homes and businesses. We pick from their many colors and styles to match the stones to your house and to the look you are after."
-     },
-     {
-      "p": "Our team has its own favorites from the Angelus collection. If you already have a particular style in mind, we can very likely get it from Angelus."
-     }
-    ]
-   },
-   {
-    "heading": "Where we lay pavers most",
-    "blocks": [
-     {
-      "p": "We do most of our paver and cement work in three places:"
-     },
-     {
-      "list": [
-       "Driveways: We lay concrete and interlocking pavers that handle daily traffic for years and make the front of your home more attractive.",
-       "Walkways: We pave paths that guide guests where you want them, keep feet off the lawn and add curb appeal.",
-       "Patios: We build paver patios that give you more room to relax and entertain and add value to your home."
-      ]
-     },
-     {
-      "p": "The paving stones we install resist cracking and chipping and need very little care. Our clients use them to make paths safer underfoot and to show off the best features of their home and garden."
-     }
-    ]
-   },
-   {
-    "heading": "How we work as your paving contractor",
-    "blocks": [
-     {
-      "p": "We know a paver surface is only as good as the ground beneath it, so our crews prepare the area properly and set each stone with care. You get the full benefit of a durable product."
-     },
-     {
-      "p": "We list the cost of materials, installation and cleanup in your quote up front. Our financing lets you start now instead of saving up, and our warranties back the finished work so you can be sure you are happy with it."
-     }
-    ]
-   },
-   {
-    "heading": "Let’s plan your new driveway or patio",
-    "blocks": [
-     {
-      "p": "We send a project manager to look at your property, talk through colors and layouts and give you a price during a free in-person estimate. Call us at (310) 361-3271 or (818) 647-9595, or ask us about flexible financing."
-     },
-     {
-      "img": "/images/paver-driveway.webp",
-      "alt": "Interlocking paver driveway leading to a wood garage door"
-     },
-     {
-      "img": "/images/paver-path.webp",
-      "alt": "Rectangular concrete pavers with a dark border along a garden path"
-     },
-     {
-      "img": "/images/paver-patio.webp",
-      "alt": "Large square patio pavers beside an olive tree and outdoor seating"
-     }
-    ]
-   }
-  ],
+  "sections": PAVERS_SECTIONS, // this page has its own layout: components/PaversPage.jsx, words in data/pavers.js
   "gallery": []
  },
  "/solar-panel/": {
@@ -2251,6 +1451,8 @@ export const PAGES = {
   "label": "Solar Panels",
   "title": "Solar panels and Tesla Powerwall battery storage",
   "description": "Go solar with low-profile solar panels for your roof and Tesla Powerwall storage, with upfront pricing and financing options from Golden City Remodeling.",
+  "image": "/images/solar-panel-home.webp",
+  "imageAlt": "Two rows of solar panels on the shingle roof of a single-story stucco home",
   "h1": "We plan solar around the roof you have.",
   "intro": [
    {
@@ -2260,77 +1462,7 @@ export const PAGES = {
     "p": "We set it up so your daily routine doesn’t change. You keep running the air conditioning, the television, the Wi-Fi and your appliances, only now on energy that starts with the sun."
    }
   ],
-  "sections": [
-   {
-    "heading": "We plan the system around your roof",
-    "blocks": [
-     {
-      "p": "Our team works out which solar panel system and layout suit the style of your roof, on a home or a business. We then give you an estimate with no hidden fees, and the price we quote at the start is the price you pay when the work is done."
-     },
-     {
-      "p": "We offer several financing options, and rebates and incentives can take a real bite out of the cost of a new system. During your consultation, one of our experts goes over your questions and explains how a system would work for you."
-     }
-    ]
-   },
-   {
-    "heading": "What our solar systems do for you",
-    "blocks": [
-     {
-      "p": "With sunshine nearly all year, solar makes sense for homes and commercial buildings. Over time, the panels we install can pay for themselves by cutting your gas and electricity costs."
-     },
-     {
-      "list": [
-       "Clean, renewable power: Sunlight is an energy source that never runs out. Unlike oil, coal and natural gas, it releases no harmful gases into the air.",
-       "A smaller energy bill: Solar can bring your bill down a lot. You can’t fully cut ties with the power grid, but storing solar energy in batteries can lower your bill or even eliminate it.",
-       "Little upkeep: The panels we put up need little or no maintenance. A cleaning two or three times each year is usually all it takes.",
-       "Higher property value: Interest in solar keeps growing across the country, so a home or business with panels is more attractive to buyers."
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "We keep the look clean and low-profile",
-    "blocks": [
-     {
-      "p": "We want panels to look good on your roof as well as work well. Ours sit low against the roof, with built-in front skirts and no mounting hardware in view, so the array looks clean and streamlined."
-     },
-     {
-      "p": "We give you the energy savings and a roofline you are still proud of."
-     }
-    ]
-   },
-   {
-    "heading": "We store your power with Tesla Powerwall",
-    "blocks": [
-     {
-      "p": "Tesla has led the way in clean vehicles and solar power, and we pair its Powerwall with your panels to store the energy they produce. That stored power is ready when you need it, at any hour and in any weather."
-     },
-     {
-      "p": "With a Powerwall, our solar systems can even keep your home running during a grid outage."
-     }
-    ]
-   },
-   {
-    "heading": "Let’s talk about going solar",
-    "blocks": [
-     {
-      "p": "We’ll set up a consultation and a free estimate. Call us at (310) 361-3271 or (818) 647-9595."
-     },
-     {
-      "img": "/images/solar-panel-home.webp",
-      "alt": "Two rows of solar panels on the shingle roof of a single-story stucco home"
-     },
-     {
-      "img": "/images/solar-panel-aerial.webp",
-      "alt": "Aerial view of rooftop solar panels above a landscaped backyard"
-     },
-     {
-      "img": "/images/solar-panel-detail.webp",
-      "alt": "Close view of black-framed solar panels on charcoal shingles"
-     }
-    ]
-   }
-  ],
+  "sections": SOLAR_SECTIONS, // this page has its own layout: components/SolarPage.jsx, words in data/solar.js
   "gallery": []
  },
  "/foundation-repair/": {
@@ -2351,43 +1483,7 @@ export const PAGES = {
     "p": "In California, earthquakes are behind much of the foundation damage we see. After a significant quake, we recommend having a professional inspect your foundation or checking it yourself. Catching damage early keeps it from getting worse, and once you find it, we advise repairing it as soon as possible."
    }
   ],
-  "sections": [
-   {
-    "heading": "The warning signs we look for",
-    "blocks": [
-     {
-      "p": "Many homeowners don’t know what foundation trouble looks like, so we point out these signs:"
-     },
-     {
-      "list": [
-       "Cracks in the foundation: We suggest walking around the outside of your house and looking closely at the foundation itself. Hairline cracks are usually not a concern, but large cracks that run in a zig-zag pattern deserve a closer look from us. On a brick foundation, watch for the same pattern, as well as bricks that stick out or gaps in the brickwork.",
-       "Cracks in interior walls: Cracked drywall may be the first thing our clients notice. As with the foundation, we worry most about zig-zag cracks, especially where a wall meets another wall or the ceiling.",
-       "Uneven floors and doors out of square: No house is built perfectly, so we know a door that is slightly off is not always a problem. We do take a door that is out of square with cracks above it seriously. Floors that drop over one or two inches across 15 feet are another warning sign we look for.",
-       "Separated expansion joints: Expansion joints let a house adjust as the ground moves and as humidity and temperature change. We pay attention to them because a failed joint can lead to a damaged foundation, and a failing foundation can also pull a joint apart."
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "We inspect and repair your foundation",
-    "blocks": [
-     {
-      "p": "Golden City Remodeling inspects your foundation, explains what we find and carries out the repairs it needs. If you notice any of these signs, call us before they spread."
-     },
-     {
-      "p": "Because earthquakes cause so much of the damage here, we also offer foundation retrofitting. We bolt the house to its foundation to help it ride out future tremors."
-     }
-    ]
-   },
-   {
-    "heading": "Book your free estimate with us",
-    "blocks": [
-     {
-      "p": "We’re happy to share more details or book a free in-person estimate. Call us at (310) 361-3271 or (818) 647-9595."
-     }
-    ]
-   }
-  ],
+  "sections": FOUNDATION_SECTIONS, // this page has its own layout: components/FoundationPage.jsx, words in data/foundation.js
   "gallery": []
  },
  "/siding-replacement/": {
@@ -2407,51 +1503,7 @@ export const PAGES = {
     "p": "That is why we put siding near the top of the list of exterior features to check and maintain regularly. Golden City Remodeling has replaced siding for many homeowners, and we keep houses good-looking and sealed against the elements."
    }
   ],
-  "sections": [
-   {
-    "heading": "The two siding materials we replace",
-    "blocks": [
-     {
-      "p": "We replace vinyl and stucco, the two materials most homes are clad in. Each brings its own advantages."
-     },
-     {
-      "h3": "Vinyl siding"
-     },
-     {
-      "p": "Vinyl is the most widely used option because it is affordable and comes in an enormous range of colors and textures. Texture is one of the best ways we know to give an exterior more character, and vinyl makes it easy to layer different looks."
-     },
-     {
-      "p": "Vinyl asks very little of you. We recommend a pressure wash once a year to keep dirt and grime from building up and keep it clean."
-     },
-     {
-      "p": "The drawback shows up when vinyl is damaged. We can’t patch a damaged panel, so we replace the whole panel."
-     },
-     {
-      "h3": "Stucco siding"
-     },
-     {
-      "p": "Stucco is another popular, affordable choice. We apply this cement-based material over wire or wood mesh, and once it cures it leaves a distinctive texture we can tailor to your home and your taste."
-     },
-     {
-      "p": "Vinyl comes painted in a set color, while stucco has its pigment mixed right in, so we let you choose both color and texture. Stucco resists fire and water, and because it forms one continuous surface, it keeps water out far better."
-     },
-     {
-      "p": "Its weak point is earthquakes, since strong shaking can crack stucco or make it crumble. The upside is that we can patch stucco, which makes our repairs simpler than with vinyl."
-     }
-    ]
-   },
-   {
-    "heading": "Book a free siding estimate with us",
-    "blocks": [
-     {
-      "p": "Not sure which material suits your house, or whether your current siding can be repaired? We send a project manager to look at it during a free in-person estimate and help you protect both the value and the look of your home."
-     },
-     {
-      "p": "We’re at (310) 361-3271 or (818) 647-9595, or request your estimate online."
-     }
-    ]
-   }
-  ],
+  "sections": SIDING_SECTIONS, // this page has its own layout: components/SidingPage.jsx, words in data/siding.js
   "gallery": []
  },
  "/commercial-exterior-services/": {
@@ -2460,6 +1512,8 @@ export const PAGES = {
   "label": "Commercial Exterior Painting",
   "title": "Commercial exterior painting for offices, shops and apartments",
   "description": "Repaint offices, retail, industrial and apartment buildings with careful prep, a full primer coat and a clear price with no hidden fees.",
+  "image": "https://gcr-socal.com/wp-content/uploads/2020/08/Commercial-Exterior-painters-1024x683-1.jpg",
+  "imageAlt": "A painter in a high-visibility vest brushing pale yellow paint onto the trim around a window",
   "h1": "We give your commercial building a fresh coat.",
   "intro": [
    {
@@ -2469,94 +1523,7 @@ export const PAGES = {
     "p": "Whatever property you manage, we plan the paint job so it looks cared for and keeps its value up. Here’s how we approach commercial work and what our painters bring to it."
    }
   ],
-  "sections": [
-   {
-    "heading": "Why we care about how your building looks",
-    "blocks": [
-     {
-      "p": "We know faded, chalky or peeling walls tell visitors the owner has stopped paying attention. We put on a clean coat in a current color that sends the opposite message: someone looks after this building, and probably looks after the people who walk into it too."
-     },
-     {
-      "p": "We also think about how color shapes the way people feel. Red, for instance, appears in the logos of many fast-food chains because it tends to energize people. The effect is subtle, but a well-chosen palette can put visitors in a good mood before they reach the front door."
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/Commercial-Exterior-painters-1024x683-1.jpg",
-      "alt": "A painter in a high-visibility vest brushing pale yellow paint onto the trim around a window"
-     }
-    ]
-   },
-   {
-    "heading": "What every painting job we do covers",
-    "blocks": [
-     {
-      "p": "We treat your building as an asset that earns money for your business, with an exterior that protects it. That’s why every GCR painting job covers far more than the brushwork:"
-     },
-     {
-      "list": [
-       "Color guidance: we help you pick a scheme that suits your business and your building.",
-       "Repairs first: we fix the problems we find during the inspection before any paint goes on.",
-       "Proven paint: we use Dunn-Edwards on most of our commercial projects and also recommend Cool Life for durable results.",
-       "Cleanup: we clean the site when the painting wraps up."
-      ]
-     },
-     {
-      "p": "Our crews protect everything around the building while we work, including landscaping, parked vehicles, signs and nearby structures. We give your commercial property the same care our painters give a family’s home."
-     },
-     {
-      "p": "We keep pricing open from the first meeting. We tell you what the project costs before it starts, and no surprise fees show up later."
-     }
-    ]
-   },
-   {
-    "heading": "How we paint a commercial building",
-    "blocks": [
-     {
-      "p": "We run commercial projects in the same careful sequence as homes:"
-     },
-     {
-      "list": [
-       "Site visit: our project manager walks the building, works out the labor and materials needed and sends you a detailed proposal.",
-       "Pressure washing: once you approve, we wash away dust, dirt and debris so the paint bonds to a clean surface.",
-       "Close inspection: our crew checks the walls for cracks, gaps and other trouble so we fix those spots instead of painting over them.",
-       "Surface repairs: we replace damaged wood and sand rough or uneven areas smooth.",
-       "Primer: we give the whole building a full coat of primer. Some painters skip it to save time; we don’t, because it helps the finish last.",
-       "Paint: we put on one or two finish coats, usually Dunn-Edwards or Cool Life.",
-       "Final walk-through: one of our GCR managers inspects the finished work and makes sure you’re happy with it."
-      ]
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/Eastown-exterior-1024x686-1.jpg",
-      "alt": "The Eastown apartment building after its exterior was repainted gray"
-     }
-    ]
-   },
-   {
-    "heading": "How we paint occupied buildings without disruption",
-    "blocks": [
-     {
-      "p": "We’ve painted many apartment buildings and other occupied properties, and they need a contractor who communicates. We work closely with the management team and the people who live there."
-     },
-     {
-      "p": "Our crews tell tenants the schedule and what we plan to do each day, so nobody is startled by a ladder outside the window. Residents can see that their landlord is looking out for them."
-     },
-     {
-      "p": "We also keep you, the owner or manager, informed at every stage, from the first walk-through to the final inspection, so the finished building matches what you expected."
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/Apartment-building-exterior-painting-1024x683-1.jpg",
-      "alt": "Painters applying green paint to the outside of an apartment building"
-     }
-    ]
-   },
-   {
-    "heading": "Schedule your free estimate with us",
-    "blocks": [
-     {
-      "p": "Golden City Remodeling is ready to refresh your building. Call us at (650) 610-2484 to set up a free in-person estimate for your commercial exterior painting project."
-     }
-    ]
-   }
-  ],
+  "sections": COMMERCIAL_PAINT_SECTIONS, // this page has its own layout: components/CommercialPaintPage.jsx, words in data/commercialPaint.js
   "gallery": []
  },
  "/commercial-roofing-services/": {
@@ -2690,73 +1657,7 @@ export const PAGES = {
     "p": "Golden City Remodeling is a general contractor. We work directly with business owners and property owners to plan and build improvements that make a space work better, because a thoughtfully designed building supports your reputation instead of holding it back."
    }
   ],
-  "sections": [
-   {
-    "heading": "How our remodels help your business",
-    "blocks": [
-     {
-      "p": "We know offices, restaurants, bars and hotels depend on how a space feels to the people inside it. When customers don’t enjoy being there, they’re less likely to return, and revenue follows."
-     },
-     {
-      "p": "We build spaces that customers and employees like spending time in, because that improves the experience for everyone. That goal guides every commercial remodeling project we take on."
-     },
-     {
-      "p": "We may recommend a remodel or expansion if:"
-     },
-     {
-      "list": [
-       "Your staff no longer has enough room to work comfortably",
-       "The current layout slows down daily operations",
-       "The look of the building is turning customers away",
-       "You’re ready to grow and need more usable space"
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "The commercial projects we build",
-    "blocks": [
-     {
-      "h3": "Restaurants and bars"
-     },
-     {
-      "p": "Atmosphere brings guests back as much as the menu does, so we give your dining room or bar a consistent style that feels inviting to a wide range of people."
-     },
-     {
-      "p": "Behind the scenes, we remodel kitchens with new appliances and a better layout that can speed up cooking and make day-to-day operations smoother."
-     },
-     {
-      "h3": "Offices"
-     },
-     {
-      "p": "We plan office remodels and expansions around the people who work there. A cramped or outdated office can drag down how efficiently employees work, and we choose colors, materials and a layout that help support focus, creativity and productivity."
-     },
-     {
-      "h3": "Apartment complexes"
-     },
-     {
-      "p": "We add onto existing buildings to create more units and house more tenants, and the added rent helps recover what you spend on the work. GCR has renovated and improved apartment buildings before, and we can help you plan an expansion of yours."
-     },
-     {
-      "h3": "Hotels"
-     },
-     {
-      "p": "Guests remember how a stay felt. Our hotel remodels bring in premium materials, upscale features and better designs that make each visit more comfortable than the one before."
-     }
-    ]
-   },
-   {
-    "heading": "Get a free commercial remodeling estimate from us",
-    "blocks": [
-     {
-      "p": "Golden City Remodeling can help you remodel or expand your commercial property. Call us at (650) 610-2484 or request your estimate online."
-     },
-     {
-      "p": "We talk through your goals, look at the space and give you a free estimate for the project, so you can plan your next step with confidence."
-     }
-    ]
-   }
-  ],
+  "sections": COMMERCIAL_REMODEL_SECTIONS, // this page has its own layout: components/CommercialRemodelPage.jsx, words in data/commercialRemodel.js
   "gallery": []
  },
  "/about-us/": {
