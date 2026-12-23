@@ -2800,45 +2800,33 @@ html body .checks-pair h3 { margin: 0; padding-bottom: 16px; border-bottom: 2px 
    components/AduPage.jsx, AduFinder.jsx and GarageDoor.jsx, words in data/adu.js. Shares .lot-*, .build and the .rm bands with the two
    blocks above.
    ====================================================================================================================================== */
-/* ---------- The finder: one property, four kinds of ADU ---------- */
-.adu-finder path { stroke-linejoin: round; }
-.iso-lot { fill: rgb(255 255 255 / 5%); stroke: rgb(255 255 255 / 55%); stroke-width: 1.5; }
-.iso-street { stroke: rgb(255 255 255 / 45%); stroke-width: 2; stroke-dasharray: 18 14; }
-.iso-path { fill: rgb(255 255 255 / 9%); }
-.iso-house > path, .iso-on > path { fill: #5a5a58; stroke: #fff; stroke-width: 2; }
-.iso-house > .iso-side { fill: #4b4b49; }
-.iso-house > .iso-roof { fill: #6b6b68; }
-.iso-ghost > path { stroke: rgb(255 255 255 / 38%); stroke-width: 1.4; stroke-dasharray: 6 6; }
-.iso-ghost > .iso-line { stroke: none; }
-.iso-on > path { fill: #b08a34; stroke: #fbe6ae; }
-.iso-on > .iso-side { fill: #8f6d20; }
-.iso-on > .iso-roof { fill: var(--dh-gold-light); }
-.iso-house > .iso-line { fill: rgb(255 255 255 / 10%); stroke-width: 1.4; }
-.iso-on > .iso-line { fill: #fff3cf; stroke: #6b5012; stroke-width: 1.4; }
-.iso-house > .iso-room { fill: #b08a34; stroke: #fbe6ae; }
-.lot-plan .adu-pick { min-height: 11em; margin-top: 8px; padding-left: 20px; border-left: 3px solid var(--dh-gold-light); }
-.lot-plan .adu-pick p { min-height: 0; margin: 0; }
-html body .adu-pick h3 { margin: 2px 0 8px; font-size: 26px; color: var(--dh-gold-light); }
-.lot-plan .adu-rule { min-height: 0; margin-top: 14px; font-size: 15px; color: #d6d6d4; }
+/* ---------- The finder: a model of one property at dusk, four kinds of ADU (the stage is .al-stage of the Room Additions page) ---------- */
+@media (min-width: 810px) { .adu-finder .al-places span { white-space: nowrap; } }
+.al-places .ag-yard { top: 17%; right: 3.5%; }
+.al-places .ag-garage { top: 53%; left: 79%; }
+.al-places .ag-side { top: 34%; left: 6%; }
+.al-places .ag-room { top: 68%; left: 20%; }
+.adu-finder .al-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; padding-top: 34px; }
+.adu-pick { min-height: 10.5em; padding-left: 24px; border-left: 2px solid var(--dh-gold-light); }
+.al-controls .adu-pick p { min-height: 0; }
+html body .adu-pick h3 { margin: 2px 0 8px; font-size: 28px; color: var(--dh-gold-light); }
+.adu-finder .adu-rule { margin-top: 8px; padding-bottom: 14px; }
 
-/* ---------- The garage door ---------- */
+/* ---------- The garage door. The opening is measured on the picture (percent of its width and height) ---------- */
+@property --ag { syntax: '<number>'; inherits: true; initial-value: 0; }
 .garage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 5vw, 80px); align-items: center; }
 .garage { margin: 0; }
-.garage svg { display: block; width: 100%; height: auto; }
-.g-wall { fill: #fff; stroke: var(--dh-slate); stroke-width: 3; }
-.g-eave { stroke: var(--dh-slate); stroke-width: 9; }
-.g-line { stroke: var(--dh-slate); stroke-width: 2.5; }
-.g-room { fill: #f6e8c6; }
-.g-floor { fill: #cda671; }
-.g-glass { fill: #dcebf0; stroke: var(--dh-slate); stroke-width: 2.5; }
-.g-wood { fill: #d9b98a; }
-.g-soft { fill: #fff; stroke: var(--dh-slate); stroke-width: 2.5; }
-.g-bed { fill: #b9c4b4; }
-.g-door rect { fill: #e9e7e2; }
-.g-door path { stroke: rgb(60 81 100 / 45%); stroke-width: 2; }
-.g-door .g-handle { stroke: var(--dh-slate); stroke-width: 5; }
-.g-frame { stroke: var(--dh-slate); stroke-width: 5; }
-.g-ground { stroke: var(--dh-slate); stroke-width: 3; }
+.garage { --ag: var(--open); transition: --ag 3.6s cubic-bezier(0.5, 0, 0.1, 1); }
+html[data-js] .garage:not([data-in]) { --ag: 0; }
+.garage.held { transition: none; }
+.ag-garage-pic { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-zen); background: #8d8a80; box-shadow: 0 40px 70px -34px rgb(60 60 59 / 55%); }
+.ag-garage-pic > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ag-garage-pic > .ag-lit { opacity: var(--ag); }
+.ag-opening { position: absolute; left: 20.85%; top: 48.45%; width: 58.3%; height: 34.98%; overflow: hidden; }
+.ag-opening img { position: absolute; left: -35.763%; top: -138.51%; width: 171.527%; max-width: none; height: 285.878%; }
+.ag-door { position: absolute; inset: 0; transform: translateY(calc(var(--ag) * -100%)); }
+.ag-door > div { position: absolute; inset: 0; overflow: hidden; }
+.ag-door::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 22%; background: linear-gradient(rgb(30 18 8 / 62%), rgb(30 18 8 / 0%)); opacity: calc(1 - var(--ag)); }
 .garage label { display: grid; gap: 10px; margin-top: 24px; font: 600 16px/1.4 var(--head); color: var(--dh-slate); }
 .garage input { appearance: none; width: 100%; height: 32px; margin: 0; background: linear-gradient(var(--dh-gold-deep) 0 0) 0 50% / var(--v) 4px no-repeat, linear-gradient(#dccfae 0 0) 0 50% / 100% 4px no-repeat; cursor: grab; }
 .garage input::-webkit-slider-thumb { appearance: none; width: 32px; height: 32px; border: 4px solid #fff; border-radius: 50%; background: var(--dh-gold-deep); box-shadow: 0 2px 8px rgb(60 60 59 / 30%); }
@@ -2861,54 +2849,83 @@ html body .adu-pick h3 { margin: 2px 0 8px; font-size: 26px; color: var(--dh-gol
 .adu-vs td:nth-child(2) { background: #f4f4f3; }
 .adu-vs tbody td:nth-child(3) { background: var(--dh-cream); }
 
-/* ---------- The lines under the yard ---------- */
-.b-new { fill: rgb(230 194 106 / 14%); stroke: var(--dh-gold-light); stroke-width: 3; }
-.b-panel { fill: var(--dh-gold-light); }
-.u-power, .u-water, .u-sewer { stroke-width: 4; stroke-linejoin: round; }
-.u-power { stroke: var(--dh-gold-light); }
-.u-water { stroke: #a9d3e6; }
-.u-sewer { stroke: #c9b8a4; stroke-width: 8; }
+/* ---------- The lines under the yard: light runs along each line the way it carries ---------- */
+.ag-lines { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border-radius: var(--r-zen); background: #3b322b; box-shadow: 0 50px 90px -40px rgb(0 0 0 / 80%); }
+.ag-lines > :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ag-lines path { stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16 184; stroke-dashoffset: 17; }
+.ag-power { stroke: #ffe3a0; filter: drop-shadow(0 0 9px #ffc94d); }
+.ag-water { stroke: #bfe9ff; filter: drop-shadow(0 0 9px #4fb4ea); }
+.ag-sewer { stroke: #fffaf0; filter: drop-shadow(0 0 9px #d8c7a8); }
+.ag-mark circle { fill: var(--dh-gold-light); }
+.ag-mark text { font: 700 27px/1 var(--head); text-anchor: middle; fill: var(--dh-charcoal-2); }
+.ag-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 56px); margin: 40px 0 0; padding: 0; list-style: none; }
+.ag-list > li { padding-top: 22px; border-top: 1px solid rgb(255 255 255 / 22%); }
+.ag-list span { font: italic 400 34px/1 var(--accent); color: var(--dh-gold-light); }
+html body .ag-list h3 { margin: 12px 0 0; font-size: 20px; color: #fff; }
+.ag-list p { margin: 8px 0 0; font: 400 17px/1.6 var(--body); color: #d6d6d4; }
 
 /* ---------- Two front doors ---------- */
 .privacy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 6vw, 96px); align-items: center; }
-.privacy > svg { display: block; width: 100%; max-width: 580px; height: auto; margin-inline: auto; }
+.ag-doors { position: relative; aspect-ratio: 5 / 4; overflow: hidden; border-radius: var(--r-zen); background: #dcdbd8; box-shadow: 0 40px 70px -34px rgb(60 60 59 / 45%); }
+.ag-doors > :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ag-doors path { stroke: #ffd776; stroke-width: 0.9; stroke-linecap: round; stroke-dasharray: 1; filter: drop-shadow(0 0 1.2px #ffb92e); }
+.ag-doors > span { position: absolute; transform: translate(-50%, -50%); padding: 6px 13px; border-radius: 8px; background: rgb(24 24 23 / 66%); font: 500 14px/1.3 var(--head); white-space: nowrap; color: #fff; }
+.ag-at-house { left: 41%; top: 44%; }
+.ag-doors > .ag-at-adu { left: 67.5%; top: 18%; background: var(--dh-gold-light); color: var(--dh-charcoal-2); }
+.ag-at-yard { left: 34%; top: 24%; }
+.ag-at-street { left: 43%; top: 86%; }
 .privacy ul { margin: 28px 0 0; padding: 0; list-style: none; }
 .privacy li { padding: 18px 0; border-top: 1px solid var(--zen-hair); }
 html body .privacy li h3 { margin: 0; font-size: 19px; }
 .privacy li p { margin: 6px 0 0; font: 400 16px/1.65 var(--body); color: var(--dh-text); }
-.p-lot { fill: #fbf9f5; stroke: #b9b4a8; stroke-width: 2; }
-.p-yard { fill: #dfe6da; }
-.p-yard-2 { fill: #f3e4bd; }
-.p-path { stroke: #cfcabd; stroke-width: 20; }
-.p-path-2 { stroke: #e2c06c; }
-.p-house { fill: #fff; stroke: var(--dh-slate); stroke-width: 6; }
-.p-adu { fill: #fff8e6; stroke: var(--dh-gold-deep); stroke-width: 6; }
-.p-window { stroke: #8cc3da; stroke-width: 8; }
-.p-door { stroke: #fff; stroke-width: 8; }
-.privacy text { font: 600 17px/1 var(--head); text-anchor: middle; fill: var(--dh-slate); }
-.privacy .p-gold { fill: var(--dh-gold-text); }
-.privacy .p-small { font-size: 15px; font-weight: 500; }
+/* ---------- The steps in one back yard (WallStory) ---------- */
+.ag-plans .rl-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.ag-offer .offer-strip { margin-top: 0; }
+html body .ag-offer { padding-bottom: 0; }
 
-/* ---------- Plan sheets ---------- */
-.sheets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.sheets li { display: flex; flex-direction: column; justify-content: space-between; min-height: 290px; padding: 10px; background: #fff; box-shadow: 0 1px 0 #d9ceb4, 5px 5px 0 #efe6d0, 6px 6px 0 #d9ceb4; }
-.sheets li > div { flex: 1; padding: 18px 14px; border: 1px solid var(--dh-slate); }
-html body .sheets h3 { margin: 0; font-size: 19px; }
-.sheets li > div p { margin: 10px 0 0; font: 400 16px/1.55 var(--body); color: var(--dh-text); }
-.sheets .sheet-no { margin: 0; padding: 10px 14px; border: 1px solid var(--dh-slate); border-top: 0; font: 500 14px/1.4 var(--head); color: var(--dh-slate); }
-.sheets b { font-weight: 700; color: var(--dh-gold-text); }
+/* ---------- The same garage and the same yard, before and after ---------- */
+.ag-splits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: clamp(32px, 4vw, 52px); }
+.ag-splits .lx-split { aspect-ratio: 4 / 3; border-radius: var(--r-zen); box-shadow: 0 40px 70px -34px rgb(60 60 59 / 55%); }
+.ag-splits .lx-split img { object-position: 50% 50%; }
+.ag-splits .lx-split + .lx-split img { object-position: 72% 50%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ag-lines[data-in] path { animation: ag-run 6s cubic-bezier(0.45, 0, 0.4, 1) infinite; }
+  .ag-lines[data-in] .ag-water { animation-delay: 1.4s; }
+  .ag-lines[data-in] .ag-sewer { animation-delay: 2.8s; }
+  @keyframes ag-run { 0% { stroke-dashoffset: 17; } 62%, 100% { stroke-dashoffset: -101; } }
+  .ag-mark { transition: opacity 1.4s ease calc(0.5s + var(--i) * 0.35s); }
+  html[data-js] .ag-lines:not([data-in]) .ag-mark { opacity: 0; }
+  .ag-lines > img, .ag-doors > img { transition: transform 3.4s cubic-bezier(0.16, 1, 0.3, 1); }
+  html[data-js] :is(.ag-lines, .ag-doors):not([data-in]) > img { transform: scale(1.05); }
+  .ag-doors path { transition: stroke-dashoffset 2.6s cubic-bezier(0.5, 0, 0.1, 1) 0.7s; }
+  .ag-doors path + path { transition-delay: 1.7s; }
+  html[data-js] .ag-doors:not([data-in]) path { stroke-dashoffset: 1.05; }
+  .ag-doors > span { transition: opacity 1.4s ease 0.4s; }
+  html[data-js] .ag-doors:not([data-in]) > span { opacity: 0; }
+  .adu-pick h3 { animation: al-light 1.2s ease both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garage { transition: none; }
+  .ag-lines path { display: none; }
+}
 
 @media (max-width: 1199px) {
-  .sheets { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .sheets li { grid-column: span 2; min-height: 240px; }
-  .sheets li:nth-child(n+4) { grid-column: span 3; min-height: 190px; }
+  .ag-plans .rl-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .adu-finder .al-controls { grid-template-columns: minmax(0, 1fr); }
   .garage-checks > div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 809px) {
   .garage-grid, .privacy { grid-template-columns: minmax(0, 1fr); }
   .garage-checks > div { padding: 14px 0; }
-  .sheets { grid-template-columns: minmax(0, 1fr); }
-  .sheets li, .sheets li:nth-child(n+4) { grid-column: auto; min-height: 0; }
+  .ag-splits, .ag-list, .ag-plans .rl-cards { grid-template-columns: minmax(0, 1fr); }
+  .adu-finder .al-places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adu-pick { min-height: 12em; }
+  .ag-garage-pic, .ag-lines { margin: 0 -20px; border-radius: 0; }
+  .ag-mark circle { r: 46px; }
+  .ag-doors > span { padding: 4px 9px; font-size: 13px; }
+  .ag-mark text { font-size: 50px; transform: translateY(8px); }
+  .ag-lines path { stroke-width: 11; }
   .adu-vs, .adu-vs thead, .adu-vs tbody { display: block; }
   .adu-vs tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .adu-vs thead td { display: none; }
@@ -4239,6 +4256,12 @@ html body .cm-lift h3 { margin: 0; font-size: 22px; color: #26323a; }
 .bt-wide { position: relative; aspect-ratio: 2 / 1; margin-bottom: clamp(32px, 4vw, 56px); overflow: hidden; border-radius: var(--r-zen); background: var(--dh-sand); }
 .bt-wide img { object-fit: cover; }
 @media (max-width: 809px) { .bt-wide { aspect-ratio: 4 / 3; } }
+/* Two vanities side by side above the choices (owner's photos, December 23 2026) */
+.bt-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: clamp(32px, 4vw, 56px); }
+.bt-duo > div { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-zen); background: var(--dh-sand); }
+.bt-duo img { object-fit: cover; object-position: 62% 50%; }
+.bt-duo div + div img { object-position: 22% 50%; }
+@media (max-width: 809px) { .bt-duo { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 
 /* ======================================================================================================================================
    Luxury type (owner, December 23 2026: "a more luxurious high end font family for the headings and paragraph text globally", then "i want a non

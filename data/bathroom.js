@@ -71,8 +71,10 @@ export const BATHROOM = {
     ],
   },
   choices: {
-    image: '/images/bathroom-stone-wall-tub-glass-shower.webp',
-    alt: 'A dark bathroom with a glass shower, a walnut vanity under a lit round mirror and a white tub by a stone wall',
+    photos: [
+      { image: '/images/bathroom-walnut-double-vanity-marble.webp', alt: 'A walnut vanity with two sinks, drawers and doors under two mirrors, with wall lights beside them and a glass shower at the left' },
+      { image: '/images/bathroom-oak-vanity-marble-glass-shower-tub.webp', alt: 'A pale oak vanity with two sinks and brass mirrors against marble, beside a glass shower and a white tub' },
+    ],
     badge: 'At the mirror',
     title: 'Four small choices you’ll notice every morning.',
     accent: 'every morning.',
@@ -87,6 +89,8 @@ export const BATHROOM = {
   },
   // The reference's process, as a tiled wall
   steps: {
+    image: '/images/bathroom-stone-wall-tub-glass-shower.webp',
+    alt: 'A dark bathroom with a glass shower, a walnut vanity under a lit round mirror and a white tub by a stone wall',
     badge: 'How it goes',
     title: 'Eight steps, one project manager.',
     accent: 'one project manager.',

@@ -58,6 +58,11 @@ export const ADU = {
     accent: 'detached ADU?',
     text: 'We walk through both with you on site.',
     options: ['Garage conversion', 'Detached ADU'],
+    // The same garage and the same yard, before and after
+    splits: [
+      { id: 'garage', label: 'Drag to compare the garage today with the finished home', before: 'Garage', after: 'Garage conversion', rest: 40 },
+      { id: 'yard', label: 'Drag to compare the empty yard with the detached ADU', before: 'Yard', after: 'Detached ADU', rest: 22 },
+    ],
     rows: [
       ['Where we start', 'Walls, a roof and a floor that are already there', 'A new foundation'],
       ['Your garage', 'Becomes the home', 'Stays a garage'],
@@ -78,6 +83,7 @@ export const ADU = {
     ],
   },
   privacy: {
+    labels: { house: 'Your house', adu: 'ADU', yard: 'Your yard', street: 'Street' },
     badge: 'Two front doors',
     title: 'Close to family, with a door of their own.',
     accent: 'a door of their own.',
@@ -93,6 +99,9 @@ export const ADU = {
     title: 'One set of plans, from first visit to front door.',
     accent: 'first visit to front door.',
     text: 'An ADU is a home of its own, so the city reviews the plans before we build.',
+    play: 'Play',
+    pause: 'Pause',
+    note: 'The pictures on this page are illustrations.',
     sheets: [
       { title: 'First visit', text: 'We walk the lot, look at the garage and check your city’s rules.' },
       { title: 'Drawings', text: 'We draw the entrance, kitchen, bathroom and sleeping area.' },

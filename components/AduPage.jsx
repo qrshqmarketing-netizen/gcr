@@ -4,50 +4,44 @@ import { ADU } from '@/data/adu';
 import AduFinder from './AduFinder';
 import ArrowButton from './ArrowButton';
 import GarageDoor from './GarageDoor';
+import InView from './InView';
+import PrepReveal from './PrepReveal';
+import WallStory from './WallStory';
 import { CallLink } from './HomeSections';
 import { iconForPath } from './RemodelIcon';
 import { AreaCards, Head, NextServices, Questions } from './ServiceParts';
 import { PageHero, PageShell } from './SubPage';
 
 // The ADU & garage conversions page (owner, December 22 2026), laid out after roofreplacementca.com/roofing-repair/ with parts only an ADU
-// needs: a finder for the four kinds, a garage door that lifts, the utility lines under the yard, a plan with two front doors and the steps
-// as plan sheets. Words in data/adu.js; styles in the "ADU page" block of app/globals.css.
+// needs: a finder for the four kinds, a garage door that lifts, the utility lines under the yard, two front doors from above and the steps
+// in one back yard. Rendered pictures and slow motion since December 23 2026 (scripts/adu-garage-conversions/). Words in data/adu.js; styles
+// in the "ADU page" block of app/globals.css.
 const A = ADU;
+const PICS = '/images/adu-garage-conversions/';
+const SPLITS = { garage: { src: `${PICS}convert`, from: `${PICS}convert-a` }, yard: { src: `${PICS}detached`, from: `${PICS}detached-a` } };
 
-const Mark = ({ x, y, n }) => <g className="b-mark"><circle cx={x} cy={y} r="19" /><text x={x} y={y + 7}>{n}</text></g>;
-
-// Your house, the ADU and the ground between them
-function LinesDrawing() {
+// Your house, the ADU and the ground between them, cut open. The three lines light up in the direction they run
+function LinesPicture() {
   return (
-    <svg viewBox="0 0 700 400" fill="none" aria-hidden="true">
-      <path className="b-house" d="M50 110V240H300V110M28 116L175 28L322 116M90 150H140V190H90ZM190 240V160H232V240M28 116H322" />
-      <path className="b-new" d="M470 146V240H650V146M452 150L560 96L668 150ZM500 240V174H534V240M566 176H622V212H566Z" />
-      <path className="b-ground" d="M0 240H700" />
-      <rect className="b-panel" x="258" y="158" width="28" height="42" />
-      <path className="u-power" d="M272 200V270H596V240" />
-      <path className="u-water" d="M0 312H430M120 312V240M430 312H620V240" />
-      <path className="u-sewer" d="M0 372H440M156 372V240M440 372H644V240" />
-      <Mark x={420} y={270} n={1} /><Mark x={340} y={312} n={2} /><Mark x={260} y={372} n={3} />
-    </svg>
+    <InView className="ag-lines" amount={0.4} aria-hidden="true">
+      <img src={`${PICS}lines.webp`} srcSet={`${PICS}lines-s.webp 800w, ${PICS}lines.webp 1600w`} sizes="(min-width: 1320px) 1240px, 100vw" alt="" loading="lazy" decoding="async" />
+      <svg viewBox="0 0 1600 800" fill="none">
+        {[['power', 'M560 392V562H1095V402'], ['water', 'M0 620H1405V494'], ['water', 'M0 620H280V494'], ['sewer', 'M1440 494V702L0 730'], ['sewer', 'M170 494V727L0 730']].map(([c, d]) => <path key={d} className={`ag-${c}`} d={d} pathLength="100" />)}
+        {[[830, 562], [640, 620], [900, 713]].map(([x, y], i) => <g key={x} className="ag-mark" style={{ '--i': i }}><circle cx={x} cy={y} r="25" /><text x={x} y={y + 9}>{i + 1}</text></g>)}
+      </svg>
+    </InView>
   );
 }
 
-// Seen from above: two homes, two paths, windows that look away from each other
-function PrivacyDrawing() {
+// Both homes from above, with a path to each front door drawing itself from the street
+function DoorsPicture() {
+  const L = A.privacy.labels;
   return (
-    <svg viewBox="0 0 480 430" fill="none" aria-hidden="true">
-      <rect className="p-lot" x="10" y="10" width="460" height="360" />
-      <path className="p-yard" d="M24 24H214V136H24Z" /><path className="p-yard p-yard-2" d="M394 24H456V136H394ZM234 140H376V166H234Z" />
-      <path className="p-path" d="M130 326V400" />
-      <path className="p-path p-path-2" d="M430 400V176H350V130" />
-      <rect className="p-house" x="40" y="176" width="300" height="150" />
-      <rect className="p-adu" x="234" y="24" width="142" height="104" />
-      <path className="p-window" d="M60 176H110M40 220V280M200 326H270M376 48V96M264 24H330" />
-      <path className="p-door" d="M112 326H148M334 128H366" />
-      <text x="190" y="256">Your house</text><text x="305" y="82" className="p-gold">ADU</text>
-      <text x="119" y="86" className="p-small">Your yard</text>
-      <text x="240" y="420" className="p-small">Street</text>
-    </svg>
+    <InView className="ag-doors" amount={0.4} aria-hidden="true">
+      <img src={`${PICS}doors.webp`} srcSet={`${PICS}doors-s.webp 700w, ${PICS}doors.webp 1200w`} sizes="(min-width: 1320px) 620px, (min-width: 810px) 46vw, 100vw" alt="" loading="lazy" decoding="async" />
+      <svg viewBox="0 0 100 80" fill="none"><path d="M34.5 62.3L37.17 52.9" pathLength="1" /><path d="M65.6 69L71.1 29.2" pathLength="1" /></svg>
+      {Object.entries(L).map(([k, t]) => <span key={k} className={`ag-at-${k}`}>{t}</span>)}
+    </InView>
   );
 }
 
@@ -83,6 +77,9 @@ export default function AduPage({ page, crumbs, badge }) {
       <section className="rm" aria-labelledby="adu-versus">
         <div className="container">
           <Head s={A.versus} id="adu-versus" ghost="Compare" />
+          <div className="ag-splits">
+            {A.versus.splits.map((x) => <PrepReveal key={x.id} id={x.id} {...SPLITS[x.id]} label={x.label} before={x.before} after={x.after} rest={x.rest} />)}
+          </div>
           <table className="adu-vs" role="table">
             <thead role="rowgroup"><tr role="row"><td role="cell" />{A.versus.options.map((o) => <th key={o} scope="col" role="columnheader">{o}</th>)}</tr></thead>
             <tbody role="rowgroup">
@@ -95,18 +92,16 @@ export default function AduPage({ page, crumbs, badge }) {
       <section className="rm rm-wall" aria-labelledby="adu-lines">
         <div className="container">
           <Head s={A.lines} id="adu-lines" light />
-          <div className="build">
-            <div className="build-art"><LinesDrawing /></div>
-            <ol role="list">
-              {A.lines.items.map((s, i) => <li key={s.title}><span aria-hidden="true">{i + 1}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}
-            </ol>
-          </div>
+          <LinesPicture />
+          <ol className="ag-list" role="list">
+            {A.lines.items.map((x, i) => <li key={x.title}><span aria-hidden="true">{i + 1}</span><h3>{x.title}</h3><p>{x.text}</p></li>)}
+          </ol>
         </div>
       </section>
 
       <section className="rm" aria-labelledby="adu-privacy">
         <div className="container privacy">
-          <PrivacyDrawing />
+          <DoorsPicture />
           <div>
             <Head s={A.privacy} id="adu-privacy" left ghost="Privacy" />
             <ul>{A.privacy.items.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>)}</ul>
@@ -114,12 +109,16 @@ export default function AduPage({ page, crumbs, badge }) {
         </div>
       </section>
 
-      <section className="rm rm-cream" aria-labelledby="adu-plans">
+      <section className="rm rm-wall ag-plans" aria-labelledby="adu-plans">
         <div className="container">
-          <Head s={A.plans} id="adu-plans" ghost="Plans" />
-          <ol className="sheets" role="list">
-            {A.plans.sheets.map((s, i) => <li key={s.title}><div><h3>{s.title}</h3><p>{s.text}</p></div><p className="sheet-no">Sheet <b>{i + 1}</b> of {A.plans.sheets.length}</p></li>)}
-          </ol>
+          <Head s={A.plans} id="adu-plans" light />
+          <WallStory src={`${PICS}plan`} steps={A.plans.sheets} play={A.plans.play} pause={A.plans.pause} />
+          <p className="al-note">{A.plans.note}</p>
+        </div>
+      </section>
+
+      <section className="rm ag-offer">
+        <div className="container">
           <aside className="offer-strip" aria-label="Free estimate">
             <div><h3>{A.strip.title}</h3><p>{A.strip.text}</p></div>
             <div className="cta-row"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
