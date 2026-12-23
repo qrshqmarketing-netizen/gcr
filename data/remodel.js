@@ -23,8 +23,8 @@ export const REMODEL = {
     badge: 'What it is',
     title: 'A whole-home remodel is one project, not ten.',
     accent: 'not ten.',
-    image: '/images/remodel-kitchen-wall-opening.webp',
-    alt: 'Two workers fitting a header beam into a new opening between a kitchen and a living room, the floor covered for protection',
+    image: '/images/kitchen-black-island-garden-windows.webp',
+    alt: 'An open kitchen with dark cabinets, a long island and a wood dining table by garden windows',
   },
   // The reference's benefits list, as a side-by-side a homeowner can weigh
   compare: {

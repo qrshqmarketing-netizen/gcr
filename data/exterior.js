@@ -8,12 +8,12 @@ export const EXTERIOR = {
     badge: 'Paint the house',
     title: 'What would you like painted?',
     accent: 'like painted?',
-    text: 'Tap the parts and pick a color. We’ll add both to your free estimate request.',
+    text: 'Tap the parts and pick a color to repaint this home. We’ll add your choices to your free estimate request.',
     partLabel: 'Which parts?',
     colorLabel: 'What color are you leaning toward?',
     button: 'Paint my house',
     none: 'Pick a part to start.',
-    note: 'You can change your mind on any of it when we visit.',
+    note: 'Screens shift colors a little, so test a real sample on your wall before you decide.',
     parts: [
       { id: 'walls', name: 'Walls' },
       { id: 'trim', name: 'Trim' },
@@ -32,6 +32,8 @@ export const EXTERIOR = {
   what: { badge: 'What it is', title: 'A new look, and a layer of protection.', accent: 'a layer of protection.', image: '/images/exterior-painting.webp', alt: 'Blue-green Craftsman bungalow with bright white trim and porch columns' },
   // The steps, on one length of siding
   steps: {
+    pause: 'Pause',
+    play: 'Play',
     badge: 'How we paint',
     title: 'Follow one board from old to new.',
     accent: 'from old to new.',
@@ -47,7 +49,7 @@ export const EXTERIOR = {
     ],
     link: { label: 'Read more about primer', href: '/everything-you-need-to-know-about-primer/' },
   },
-  // The reference's inspection list, as painter's tape on a wall
+  // The reference's inspection list, as close-ups with a line to drag
   found: {
     badge: 'What prep uncovers',
     title: 'We mark it, then we fix it.',
@@ -55,11 +57,15 @@ export const EXTERIOR = {
     text: 'We’re a licensed General B contractor, so repairs don’t have to wait for another company.',
     find: 'We find',
     fix: 'We fix',
+    before: 'Before',
+    after: 'After',
+    drag: 'Compare before and after',
+    note: 'Drag the line to compare. The close-ups are illustrations.',
     items: [
-      { find: 'Soft or split wood', fix: 'We repair or replace it, then sand it smooth.' },
-      { find: 'Cracks in the wall', fix: 'We fill them before primer, so they don’t show through.' },
-      { find: 'Gaps around windows', fix: 'We seal them to help keep water out.' },
-      { find: 'Paint that’s letting go', fix: 'We take it off, back to a firm edge.' },
+      { id: 'wood', find: 'Soft or split wood', fix: 'We repair or replace it, then sand it smooth.' },
+      { id: 'crack', find: 'Cracks in the wall', fix: 'We fill them before primer, so they don’t show through.' },
+      { id: 'gap', find: 'Gaps around windows', fix: 'We seal them to help keep water out.' },
+      { id: 'peel', find: 'Paint that’s letting go', fix: 'We take it off, back to a firm edge.' },
     ],
   },
   paints: {
@@ -68,8 +74,8 @@ export const EXTERIOR = {
     accent: 'we recommend.',
     text: 'Both are made to stand up to the weather. We’ll help you choose.',
     cans: [
-      { name: 'Cool Life™', kind: 'Reflective coating', text: 'It reflects UV light. It can lower the outside temperature of your walls by as much as 37°F, and it holds its color for many years.', link: { label: 'See lifetime paint', href: '/lifetime-paint/' } },
-      { name: 'Dunn-Edwards', kind: 'Exterior paint', text: 'The company has made paint since 1925. We use it on homes and commercial buildings alike.' },
+      { id: 'cool-life', name: 'Cool Life™', kind: 'Reflective coating', text: 'It reflects UV light. It can lower the outside temperature of your walls by as much as 37°F, and it holds its color for many years.', link: { label: 'See lifetime paint', href: '/lifetime-paint/' } },
+      { id: 'dunn-edwards', name: 'Dunn-Edwards', kind: 'Exterior paint', text: 'The company has made paint since 1925. We use it on homes and commercial buildings alike.' },
     ],
   },
   sheen: {

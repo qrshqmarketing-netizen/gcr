@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { ESTIMATE } from '@/data/site';
 import { BATHROOM } from '@/data/bathroom';
 import ArrowButton from './ArrowButton';
@@ -109,6 +110,7 @@ export default function BathroomPage({ page, crumbs, badge }) {
       <section className="rm rm-cream" aria-labelledby="bt-choices">
         <div className="container">
           <Head s={B.choices} id="bt-choices" ghost="Choose" />
+          <div className="bt-wide" data-image-reveal=""><Image src={B.choices.image} alt={B.choices.alt} fill sizes="(min-width: 1400px) 1312px, (min-width: 810px) 100vw, 140vw" quality={80} /></div>
           <ul className="bt-pairs">
             {B.choices.pairs.map((p) => (
               <li key={p.a}>

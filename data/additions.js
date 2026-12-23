@@ -30,8 +30,8 @@ export const ADDITIONS = {
     badge: 'What it is',
     title: 'More house, on the lot you already have.',
     accent: 'you already have.',
-    image: '/images/living-room-open-to-deck.webp',
-    alt: 'A living room with a fireplace, its sliding doors open to a covered deck',
+    image: '/images/cedar-metal-pavilion-pool-deck.webp',
+    alt: 'A wood and black metal living space with glass walls, opening onto a deck by a pool',
   },
   // The reference's "signs you need a new roof", on a growth chart
   signs: {

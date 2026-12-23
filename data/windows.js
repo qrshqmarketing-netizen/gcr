@@ -27,7 +27,7 @@ export const WINDOWS = {
     note: 'The number and type of windows decide how long the work takes.',
     noteUnsure: 'Not sure how many? We’ll count them with you.',
   },
-  what: { badge: 'What it is', title: 'Old windows out, sealed glass in.', accent: 'sealed glass in.', image: '/images/wood-clad-home-pool-glass-doors.webp', alt: 'A wood-clad home with floor-to-ceiling windows and glass doors open to a pool' },
+  what: { badge: 'What it is', title: 'Old windows out, sealed glass in.', accent: 'sealed glass in.', image: '/images/kitchen-oak-bar-picture-window.webp', alt: 'A black and oak kitchen beside a wide black-framed picture window with a garden view' },
   // The glass, edge on
   glass: {
     badge: 'Inside the glass',

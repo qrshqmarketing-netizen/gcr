@@ -1226,8 +1226,8 @@ export const PAGES = {
   "title": "Whole-home remodeling — layouts, permits and construction",
   "metaTopic": "Home remodeling contractor",
   "description": "Hire one home remodeling contractor for your kitchen, bathrooms and living spaces. We coordinate the design, permits and construction of your remodel.",
-  "image": "/images/living-room-kitchen-vaulted.webp",
-  "imageAlt": "A vaulted living room with wood beams and skylights, open to an oak kitchen",
+  "image": "/images/ranch-home-deck-fire-pit.webp",
+  "imageAlt": "The back of a remodeled ranch home at sunset, with a deck, a sunken fire pit and a pool",
   "h1": "One home remodeling contractor for every room.",
   "intro": [
    {
@@ -1268,8 +1268,8 @@ export const PAGES = {
   "title": "ADUs and garage conversions — compare your options",
     "metaTopic": "ADU contractor & garage conversions",
   "description": "Convert your garage into living space or build a backyard ADU. Compare both with an ADU contractor who plans the entrance, kitchen and bath.",
-  "image": "/images/adu-backyard-wood-stucco.webp",
-  "imageAlt": "A detached backyard ADU with wood siding, white stucco and wide glass doors onto a patio",
+  "image": "/images/backyard-studio-wood-black-metal.webp",
+  "imageAlt": "A small backyard building with black metal and wood siding, lit up among trees at dusk",
   "h1": "We build ADUs and garage conversions with private entrances.",
   "intro": [
    {
@@ -1289,8 +1289,8 @@ export const PAGES = {
   "title": "Kitchen remodeling — layouts, cabinets and permits",
   "metaTopic": "Kitchen remodeling contractor",
   "description": "Plan your kitchen remodel with one contractor for the layout, cabinets, plumbing, wiring and permits.",
-  "image": "/images/kitchen-oak-island-skylights.webp",
-  "imageAlt": "A kitchen with oak cabinets, a white stone island and two skylights",
+  "image": "/images/kitchen-black-oak-hanging-shelf.webp",
+  "imageAlt": "A black and oak kitchen with a long island, wood stools and a hanging shelf",
   "h1": "We plan kitchen remodeling around how you cook.",
   "intro": [
    {
@@ -1371,8 +1371,8 @@ export const PAGES = {
   "label": "Window Replacement",
   "title": "Window replacement — compare double-pane options",
   "description": "Swap drafty single-pane windows for argon-filled double-pane units from Milgard, Crystal and Value Windows. Get a free quote from GCR.",
-  "image": "/images/living-room-tall-black-windows.webp",
-  "imageAlt": "A living room with tall black-framed windows onto a garden, open to a kitchen",
+  "image": "/images/glass-wall-home-wood-deck.webp",
+  "imageAlt": "A home with floor-to-ceiling windows and sliding glass doors onto a wood deck at dusk",
   "h1": "Our window replacement keeps the light, not the drafts.",
   "intro": [
    {
@@ -1411,8 +1411,8 @@ export const PAGES = {
   "label": "Patio Covers",
   "title": "Patio covers — insulated, lattice and Alumawood options",
   "description": "Choose an Alumawood, insulated or lattice patio cover, designed, permitted and built by Golden City Remodeling. Carports too. Request a free estimate.",
-  "image": "/images/covered-deck-outdoor-kitchen.webp",
-  "imageAlt": "A covered deck with a ceiling fan, a dining table and an outdoor kitchen",
+  "image": "/images/patio-pergola-fire-pit-sunset.webp",
+  "imageAlt": "A wood pergola on a patio with a fire pit and a deck at sunset",
   "h1": "We build patio covers that shade your yard.",
   "intro": [
    {

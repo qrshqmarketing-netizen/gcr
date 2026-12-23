@@ -91,7 +91,7 @@ export const MENU = [
       { label: 'Bathroom Remodeling', href: '/bathroom-remodeling/' },
       { label: 'Lifetime Paint', href: '/lifetime-paint/' },
       { label: 'Exterior Painting', href: '/exterior-painting/' },
-      { label: 'Window Replacement', href: '/window-replacement/' },
+      { label: 'Window Replacement', href: '/window-replacement/', cardImage: '/images/living-room-tall-black-windows.webp' },
       { label: 'Foundation Retrofitting', href: '/earthquake-retrofitting/' },
       { label: 'Foundation Repair', href: '/foundation-repair/' },
       { label: 'Patio Covers', href: '/patio-covers/' },
@@ -148,10 +148,11 @@ export const HERO = {
   // The photo slider behind the headline (the first one is the page's main photo). Each slide names the kind of work and links to its page.
   // (owner's photos, December 23 2026; the ADU slide keeps its own, as the new set has no ADU, and the video comes last)
   slides: [
-    { image: '/images/charcoal-siding-home-backyard.webp', alt: 'A charcoal two-story home at sunset, its living room open to a backyard with a pool', title: 'Full home remodel', tag: 'Residential', href: '/residential-remodeling/' },
-    { image: '/images/kitchen-oak-island-skylights.webp', alt: 'A kitchen with oak cabinets, a white stone island and two skylights', title: 'Kitchen remodeling', tag: 'Residential', href: '/kitchen-remodeling/' },
+    { image: '/images/glass-corner-home-pool-dusk.webp', alt: 'A single-story home with a glass corner and a deep wood overhang beside a pool at dusk', title: 'Home remodel', tag: 'Residential', href: '/residential-remodeling/' },
+    { image: '/images/kitchen-oak-black-stone-island.webp', alt: 'A kitchen with oak cabinets, a black stone island and tall windows onto a garden', title: 'Kitchens', tag: 'Residential', href: '/kitchen-remodeling/' },
     { image: '/images/living-room-open-to-deck.webp', alt: 'A living room with a fireplace, its sliding doors open to a covered deck', title: 'Room additions', tag: 'Residential', href: '/room-additions/' },
     { image: '/images/adu-backyard-patio-olive-tree.webp', alt: 'A detached backyard ADU with its sliding doors open to a patio', title: 'ADUs & garages', tag: 'Residential', href: '/adu-garage-conversions/' },
+    { image: '/images/backyard-pergola-lawn-fire-pit.webp', alt: 'A wood pergola over a backyard patio with a fire pit, a lawn and a deck', title: 'Patio covers', tag: 'Residential', href: '/patio-covers/' },
     {
       image: '/images/gcr-hero.webp',
       video: { webm: '/videos/gcr-hero.webm', mp4: '/videos/gcr-hero.mp4' },
@@ -282,7 +283,7 @@ export const SERVICES = {
     { title: 'Kitchen remodeling', href: '/kitchen-remodeling/', image: '/images/kitchen-marble-island-skylights.webp' },
     { title: 'Bathroom remodeling', href: '/bathroom-remodeling/', image: '/images/bathroom-remodel-tub-walk-in-shower.webp' },
     { title: 'Room additions', href: '/room-additions/', image: '/images/wood-clad-two-story-home.webp' },
-    { title: 'ADUs and garage conversions', href: '/adu-garage-conversions/', image: '/images/adu-backyard-patio-olive-tree.webp' },
+    { title: 'ADUs and garage conversions', href: '/adu-garage-conversions/', image: '/images/adu-backyard-wood-stucco.webp' },
     { title: 'Window replacement', href: '/window-replacement/', image: '/images/living-room-tall-black-windows.webp' },
     { title: 'Exterior painting', href: '/exterior-painting/', image: '/images/charcoal-siding-home-pool.webp' },
     { title: 'Roofing', href: '/roofing/', image: img('2020/08/roofing.jpg') },
@@ -434,7 +435,7 @@ export const HOME = {
     ],
   },
   journal: { title: 'Read our journal', link: { label: 'View all articles', href: '/blogs/' } },
-  cta: { image: '/images/wood-clad-home-pool-glass-doors.webp', text: 'Planning a remodel, room addition or ADU? Tell us about it and we’ll set up a free, in-person estimate.' },
+  cta: { image: '/images/living-room-kitchen-vaulted.webp', text: 'Planning a remodel, room addition or ADU? Tell us about it and we’ll set up a free, in-person estimate.' },
   footer: 'We remodel homes, build room additions and convert garages into ADUs.',
 };
 

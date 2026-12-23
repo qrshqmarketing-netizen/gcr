@@ -71,6 +71,8 @@ export const BATHROOM = {
     ],
   },
   choices: {
+    image: '/images/bathroom-stone-wall-tub-glass-shower.webp',
+    alt: 'A dark bathroom with a glass shower, a walnut vanity under a lit round mirror and a white tub by a stone wall',
     badge: 'At the mirror',
     title: 'Four small choices you’ll notice every morning.',
     accent: 'every morning.',
