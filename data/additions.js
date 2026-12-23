@@ -3,7 +3,7 @@
 // Company-first voice; the facts are the ones this page already stated, the rest is general guidance. No prices, sizes, timelines or
 // guarantees. The title, description, H1 and intro are in data/pages.js, the questions in data/faqs.js.
 export const ADDITIONS = {
-  // The reference's calculator band becomes a drawn lot: pick a room and a side of the house, and the room moves
+  // The reference's calculator band becomes a model of a lot: pick a room and a side of the house, and the new room lights up there
   lot: {
     badge: 'Addition planner',
     title: 'Where could your new room go?',
@@ -13,12 +13,11 @@ export const ADDITIONS = {
     placeLabel: 'Where on the lot?',
     button: 'Plan my addition',
     buttonPicked: 'Plan this addition',
-    // size: width along the house wall and depth into the yard, on the drawing only (not to scale)
     rooms: [
-      { id: 'suite', name: 'Bedroom suite', short: 'Suite', size: [106, 66], text: 'We look for a quiet corner, with a short run to the pipes if you want a bathroom.' },
-      { id: 'family', name: 'Family room', short: 'Family room', size: [108, 76], text: 'We usually put it off the kitchen, where everyone already gathers.' },
-      { id: 'kitchen', name: 'Kitchen extension', short: 'Kitchen', size: [104, 34], text: 'We push one wall out to make room for an island or a dining area.' },
-      { id: 'office', name: 'Home office', short: 'Office', size: [72, 54], text: 'We give it its own door, away from the busiest part of the house.' },
+      { id: 'suite', name: 'Bedroom suite', text: 'We look for a quiet corner, with a short run to the pipes if you want a bathroom.' },
+      { id: 'family', name: 'Family room', text: 'We usually put it off the kitchen, where everyone already gathers.' },
+      { id: 'kitchen', name: 'Kitchen extension', text: 'We push one wall out to make room for an island or a dining area.' },
+      { id: 'office', name: 'Home office', text: 'We give it its own door, away from the busiest part of the house.' },
     ],
     places: [
       { id: 'back', name: 'Back', text: 'At the back, we weigh how much yard you want to keep.' },
@@ -48,16 +47,17 @@ export const ADDITIONS = {
     accent: 'full room addition?',
     text: 'We look at both on your lot and show you what each would change, inside and out.',
     items: [
-      { id: 'bump', title: 'Bump-out', text: 'We push one wall of an existing room outward.', points: ['Makes a room you have bigger', 'Suits a kitchen, a bathroom or a living room', 'Keeps more of your yard'] },
-      { id: 'full', title: 'Full room addition', text: 'We build a new room with its own foundation and roof.', points: ['Gives you a room you don’t have', 'Suits a bedroom, a family room or an office', 'Connects through a new doorway'] },
+      { id: 'bump', image: 'bump', title: 'Bump-out', split: { label: 'Slide to compare the back of a house before and after a bump-out', before: 'Before', after: 'Bump-out', rest: 22 }, text: 'We push one wall of an existing room outward.', points: ['Makes a room you have bigger', 'Suits a kitchen, a bathroom or a living room', 'Keeps more of your yard'] },
+      { id: 'full', image: 'full', title: 'Full room addition', split: { label: 'Slide to compare the back of a house before and after a full room addition', before: 'Before', after: 'New room', rest: 12 }, text: 'We build a new room with its own foundation and roof.', points: ['Gives you a room you don’t have', 'Suits a bedroom, a family room or an office', 'Connects through a new doorway'] },
     ],
   },
-  // The reference's installation process, as one numbered drawing
+  // The reference's installation process, in six pictures of one house
   build: {
     badge: 'How we build it',
     title: 'We build it in the order your house was built.',
     accent: 'your house was built.',
     text: 'Plans and permits come first. Then we work from the ground up.',
+    note: 'The pictures on this page are illustrations, not one of our jobs.',
     steps: [
       { title: 'Foundation', text: 'We pour a foundation for the new room and line its floor up with yours.' },
       { title: 'Framing', text: 'The walls and the roof take shape.' },

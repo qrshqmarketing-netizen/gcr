@@ -1,74 +1,73 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ESTIMATE } from '@/data/site';
 import { ADDITIONS } from '@/data/additions';
 import Accent from './Accent';
 import ArrowButton from './ArrowButton';
+import InView from './InView';
 
-// The lot on the Room Additions page: two radio groups (which room, which side of the house) move a drawn room around the house. Once the
-// visitor has picked something, the button carries it to the free estimate steps (EstimateStepper reads ?addition=).
+// The lot on the Room Additions page (owner, December 23 2026: "high end luxurious quality"): an architect's model at dusk with the new room
+// lit up inside. Two radio groups (which room, which side of the house) choose one of twelve pictures; the next one comes up like a light
+// once it has loaded. Once the visitor has picked something, the button carries it to the free estimate steps (EstimateStepper reads
+// ?addition=). Pictures: scripts/room-additions/.
 const L = ADDITIONS.lot;
-const HOUSE = { x: 150, y: 128, w: 180, h: 112 };
-
-// Where the new room sits: its width runs along the house wall, its depth into the yard
-function spot([w, d], place) {
-  const midX = HOUSE.x + HOUSE.w / 2;
-  if (place === 'back') return { x: midX - w / 2 - 20, y: HOUSE.y - d, width: w, height: d };
-  if (place === 'front') return { x: midX - w / 2 - 34, y: HOUSE.y + HOUSE.h, width: w, height: d };
-  return { x: HOUSE.x + HOUSE.w, y: HOUSE.y + (HOUSE.h - w) / 2, width: d, height: w };
-}
+const pic = (id) => ({ src: `/images/room-additions/lot-${id}.webp`, srcSet: `/images/room-additions/lot-${id}-s.webp 800w, /images/room-additions/lot-${id}.webp 1440w`, sizes: '(min-width: 1320px) 1240px, 110vw' });
 
 export default function LotPlanner() {
   const [room, setRoom] = useState(L.rooms[0]);
   const [place, setPlace] = useState(L.places[0]);
   const [touched, setTouched] = useState(false);
-  const box = spot(room.size, place.id);
-  const cx = box.x + box.width / 2;
-  const cy = box.y + box.height / 2;
-  const query = new URLSearchParams({ service: 'Room addition', ...(touched ? { addition: `${room.name}, ${place.name.toLowerCase()} of the house` } : {}) });
-  const pick = (set, value) => {
-    set(value);
-    setTouched(true);
+  const id = `${room.id}-${place.id}`;
+  const [shown, setShown] = useState([id]); // the picture on top is the last one
+  const want = useRef(id);
+  const cache = useRef({});
+  const load = (key) => {
+    if (!cache.current[key]) cache.current[key] = Object.assign(new window.Image(), pic(key));
+    return cache.current[key].decode().catch(() => {});
   };
-  const group = (name, label, options, value, set) => (
-    <fieldset className="lot-set">
-      <legend>{label}</legend>
-      <div>
-        {options.map((o) => (
-          <label key={o.id}>
-            <input type="radio" name={name} className="sr-only" checked={value.id === o.id} onChange={() => pick(set, o)} />
-            <span>{o.name}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
+  useEffect(() => {
+    want.current = id;
+    if (!touched) return;
+    load(id).then(() => {
+      if (want.current !== id) return;
+      setShown((s) => (s.at(-1) === id ? s : [s.at(-1), id]));
+      // the pictures one tap away
+      L.rooms.forEach((r) => load(`${r.id}-${place.id}`));
+      L.places.forEach((p) => load(`${room.id}-${p.id}`));
+    });
+  }, [id, touched, room, place]);
+  const query = new URLSearchParams({ service: 'Room addition', ...(touched ? { addition: `${room.name}, ${place.name.toLowerCase()} of the house` } : {}) });
+  const options = (name, list, value, set) => list.map((o, i) => (
+    <label key={o.id} className={`al-${o.id}`} style={{ '--i': i }}>
+      <input type="radio" name={name} className="sr-only" checked={value.id === o.id} onChange={() => { set(o); setTouched(true); }} />
+      <span>{o.name}</span>
+    </label>
+  ));
   return (
     <section className="planner lot" aria-labelledby="lot-title">
-      <div className="container lot-grid">
-        <div className="lot-copy">
-          <p className="eyebrow light">{L.badge}</p>
-          <h2 className="h2" id="lot-title"><Accent text={L.title} accent={L.accent} /></h2>
+      <div className="container">
+        <div className="lx-top">
+          <div>
+            <p className="eyebrow light">{L.badge}</p>
+            <h2 className="h2" id="lot-title"><Accent text={L.title} accent={L.accent} /></h2>
+          </div>
           <p className="lot-text">{L.text}</p>
-          {group('lot-room', L.roomLabel, L.rooms, room, setRoom)}
-          {group('lot-place', L.placeLabel, L.places, place, setPlace)}
         </div>
-        <div className="lot-plan">
-          <svg viewBox="0 0 480 372" fill="none" aria-hidden="true">
-            <rect className="lot-line" x="8" y="8" width="464" height="326" />
-            <rect className="lot-setback" x="40" y="36" width="400" height="286" />
-            <path className="lot-soft" d="M214 240V334M242 240V334M8 344H472M8 366H472" />
-            <path className="lot-dash" d="M20 355H460" />
-            <g className="lot-tree"><circle cx="80" cy="106" r="24" /><circle cx="108" cy="88" r="14" /><circle cx="404" cy="70" r="20" /><circle cx="76" cy="284" r="19" /><circle cx="400" cy="290" r="16" /></g>
-            <path className="lot-house" d="M150 128H330V240H150Z" />
-            <path className="lot-soft" d="M150 128L206 184M330 128L274 184M150 240L206 184M330 240L274 184M206 184H274" />
-            <rect className="lot-new" x={box.x} y={box.y} width={box.width} height={box.height} style={{ x: box.x, y: box.y, width: box.width, height: box.height }} />
-            <text className="lot-new-text" style={{ transform: `translate(${cx}px, ${cy}px)${box.width < 60 ? ' rotate(-90deg)' : ''}` }} dy="4">{room.short}</text>
-            <text x="240" y="216">Your house</text>
-            <text x="98" y="26">Property line</text>
-            <text x="92" y="54" className="lot-hint">How close you can build</text>
-          </svg>
+        <InView className="al-stage" amount={0.35}>
+          <div className="al-model" aria-hidden="true">
+            <div>{shown.map((k, i) => <img key={k} {...pic(k)} alt="" loading="lazy" decoding="async" className={i ? 'al-next' : undefined} />)}</div>
+          </div>
+          <fieldset className="al-places">
+            <legend>{L.placeLabel}</legend>
+            {options('lot-place', L.places, place, setPlace)}
+          </fieldset>
+        </InView>
+        <div className="al-controls">
+          <fieldset className="lot-set">
+            <legend>{L.roomLabel}</legend>
+            <div>{options('lot-room', L.rooms, room, setRoom)}</div>
+          </fieldset>
           <p aria-live="polite">{room.text} {place.text}</p>
         </div>
       </div>

@@ -1336,12 +1336,6 @@ body:has(.hero) .header:not(.is-scrolled,.is-open) .header-bar {
   border-color: transparent;
   color: white;
 }
-body:has(.hero) .header-links {
-  padding-inline: 20px;
-  border-radius: 8px;
-  background: #24231f12;
-  backdrop-filter: blur(16px);
-}
 .header-bar .header-cta, .hero .finder, .hero .finder-go, .hero select { border-radius: 8px; }
 .hero-slides::after {
   background: linear-gradient(90deg,#12120eef 0%,#14151288 38%,transparent 78%),
@@ -1432,8 +1426,8 @@ body:has(.hero) .header-links {
   --lux-line-light: #ffffff2e;
   --lux-gold: #c9a227;      /* GCR's gold, toned down a step for thin accents on light grounds */
   --head: var(--font-lux), 'Tenor Sans', 'Optima', 'Segoe UI', sans-serif;
-  --body: var(--font-sans), 'Google Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: var(--font-sans), 'Google Sans', system-ui, sans-serif;
+  --body: var(--font-sans), 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: var(--font-sans), 'Jost', system-ui, sans-serif;
   --serif: var(--font-serif), 'Cormorant Garamond', Georgia, serif;
   --display-serif: var(--head);
   --paper: var(--lux-page);
@@ -1805,7 +1799,7 @@ html body .footer { padding-bottom: 48px; }
   --lux-page: #ffffff;
   --lux-line: #3c3c3b26;
   --lux-gold: var(--dh-gold);
-  --head: var(--font-sans), 'Google Sans', 'Segoe UI', system-ui, sans-serif; /* one family since December 22 2026 (owner); Poppins and Mulish in the notes here are history */
+  --head: var(--font-sans), 'Jost', 'Segoe UI', system-ui, sans-serif; /* text, labels and buttons; headings use --display (last block) */
   --serif: var(--body);
   --r-dh: 10px;
 }
@@ -1979,7 +1973,7 @@ html body .page-faq summary, html body .related-links a { font-family: var(--hea
    same serif, on a warm off-white (#f9f4ef) with a muted gold. Here: Old Standard TT italic (app/layout.js, --font-accent) for `accent`
    words (data/site.js, components/Accent.jsx, the hero's .hw-accent) and the About numbers; the cream band takes the reference's
    off-white; lists in page text get small gold dots. */
-:root { --accent: var(--font-accent), 'Old Standard TT', Georgia, serif; --dh-cream: #f9f4ef; }
+:root { --accent: var(--font-display), 'Open Sans', 'Segoe UI', system-ui, sans-serif; --dh-cream: #f9f4ef; }
 html body :is(h1, h2, h3) em.accent, html body .hero .hw-accent > span {
   font-family: var(--accent) !important; font-style: italic; font-weight: 400 !important; letter-spacing: 0 !important; color: var(--dh-gold-text);
 }
@@ -2467,30 +2461,35 @@ html body .hero :is(.hero-text, .hero-proof) { text-shadow: 0 1px 10px rgb(0 0 0
 html body .rm-head .h2 { margin-top: 18px; }
 html body .rm .offer-head .h2 { max-width: 24ch; }
 
-/* ---------- The floor plan ---------- */
+/* ---------- The house you light up (owner, December 23 2026: "high end luxurious quality") ---------- */
+.rooms { background: linear-gradient(#3c3c3b, #2a2a29); }
 html body .rooms .h2 { max-width: 14ch; }
-.rooms-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: clamp(32px, 5vw, 80px); align-items: center; }
-.rooms-text { max-width: 32em; margin: 18px 0 0; font: 400 17px/1.7 var(--body); }
-.rooms-note { min-height: 138px; margin-top: 28px; padding-left: 20px; border-left: 3px solid var(--dh-gold); }
-html body .rooms-note h3 { margin: 0 0 6px; font-size: 18px; color: var(--dh-gold-light); }
-.rooms-note p { max-width: 32em; margin: 0; font: 400 16px/1.65 var(--body); }
-.floor {
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(132px, auto); min-width: 0; margin: 0; padding: 0;
-  grid-template-areas: "kitchen kitchen kitchen kitchen kitchen dining dining dining bathroom bathroom bathroom bathroom" "living living living living living living living bedroom bedroom bedroom bedroom bedroom" "living living living living living living living spare spare spare spare spare";
-  border: 2px solid rgb(255 255 255 / 82%);
-}
-.room { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 14px; outline: 2px solid rgb(255 255 255 / 82%); outline-offset: -1px; color: #fff; cursor: pointer; transition: background 0.25s ease; }
-.room-name { position: relative; padding-right: 30px; font: 600 15px/1.3 var(--head); }
-.room svg { align-self: center; width: 100%; max-width: 130px; height: auto; min-height: 0; stroke: rgb(255 255 255 / 45%); stroke-width: 1.4; transition: stroke 0.25s ease; }
-.room-living svg { max-width: 220px; margin-block: auto; }
-.room i { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid rgb(255 255 255 / 60%); }
-.room i::after { content: ''; width: 11px; height: 6px; margin-top: -3px; border: solid var(--dh-charcoal); border-width: 0 0 2px 2px; rotate: -45deg; opacity: 0; }
-.room:has(input:checked) { background: rgb(230 194 106 / 20%); }
-.room:has(input:checked) svg { stroke: var(--dh-gold-light); }
-.room:has(input:checked) i { border-color: var(--dh-gold-light); background: var(--dh-gold-light); }
-.room:has(input:checked) i::after { opacity: 1; }
-.room:has(input:focus-visible) { z-index: 1; outline: 3px solid var(--dh-gold-light); }
-@media (hover: hover) { .room:hover { background: rgb(255 255 255 / 7%); } .room:has(input:checked):hover { background: rgb(230 194 106 / 27%); } }
+.rooms-text { margin: 0; font: 400 17px/1.7 var(--body); }
+.rl-house { position: relative; overflow: hidden; border-radius: var(--r-zen); background: #292928; box-shadow: 0 50px 90px -40px rgb(0 0 0 / 75%); }
+.rl-model { overflow: hidden; }
+.rl-model > div { position: relative; isolation: isolate; aspect-ratio: 16 / 10; }
+.rl-model img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rl-light { mix-blend-mode: screen; opacity: 0; transition: opacity 1.5s cubic-bezier(0.3, 0, 0.2, 1); }
+.rl-light.on { opacity: 1; }
+.rl-house fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.rl-room { position: absolute; display: grid; place-items: end start; padding: 1%; cursor: pointer; }
+.rl-kitchen { inset: 15% 56.4% 58% 11%; }
+.rl-dining { inset: 15% 37.8% 58% 44%; }
+.rl-bathroom { inset: 15% 11% 58% 63%; }
+.rl-living { inset: 42.6% 42.4% 16% 6%; }
+.rl-bedroom { inset: 42.6% 8% 38.6% 58%; }
+.rl-spare { inset: 62% 5% 16% 58.4%; }
+.rl-room span { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 7px 15px 7px 8px; border: 1px solid rgb(255 255 255 / 30%); border-radius: 10px; background: rgb(24 24 23 / 58%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font: 500 15px/1.2 var(--head); white-space: nowrap; color: #fff; transition: background 0.6s ease, border-color 0.6s ease, color 0.6s ease; }
+.rl-room i { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px solid rgb(255 255 255 / 55%); border-radius: 6px; transition: background 0.6s ease, border-color 0.6s ease; }
+.rl-room svg { width: 18px; height: 18px; stroke: #2b2718; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset 0.5s ease; }
+.rl-room input:checked + span { border-color: var(--dh-gold-light); background: rgb(42 34 14 / 72%); color: #ffe9b8; }
+.rl-room input:checked + span i { border-color: var(--dh-gold-light); background: var(--dh-gold-light); }
+.rl-room input:checked + span svg { stroke-dashoffset: 0; }
+.rl-room input:focus-visible + span { outline: 3px solid var(--dh-gold-light); outline-offset: 3px; }
+@media (hover: hover) { .rl-room:hover span { border-color: #fff; } }
+.rooms-note { min-height: 86px; margin-top: 30px; padding-left: 22px; border-left: 2px solid var(--dh-gold); }
+html body .rooms-note h3 { margin: 0 0 4px; font: italic 400 27px/1.2 var(--accent); color: var(--dh-gold-light); }
+.rooms-note p { max-width: 46em; margin: 0; font: 400 17px/1.6 var(--body); }
 
 /* ---------- What it is ---------- */
 .rm-what { padding-top: clamp(96px, 9vw, 140px); }
@@ -2511,59 +2510,93 @@ html body .rooms-note h3 { margin: 0 0 6px; font-size: 18px; color: var(--dh-gol
 .versus-note svg { flex: none; width: 14px; height: 14px; transition: translate 0.25s ease; }
 @media (hover: hover) { .versus-note a:hover svg { translate: 4px 0; } }
 
-/* ---------- One wall, six steps ---------- */
-.rm-wall { background: var(--plan-grid) var(--dh-charcoal); background-size: 40px 40px; }
+/* ---------- One wall, six stages ---------- */
+.rm-wall { background: linear-gradient(#2f2f2e, #3c3c3b); }
 html body .rm-wall :is(.h2, h3) { color: #fff; }
 html body .rm-wall em.accent { color: var(--dh-gold-light); }
 html body .rm-wall .lead { color: #e4e4e2; }
-.wall-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(28px, 4vw, 64px); margin: 0; padding: 0; list-style: none; }
-.wall-steps svg { display: block; width: 100%; height: auto; }
-html body .wall-steps h3 { display: flex; align-items: baseline; gap: 12px; margin: 20px 0 0; font-size: 19px; }
-.wall-steps h3 span { font: italic 400 32px/1 var(--accent); color: var(--dh-gold-light); }
-.wall-steps p { margin: 8px 0 0; font: 400 16px/1.65 var(--body); color: #d6d6d4; }
-.wall-steps svg > * { stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
-.w-line { stroke: rgb(255 255 255 / 42%); }
-.w-soft { fill: rgb(255 255 255 / 9%); stroke: rgb(255 255 255 / 42%); }
-.w-new, .w-gold { stroke: var(--dh-gold-light); }
-.wall-steps .w-new { stroke-width: 2.4; }
-.w-dash { stroke-dasharray: 7 6; }
-.w-dots { stroke-dasharray: 0.1 13; }
-.w-lamp { fill: rgb(230 194 106 / 25%); }
-.w-badge { fill: var(--dh-gold-light); }
-.wall-steps .w-check { stroke: var(--dh-charcoal); stroke-width: 5; }
+.rl-wall .lx-board { min-height: 0; aspect-ratio: 16 / 9; background: #8d7f6d; box-shadow: 0 50px 90px -40px rgb(0 0 0 / 80%); }
+.rl-wall .lx-board img { object-position: 50% 60%; }
+.rl-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 22px; margin: 34px 0 0; padding: 0; list-style: none; }
+.rl-cards li { position: relative; }
+.rl-thumb { overflow: hidden; aspect-ratio: 16 / 11; border-radius: 12px; }
+.rl-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0.62; transition: opacity 0.9s ease, transform 1.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.rl-cards .on .rl-thumb img { opacity: 1; transform: scale(1.06); }
+.rl-cards .lx-time { position: static; display: block; height: 2px; margin: 12px 0 -14px; background: var(--dh-gold-light); }
+html body .rl-cards h3 { margin: 24px 0 0; font-size: 18px; line-height: 1.3; }
+html body .rl-cards h3 button { display: grid; gap: 8px; width: 100%; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; letter-spacing: 0; text-transform: none; text-align: left; color: inherit; cursor: pointer; }
+.rl-cards h3 button::before { content: ''; position: absolute; inset: 0; }
+.rl-cards h3 button:focus-visible { outline: 0; }
+.rl-cards li:has(button:focus-visible) { outline: 3px solid var(--dh-gold-light); outline-offset: 8px; border-radius: 6px; }
+.rl-cards h3 span { font: italic 400 34px/1 var(--accent); color: rgb(255 255 255 / 55%); transition: color 0.8s ease; }
+.rl-cards .on h3 span { color: var(--dh-gold-light); }
+.rl-cards p { margin: 8px 0 0; font: 400 16px/1.55 var(--body); color: #d6d6d4; }
+@media (hover: hover) { .rl-cards li:hover .rl-thumb img { opacity: 1; transform: scale(1.06); } }
 
-/* ---------- Keep or change ---------- */
-.keep { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: stretch; }
-.keep-photo { position: relative; overflow: hidden; min-height: 480px; border-radius: var(--r-zen); background: var(--dh-sand); }
-.keep-photo img { object-fit: cover; object-position: 30% 50%; }
-.keep-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 34px; }
-.keep-lists > div { padding: 26px 24px; border: 1px solid var(--zen-hair); border-radius: var(--r-zen); background: var(--dh-cream); }
-.keep-lists > .is-change { background: #fff; border: 1.5px dashed var(--dh-gold); }
-html body .keep-lists h3 { margin: 0 0 14px; font-size: 18px; }
-.keep-lists ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.keep-lists li { display: flex; gap: 12px; font: 400 16px/1.5 var(--body); color: var(--dh-text); }
-.keep-lists .ricon { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--dh-gold-text); }
+/* ---------- Keep or change: one living room, before and after ---------- */
+.rl-keep { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: 20px 28px; }
+.rl-keep figure { grid-row: span 2; margin: 0; }
+.rl-keep .lx-split { aspect-ratio: 4 / 3; border-radius: var(--r-zen); box-shadow: 0 40px 70px -34px rgb(60 60 59 / 55%); }
+.rl-keep .lx-split img { object-position: 50% 50%; }
+.rl-keep figcaption { margin-top: 18px; font: 400 15px/1.5 var(--body); color: var(--dh-text); }
+.rl-list { padding: 28px 30px; border-top: 2px solid var(--dh-gold); background: var(--dh-cream); }
+.rl-list.is-change { background: var(--dh-charcoal); }
+html body .rl-list h3 { margin: 0 0 8px; font: italic 400 28px/1.2 var(--accent); }
+html body .rl-list.is-change h3 { color: var(--dh-gold-light); }
+.rl-list ul { margin: 0; padding: 0; list-style: none; }
+.rl-list li { display: flex; gap: 14px; padding: 12px 0; font: 400 16px/1.5 var(--body); color: var(--dh-text); }
+.rl-list li + li { border-top: 1px solid rgb(145 110 14 / 18%); }
+.rl-list.is-change li { border-color: rgb(255 255 255 / 14%); color: #e4e4e2; }
+.rl-list .ricon { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--dh-gold-text); }
+.rl-list.is-change .ricon { color: var(--dh-gold-light); }
 
 /* ---------- Questions for any contractor ---------- */
 .choose { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 6vw, 96px); align-items: start; }
 .choose-head { position: sticky; top: 120px; }
 .choose-head .cta-row { margin-top: 32px; }
 .choose-list { margin: 0; border-top: 2px solid var(--dh-gold); }
-.choose-list > div { padding: 26px 0; border-bottom: 1px solid rgb(145 110 14 / 20%); }
+.choose-list > div { position: relative; padding: 26px 0; }
+.choose-list > div::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgb(145 110 14 / 45%); transform-origin: 0 50%; }
 .choose-list dt { font: 600 20px/1.35 var(--head); color: var(--dh-slate); }
 .choose-list dd { margin: 8px 0 0; font: 400 17px/1.65 var(--body); color: var(--dh-text); }
 
 /* ---------- The first visit ---------- */
-.visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 640px); gap: clamp(40px, 5vw, 80px); align-items: center; }
 .visit-review { margin: 32px 0 0; padding-left: 24px; border-left: 3px solid var(--dh-gold); }
 .visit-review blockquote { margin: 12px 0; font: 500 18px/1.65 var(--body); color: var(--dh-charcoal); }
 .visit-review figcaption { font: 600 14px/1.4 var(--head); color: var(--dh-text); }
-.clipboard { position: relative; padding: 64px clamp(24px, 3vw, 44px) 36px; border: 10px solid var(--dh-charcoal); border-radius: 18px; background: #fff; box-shadow: 0 30px 70px rgb(60 60 59 / 20%); }
-.clipboard::before { content: ''; position: absolute; top: -26px; left: 50%; width: 150px; height: 44px; translate: -50% 0; border-radius: 10px 10px 4px 4px; background: var(--dh-gold); }
-html body .clipboard h3 { margin: 0 0 18px; font: italic 400 30px/1.2 var(--accent); color: var(--dh-slate); }
-.clipboard ul { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
-.clipboard li { position: relative; padding-left: 38px; font: 500 17px/1.5 var(--body); color: var(--dh-charcoal); }
-.clipboard li::before { content: ''; position: absolute; top: 3px; left: 0; width: 20px; height: 20px; border: 2px solid var(--dh-gold-deep); background: #fff; }
+.rl-clip { position: relative; aspect-ratio: 1056 / 1248; overflow: hidden; border-radius: var(--r-zen); background: #3d3c3a url(/images/residential-remodeling/clipboard.webp) 50% 50% / 100% auto; box-shadow: 0 40px 70px -34px rgb(60 60 59 / 55%); }
+.rl-clip > div { position: absolute; inset: 24% 23.5% 17% 24%; display: flex; flex-direction: column; justify-content: center; }
+html body .rl-clip h3 { margin: 0 0 14px; font: italic 400 clamp(26px, 2.1vw, 31px)/1.2 var(--accent); color: #3b362a; }
+.rl-clip ul { margin: 0; padding: 0; list-style: none; }
+.rl-clip li { position: relative; padding: 13px 0 13px 40px; border-top: 1px solid rgb(70 60 40 / 18%); font: 400 16px/1.5 var(--body); color: #45423a; }
+.rl-clip svg { position: absolute; top: 13px; left: 0; width: 24px; height: 24px; overflow: visible; }
+.rl-clip path { stroke: #a89a78; stroke-width: 1.2; }
+.rl-clip path + path { stroke: var(--dh-gold-text); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; }
+
+/* ---------- Slow motion: only with JavaScript, and never for visitors who asked for less ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .rl-model > div { transition: transform 3.4s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
+  html[data-js] .rl-house:not([data-in]) .rl-model > div { transform: scale(1.09); }
+  /* the lights walk through the house once, before anything is picked */
+  .rl-house.fresh[data-in] .rl-light { animation: rl-walk 3s calc(0.7s + var(--i) * 0.5s) cubic-bezier(0.4, 0, 0.3, 1) backwards; }
+  @keyframes rl-walk { 0%, 100% { opacity: 0; } 35%, 55% { opacity: 1; } }
+  html[data-js] .rl-room span { transition: opacity 1s calc(0.5s + var(--i) * 0.12s) ease, translate 1.2s calc(0.5s + var(--i) * 0.12s) cubic-bezier(0.16, 1, 0.3, 1), background 0.6s ease, border-color 0.6s ease, color 0.6s ease; }
+  html[data-js] .rl-house:not([data-in]) .rl-room span { opacity: 0; translate: 0 14px; }
+  .rooms-note > div { animation: rl-note 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes rl-note { from { opacity: 0; translate: 0 12px; } }
+  html[data-js] .versus tbody tr > * { transition: opacity 1.1s calc(var(--i) * 0.14s) ease; }
+  html[data-js] .versus:not([data-in]) tbody tr > * { opacity: 0; }
+  html[data-js] .rl-list li { transition: opacity 0.9s calc(0.25s + var(--i) * 0.16s) ease, translate 1.1s calc(0.25s + var(--i) * 0.16s) cubic-bezier(0.16, 1, 0.3, 1); }
+  html[data-js] .rl-list:not([data-in]) li { opacity: 0; translate: 0 16px; }
+  html[data-js] .choose-list > div { transition: opacity 1.1s ease; }
+  html[data-js] .choose-list > div::after { transition: scale 1.8s cubic-bezier(0.5, 0, 0.1, 1); }
+  html[data-js] .choose-list > div:not([data-in]) { opacity: 0.15; }
+  html[data-js] .choose-list > div:not([data-in])::after { scale: 0 1; }
+  html[data-js] .rl-clip path + path { stroke-dashoffset: 22; }
+  html[data-js] .rl-clip[data-in] path + path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.8s calc(0.6s + var(--i) * 0.5s) ease-out; }
+}
+@media (prefers-reduced-motion: reduce) { .rl-light, .rl-thumb img { transition: none; } }
 
 /* ---------- Areas ---------- */
 .area-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
@@ -2577,18 +2610,21 @@ html body .area-cards h3 { margin: 0; font-size: 20px; }
 
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 1199px) {
-  .rooms-grid, .keep, .choose, .visit { grid-template-columns: minmax(0, 1fr); }
+  .rl-keep, .choose, .visit { grid-template-columns: minmax(0, 1fr); }
   html body .rooms .h2 { max-width: none; }
-  .rooms-note { min-height: 0; }
-  .keep-photo { min-height: 0; aspect-ratio: 16 / 9; }
+  .rl-keep { grid-template-rows: none; }
+  .rl-keep figure { grid-row: auto; }
+  .rl-clip { width: min(640px, 100%); margin-inline: auto; }
   .choose-head { position: static; }
-  .wall-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rl-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .area-cards ul { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 809px) {
-  .floor { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(118px, auto); grid-template-areas: "kitchen dining" "living bathroom" "bedroom spare"; }
-  .room { padding: 12px; }
-  .room svg, .room-living svg { max-width: 100px; margin-block: 0; }
+  .rl-house { margin: 0 -20px; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+  .rl-model > div { width: 106%; margin-left: -3%; }
+  .rl-house fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px 20px 0; }
+  .rl-room { position: static; display: block; padding: 0; }
+  .rl-room span { width: 100%; min-height: 52px; padding-left: 13px; font-size: 16px; }
   .versus, .versus tbody, .versus tr, .versus tbody :is(th, td) { display: block; width: 100%; }
   .versus { border: 0; background: none; overflow: visible; }
   .versus thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -2597,20 +2633,23 @@ html body .area-cards h3 { margin: 0; font-size: 20px; }
   .versus tbody :is(th, td) { padding: 16px 20px; border-top: 0; }
   .versus td b { display: block; margin-bottom: 4px; font: 600 13px/1.4 var(--head); color: var(--dh-gold-text); }
   .versus tr > :nth-child(2) b { color: var(--dh-gold-light); }
-  /* the room's note sits under the plan, next to the button, so it's in view after a tap */
-  .rooms-grid { gap: 24px; }
-  .rooms-copy { display: contents; }
-  .rooms-copy > * { margin: 0; justify-self: start; }
-  .rooms-note { order: 1; min-height: 112px; }
-  .wall-steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .wall-steps li { display: grid; grid-template-columns: 124px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 18px; }
-  .wall-steps svg { grid-row: span 2; }
-  html body .wall-steps h3 { margin: 0; font-size: 17px; }
-  .wall-steps h3 span { font-size: 26px; }
-  .wall-steps p { margin-top: 6px; }
-  .keep-lists, .area-cards { grid-template-columns: minmax(0, 1fr); }
+  .rooms-note { min-height: 138px; margin-top: 24px; }
+  .rl-wall .lx-board { margin: 0 -20px; aspect-ratio: 1; border-radius: 0; }
+  .rl-wall .lx-board img { object-position: 38% 50%; }
+  .rl-cards { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .rl-cards li { display: grid; grid-template-columns: 124px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 18px; }
+  .rl-thumb { grid-row: 1 / span 3; align-self: start; aspect-ratio: 1; }
+  .rl-cards .lx-time { grid-column: 2; margin: 0 0 10px; }
+  html body .rl-cards h3 { grid-column: 2; margin: 0; }
+  html body .rl-cards h3 button { display: flex; align-items: baseline; gap: 12px; }
+  .rl-cards h3 span { font-size: 28px; }
+  .rl-cards p { grid-column: 2; margin-top: 4px; }
+  .rl-keep .lx-split { margin: 0 -20px; border-radius: 0; }
+  .rl-list { padding: 24px 22px; }
+  .rl-clip { width: auto; margin: 0 -20px; border-radius: 0; aspect-ratio: 5 / 7; background-size: 138% auto; }
+  .rl-clip > div { inset: 18% 13% 7% 14%; }
+  .area-cards { grid-template-columns: minmax(0, 1fr); }
   .area-cards ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .keep-photo { aspect-ratio: 4 / 3; }
 }
 
 /* ---------- Home hero headline (owner, December 22 2026: "Build. Design. Create."): three short words, so larger; one line from 810px, one
@@ -2626,8 +2665,7 @@ html body .hero h1 { max-width: none; font-size: clamp(42px, 5.6vw, 88px); line-
    topic"). components/AdditionsPage.jsx and LotPlanner.jsx, words in data/additions.js. Shares .rm bands, .welcome, .area-cards and the
    heads with the Full Home Remodel block above.
    ====================================================================================================================================== */
-/* ---------- The lot ---------- */
-html body .lot .h2 { max-width: 15ch; }
+/* ---------- The lot. The .lot-grid, .lot-text, .lot-set and .lot-plan rules are shared by the other service pages' planners ---------- */
 .lot-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 600px); gap: clamp(32px, 5vw, 80px); align-items: center; }
 .lot-text { max-width: 32em; margin: 18px 0 0; font: 400 17px/1.7 var(--body); }
 .lot-set { min-width: 0; margin: 26px 0 0; padding: 0; border: 0; }
@@ -2640,20 +2678,27 @@ html body .lot .h2 { max-width: 15ch; }
 @media (hover: hover) { .lot-set input:not(:checked) + span:hover { background: rgb(255 255 255 / 10%); } }
 .lot-plan svg { display: block; width: 100%; height: auto; }
 .lot-plan p { min-height: 3.3em; margin: 18px 0 0; font: 400 16px/1.65 var(--body); }
-.lot-line { stroke: rgb(255 255 255 / 80%); stroke-width: 2.5; }
-.lot-setback { stroke: rgb(255 255 255 / 45%); stroke-dasharray: 7 7; }
-.lot-soft { stroke: rgb(255 255 255 / 32%); }
-.lot-dash { stroke: rgb(255 255 255 / 45%); stroke-dasharray: 18 14; }
-.lot-tree circle { fill: rgb(255 255 255 / 6%); stroke: rgb(255 255 255 / 26%); }
-.lot-house { fill: rgb(255 255 255 / 10%); stroke: #fff; stroke-width: 3; }
-.lot-new { fill: rgb(230 194 106 / 24%); stroke: var(--dh-gold-light); stroke-width: 3; }
 .lot-plan text { font: 500 13px/1 var(--head); text-anchor: middle; fill: rgb(255 255 255 / 82%); }
-.lot-plan .lot-hint { text-anchor: start; transform: translateX(-44px); font-size: 12px; fill: rgb(255 255 255 / 66%); }
-.lot-plan .lot-new-text { font-weight: 600; font-size: 14px; fill: var(--dh-gold-light); }
-@media (prefers-reduced-motion: no-preference) {
-  .lot-new { transition: x 0.5s ease, y 0.5s ease, width 0.5s ease, height 0.5s ease; }
-  .lot-new-text { transition: transform 0.5s ease; }
-}
+
+.al-stage { position: relative; overflow: hidden; border-radius: var(--r-zen); background: #2b2b2a; box-shadow: 0 50px 90px -40px rgb(0 0 0 / 75%); }
+.al-model { overflow: hidden; aspect-ratio: 16 / 9; }
+.al-model > div { position: relative; aspect-ratio: 16 / 10; margin-top: -2%; }
+.al-model img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.al-places { min-width: 0; margin: 0; padding: 0; border: 0; }
+.al-places legend { position: absolute; top: 30px; left: 34px; padding: 0; font: 400 16px/1.4 var(--body); color: #e4e2dc; }
+.al-places label { position: absolute; cursor: pointer; }
+.al-back { top: 38%; left: 85%; }
+.al-side { top: 78%; left: 20%; }
+.al-front { top: 52%; left: 5%; }
+.al-places span { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 9px 22px 9px 14px; border: 1px solid rgb(255 255 255 / 30%); border-radius: 10px; background: rgb(24 24 23 / 58%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font: 500 16px/1.2 var(--head); color: #fff; transition: background 0.6s ease, border-color 0.6s ease, color 0.6s ease; }
+.al-places span::before { content: ''; width: 12px; height: 12px; border: 1px solid currentColor; border-radius: 50%; transition: background 0.6s ease, box-shadow 0.6s ease; }
+.al-places input:checked + span { border-color: var(--dh-gold-light); background: rgb(42 34 14 / 72%); color: #ffe9b8; }
+.al-places input:checked + span::before { background: var(--dh-gold-light); box-shadow: 0 0 18px 4px rgb(230 194 106 / 55%); }
+.al-places input:focus-visible + span { outline: 3px solid var(--dh-gold-light); outline-offset: 3px; }
+@media (hover: hover) { .al-places label:hover span { border-color: #fff; } }
+.al-controls { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px clamp(32px, 5vw, 80px); align-items: end; padding-bottom: 14px; }
+.al-controls p { min-height: 3.3em; margin: 0; font: 400 17px/1.65 var(--body); }
+.al-note { margin: 34px 0 0; font: 400 15px/1.5 var(--body); color: #c9c8c4; }
 
 /* ---------- Signs on a growth chart: a ruler down the side, a mark for each sign ---------- */
 .signs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 96px); align-items: center; }
@@ -2661,31 +2706,23 @@ html body .lot .h2 { max-width: 15ch; }
 .signs-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 0; font: 600 16px/1.4 var(--head); color: var(--dh-gold-text); }
 .signs-link svg { width: 14px; height: 14px; transition: translate 0.25s ease; }
 @media (hover: hover) { .signs-link:hover svg { translate: 4px 0; } }
-.growth {
-  margin: 0; padding: 12px 0 12px 84px; list-style: none;
-  background: repeating-linear-gradient(#0000 0 12px, var(--dh-gold-deep) 12px 13px) 0 0 / 16px 100% no-repeat, linear-gradient(90deg, #f0dcae 0 56px, #0000 56px);
-}
-.growth li { position: relative; padding: 19px 0; font: 600 clamp(18px, 1rem + 0.35vw, 21px)/1.35 var(--head); color: var(--dh-slate); }
-.growth li::before { content: ''; position: absolute; top: 50%; left: -84px; width: 68px; height: 3px; background: var(--dh-gold-deep); }
+.growth { position: relative; margin: 0; padding: 0 0 0 128px; list-style: none; }
+.growth::before { content: ''; position: absolute; inset: -14px auto -14px 0; width: 74px; border-radius: 5px; background: url(/images/room-additions/chart.webp) 50% 0 / 135% 100% no-repeat; box-shadow: 0 26px 44px -18px rgb(80 60 20 / 55%); }
+.growth li { position: relative; padding: 23px 0; font: 500 clamp(19px, 1rem + 0.4vw, 22px)/1.35 var(--body); color: var(--dh-slate); }
+.growth li::before { content: ''; position: absolute; bottom: 0; left: -92px; right: 0; height: 1px; background: linear-gradient(90deg, var(--dh-gold-deep), var(--dh-gold) 40%, rgb(201 150 26 / 22%)); transform-origin: 0 50%; }
 
 /* ---------- Bump-out or full addition ---------- */
 .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.kinds > div { padding: clamp(24px, 3vw, 44px); border: 1px solid var(--zen-hair); border-radius: var(--r-zen); background: var(--dh-cream); }
-.kinds svg:not(.ricon) { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto 30px; }
+.kinds > div { padding: 0 clamp(4px, 1vw, 14px); }
+.kinds .lx-split { aspect-ratio: 4 / 3; margin: 0 calc(-1 * clamp(4px, 1vw, 14px)) 30px; border-radius: var(--r-zen); box-shadow: 0 40px 70px -34px rgb(60 60 59 / 55%); }
+.kinds .lx-split img, li:nth-child(3) .kinds .lx-split img { object-position: 30% 50%; }
 html body .kinds h3 { margin: 0; font-size: 24px; }
 .kinds p { margin: 8px 0 0; font: 400 17px/1.65 var(--body); color: var(--dh-text); }
 .kinds ul { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
 .kinds li { display: flex; gap: 12px; font: 400 16px/1.5 var(--body); color: var(--dh-text); }
 .kinds .ricon { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--dh-gold-text); }
-.k-wall { stroke: var(--dh-slate); stroke-width: 6; }
-.k-old { stroke: var(--dh-slate); stroke-width: 2; stroke-dasharray: 5 6; }
-.k-new { stroke: var(--dh-gold); stroke-width: 6; fill: rgb(201 150 26 / 14%); }
-.k-arrow { stroke: var(--dh-gold-text); stroke-width: 2.5; }
-.k-door { stroke: var(--dh-gold-text); stroke-width: 1.6; }
-.kinds text { font: 600 14px/1 var(--head); text-anchor: middle; fill: var(--dh-slate); }
-.kinds .k-new-text { fill: var(--dh-gold-text); }
 
-/* ---------- One numbered drawing of the build ---------- */
+/* ---------- One numbered drawing (.build, on the ADU page) ---------- */
 .build { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(36px, 5vw, 80px); align-items: center; }
 .build-art { position: sticky; top: 120px; }
 .build-art svg { display: block; width: 100%; height: auto; }
@@ -2696,27 +2733,31 @@ html body .build h3 { margin: 6px 0 0; font-size: 19px; }
 .build p { margin: 6px 0 0; font: 400 16px/1.6 var(--body); color: #d6d6d4; }
 .b-ground, .b-house { stroke: rgb(255 255 255 / 45%); stroke-width: 2; }
 .b-house { fill: rgb(255 255 255 / 4%); }
-.b-slab { fill: rgb(230 194 106 / 28%); stroke: var(--dh-gold-light); stroke-width: 2.5; }
-.b-frame { stroke: rgb(230 194 106 / 70%); stroke-width: 2.5; }
-.b-roof { stroke: var(--dh-gold-light); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
-.b-pipe { stroke: #fff; stroke-width: 3; }
-.b-dry { fill: #5d594d; stroke: var(--dh-gold-light); stroke-width: 2.5; }
-.b-win { stroke: #fff; stroke-width: 2.5; }
-.b-door { stroke: #fff; stroke-width: 6; stroke-dasharray: 10 8; }
 .b-mark circle { fill: var(--dh-gold-light); stroke: var(--dh-charcoal); stroke-width: 4; }
 .b-mark text { font: 700 20px/1 var(--head); text-anchor: middle; fill: var(--dh-charcoal-2); }
 
-/* ---------- The seam ---------- */
-.swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; margin: 0; padding: 0; list-style: none; }
-.swatches svg { display: block; width: 100%; aspect-ratio: 240 / 130; border-radius: 14px; stroke: rgb(60 60 59 / 38%); stroke-width: 1.5; }
-.swatch-roof svg { background: #a9a49b; }
-.swatch-siding svg { background: #e4ded0; }
-.swatch-window svg { background: #dfe5e8; }
-.swatch-floor svg { background: linear-gradient(#f4efe4 57%, #cda671 57%); }
-.swatch-door svg { background: #efe6d6; }
-.swatch-paint svg { background: #b9c4b4; }
-.swatches .seam { stroke: var(--dh-gold-deep); stroke-width: 2.5; stroke-dasharray: 8 7; }
-html body .swatches h3 { margin: 14px 0 0; font-size: 18px; text-align: center; }
+/* ---------- The seam: the new half of each close-up slides in and meets the old one ---------- */
+.swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; margin: 0; padding: 0; list-style: none; }
+.swatches li > div { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 16px; background: #ddd6c8; box-shadow: 0 30px 50px -30px rgb(60 60 59 / 55%); }
+.swatches span { position: absolute; inset: 0; clip-path: inset(0 50% 0 0); }
+.swatches span + span { clip-path: inset(0 0 0 calc(50% - 0.5px)); }
+.swatches img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.swatches i { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: repeating-linear-gradient(#fff 0 9px, #fff0 9px 16px); filter: drop-shadow(0 0 5px rgb(0 0 0 / 60%)); transform-origin: 50% 0; }
+html body .swatches h3 { margin: 18px 0 0; font-size: 17px; text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .al-model > div { transition: transform 3.4s cubic-bezier(0.16, 1, 0.3, 1); }
+  html[data-js] .al-stage:not([data-in]) .al-model > div { transform: scale(1.09); }
+  .al-next { animation: al-light 1.5s cubic-bezier(0.3, 0, 0.2, 1) both; }
+  @keyframes al-light { from { opacity: 0; } to { opacity: 1; } }
+  html[data-js] .growth li { transition: opacity 0.9s calc(0.3s + var(--i) * 0.2s) ease, translate 1.1s calc(0.3s + var(--i) * 0.2s) cubic-bezier(0.16, 1, 0.3, 1); }
+  html[data-js] .growth li::before { transition: transform 1.4s calc(0.2s + var(--i) * 0.2s) cubic-bezier(0.16, 1, 0.3, 1); }
+  html[data-js] .growth:not([data-in]) li { opacity: 0; translate: 22px 0; }
+  html[data-js] .growth:not([data-in]) li::before { transform: scaleX(0); }
+  html[data-js] .swatches span + span { transition: translate 1.9s calc(var(--i) * 0.18s) cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s calc(var(--i) * 0.18s) ease; }
+  html[data-js] .swatches li:not([data-in]) span + span { translate: 46% 0; opacity: 0; }
+  html[data-js] .swatches i { transition: transform 1.1s calc(1.1s + var(--i) * 0.18s) cubic-bezier(0.6, 0, 0.2, 1); }
+  html[data-js] .swatches li:not([data-in]) i { transform: scaleY(0); }
+}
 
 /* ---------- On the lot, in the price ---------- */
 .checks-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(32px, 5vw, 80px); }
@@ -2728,8 +2769,7 @@ html body .checks-pair h3 { margin: 0; padding-bottom: 16px; border-bottom: 2px 
 .checks-pair dd { margin: 6px 0 0 36px; font: 400 16px/1.6 var(--body); color: var(--dh-text); }
 
 @media (max-width: 1199px) {
-  .lot-grid, .build { grid-template-columns: minmax(0, 1fr); }
-  html body .lot .h2 { max-width: none; }
+  .lot-grid, .build, .al-controls { grid-template-columns: minmax(0, 1fr); }
   .build-art { position: static; }
 }
 @media (max-width: 809px) {
@@ -2737,8 +2777,20 @@ html body .checks-pair h3 { margin: 0; padding-bottom: 16px; border-bottom: 2px 
   .lot-set { margin-top: 20px; }
   .lot-set label span { padding: 11px 14px; }
   .signs, .kinds, .checks-pair { grid-template-columns: minmax(0, 1fr); }
-  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
-  html body .swatches h3 { margin-top: 10px; font-size: 16px; }
+  .kinds { gap: 48px; }
+  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
+  html body .swatches h3 { margin-top: 12px; font-size: 14px; }
+  .growth { padding-left: 88px; }
+  .growth::before { width: 54px; }
+  .growth li { padding: 19px 0; }
+  .growth li::before { left: -70px; }
+  .al-stage { margin: 0 -20px; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+  .al-model { aspect-ratio: 5 / 4; }
+  .al-model > div { width: 124%; margin: 0 -10%; }
+  .al-places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 16px 20px 0; }
+  .al-places legend { position: static; padding: 0 0 12px; font: 600 15px/1.4 var(--head); color: #fff; float: left; grid-column: 1 / -1; }
+  .al-places label { position: static; }
+  .al-places span { min-height: 52px; font-size: 16px; }
   .b-mark circle { r: 26px; }
   .b-mark text { font-size: 28px; translate: 0 2px; }
 }
@@ -4187,3 +4239,19 @@ html body .cm-lift h3 { margin: 0; font-size: 22px; color: #26323a; }
 .bt-wide { position: relative; aspect-ratio: 2 / 1; margin-bottom: clamp(32px, 4vw, 56px); overflow: hidden; border-radius: var(--r-zen); background: var(--dh-sand); }
 .bt-wide img { object-fit: cover; }
 @media (max-width: 809px) { .bt-wide { aspect-ratio: 4 / 3; } }
+
+/* ======================================================================================================================================
+   Luxury type (owner, December 23 2026: "a more luxurious high end font family for the headings and paragraph text globally", then "i want a non
+   serif font", "just make them 'Open Sans'"). Open Sans (--display, and --accent for its italic) for every heading; Jost (--head,
+   --body, --mono) for text, labels and buttons. The small tracked capitals that are headings in the markup (footer columns, About numbers,
+   details) stay in Jost.
+   ====================================================================================================================================== */
+:root { --display: var(--font-display), 'Open Sans', 'Segoe UI', system-ui, sans-serif; }
+html body :is(h1, h2, h3, h4, .h2, .sub-h2):not(:is(.footer-side, .footer-cols) h2, .stat h3, .details h3, .aside-area h3) { font-family: var(--display) !important; font-variant-numeric: lining-nums; }
+html body :is(h1, h2, .h2, .sub-h2):not(:is(.footer-side, .footer-cols) h2) { font-weight: 400 !important; letter-spacing: -0.02em !important; }
+html body :is(h3, h4):not(.stat h3, .details h3, .aside-area h3) { font-weight: 600; letter-spacing: -0.01em; }
+html body :is(.choose-list dt, .growth li, .page-faq summary, .home-faq-list summary) { font-family: var(--display); font-weight: 500; }
+/* The hero headings, on the home page and every other page, in capitals (owner, December 23 2026: "uppercase ... all hero headings"); all
+   other headings stay in sentence case */
+html body :is(.hero, .sub-hero) h1, html body :is(.hero, .sub-hero) h1 :is(em, span) { text-transform: uppercase !important; letter-spacing: 0.015em !important; }
+html body .lx-can h3 { font-size: clamp(19px, 1.6vw, 23px); } /* Open Sans is wider than the label on the can */

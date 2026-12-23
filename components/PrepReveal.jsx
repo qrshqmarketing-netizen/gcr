@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 
 // A close-up of one problem and its repair, split by a line the visitor drags (a range input, so keys work too). The line glides in by itself
-// the first time it is seen.
-export default function PrepReveal({ id, label, before, after }) {
+// the first time it is seen, and stops at `rest` percent.
+export default function PrepReveal({ id, src = `/images/exterior-painting/fix-${id}`, from = `${src}-a`, label, before, after, rest = 50 }) {
   const ref = useRef(null);
-  const [x, setX] = useState(50);
+  const [x, setX] = useState(rest);
   const [held, setHeld] = useState(false);
   useEffect(() => {
     const el = ref.current;
@@ -14,11 +14,10 @@ export default function PrepReveal({ id, label, before, after }) {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  const src = `/images/exterior-painting/fix-${id}`;
   return (
     <div className={held ? 'lx-split held' : 'lx-split'} ref={ref} style={{ '--at': `${x}%` }}>
       <img src={`${src}-b.webp`} alt="" loading="lazy" decoding="async" />
-      <img className="lx-before" src={`${src}-a.webp`} alt="" loading="lazy" decoding="async" />
+      <img className="lx-before" src={`${from}.webp`} alt="" loading="lazy" decoding="async" />
       <i aria-hidden="true" />
       <span aria-hidden="true">{before}</span><span aria-hidden="true">{after}</span>
       <input type="range" min="4" max="96" value={x} aria-label={label} onChange={(e) => { setHeld(true); setX(+e.target.value); }} />

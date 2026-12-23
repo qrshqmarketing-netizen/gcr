@@ -3,7 +3,7 @@
 // from there. Company-first voice; the facts are the ones the site already states, the rest is general how-it-works guidance. No prices,
 // timelines or guarantees. The title, description, H1 and intro are in data/pages.js, the questions in data/faqs.js.
 export const REMODEL = {
-  // The reference's calculator band becomes a floor plan the visitor marks up; the rooms go into the free estimate steps
+  // The reference's calculator band becomes a model of a house whose rooms the visitor lights up; the rooms go into the free estimate steps
   rooms: {
     badge: 'Remodel planner',
     title: 'Which rooms should we work on?',
@@ -47,12 +47,14 @@ export const REMODEL = {
       { label: 'Bathroom remodeling', href: '/bathroom-remodeling/' },
     ],
   },
-  // The reference's process, drawn as one wall that changes in six steps
+  // The reference's process, as one kitchen wall that changes in six steps
   wall: {
     badge: 'Behind the walls',
     title: 'We build every room from the inside out.',
     accent: 'from the inside out.',
     text: 'Follow one kitchen wall from the day we open it to the day you cook beside it.',
+    pause: 'Pause',
+    play: 'Play',
     steps: [
       { title: 'We open it up', text: 'We cover the floors, check what the wall carries and take out what has to go.' },
       { title: 'We frame', text: 'New studs and beams shape the opening, the doorway or the wall you asked for.' },
@@ -67,8 +69,8 @@ export const REMODEL = {
     title: 'We keep what works and spend on what doesn’t.',
     accent: 'what doesn’t.',
     text: 'We start by asking which features you’d miss if they were gone. Every good thing we keep leaves more of your budget for the changes that matter to you.',
-    image: '/images/bathroom-remodel-tub-walk-in-shower.webp',
-    alt: 'A remodeled bathroom with a freestanding tub by a window and a glass walk-in shower',
+    split: { label: 'Slide between the living room before and after the remodel', before: 'Before', after: 'After' },
+    note: 'Slide the line. The oak floor and the bookcase stay; the wall goes. An illustration, not one of our jobs.',
     lists: [
       { title: 'Often worth keeping', items: ['A hardwood floor in good shape', 'A kitchen layout you already like', 'Sinks and toilets close to the pipes', 'Built-ins you use every day'] },
       { title: 'Often worth changing', items: ['A doorway that cuts the counter short', 'A wall that blocks light between rooms', 'A closet in the wrong place', 'A room nobody uses'] },
