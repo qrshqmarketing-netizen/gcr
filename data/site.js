@@ -139,8 +139,8 @@ export const HEADER_MENU = [
 export const HERO = {
   logo: '/images/gcr-logo-gold-3d.webp', // the gold logo above the headline, transparent WebP cut from the owner's render (December 21 2026)
   badge: 'Golden City Remodeling · General Contractor',
-  title: 'Build. Design. Create.', // owner, December 22 2026
-  accent: 'Create.', // set in the italic serif (devart8.com idea, December 21 2026); must be the end of the title
+  title: 'Build. Design. Enjoy.', // owner, December 22 2026
+  accent: 'Enjoy.', // set in the italic serif (devart8.com idea, December 21 2026); must be the end of the title
   text: 'Golden City Remodeling is a family-run home remodeling contractor. We plan, permit and build whole-home remodels, room additions and ADUs, with one project manager on every job.',
   cta: { label: 'Get a free estimate', href: '/free-estimates/' },
   image: '/images/kitchen-oak-island-skylights.webp',
