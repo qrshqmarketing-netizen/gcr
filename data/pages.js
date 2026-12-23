@@ -1226,8 +1226,8 @@ export const PAGES = {
   "title": "Whole-home remodeling — layouts, permits and construction",
   "metaTopic": "Home remodeling contractor",
   "description": "Hire one home remodeling contractor for your kitchen, bathrooms and living spaces. We coordinate the design, permits and construction of your remodel.",
-  "image": "/images/whole-home-remodel-living-room-kitchen.webp",
-  "imageAlt": "An open living room and kitchen under wood ceiling beams, with glass doors onto a garden patio",
+  "image": "/images/living-room-kitchen-vaulted.webp",
+  "imageAlt": "A vaulted living room with wood beams and skylights, open to an oak kitchen",
   "h1": "One home remodeling contractor for every room.",
   "intro": [
    {
@@ -1247,8 +1247,8 @@ export const PAGES = {
   "title": "Room additions — bedrooms, family rooms and more",
     "metaTopic": "Home addition contractor",
   "description": "Plan a home addition with one contractor for design, permits and construction. See where a new bedroom or family room could fit on your lot.",
-  "image": "/images/room-addition-two-story-home.webp",
-  "imageAlt": "A two-story home with a wood-clad entry, a second-floor balcony and a drought-tolerant front yard",
+  "image": "/images/wood-clad-two-story-home.webp",
+  "imageAlt": "A two-story home with vertical wood siding and wide windows at dusk",
   "h1": "We build a home addition that belongs.",
   "intro": [
    {
@@ -1289,8 +1289,8 @@ export const PAGES = {
   "title": "Kitchen remodeling — layouts, cabinets and permits",
   "metaTopic": "Kitchen remodeling contractor",
   "description": "Plan your kitchen remodel with one contractor for the layout, cabinets, plumbing, wiring and permits.",
-  "image": "/images/oak-kitchen.webp",
-  "imageAlt": "Open kitchen with oak cabinets and a waterfall island",
+  "image": "/images/kitchen-oak-island-skylights.webp",
+  "imageAlt": "A kitchen with oak cabinets, a white stone island and two skylights",
   "h1": "We plan kitchen remodeling around how you cook.",
   "intro": [
    {
@@ -1351,8 +1351,8 @@ export const PAGES = {
   "title": "Exterior house painting — prep, primer and finish coats",
     "metaTopic": "Exterior painting contractor",
   "description": "Refresh your home with exterior painting that starts with full prep and a complete primer coat, in Cool Life or Dunn-Edwards paint. Free estimates.",
-  "image": "/images/exterior-painting.webp",
-  "imageAlt": "Blue-green Craftsman bungalow with bright white trim and porch columns",
+  "image": "/images/charcoal-siding-home-pool.webp",
+  "imageAlt": "The back of a charcoal two-story home with its doors open to a lawn and pool",
   "h1": "Our exterior painting starts before the first coat.",
   "intro": [
    {
@@ -1371,8 +1371,8 @@ export const PAGES = {
   "label": "Window Replacement",
   "title": "Window replacement — compare double-pane options",
   "description": "Swap drafty single-pane windows for argon-filled double-pane units from Milgard, Crystal and Value Windows. Get a free quote from GCR.",
-  "image": "/images/window-replacement.webp",
-  "imageAlt": "Black-framed casement and picture windows overlooking a garden",
+  "image": "/images/living-room-tall-black-windows.webp",
+  "imageAlt": "A living room with tall black-framed windows onto a garden, open to a kitchen",
   "h1": "Our window replacement keeps the light, not the drafts.",
   "intro": [
    {
@@ -1411,8 +1411,8 @@ export const PAGES = {
   "label": "Patio Covers",
   "title": "Patio covers — insulated, lattice and Alumawood options",
   "description": "Choose an Alumawood, insulated or lattice patio cover, designed, permitted and built by Golden City Remodeling. Carports too. Request a free estimate.",
-  "image": "/images/garden-lounge.webp",
-  "imageAlt": "White timber patio cover above a garden seating area",
+  "image": "/images/covered-deck-outdoor-kitchen.webp",
+  "imageAlt": "A covered deck with a ceiling fan, a dining table and an outdoor kitchen",
   "h1": "We build patio covers that shade your yard.",
   "intro": [
    {
@@ -1431,8 +1431,8 @@ export const PAGES = {
   "label": "Pavers and Cement",
   "title": "Pavers and concrete for driveways, paths and patios",
   "description": "Lay interlocking Angelus Paving Stones or concrete for your driveway, walkway or patio, installed by Golden City Remodeling. Ask about financing.",
-  "image": "/images/paver-driveway.webp",
-  "imageAlt": "Interlocking paver driveway leading to a wood garage door",
+  "image": "/images/concrete-paver-driveway-grass-joints.webp",
+  "imageAlt": "A driveway of large concrete pavers with grass between them, leading to a wood garage door",
   "h1": "We lay pavers from driveway to doorstep.",
   "intro": [
    {
@@ -1492,8 +1492,8 @@ export const PAGES = {
   "label": "Siding Replacement",
   "title": "Siding replacement — vinyl and stucco options",
   "description": "Repair or replace damaged vinyl or stucco house siding with an exterior home remodeling contractor. Free estimates.",
-  "image": "https://gcr-socal.com/wp-content/uploads/2021/05/Siding-Replacement.png",
-  "imageAlt": "A two-story home with cream siding and a brick and stone entry",
+  "image": "/images/black-siding-home-wood-garage.webp",
+  "imageAlt": "A single-story home with black vertical siding and a wood garage door at sunset",
   "h1": "We replace cracked stucco and worn vinyl siding.",
   "intro": [
    {
@@ -1690,8 +1690,8 @@ export const PAGES = {
       "p": "GCR is a licensed General B contractor, and we also hold a C-39 roofing license and a C-33 painting license (CSLB #1011228). Those licenses, along with crews who specialize in different trades, let us take on small repairs and large projects alike and solve problems right on the job site."
      },
      {
-      "img": "/images/craftsman-garden.webp",
-      "alt": "White Craftsman bungalow with a charcoal roof and landscaped entry"
+      "img": "/images/staircase-oak-black-railing.webp",
+      "alt": "An open oak staircase with a black metal railing beside tall black-framed windows"
      }
     ]
    },

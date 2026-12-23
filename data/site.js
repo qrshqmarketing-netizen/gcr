@@ -84,7 +84,7 @@ export const MENU = [
     label: 'Residential',
     href: '/services/',
     items: [
-      { label: 'Full Home Remodel', href: '/residential-remodeling/', cardImage: '/images/full-home-remodeling-drone.webp' },
+      { label: 'Full Home Remodel', href: '/residential-remodeling/', cardImage: '/images/home-pool-covered-patio-dusk.webp' },
       { label: 'Room Additions', href: '/room-additions/' },
       { label: 'ADU & Garage Conversions', href: '/adu-garage-conversions/' },
       { label: 'Kitchen Remodeling', href: '/kitchen-remodeling/' },
@@ -143,18 +143,21 @@ export const HERO = {
   accent: 'Create.', // set in the italic serif (devart8.com idea, December 21 2026); must be the end of the title
   text: 'Golden City Remodeling is a family-run home remodeling contractor. We plan, permit and build whole-home remodels, room additions and ADUs, with one project manager on every job.',
   cta: { label: 'Get a free estimate', href: '/free-estimates/' },
-  image: '/images/oak-kitchen.webp',
-  imageAlt: 'Open kitchen with oak cabinets and a waterfall island',
+  image: '/images/kitchen-oak-island-skylights.webp',
+  imageAlt: 'A kitchen with oak cabinets, a white stone island and two skylights',
   // The photo slider behind the headline (the first one is the page's main photo). Each slide names the kind of work and links to its page.
+  // (owner's photos, December 23 2026; the ADU slide keeps its own, as the new set has no ADU, and the video comes last)
   slides: [
+    { image: '/images/charcoal-siding-home-backyard.webp', alt: 'A charcoal two-story home at sunset, its living room open to a backyard with a pool', title: 'Full home remodel', tag: 'Residential', href: '/residential-remodeling/' },
+    { image: '/images/kitchen-oak-island-skylights.webp', alt: 'A kitchen with oak cabinets, a white stone island and two skylights', title: 'Kitchen remodeling', tag: 'Residential', href: '/kitchen-remodeling/' },
+    { image: '/images/living-room-open-to-deck.webp', alt: 'A living room with a fireplace, its sliding doors open to a covered deck', title: 'Room additions', tag: 'Residential', href: '/room-additions/' },
+    { image: '/images/adu-backyard-patio-olive-tree.webp', alt: 'A detached backyard ADU with its sliding doors open to a patio', title: 'ADUs & garages', tag: 'Residential', href: '/adu-garage-conversions/' },
     {
       image: '/images/gcr-hero.webp',
       video: { webm: '/videos/gcr-hero.webm', mp4: '/videos/gcr-hero.mp4' },
       ms: 16100,
-      alt: 'A landscaped front walk leading to a two-story home with stone siding',
-      title: 'Full home remodel', tag: 'Residential', href: '/residential-remodeling/' },
-    { image: '/images/room-addition-two-story-home.webp', alt: 'A two-story home with a wood-clad entry and a second-floor balcony', title: 'Room additions', tag: 'Residential', href: '/room-additions/' },
-    { image: '/images/adu-backyard-patio-olive-tree.webp', alt: 'A detached backyard ADU with its sliding doors open to a patio', title: 'ADU & garage conversions', tag: 'Residential', href: '/adu-garage-conversions/' },
+      alt: 'A single-story home with a stone base behind a front garden',
+      title: 'On the job', tag: 'Residential', href: '/residential-remodeling/' },
   ],
   // The bar under the headline: pick the work and the area, and the estimate form opens with both filled in
   finder: { service: 'What do you need?', area: 'Where is the property?', otherArea: 'Somewhere else', button: 'Get a free estimate' },
@@ -179,7 +182,7 @@ export const ABOUT = {
   // the moving row of photos under the intro
   photos: [
     { src: '/images/craftsman-garden.webp', alt: 'White Craftsman bungalow with a charcoal roof and landscaped entry' },
-    { src: '/images/stucco-at-dusk.webp', alt: 'Two-story stucco home with a wood garage door at dusk' },
+    { src: '/images/staircase-gold-pendants.webp', alt: 'An oak staircase with a black railing under a row of gold pendant lights' },
     { src: '/images/adu-backyard-wood-stucco.webp', alt: 'A backyard ADU with wood siding and wide glass doors under a deep roof overhang' },
     { src: '/images/whole-home-remodel-living-room-kitchen.webp', alt: 'An open living room and kitchen with wood beams and glass doors to the garden' },
     { src: '/images/adu-pergola.webp', alt: 'Backyard ADU opening onto a stone dining patio under a pergola' },
@@ -267,21 +270,21 @@ export const SERVICES = {
   text: 'Our residential remodeling services',
   items: [
     { href: primary[0].href, icon: 'window', title: primary[0].label, text: 'When the layout, not the size, is the problem, we rework the kitchen, bathrooms and living areas together.', image: img('2020/08/rsz_amsterdam-home-renovation-project-livingroom-scaled.jpg'), alt: 'A living room with wood floors' },
-    { href: primary[1].href, icon: 'foundation', title: primary[1].label, text: 'We add the bedroom or family room you need, plan where it goes and tie it into the rest of your house.', image: HERO.slides[1].image, alt: HERO.slides[1].alt },
-    { href: primary[2].href, icon: 'roof', title: primary[2].label, text: 'We design and build a separate living space with its own entrance, kitchen and bathroom, in your garage or as a new building.', image: HERO.slides[2].image, alt: HERO.slides[2].alt },
+    { href: primary[1].href, icon: 'foundation', title: primary[1].label, text: 'We add the bedroom or family room you need, plan where it goes and tie it into the rest of your house.', image: HERO.slides[2].image, alt: HERO.slides[2].alt },
+    { href: primary[2].href, icon: 'roof', title: primary[2].label, text: 'We design and build a separate living space with its own entrance, kitchen and bathroom, in your garage or as a new building.', image: HERO.slides[3].image, alt: HERO.slides[3].alt },
   ],
   // Every main service as a photo card on the home page (after roofreplacementca.com's service grid, December 22 2026)
   gridTitle: 'We remodel the whole house, inside and out.',
   gridAccent: 'inside and out.',
   gridText: 'We take on one room, a new addition or the entire home, with design, permits and construction under one contractor.',
   cards: [
-    { title: 'Full home remodel', href: '/residential-remodeling/', image: '/images/whole-home-remodel-living-room-kitchen.webp' },
-    { title: 'Kitchen remodeling', href: '/kitchen-remodeling/', image: '/images/oak-kitchen.webp' },
+    { title: 'Full home remodel', href: '/residential-remodeling/', image: '/images/living-room-skylight-garden-window.webp' },
+    { title: 'Kitchen remodeling', href: '/kitchen-remodeling/', image: '/images/kitchen-marble-island-skylights.webp' },
     { title: 'Bathroom remodeling', href: '/bathroom-remodeling/', image: '/images/bathroom-remodel-tub-walk-in-shower.webp' },
-    { title: 'Room additions', href: '/room-additions/', image: '/images/room-addition-two-story-home.webp' },
+    { title: 'Room additions', href: '/room-additions/', image: '/images/wood-clad-two-story-home.webp' },
     { title: 'ADUs and garage conversions', href: '/adu-garage-conversions/', image: '/images/adu-backyard-patio-olive-tree.webp' },
-    { title: 'Window replacement', href: '/window-replacement/', image: '/images/window-replacement.webp' },
-    { title: 'Exterior painting', href: '/exterior-painting/', image: '/images/exterior-painting.webp' },
+    { title: 'Window replacement', href: '/window-replacement/', image: '/images/living-room-tall-black-windows.webp' },
+    { title: 'Exterior painting', href: '/exterior-painting/', image: '/images/charcoal-siding-home-pool.webp' },
     { title: 'Roofing', href: '/roofing/', image: img('2020/08/roofing.jpg') },
   ],
   strip: { title: 'Not sure where to start?', text: 'We’ll walk through your home with you and help you decide what to do first.' },
@@ -385,7 +388,7 @@ export const META = {
 // Gemini's inviting, second-person voice since December 15 2026: short three large photo tiles, the service areas as a line of city names, a journal row). Facts only from the sections above.
 // The brand panel under the footer on every page (owner, December 21 2026): this photo, the gold logo (HERO.logo) and the full name as a
 // wordmark. The photo is the owner's, not a GCR job, so it carries no caption.
-export const BRAND_PANEL = { image: '/images/adu-backyard-wood-stucco.webp', word: 'Golden City Remodeling' };
+export const BRAND_PANEL = { image: '/images/home-pool-fire-pit-dusk.webp', word: 'Golden City Remodeling' };
 
 export const HOME = {
   listingLink: { label: 'View all roofing', href: '/roofing/' },
@@ -431,7 +434,7 @@ export const HOME = {
     ],
   },
   journal: { title: 'Read our journal', link: { label: 'View all articles', href: '/blogs/' } },
-  cta: { image: '/images/room-addition-two-story-home.webp', text: 'Planning a remodel, room addition or ADU? Tell us about it and we’ll set up a free, in-person estimate.' },
+  cta: { image: '/images/wood-clad-home-pool-glass-doors.webp', text: 'Planning a remodel, room addition or ADU? Tell us about it and we’ll set up a free, in-person estimate.' },
   footer: 'We remodel homes, build room additions and convert garages into ADUs.',
 };
 
@@ -469,11 +472,11 @@ export const PROCESS = {
   accent: 'the same way.',
   text: 'Five steps and one project manager, who keeps you posted at each one.',
   steps: [
-    { title: 'First visit', text: 'We visit your home for a free estimate, listen to how you use it and measure the rooms.', image: '/images/craftsman-garden.webp', alt: 'A white craftsman house with a wood front door behind a planted garden' },
-    { title: 'Design', text: 'We draw the new layout and review it with you before anything is built.', image: '/images/oak-kitchen.webp', alt: 'A bright kitchen with oak cabinets, a stone island and bar stools' },
-    { title: 'Plans and permits', text: 'We prepare the plans and apply for the permits your city requires.', image: '/images/cedar-entry.webp', alt: 'A modern two-story home with white siding and a cedar-clad upper floor' },
+    { title: 'First visit', text: 'We visit your home for a free estimate, listen to how you use it and measure the rooms.', image: '/images/black-siding-home-wood-garage.webp', alt: 'A single-story home with black vertical siding and a wood garage door at sunset' },
+    { title: 'Design', text: 'We draw the new layout and review it with you before anything is built.', image: '/images/kitchen-marble-island-skylights.webp', alt: 'A kitchen with oak and white cabinets and a marble island under two skylights' },
+    { title: 'Plans and permits', text: 'We prepare the plans and apply for the permits your city requires.', image: '/images/wood-clad-two-story-home.webp', alt: 'A two-story home with vertical wood siding and wide windows at dusk' },
     { title: 'Construction', text: 'We build, the city inspects along the way, and our project manager keeps you posted.', image: '/images/remodel-kitchen-wall-opening.webp', alt: 'Two workers fitting a header beam into a new opening between a kitchen and a living room, the floor covered for protection' },
-    { title: 'Final walkthrough', text: 'Our project manager walks through the finished rooms with you before we call the job done.', image: '/images/whole-home-remodel-living-room-kitchen.webp', alt: 'An open living room and kitchen under a vaulted beamed ceiling' },
+    { title: 'Final walkthrough', text: 'Our project manager walks through the finished rooms with you before we call the job done.', image: '/images/living-room-skylight-white-kitchen.webp', alt: 'A bright living room under a large skylight, open to a white kitchen' },
   ],
 };
 

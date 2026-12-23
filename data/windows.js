@@ -27,7 +27,7 @@ export const WINDOWS = {
     note: 'The number and type of windows decide how long the work takes.',
     noteUnsure: 'Not sure how many? We’ll count them with you.',
   },
-  what: { badge: 'What it is', title: 'Old windows out, sealed glass in.', accent: 'sealed glass in.', image: 'https://gcr-socal.com/wp-content/uploads/2020/08/Windows-1-1024x683-1.jpg', alt: 'Floor-to-ceiling windows in a breakfast nook' },
+  what: { badge: 'What it is', title: 'Old windows out, sealed glass in.', accent: 'sealed glass in.', image: '/images/wood-clad-home-pool-glass-doors.webp', alt: 'A wood-clad home with floor-to-ceiling windows and glass doors open to a pool' },
   // The glass, edge on
   glass: {
     badge: 'Inside the glass',
