@@ -286,12 +286,14 @@ export const SERVICES = {
   gridTitle: 'We remodel the whole house, inside and out.',
   gridAccent: 'inside and out.',
   gridText: 'We take on one room, a new addition or the entire home, with design, permits and construction under one contractor.',
+  // The photo and video of a card are the ones from that service page's "What it is" section (`what` in data/remodel.js, kitchen.js, additions.js,
+  // adu.js; owner, December 24 2026); public/videos/cards/ holds smaller copies. A service without a video keeps a photo.
   cards: [
-    { title: 'Full home remodel', href: '/residential-remodeling/', image: '/images/living-room-skylight-garden-window.webp' },
-    { title: 'Kitchen remodeling', href: '/kitchen-remodeling/', image: '/images/kitchen-marble-island-skylights.webp' },
+    { title: 'Full home remodel', href: '/residential-remodeling/', image: '/images/home-pool-fire-pit-dusk.webp', video: '/videos/cards/whole-home-pool-zoom.webm' },
+    { title: 'Kitchen remodeling', href: '/kitchen-remodeling/', image: '/images/kitchen-black-island-garden-windows.webp', video: '/videos/cards/whole-home-kitchen-zoom.webm' },
     { title: 'Bathroom remodeling', href: '/bathroom-remodeling/', image: '/images/bathroom-remodel-tub-walk-in-shower.webp' },
-    { title: 'Room additions', href: '/room-additions/', image: '/images/wood-clad-two-story-home.webp' },
-    { title: 'ADUs and garage conversions', href: '/adu-garage-conversions/', image: '/images/adu-backyard-patio-olive-tree.webp' },
+    { title: 'Room additions', href: '/room-additions/', image: '/images/cedar-metal-pavilion-pool-deck.webp', video: '/videos/cards/room-addition-pavilion-zoom.webm' },
+    { title: 'ADUs and garage conversions', href: '/adu-garage-conversions/', image: '/images/adu-kitchenette-garden-doors.webp', video: '/videos/cards/adu-kitchenette-zoom.webm' },
     { title: 'Window replacement', href: '/window-replacement/', image: '/images/living-room-tall-black-windows.webp' },
     { title: 'Exterior painting', href: '/exterior-painting/', image: '/images/charcoal-siding-home-pool.webp' },
     { title: 'Roofing', href: '/roofing/', image: img('2020/08/roofing.jpg') },

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { BUSINESS, ESTIMATE, FACTS, HOME, OFFICES, PLANNER, SERVICES, WHY } from '@/data/site';
 import { POSTS } from '@/data/posts';
+import PhotoVideo, { PauseVideos } from './PhotoVideo';
 import Accent from './Accent';
 import ArrowButton, { ArrowLink } from './ArrowButton';
 import RemodelIcon from './RemodelIcon';
@@ -48,6 +49,7 @@ export function Planner() {
 }
 
 // Every main service as a photo card, then the "not sure" strip that overlaps the band's lower edge
+const CARD_SIZES = '(min-width: 1200px) 600px, (min-width: 810px) 70vw, 100vw';
 export function ServiceGrid() {
   return (
     <section className="offer" id="services" aria-labelledby="offer-title">
@@ -61,13 +63,13 @@ export function ServiceGrid() {
           {SERVICES.cards.map((c, i) => (
             <li key={c.href} data-reveal="" data-reveal-delay={(i % 4) * 0.08}>
               <a href={c.href}>
-                <span className="offer-photo"><Image src={c.image} alt="" fill sizes="(min-width: 1200px) 420px, (min-width: 810px) 60vw, 70vw" quality={75} /></span>
+                <span className="offer-photo">{c.video ? <PhotoVideo image={c.image} alt="" video={c.video} sizes={CARD_SIZES} inLink /> : <Image src={c.image} alt="" fill sizes={CARD_SIZES} quality={75} />}</span>
                 <span className="offer-name">{c.title}<i aria-hidden="true"><ArrowRight /></i></span>
               </a>
             </li>
           ))}
         </ul>
-        <p className="offer-all"><ArrowLink href="/services/">View all services</ArrowLink></p>
+        <p className="offer-all"><ArrowLink href="/services/">View all services</ArrowLink><PauseVideos /></p>
         <aside className="offer-strip" aria-label="Free estimate">
           <div>
             <h3>{SERVICES.strip.title}</h3>

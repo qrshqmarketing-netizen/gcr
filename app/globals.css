@@ -4616,3 +4616,4 @@ html body .pv-pause { position: absolute; z-index: 2; right: 14px; bottom: 14px;
 .pv-pause svg { width: 13px; height: 13px; }
 .pv-pause:focus-visible { outline: 3px solid var(--dh-gold); outline-offset: 3px; }
 @media print { .pv, .pv-pause { display: none; } }
+html body .pv-all { min-height: 44px; margin-left: 24px; padding: 0 4px; border: 0; background: none; color: var(--dh-text); font: 500 15px/1.4 var(--body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
