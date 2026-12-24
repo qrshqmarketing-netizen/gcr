@@ -18,13 +18,18 @@ export function RevealRoot() {
     }
     // The small mono labels (section numbers and names) decode as they come into view: each letter flickers through random characters
     // and settles, left to right (formed.framer.media's label effect). The label's own text is restored at the end.
+    const home = !!document.querySelector('main > .hero');
     const labels = [...document.querySelectorAll('.eyebrow, .badge, [data-scramble]')];
     const lio = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
           lio.unobserve(e.target);
-          scramble(e.target);
+          if (home) {
+            e.target.classList.add('label-enter');
+          } else {
+            scramble(e.target);
+          }
         }
       },
       { threshold: 0.6 }

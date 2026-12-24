@@ -16,7 +16,7 @@ import { Contact, Footer } from './Contact';
 import Header from './Header';
 import { RevealRoot } from './Motion';
 
-// The frame every page other than the home page shares: the header on its own dark band, a page hero, the page, the contact panel with the
+// The frame every page other than the home page shares: the header over the hero, a page hero, the page, the contact panel with the
 // form, the footer. The hero is a dark rounded card like the home hero: breadcrumbs, a badge, the headline, a line, the two actions, and a
 // photo at the right when the page has one.
 
@@ -326,7 +326,7 @@ function PageFaq({ items }) {
 export function PageShell({ children, path, year = 2026 }) {
   return (
     <>
-      <Header solid path={path} />
+      <Header path={path} />
       <main className="sub">
         {children}
         <Contact />

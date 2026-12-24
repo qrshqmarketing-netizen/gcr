@@ -29,6 +29,28 @@ export default function Hero() {
   const [active, setActive] = useState(0);
   const elapsed = useRef(0);
   const [paused, setPaused] = useState(false);
+  const [away, setAway] = useState(false);
+  const heroRef = useRef(null);
+
+  // Freeze the timer and progress indicator together while the hero is out of view.
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = true;
+    const sync = () => setAway(!visible || document.hidden || motion.matches);
+    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }) : null;
+    observer?.observe(heroRef.current);
+    motion.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    sync();
+    return () => {
+      observer?.disconnect();
+      motion.removeEventListener('change', sync);
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, []);
   const [service, setService] = useState('');
   const slides = HERO.slides;
   const n = slides.length;
@@ -53,28 +75,15 @@ export default function Hero() {
 
   useEffect(() => { elapsed.current = 0; }, [active]);
 
-  // Each slide stays up for 7 seconds; a hidden tab waits.
   useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let timer, start;
-    const stop = () => {
-      clearTimeout(timer);
-      if (start != null) elapsed.current += performance.now() - start;
-      start = null;
-    };
-    const sync = () => {
-      stop();
-      if (document.hidden) return;
-      start = performance.now();
-      timer = setTimeout(() => setActive((a) => (a + 1) % n), SLIDE_MS - elapsed.current);
-    };
-    sync();
-    document.addEventListener('visibilitychange', sync);
+    if (paused || away || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const start = performance.now();
+    const timer = setTimeout(() => setActive((a) => (a + 1) % n), SLIDE_MS - elapsed.current);
     return () => {
-      stop();
-      document.removeEventListener('visibilitychange', sync);
+      clearTimeout(timer);
+      elapsed.current += performance.now() - start;
     };
-  }, [n, active, paused]);
+  }, [n, active, paused, away]);
 
   const go = (d) => setActive((a) => (a + d + n) % n);
   const onSubmit = (e) => {
@@ -87,7 +96,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="hero" id="top" data-paused={paused} aria-roledescription="carousel" aria-label="Our work">
+    <section ref={heroRef} className="hero" id="top" data-paused={paused || away} aria-roledescription="carousel" aria-label="Our work">
       <div className="hero-slides">
         {slides.map((s, i) => (
           <div className={'hero-slide' + wipe(i)} key={s.image} aria-hidden={i !== active}>
@@ -143,7 +152,7 @@ export default function Hero() {
 
       </div>
 
-      <div className="hero-bar hero-late" data-paused={paused} style={{ '--late': 5 }}>
+      <div className="hero-bar hero-late" data-paused={paused || away} style={{ '--late': 5 }}>
         <a className="hero-current" href={slides[active].href}>
           <span className="mono">{pad(active + 1)} / {pad(n)}</span>
           {slides[active].title}
@@ -153,7 +162,7 @@ export default function Hero() {
             <li key={s.image} className={i === active ? 'on' : i < active ? 'done' : ''}>
               <button type="button" onClick={() => setActive(i)} aria-label={`Show slide ${i + 1}: ${s.title}`} aria-current={i === active || undefined}>
                 <span className="mono">
-                  [{pad(i + 1)}] {s.title}
+                  {s.title}
                 </span>
                 <i key={i === active ? `on-${active}` : 'off'} style={{ '--slide': `${SLIDE_MS}ms` }} />
               </button>

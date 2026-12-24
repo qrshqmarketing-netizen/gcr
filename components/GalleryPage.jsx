@@ -44,33 +44,35 @@ export default function GalleryPage() {
         </ul>
       </nav>
 
-      {G.chapters.map((c, n) => (
-        <section className="gl-chapter" id={c.id} key={c.id} aria-labelledby={`gl-${c.id}`}>
-          <div className="gl-head">
-            <span aria-hidden="true">{n + 1}</span>
-            <h2 className="h2" id={`gl-${c.id}`}><Accent text={c.title} accent={c.accent} /></h2>
-            <div>
-              <p>{c.text}</p>
-              <p className="gl-where">{c.link} in {CITIES}</p>
-              <a href={c.href}>{c.link}<ArrowRight /></a>
+      <div className="gl-content">
+        {G.chapters.map((c, n) => (
+          <section className="gl-chapter" id={c.id} key={c.id} aria-labelledby={`gl-${c.id}`}>
+            <div className="gl-head">
+              <span aria-hidden="true">{n + 1}</span>
+              <h2 className="h2" id={`gl-${c.id}`}><Accent text={c.title} accent={c.accent} /></h2>
+              <div>
+                <p>{c.text}</p>
+                <p className="gl-where">{c.link} in {CITIES}</p>
+                <a href={c.href}>{c.link}<ArrowRight /></a>
+              </div>
             </div>
-          </div>
-          {c.rows.map((row, r) => (
-            <ul className={row.length === 1 ? 'gl-row gl-one' : 'gl-row'} key={r}>
-              {row.map((x, k) => (
-                <li key={x.src} style={{ '--r': x.w / x.h }} data-reveal="" data-reveal-delay={k * 0.12}>
-                  <button type="button" data-photo={x.src} onClick={() => open(indexOf.get(x.src))} aria-label={`${L.open}: ${x.alt}`}>
-                    <Image src={x.src} alt="" width={x.w} height={x.h} sizes={row.length === 1 ? '(min-width: 1760px) 1680px, 100vw' : '(min-width: 1760px) 1000px, (min-width: 810px) 58vw, 100vw'} quality={row.length === 1 ? 80 : 75} />
-                    <i aria-hidden="true"><Plus /></i>
-                  </button>
-                  <p className="gl-title">{x.title}{x.place ? <span>{x.place}</span> : null}</p>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </section>
-      ))}
-      <p className="gl-note">{G.note}</p>
+            {c.rows.map((row, r) => (
+              <ul className={row.length === 1 ? 'gl-row gl-one' : 'gl-row'} key={r}>
+                {row.map((x, k) => (
+                  <li key={x.src} style={{ '--r': x.w / x.h }} data-reveal="" data-reveal-delay={k * 0.12}>
+                    <button type="button" data-photo={x.src} onClick={() => open(indexOf.get(x.src))} aria-label={`${L.open}: ${x.alt}`}>
+                      <Image src={x.src} alt="" width={x.w} height={x.h} sizes={row.length === 1 ? '(min-width: 1760px) 1680px, 100vw' : '(min-width: 1760px) 1000px, (min-width: 810px) 58vw, 100vw'} quality={row.length === 1 ? 80 : 75} />
+                      <i aria-hidden="true"><Plus /></i>
+                    </button>
+                    <p className="gl-title">{x.title}{x.place ? <span>{x.place}</span> : null}</p>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </section>
+        ))}
+        <p className="gl-note">{G.note}</p>
+      </div>
 
       <PhotoViewer photos={ALL} at={at} setAt={setAt} dialog={dialog} labels={L} />
     </div>

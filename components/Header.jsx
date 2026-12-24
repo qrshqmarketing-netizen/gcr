@@ -6,9 +6,35 @@ import { BUSINESS, ESTIMATE, HERO, HEADER_MENU as MENU } from '@/data/site';
 import { Logo, Plus } from './icons';
 import Flip from './Flip';
 
+// Neutral red/green leave the view unchanged. The curved edges pull the
+// backdrop inward, with a shallow wave along the polished lower rim.
+const lensMap = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
+  <svg xmlns="http://www.w3.org/2000/svg" width="800" height="64">
+    <defs>
+      <linearGradient id="depth" x2="0" y2="1">
+        <stop stop-color="#80ff00"/>
+        <stop offset=".06" stop-color="#80c600"/>
+        <stop offset=".21" stop-color="#808b00"/>
+        <stop offset=".55" stop-color="#808000"/>
+        <stop offset=".75" stop-color="#807500"/>
+        <stop offset=".94" stop-color="#803900"/>
+        <stop offset="1" stop-color="#800000"/>
+      </linearGradient>
+      <linearGradient id="sides">
+        <stop stop-color="#ff8000"/>
+        <stop offset=".035" stop-color="#808000" stop-opacity="0"/>
+        <stop offset=".965" stop-color="#808000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#008000"/>
+      </linearGradient>
+    </defs>
+    <rect width="800" height="64" fill="url(#depth)"/>
+    <path d="M0 48 Q100 39 200 49 T400 49 T600 49 T800 49 V64 H0Z" fill="#800000" opacity=".13"/>
+    <rect width="800" height="64" fill="url(#sides)"/>
+  </svg>`);
+
 // The site's navigation (December 2026 design, after the reference the owner chose): a slim bar over the top of every page with the logo at
 // the left and, at the right, the phone number, the free estimate button and a "Menu" pill. The bar is see-through over the photo heroes and
-// turns into a frosted dark bar once the page scrolls. "Menu" opens a full-screen panel: a photo at the left (from 1200px) and the menu groups
+// turns into a refractive glass bar once the page scrolls. "Menu" opens a full-screen panel: a photo at the left (from 1200px) and the menu groups
 // (data/site.js, MENU) as large links at the right, each group folding open to its pages, with the contact lines at the bottom.
 // Escape, the close button or a link closes it; while it is open the page behind doesn't scroll and focus stays inside it.
 // "path" is the current page (passed in, so pages stay fully static) and marks its group and link.
@@ -63,6 +89,14 @@ export default function Header({ path = '/' }) {
 
   return (
     <header className={'header' + (scrolled ? ' is-scrolled' : '') + (open ? ' is-open' : '')}>
+      <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }}>
+        <defs>
+          <filter id="nav-lens" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            <feImage href={lensMap} width="100%" height="100%" preserveAspectRatio="none" result="lens" />
+            <feDisplacementMap in="SourceGraphic" in2="lens" scale="38" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+      </svg>
       <div className="header-bar">
         <a className="header-logo" href="/" aria-label={`${BUSINESS.name}, home`}>
           <Logo />

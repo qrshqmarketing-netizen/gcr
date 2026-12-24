@@ -32,7 +32,7 @@ export const metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#3c3c3b' };
+export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#211e1a' };
 
 // Runs before the first paint: marks the page as scripted, so the scroll reveals (globals.css, [data-reveal]) only hide content when
 // JavaScript is there to show it again
@@ -40,7 +40,7 @@ const BOOT = `document.documentElement.dataset.js='1'`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${openSans.variable} ${jost.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${openSans.variable} ${jost.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
         <link rel="preload" href="/images/gcr-logo-white.webp" as="image" type="image/webp" crossOrigin="anonymous" />
