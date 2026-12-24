@@ -4,6 +4,7 @@ import { SIDING } from '@/data/siding';
 import ArrowButton from './ArrowButton';
 import { CallLink } from './HomeSections';
 import { iconForPath } from './RemodelIcon';
+import ServiceGallery from './ServiceGallery';
 import { AreaCards, Head, NextServices, Questions } from './ServiceParts';
 import SidingPlanner from './SidingPlanner';
 import SidingSwap from './SidingSwap';
@@ -137,6 +138,7 @@ export default function SidingPage({ page, crumbs, badge }) {
         </div>
       </section>
 
+      <ServiceGallery path={page.path} />
       <Questions s={S.faq} path={page.path} />
       <NextServices s={S.next} />
       <AreaCards s={S.areas} plain />

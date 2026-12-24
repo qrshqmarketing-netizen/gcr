@@ -34,7 +34,7 @@ export const PAINT = {
       { id: 'thin', title: 'Ordinary paint', text: 'A thin coat. More of the sun soaks into the wall.' },
       { id: 'thick', title: 'Cool Life coating', text: 'A far thicker coat. It bounces the sun’s UV rays away.' },
     ],
-    scale: 'Drawn to show the idea, not to scale.',
+    scale: 'The pictures show the idea. They’re not to scale.',
   },
   // The sun around the house: a slider from morning to evening
   sun: {
@@ -87,10 +87,12 @@ export const PAINT = {
     accent: 'in your light.',
     text: 'The same paint can look like two colors on two sides of a house. Try it on the wall before you decide.',
     chips: [
-      { name: 'Look at it three times', text: 'Check a sample in the morning, at midday and in the evening.', image: '/images/lifetime-paint.webp', alt: 'Ivory stucco around an arched oak entry beneath a clay tile roof', tones: ['#efe6d6', '#dccbb0', '#b98a5e', '#8a5a3c'] },
-      { name: 'Try it on two sides', text: 'Full sun makes a color look lighter and warmer.', image: '/images/sage-ranch.webp', alt: 'Sage green ranch house with white trim and a garden path', tones: ['#f4f3ee', '#b4bfa8', '#8d9c84', '#5f6d5a'] },
-      { name: 'Stay in one family', text: 'Use a lighter or darker shade of it on the trim.', image: '/images/stucco-at-dusk.webp', alt: 'Two-story stucco home with a wood garage door at dusk', tones: ['#ece5da', '#cfc3b1', '#a47d55', '#4c4a47'] },
+      { name: 'Look at it three times', text: 'Check a sample in the morning, at midday and in the evening.', id: 'tone' },
+      { name: 'Try it on two sides', text: 'Full sun makes a color look lighter and warmer.', id: 'corner' },
+      { name: 'Stay in one family', text: 'Use a lighter or darker shade of it on the trim.', id: 'family' },
     ],
+    times: ['Morning', 'Midday', 'Evening'],
+    timesLabel: 'Time of day',
     link: { label: 'Read our color guide', href: '/how-to-choose-the-right-exterior-house-paint-colors/' },
     review: 'Aubrie Beasley',
   },
@@ -98,6 +100,9 @@ export const PAINT = {
     badge: 'How it goes',
     title: 'Most of the work happens before the coating.',
     accent: 'before the coating.',
+    play: 'Play',
+    pause: 'Pause',
+    note: 'The pictures on this page are illustrations, not photos of a finished job.',
     items: [
       ['We visit', 'Our project manager looks over every wall.'],
       ['You get a quote', 'The full price, before any work starts.'],

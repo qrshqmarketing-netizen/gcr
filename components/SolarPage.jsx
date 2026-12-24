@@ -4,6 +4,7 @@ import { SOLAR } from '@/data/solar';
 import ArrowButton from './ArrowButton';
 import { CallLink } from './HomeSections';
 import { iconForPath } from './RemodelIcon';
+import ServiceGallery from './ServiceGallery';
 import { AreaCards, Head, NextServices, Questions } from './ServiceParts';
 import SolarDay from './SolarDay';
 import SolarPlanner from './SolarPlanner';
@@ -142,6 +143,7 @@ export default function SolarPage({ page, crumbs, badge }) {
         </div>
       </section>
 
+      <ServiceGallery path={page.path} />
       <Questions s={S.faq} path={page.path} />
       <NextServices s={S.next} />
       <AreaCards s={S.areas} plain />

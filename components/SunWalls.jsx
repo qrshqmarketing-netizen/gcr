@@ -1,34 +1,50 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PAINT } from '@/data/paint';
 
-// The house from above with the sun going round it, east to south to west. The slider runs from morning (0) to evening (12); each wall's
-// glow follows the angle the sun reaches it at.
+// A model of a house with the sun travelling over it on a brass arc, east to south to west: thirteen pictures of the same spot, one for each
+// step of the slider (scripts/lifetime-paint/). The day runs through once by itself when the model comes into view, then follows the slider.
 const S = PAINT.sun;
+const LAST = 10; // where the tour stops: late afternoon on the west wall
+const src = (i, small) => `/images/lifetime-paint/sun-${i}${small ? '-s' : ''}.webp`;
 
 export default function SunWalls() {
-  const [t, setT] = useState(10);
-  const a = ((t + 0.5) / 13) * Math.PI;
-  const sun = [Math.round(300 + 235 * Math.cos(a)), Math.round(190 + 150 * Math.sin(a))];
-  const lit = { n: 0, e: Math.max(0, Math.cos(a)), s: Math.sin(a), w: Math.max(0, -Math.cos(a)) };
+  const ref = useRef(null);
+  const [t, setT] = useState(LAST);
+  const [all, setAll] = useState(false); // the other twelve pictures load once the model is near
+  const [held, setHeld] = useState(false);
+  const hold = useRef(false);
+  useEffect(() => {
+    const el = ref.current;
+    let timer;
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setAll(true); near.disconnect(); } }, { rootMargin: '600px' });
+    near.observe(el);
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      Promise.all([...el.querySelectorAll('img')].map((img) => img.decode().catch(() => {}))).then(() => {
+        let i = 0;
+        const step = () => { if (hold.current) return; setT(i); if (i++ < LAST) timer = setTimeout(step, i === 1 ? 900 : 520); };
+        step();
+      });
+    }, { threshold: 0.5 });
+    seen.observe(el);
+    return () => { near.disconnect(); seen.disconnect(); clearTimeout(timer); hold.current = true; };
+  }, []);
   const time = S.times.find((x) => t <= x.until);
-  const glow = (id) => ({ opacity: Number(lit[id].toFixed(2)) });
   return (
-    <div className="pt-sun">
-      <svg viewBox="0 0 600 400" fill="none" aria-hidden="true">
-        <path className="pt-path" d="M535 190A235 150 0 0 1 65 190" />
-        <path className="pt-top" d="M190 110H410V270H190ZM190 110L255 190H345L410 110M190 270L255 190M345 190L410 270" />
-        <path className="pt-side" d="M182 102H418V278H182Z" />
-        <path className="pt-lit" style={glow('e')} d="M418 98V282" /><path className="pt-lit" style={glow('s')} d="M178 278H422" /><path className="pt-lit" style={glow('w')} d="M182 98V282" />
-        <text x="300" y="86">{S.walls.n}</text><text x="300" y="308">{S.walls.s}</text><text x="454" y="195">{S.walls.e}</text><text x="146" y="195">{S.walls.w}</text>
-        <g className="pt-disc" transform={`translate(${sun[0]} ${sun[1]})`}><circle r="20" /><path d="M0-30V-38M0 30V38M-30 0H-38M30 0H38M21-21L27-27M-21-21L-27-27M21 21L27 27M-21 21L-27 27" /></g>
-      </svg>
+    <div className="pw-day">
+      <div className="pw-model" ref={ref} aria-hidden="true">
+        {Array.from({ length: 13 }, (_, i) => (all || i === LAST ? <img key={i} src={src(i)} srcSet={`${src(i, true)} 760w, ${src(i)} 1280w`} sizes="(min-width: 1200px) 760px, 100vw" alt="" loading="lazy" decoding="async" className={i === t ? 'on' : i < t ? 'under' : undefined} /> : null))}
+        {['n', 'e', 's', 'w'].map((k) => <span key={k} className={`pw-${k}`}>{S.walls[k]}</span>)}
+      </div>
       <div>
-        <p className="pt-time" aria-live="polite"><b>{time.name}</b><span>{time.text}</span></p>
+        <p className="pt-time" aria-live={held ? 'polite' : 'off'}><b>{time.name}</b><span>{time.text}</span></p>
         <label className="pt-range">
           <span className="sr-only">{S.label}</span>
-          <input type="range" min="0" max="12" value={t} aria-valuetext={time.name} onChange={(e) => setT(Number(e.target.value))} />
+          <input type="range" min="0" max="12" value={t} aria-valuetext={time.name} onChange={(e) => { hold.current = true; setHeld(true); setAll(true); setT(Number(e.target.value)); }} />
           <span className="pt-ends" aria-hidden="true"><span>{S.from}</span><span>{S.to}</span></span>
         </label>
         <p className="pt-note">{S.note}</p>

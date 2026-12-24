@@ -71,6 +71,9 @@ export const PATIO = {
     title: 'From our first visit to your first evening out.',
     accent: 'your first evening out.',
     text: 'We finish many patio covers within a few days.',
+    play: 'Play',
+    pause: 'Pause',
+    note: 'The pictures of this yard are illustrations, not photos of a finished job.',
     items: [
       { title: 'We visit', text: 'We see the yard, the house and how the sun moves.' },
       { title: 'We design it', text: 'We draw a cover that looks like it belongs to your home.' },

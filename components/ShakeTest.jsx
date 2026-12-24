@@ -1,45 +1,53 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { RETROFIT } from '@/data/retrofit';
 
-// Two houses on the same ground. The slider pushes the ground and concrete sideways; the bolted house goes along, the other stays behind and
-// then slips off the edge. Nothing moves on its own.
+// Two models on a carriage that slides on brass rails: eleven pictures of the same spot, one per step of the slider (SCENES.shake in
+// scripts/earthquake-retrofitting/). The one that is tied to its concrete goes along; the other stays behind and slips off. The ground moves
+// once by itself when the models come into view, then follows the slider.
 const S = RETROFIT.shake;
-
-function House({ v, bolted }) {
-  const x = v * 7;
-  const slip = Math.max(0, v - 5);
-  return (
-    <svg viewBox="0 0 360 270" fill="none" aria-hidden="true">
-      <g transform={`translate(${x} 0)`}>
-        <path fill="#5a4c3a" d="M-90 206H400V270H-90Z" /><path stroke="#8a7657" strokeWidth="3" d="M-90 206H400M40 230H64M120 246H150M210 228H240M286 250H310" />
-        <path fill="#b9b9b5" d="M62 176H232V230H62Z" />
-      </g>
-      <g className="eq-house" transform={bolted ? `translate(${x} 0)` : `translate(${Math.min(x, 6)} ${slip * 1.8}) rotate(${slip * -1.5} 232 176)`}>
-        <path fill="#c99d62" d="M62 164H232V176H62Z" /><path fill="#eef2f3" d="M70 94H224V164H70Z" /><path fill="#e6c26a" d="M52 98L147 36L242 98Z" />
-        <path fill="#3c5164" d="M132 116H162V164H132ZM86 112H116V138H86ZM178 112H208V138H178Z" />
-      </g>
-      {bolted ? <path className="eq-bolt" transform={`translate(${x} 0)`} d="M84 158V200M76 158H92M210 158V200M202 158H218" /> : null}
-    </svg>
-  );
-}
+const LAST = 9; // where the tour stops
+const src = (i, small) => `/images/earthquake-retrofitting/shake-${i}${small ? '-s' : ''}.webp`;
 
 export default function ShakeTest() {
-  const [v, setV] = useState(7);
+  const ref = useRef(null);
+  const [v, setV] = useState(LAST);
+  const [all, setAll] = useState(false); // the other pictures load once the models are near
+  const [held, setHeld] = useState(false);
+  const hold = useRef(false);
+  useEffect(() => {
+    const el = ref.current;
+    let timer;
+    hold.current = false;
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setAll(true); near.disconnect(); } }, { rootMargin: '600px' });
+    near.observe(el);
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      Promise.all([...el.querySelectorAll('img')].map((img) => img.decode().catch(() => {}))).then(() => {
+        let i = 0;
+        const step = () => { if (hold.current) return; setV(i); if (i++ < LAST) timer = setTimeout(step, i === 1 ? 1100 : 210); };
+        step();
+      });
+    }, { threshold: 0.5 });
+    seen.observe(el);
+    return () => { near.disconnect(); seen.disconnect(); clearTimeout(timer); hold.current = true; };
+  }, []);
   const state = S.states.find((s) => v <= s.until);
   return (
     <div className="eq-shake">
-      <div className="eq-pair">
-        <figure><House v={v} /><figcaption>{S.loose}</figcaption></figure>
-        <figure><House v={v} bolted /><figcaption>{S.bolted}</figcaption></figure>
+      <div className="eq-models" ref={ref} aria-hidden="true">
+        {Array.from({ length: 11 }, (_, i) => (all || i === LAST ? <img key={i} src={src(i)} srcSet={`${src(i, true)} 800w, ${src(i)} 1440w`} sizes="(min-width: 1320px) 1240px, 130vw" alt="" loading="lazy" decoding="async" className={i === v ? 'on' : i < v ? 'under' : undefined} /> : null))}
       </div>
+      <p className="eq-names"><span>{S.loose}</span><span>{S.bolted}</span></p>
       <label className="pt-range">
         <span className="sr-only">{S.label}</span>
-        <input type="range" min="0" max="10" value={v} aria-valuetext={state.text} onChange={(e) => setV(Number(e.target.value))} />
+        <input type="range" min="0" max="10" value={v} aria-valuetext={state.text} onChange={(e) => { hold.current = true; setHeld(true); setAll(true); setV(Number(e.target.value)); }} />
         <span className="pt-ends" aria-hidden="true"><span>{S.from}</span><span>{S.to}</span></span>
       </label>
-      <p className="eq-say" aria-live="polite">{state.text}</p>
+      <p className="eq-say" aria-live={held ? 'polite' : 'off'}>{state.text}</p>
       <p className="eq-note">{S.note}</p>
     </div>
   );

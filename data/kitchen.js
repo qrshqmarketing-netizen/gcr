@@ -11,7 +11,8 @@ export const KITCHEN = {
     text: 'Pick a layout and what bugs you today. We’ll add both to your free estimate request.',
     layoutLabel: 'What shape could work?',
     bugLabel: 'What bugs you today?',
-    path: 'The dashed line is the walk between the fridge, the sink and the range.',
+    spots: ['Fridge', 'Sink', 'Range'],
+    path: 'The gold line is the walk between the fridge, the sink and the range.',
     button: 'Plan my kitchen',
     layouts: [
       { id: 'galley', name: 'Galley', text: 'Two facing runs of counter make good use of a narrow room.' },
@@ -30,10 +31,10 @@ export const KITCHEN = {
     badge: 'What it takes',
     title: 'More happens behind the cabinets than in front.',
     accent: 'than in front.',
-    image: '/images/remodel-kitchen-wall-opening.webp',
-    alt: 'Two workers fitting a header beam into a new opening between a kitchen and a living room, the floor covered for protection',
+    image: '/images/kitchen-walnut-shaker-marble-island.webp', // owner's photo, December 23 2026
+    alt: 'A kitchen with brown wood cabinets, brass handles, white marble counters and an island under two pendant lights',
   },
-  // The reference's "finding the real source of the leak", on recipe cards: what you notice, and where we look for the cause
+  // The reference's "finding the real source of the leak": what you notice, and where we look for the cause
   causes: {
     badge: 'Find the cause',
     title: 'We look for the reason behind the annoyance.',
@@ -41,20 +42,21 @@ export const KITCHEN = {
     text: 'New cabinets won’t fix a doorway in the wrong place. So we start with what you notice.',
     look: 'Where we look',
     items: [
-      { title: 'Everyone bumps into each other', text: 'The doorways, and the path from the fridge to the sink to the range.' },
-      { title: 'There’s nowhere to set a hot pan', text: 'The counter on each side of the range.' },
-      { title: 'Things get lost in the back', text: 'Deep lower cabinets, where drawers may work better than shelves.' },
-      { title: 'You cook in your own shadow', text: 'The lights over the counters, and where the window sits.' },
-      { title: 'Cooking smells hang around', text: 'The hood, and whether it vents outside.' },
-      { title: 'The breaker trips at breakfast', text: 'The circuits, and how many appliances share one.' },
+      { pic: 'door', title: 'Everyone bumps into each other', text: 'The doorways, and the path from the fridge to the sink to the range.' },
+      { pic: 'pan', title: 'There’s nowhere to set a hot pan', text: 'The counter on each side of the range.' },
+      { pic: 'drawer', title: 'Things get lost in the back', text: 'Deep lower cabinets, where drawers may work better than shelves.' },
+      { pic: 'light', title: 'You cook in your own shadow', text: 'The lights over the counters, and where the window sits.' },
+      { pic: 'hood', title: 'Cooking smells hang around', text: 'The hood, and whether it vents outside.' },
+      { pic: 'plug', title: 'The breaker trips at breakfast', text: 'The circuits, and how many appliances share one.' },
     ],
   },
-  // Two switches move the sink and the range on a drawing, and show what each move involves
+  // Two switches move the sink and the range in a kitchen cut open, and show what each move involves
   move: {
     badge: 'Keep it or move it',
     title: 'What happens when you move the sink?',
     accent: 'move the sink?',
     text: 'Try it here. We show you what each move involves before you decide.',
+    lines: [['water', 'Water'], ['drain', 'Drain'], ['power', 'Gas or power'], ['duct', 'Vent']],
     spots: ['Keep it on the wall', 'Move it to the island'],
     parts: [
       { id: 'sink', name: 'Sink', keep: 'The water and drain lines stay where they are.', move: 'We run new water and drain lines under the floor.' },
@@ -83,6 +85,9 @@ export const KITCHEN = {
     title: 'You’ll know when the kitchen is out of use.',
     accent: 'out of use.',
     text: 'We tell you ahead of time, along with the days the water or power will be off.',
+    play: 'Play',
+    pause: 'Pause',
+    note: 'The pictures of the steps, layouts and close-ups are illustrations.',
     phases: [
       { name: 'You can still cook', items: [
         ['We visit', 'We listen and measure your kitchen.'],
@@ -100,6 +105,8 @@ export const KITCHEN = {
   },
   // What to bring, held on the fridge with magnets
   bring: {
+    image: '/images/kitchen-green-cabinets-marble-island.webp', // owner's photo, December 23 2026
+    alt: 'A kitchen with dark green cabinets, a veined marble island, woven leather stools and three brass pendant lights',
     badge: 'Your first visit',
     title: 'Four notes to leave on the fridge.',
     accent: 'on the fridge.',

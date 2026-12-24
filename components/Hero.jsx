@@ -5,46 +5,10 @@ import Image from 'next/image';
 import { BUSINESS, CONTACT, ESTIMATE, HERO } from '@/data/site';
 import { ArrowLeft, ArrowRight } from './icons';
 import Flip from './Flip';
+import HeroPhoto from './HeroPhoto';
 import TiltLogo from './TiltLogo';
 
 const SLIDE_MS = 7000;
-const msOf = (slide) => slide.ms || SLIDE_MS;
-
-// A slide with a video (December 11 2026): its poster photo is the first paint; the video file is only fetched after the page has loaded
-// (and never with Data Saver or reduced motion), plays from the start, muted, each time its slide comes up, fades in once it is playing,
-// and pauses when the slide moves on. Phones play it too (muted + playsInline).
-function SlideVideo({ video, on, ready, paused }) {
-  const ref = useRef(null);
-  const [playing, setPlaying] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !ready) return;
-    if (on) {
-      el.muted = true;
-      if (paused) { el.pause(); return; }
-      el.play().catch(() => {});
-    } else {
-      el.pause();
-      el.currentTime = 0;
-      setPlaying(false);
-    }
-  }, [on, ready, paused]);
-  if (!ready) return null;
-  return (
-    <video
-      ref={ref}
-      className={'hero-video' + (playing ? ' playing' : '')}
-      muted
-      playsInline
-      preload="auto"
-      aria-hidden="true"
-      onPlaying={() => setPlaying(true)}
-    >
-      <source src={video.webm} type="video/webm" />
-      <source src={video.mp4} type="video/mp4" />
-    </video>
-  );
-}
 
 // The headline rises word by word from behind its own line (CSS, globals.css "Hero"). Screen readers get it whole.
 // The title word by word for the entrance; the words of `accent` (the end of the title) are set in the italic serif
@@ -65,7 +29,6 @@ export default function Hero() {
   const elapsed = useRef(0);
   const [paused, setPaused] = useState(false);
   const [service, setService] = useState('');
-  const [videoReady, setVideoReady] = useState(false);
   const slides = HERO.slides;
   const n = slides.length;
   const logoRef = useRef(null);
@@ -88,7 +51,7 @@ export default function Hero() {
 
   useEffect(() => { elapsed.current = 0; }, [active]);
 
-  // Each slide stays up for its own time (7 s for a photo, the clip's length for a video); a hidden tab waits.
+  // Each slide stays up for 7 seconds; a hidden tab waits.
   useEffect(() => {
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let timer, start;
@@ -101,7 +64,7 @@ export default function Hero() {
       stop();
       if (document.hidden) return;
       start = performance.now();
-      timer = setTimeout(() => setActive((a) => (a + 1) % n), msOf(slides[active]) - elapsed.current);
+      timer = setTimeout(() => setActive((a) => (a + 1) % n), SLIDE_MS - elapsed.current);
     };
     sync();
     document.addEventListener('visibilitychange', sync);
@@ -109,17 +72,7 @@ export default function Hero() {
       stop();
       document.removeEventListener('visibilitychange', sync);
     };
-  }, [n, active, slides, paused]);
-
-  // Video files load after the page has, and not at all with Data Saver or reduced motion (the poster photo stays).
-  useEffect(() => {
-    if (!slides.some((s) => s.video)) return undefined;
-    if (navigator.connection?.saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const go = () => setVideoReady(true);
-    if (document.readyState === 'complete') { go(); return undefined; }
-    window.addEventListener('load', go, { once: true });
-    return () => window.removeEventListener('load', go);
-  }, [slides]);
+  }, [n, active, paused]);
 
   const go = (d) => setActive((a) => (a + d + n) % n);
   const onSubmit = (e) => {
@@ -132,14 +85,14 @@ export default function Hero() {
   };
 
   return (
-    <section className="hero" id="top" aria-roledescription="carousel" aria-label="Our work">
+    <section className="hero" id="top" data-paused={paused} aria-roledescription="carousel" aria-label="Our work">
       <div className="hero-slides">
         {slides.map((s, i) => (
           <div className={'hero-slide' + (i === active ? ' on' : '')} key={s.image} aria-hidden={i !== active}>
-            <Image src={s.image} alt={i === active ? s.alt : ''} fill priority={i === 0} sizes="(max-width: 809px) 370vw, (max-width: 1199px) 200vw, 105vw" quality={80} />
-            {s.video && <SlideVideo video={s.video} on={i === active} ready={videoReady} paused={paused} />}
+            <HeroPhoto src={s.image} alt={i === active ? s.alt : ''} priority={i === 0} sizes="(max-width: 809px) 370vw, (max-width: 1199px) 200vw, 115vw" />
           </div>
         ))}
+        <div className="hero-film" aria-hidden="true" />
       </div>
 
       <div className="hero-inner">
@@ -200,7 +153,7 @@ export default function Hero() {
                 <span className="mono">
                   [{pad(i + 1)}] {s.title}
                 </span>
-                <i key={i === active ? `on-${active}` : 'off'} style={{ '--slide': `${msOf(s)}ms` }} />
+                <i key={i === active ? `on-${active}` : 'off'} style={{ '--slide': `${SLIDE_MS}ms` }} />
               </button>
             </li>
           ))}

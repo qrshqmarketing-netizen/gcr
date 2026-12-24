@@ -8,7 +8,7 @@ import { PAGE_FAQS } from './faqs';
 import { BUSINESS, FAQS, META, OFFICES, SERVICE_GROUPS, SITE_URL, areaSentence, pageTopic } from './site';
 
 // The date the site's content last changed, for the sitemap and the OKF log (Cache Components: no clock reads while rendering).
-export const SITE_UPDATED = '2026-12-22';
+export const SITE_UPDATED = '2026-12-23';
 
 const GROUP_LABEL = { roofing: 'Roofing', residential: 'Residential remodeling and exteriors', commercial: 'Commercial' };
 const url = (path) => `${SITE_URL}${path}`;
@@ -54,6 +54,7 @@ export function llmsTxt() {
     `- [Free estimates](${url('/free-estimates/')}): Book a free in-person estimate.`,
     `- [Contact](${url('/contact-us/')}): Phone numbers, office addresses and hours.`,
     `- [All services](${url('/services/')}): Every service on one page.`,
+    `- [Photo gallery](${url('/gallery/')}): Design ideas for homes, kitchens, living spaces, bathrooms, ADUs, patios and solar.`,
     `- [Careers](${url('/careers/')}): ${PAGES['/careers/'].description}`,
     '',
     '## Knowledge bundle',

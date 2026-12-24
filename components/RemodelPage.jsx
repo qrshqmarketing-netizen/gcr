@@ -7,6 +7,7 @@ import InView from './InView';
 import PrepReveal from './PrepReveal';
 import RemodelIcon, { iconForPath } from './RemodelIcon';
 import RoomPicker from './RoomPicker';
+import ServiceGallery from './ServiceGallery';
 import { AreaCards, Head, NextServices, Questions } from './ServiceParts';
 import { PageHero, PageShell } from './SubPage';
 import WallStory from './WallStory';
@@ -120,6 +121,7 @@ export default function RemodelPage({ page, crumbs, badge }) {
       </section>
 
       <AreaCards s={R.areas} />
+      <ServiceGallery path={page.path} />
       <Questions s={R.faq} path={page.path} />
       <NextServices s={R.next} />
     </PageShell>

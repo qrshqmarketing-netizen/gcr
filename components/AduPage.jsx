@@ -9,6 +9,7 @@ import PrepReveal from './PrepReveal';
 import WallStory from './WallStory';
 import { CallLink } from './HomeSections';
 import { iconForPath } from './RemodelIcon';
+import ServiceGallery from './ServiceGallery';
 import { AreaCards, Head, NextServices, Questions } from './ServiceParts';
 import { PageHero, PageShell } from './SubPage';
 
@@ -126,6 +127,7 @@ export default function AduPage({ page, crumbs, badge }) {
         </div>
       </section>
 
+      <ServiceGallery path={page.path} />
       <Questions s={A.faq} path={page.path} />
       <NextServices s={A.next} />
       <AreaCards s={A.areas} plain />

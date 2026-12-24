@@ -1,45 +1,47 @@
-import Image from 'next/image';
 import { ESTIMATE, REVIEWS } from '@/data/site';
 import { PAINT } from '@/data/paint';
 import ArrowButton from './ArrowButton';
 import { CallLink } from './HomeSections';
+import InView from './InView';
 import { iconForPath } from './RemodelIcon';
+import ServiceGallery from './ServiceGallery';
 import { AreaCards, Head, NextServices, Questions } from './ServiceParts';
 import { PageHero, PageShell } from './SubPage';
 import SunWalls from './SunWalls';
+import ToneTimes from './ToneTimes';
 import WallCheck from './WallCheck';
+import WallStory from './WallStory';
 
 // The Lifetime Paint page (owner, December 22 2026), laid out after roofreplacementca.com/roof-inspections/ with parts only a heat-reflective
-// wall coating needs: a house front that shows what you've noticed, thin paint beside the thick coating, the sun moving round the house, four
-// checks from the ground, the two paints compared, paint chips, the steps as roller strokes and the quote sheet. Words in data/paint.js;
-// styles in the "Lifetime Paint page" block of app/globals.css.
+// wall coating needs: a house front that shows what you've noticed, thin paint beside the thick coating, the sun going over a model, four
+// checks from the ground, the two paints compared, three color studies, one house through the six steps and the quote sheet. The pictures are
+// rendered (owner, December 23 2026: "high end luxurious quality"; see scripts/lifetime-paint/). Words in data/paint.js; styles in the
+// "Lifetime Paint page" block of app/globals.css.
 const P = PAINT;
+const PICS = '/images/lifetime-paint/';
 
-// The sun on a wall cut open: rays soak into the thin coat and bounce off the thick one
-function CoatDrawing({ thick }) {
-  const face = thick ? 214 : 176; // where the coat's outer face sits
-  const rays = [58, 118, 178];
+// The wall cut open in the sun. Light lands on the outer coat: the thin one lets it soak in, the thick one sends it back. The rays are pixels
+// on the picture (the coat's face at x = 1.0 in SCENES.coat), so work them out again if it changes.
+const HITS = { thin: [[794, 262], [791, 370], [788, 475]], thick: [[818, 265], [814, 375], [811, 482]] };
+function CoatCut({ id }) {
+  const thick = id === 'thick';
   return (
-    <svg viewBox="0 0 420 260" fill="none" aria-hidden="true">
-      <path className="pw-room" d="M0 0H70V260H0Z" />
-      <path className="pw-wall" d="M70 0H164V260H70Z" /><path className="pw-grain" d="M82 20h1M104 46h1M136 30h1M92 88h1M126 104h1M148 74h1M84 142h1M112 164h1M144 150h1M96 206h1M130 222h1M150 196h1M110 128h1M88 240h1" />
-      <path className={thick ? 'pw-coat thick' : 'pw-coat'} d={`M164 0H${face}V260H164Z`} />
-      <circle className="pw-sun" cx="386" cy="34" r="58" />
-      {rays.map((y) => <path key={y} className="pw-ray" d={`M${face + 116} ${y - 22}L${face + 6} ${y + 20}`} />)}
-      {rays.map((y) => (thick
-        ? <path key={y} className="pw-back" d={`M${face + 6} ${y + 22}L${face + 92} ${y + 56}M${face + 80} ${y + 42}L${face + 92} ${y + 56}L${face + 74} ${y + 58}`} />
-        : <path key={y} className="pw-in" d={`M162 ${y + 26}L92 ${y + 52}M108 ${y + 38}L92 ${y + 52}L112 ${y + 55}`} />))}
-      {thick ? null : <path className="pw-back" d={`M${face + 6} 200L${face + 72} 226M${face + 60} 213L${face + 72} 226L${face + 54} 228`} />}
-    </svg>
+    <InView className={`pw-coat pw-${id}`} amount={0.45} aria-hidden="true">
+      <img src={`${PICS}coat-${id}.webp`} srcSet={`${PICS}coat-${id}-s.webp 720w, ${PICS}coat-${id}.webp 1200w`} sizes="(min-width: 1200px) 610px, 100vw" alt="" loading="lazy" decoding="async" />
+      <svg viewBox="0 0 1200 900" fill="none">
+        {thick ? null : <defs><radialGradient id="pw-ember"><stop stopColor="#ff7a2e" stopOpacity=".85" /><stop offset=".45" stopColor="#f0531c" stopOpacity=".42" /><stop offset="1" stopColor="#e8400f" stopOpacity="0" /></radialGradient></defs>}
+        {thick ? null : <ellipse className="pw-ember" cx="768" cy="376" rx="112" ry="236" fill="url(#pw-ember)" />}
+        {HITS[id].map(([x, y], i) => (
+          <g key={y} style={{ '--i': i }}>
+            <path className="pw-ray" d={`M${x + 330} ${y - 210}L${x} ${y}`} pathLength="100" />
+            <path className={thick ? 'pw-back' : 'pw-back faint'} d={`M${x} ${y}L${x + (thick ? 318 : 120)} ${y + (thick ? 142 : 54)}`} pathLength="100" />
+            <circle className="pw-hit" cx={x} cy={y} r="11" />
+          </g>
+        ))}
+      </svg>
+    </InView>
   );
 }
-
-const CHECK = {
-  rub: <><path d="M20 14H140V106H20Z" /><path className="pt-hand" d="M66 92V52Q66 45 72 45Q78 45 78 52V40Q78 33 84 33Q90 33 90 40V38Q90 31 96 31Q102 31 102 38V46Q102 40 108 40Q114 40 114 47V82Q114 104 94 104Q80 104 72 92L58 76Q54 69 60 66Q64 64 66 68" /><path className="pt-dots" d="M36 34h1M46 46h1M34 58h1M48 70h1M38 84h1M52 30h1M126 58h1M130 76h1" /></>,
-  compare: <><path className="pt-pale" d="M20 14H140V106H20Z" /><path className="pt-true" d="M56 24H88V96H56Z" /><path d="M20 14H140V106H20ZM56 24H88V96H56Z" /><path d="M92 20H126V100H92ZM98 32H120M98 44H120M98 56H120M98 68H120M98 80H120" /></>,
-  press: <><path d="M14 74H96Q104 74 106 82Q108 74 118 74H146V104H14Z" /><path className="pt-hand" d="M94 20V58Q94 76 106 76Q118 76 118 58V20" /><path d="M99 62Q106 56 113 62M30 86H70M124 90H138" /></>,
-  up: <><path d="M10 34H112L148 14M10 34V48H100V106" /><path className="pt-true" d="M100 56Q82 60 84 74L100 72ZM100 82Q88 84 88 94L100 92Z" /><path d="M100 56Q82 60 84 74L100 72M100 82Q88 84 88 94L100 92M40 100V72M30 82L40 72L50 82" /></>,
-};
 
 export default function PaintPage({ page, crumbs, badge }) {
   const review = REVIEWS.items.find((r) => r.name === P.colors.review);
@@ -49,15 +51,15 @@ export default function PaintPage({ page, crumbs, badge }) {
       <WallCheck />
 
       <section className="rm rm-what" aria-labelledby="pt-what">
-        <div className="container pt-what">
-          <div>
+        <div className="container">
+          <div className="pw-what">
             <Head s={P.what} id="pt-what" left ghost="Shield" />
-            {page.intro.map((b, i) => <p key={i} className={i ? 'pt-p' : 'pt-p ruled'}>{b.p}</p>)}
+            <div>{page.intro.map((b, i) => <p key={i} className={i ? 'pt-p' : 'pt-p ruled'}>{b.p}</p>)}</div>
           </div>
-          <div className="pt-coats">
-            {P.what.drawings.map((d) => <figure key={d.id}><CoatDrawing thick={d.id === 'thick'} /><figcaption><b>{d.title}</b>{d.text}</figcaption></figure>)}
-            <p>{P.what.scale}</p>
+          <div className="pw-coats">
+            {P.what.drawings.map((d) => <figure key={d.id}><CoatCut id={d.id} /><figcaption><b>{d.title}</b>{d.text}</figcaption></figure>)}
           </div>
+          <p className="pw-scale">{P.what.scale}</p>
         </div>
       </section>
 
@@ -71,8 +73,8 @@ export default function PaintPage({ page, crumbs, badge }) {
       <section className="rm" aria-labelledby="pt-checks">
         <div className="container">
           <Head s={P.checks} id="pt-checks" ghost="Look" />
-          <ul className="pt-checks">
-            {P.checks.items.map((c) => <li key={c.id}><svg viewBox="0 0 160 120" fill="none" aria-hidden="true">{CHECK[c.id]}</svg><h3>{c.title}</h3><p>{c.text}</p></li>)}
+          <ul className="pw-checks">
+            {P.checks.items.map((c) => <li key={c.id}><InView amount={0.4}><img src={`${PICS}check-${c.id}.webp`} alt="" loading="lazy" decoding="async" /></InView><h3>{c.title}</h3><p>{c.text}</p></li>)}
           </ul>
         </div>
       </section>
@@ -93,11 +95,10 @@ export default function PaintPage({ page, crumbs, badge }) {
       <section className="rm" aria-labelledby="pt-colors">
         <div className="container">
           <Head s={P.colors} id="pt-colors" ghost="Color" />
-          <ul className="pt-chips">
+          <ul className="pw-colors">
             {P.colors.chips.map((c) => (
               <li key={c.name}>
-                <span className="pt-photo"><Image src={c.image} alt={c.alt} fill sizes="(min-width: 810px) 420px, 100vw" quality={75} /></span>
-                <span className="pt-tones" aria-hidden="true">{c.tones.map((t) => <i key={t} style={{ background: t }} />)}</span>
+                {c.id === 'tone' ? <ToneTimes times={P.colors.times} label={P.colors.timesLabel} /> : <InView amount={0.4}><img src={`${PICS}tone-${c.id}.webp`} alt="" loading="lazy" decoding="async" /></InView>}
                 <h3>{c.name}</h3>
                 <p>{c.text}</p>
               </li>
@@ -113,33 +114,33 @@ export default function PaintPage({ page, crumbs, badge }) {
         </div>
       </section>
 
-      <section className="rm rm-cream" aria-labelledby="pt-steps">
+      <section className="rm rm-wall" aria-labelledby="pt-steps">
         <div className="container">
-          <Head s={P.steps} id="pt-steps" ghost="Steps" />
-          <ol className="pt-strokes" role="list">
-            {P.steps.items.map(([name, text], i) => <li key={name}><span aria-hidden="true">{i + 1}</span><h3>{name}</h3><p>{text}</p></li>)}
-          </ol>
+          <Head s={P.steps} id="pt-steps" light />
+          <WallStory src={`${PICS}step`} steps={P.steps.items.map(([title, text]) => ({ title, text }))} play={P.steps.play} pause={P.steps.pause} />
+          <p className="al-note">{P.steps.note}</p>
         </div>
       </section>
 
       <section className="rm" aria-labelledby="pt-quote">
-        <div className="container pt-quote">
+        <div className="container pw-quote">
           <div>
             <Head s={P.quote} id="pt-quote" left ghost="Price" />
             <h3>{P.quote.ask.title}</h3>
             <ul>{P.quote.ask.items.map((q) => <li key={q}>{q}</li>)}</ul>
             <div className="cta-row"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
           </div>
-          <div className="pt-sheet">
+          <InView className="pw-sheet" amount={0.4}><div>
             <h3>{P.quote.sheet}</h3>
             <dl>
               {P.quote.lines.map((l) => <div key={l}><dt>{l}</dt><dd>{P.quote.listed}</dd></div>)}
               <div><dt>{P.quote.total}</dt><dd>{P.quote.when}</dd></div>
             </dl>
-          </div>
+          </div></InView>
         </div>
       </section>
 
+      <ServiceGallery path={page.path} />
       <Questions s={P.faq} path={page.path} />
       <NextServices s={P.next} />
       <AreaCards s={P.areas} plain />

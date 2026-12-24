@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Blocks, { makeLinker } from '@/components/Blocks';
 import { Aside, ContentPage, PageHero, PageShell, RelatedServices } from '@/components/SubPage';
+import GalleryPage from '@/components/GalleryPage';
 import AduPage from '@/components/AduPage';
 import AdditionsPage from '@/components/AdditionsPage';
 import CommercialPaintPage from '@/components/CommercialPaintPage';
@@ -19,6 +20,7 @@ import BathroomPage from '@/components/BathroomPage';
 import KitchenPage from '@/components/KitchenPage';
 import RemodelPage from '@/components/RemodelPage';
 import RemodelIcon, { iconForPath } from '@/components/RemodelIcon';
+import { GALLERY_PHOTOS } from '@/data/gallery';
 import { PAGES } from '@/data/pages';
 import { PATHS } from '@/data/paths';
 import { POSTS } from '@/data/posts';
@@ -28,7 +30,7 @@ import { AREA_CITIES, BUSINESS, MENU, SERVICE_GROUPS, SITE_URL, placeDescription
 
 // Metadata follows gemini.google's pattern (owner, December 15 2026): "Topic — what it does for you" titles with no brand suffix,
 // verb-led descriptions, and the same title and description in Open Graph and the X card. Every page other than the home page, at the same address it has on the current site (next.config.mjs adds the trailing slash):
-// the service, city and company pages (data/pages.js), the blog posts (data/posts.js), and four pages built here: /services/ (residential
+// the service, city and company pages (data/pages.js), the blog posts (data/posts.js), and five pages built here: /gallery/ (photos), /services/ (residential
 // and commercial services), /blogs/ (every post), /contact-us/ and /free-estimates/ (the contact panel and form). Anything else is a 404.
 
 const SPECIAL = {
@@ -41,6 +43,13 @@ const SPECIAL = {
     title: 'Home improvement guides — roofing, paint and windows',
     crumb: 'Blog',
     description: 'Compare roofing materials, learn when to replace windows and see how to choose exterior paint before you start your next project.',
+  },
+  'gallery': {
+    title: 'Home remodeling gallery — kitchens, bathrooms and ADUs',
+    crumb: 'Gallery',
+    description: 'Browse photos of kitchens, bathrooms, living spaces, ADUs, patios and whole homes, and find ideas for your own remodel.',
+    image: '/images/wood-clad-home-pool-glass-doors.webp',
+    imageAlt: 'A home with vertical wood siding and glass doors open to a pool',
   },
   'contact-us': {
     title: 'Contact Golden City Remodeling — phone and office hours',
@@ -95,7 +104,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const f = find(slug);
   if (!f) return {};
-  const image = f.kind === 'page' ? firstImage(f.page) : f.kind === 'post' ? f.post.image : undefined;
+  const image = f.kind === 'page' ? firstImage(f.page) : f.kind === 'post' ? f.post.image : f.meta.image;
   return {
     title: { absolute: f.meta.title },
     description: f.meta.description,
@@ -145,7 +154,7 @@ function jsonLd(f, crumbs) {
       areaServed: f.page.group === 'areas' ? { '@type': 'City', name: f.page.label } : AREA_CITIES.map((name) => ({ '@type': 'City', name })),
     });
   } else {
-    graph.push({ '@type': 'WebPage', name: f.meta.title, description: f.meta.description, url, about: { '@id': `${SITE_URL}/#business` } });
+    graph.push({ '@type': f.kind === 'gallery' ? 'ImageGallery' : 'WebPage', name: f.meta.title, description: f.meta.description, url, about: { '@id': `${SITE_URL}/#business` }, ...(f.kind === 'gallery' ? { image: GALLERY_PHOTOS.map((x) => ({ '@type': 'ImageObject', contentUrl: `${SITE_URL}${x.src}`, caption: x.alt, width: x.w, height: x.h })) } : {}) });
   }
   const faqs = f.kind === 'page' ? PAGE_FAQS[f.path] : null;
   if (faqs?.length) {
@@ -290,6 +299,11 @@ export default async function Page({ params }) {
           <>
             <PageHero crumbs={crumbs} badge="Blog" title="Plan your next home improvement." text={f.meta.description} actions={false} />
             <BlogIndex />
+          </>
+        ) : f.kind === 'gallery' ? (
+          <>
+            <PageHero crumbs={crumbs} badge="Gallery" title="The looks we’d love to build for you." text={f.meta.description} image={f.meta.image} imageAlt={f.meta.imageAlt} />
+            <GalleryPage />
           </>
         ) : f.kind === 'contact-us' ? (
           <PageHero crumbs={crumbs} badge="Contact" title="Talk through your plans with our team." text={f.meta.description} />

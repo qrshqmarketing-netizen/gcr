@@ -7,6 +7,7 @@ import InView from './InView';
 import LotPlanner from './LotPlanner';
 import PrepReveal from './PrepReveal';
 import RemodelIcon, { iconForPath } from './RemodelIcon';
+import ServiceGallery from './ServiceGallery';
 import { AreaCards, Head, NextServices, Questions } from './ServiceParts';
 import { PageHero, PageShell } from './SubPage';
 import WallStory from './WallStory';
@@ -106,6 +107,7 @@ export default function AdditionsPage({ page, crumbs, badge }) {
         </div>
       </section>
 
+      <ServiceGallery path={page.path} />
       <Questions s={A.faq} path={page.path} />
       <NextServices s={A.next} />
       <AreaCards s={A.areas} plain />

@@ -98,6 +98,9 @@ export function Footer({ year }) {
                 </li>
               ))}
               <li>
+                <a href="/gallery/">Gallery</a>
+              </li>
+              <li>
                 <a href="/blogs/">Blog</a>
               </li>
             </ul>

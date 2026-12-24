@@ -6,7 +6,9 @@ import { PAGES } from '@/data/pages';
 import { POSTS } from '@/data/posts';
 import ArrowButton from './ArrowButton';
 import Blocks, { makeLinker } from './Blocks';
+import HeroPhoto from './HeroPhoto';
 import RemodelIcon, { iconForPath } from './RemodelIcon';
+import ServiceGallery from './ServiceGallery';
 import { Contact, Footer } from './Contact';
 import Header from './Header';
 import { RevealRoot } from './Motion';
@@ -48,9 +50,10 @@ export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions 
       </div>
       {image ? (
         <div className="sub-hero-media">
-          <Image src={image} alt={imageAlt || ''} fill priority sizes="(min-width: 810px) 45vw, 100vw" quality={80} />
+          <HeroPhoto src={image} alt={imageAlt || ''} priority sizes="(min-width: 1200px) 115vw, (min-width: 810px) 160vw, 260vw" />
+          <div className="hero-film" aria-hidden="true" />
         </div>
-      ) : null}
+      ) : <div className="hero-film" aria-hidden="true" />}
     </section>
   );
 }
@@ -246,7 +249,7 @@ export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, child
         </article>
         <Aside path={page.path} areas={local} nav={navFor(page.path, page.group)} />
       </div>
-      <Gallery photos={gallery} title={galleryTitle || 'Project photos'} />
+      {local ? <ServiceGallery path={page.path} /> : <Gallery photos={gallery} title={galleryTitle || 'Project photos'} />}
     </PageShell>
   );
 }

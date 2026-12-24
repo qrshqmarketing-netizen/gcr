@@ -1,0 +1,191 @@
+// The photo gallery (/gallery/, components/GalleryPage.jsx; owner, December 23 2026: "build a gallery page with all the photos in a luxurious
+// content/image gallery"). Seven chapters; each row is shown as one line of photos at the same height, whole, never cropped (w and h are the
+// files' own size, so keep them right). None of these are confirmed GCR jobs, so the captions only say what is in the picture and `note`
+// says so. New photo: add it to a row (two or three to a row, or one alone for a wide one).
+const p = (name, w, h, alt) => ({ src: `/images/${name}.webp`, w, h, alt });
+
+export const GALLERY = {
+  note: 'We gathered these photos as design ideas. They aren’t all homes we’ve worked on.',
+  labels: { chapters: 'Gallery chapters', open: 'View larger', close: 'Close', prev: 'Previous photo', next: 'Next photo', viewer: 'Photo viewer' },
+  chapters: [
+    {
+      id: 'homes', label: 'Whole homes', title: 'Whole homes, inside and out.', accent: 'inside and out.',
+      text: 'We look at the roofline, the siding, the windows and the entry together, so the house reads as one.',
+      href: '/residential-remodeling/', link: 'Full home remodeling',
+      rows: [
+        [
+          p('glass-corner-home-pool-dusk', 2000, 1125, 'A single-story home with a glass corner and a deep wood overhang beside a pool at dusk'),
+        ],
+        [
+          p('charcoal-siding-home-pool', 1900, 828, 'The back of a charcoal two-story home with its doors open to a lawn and pool'),
+          p('cedar-entry', 760, 504, 'A white two-story home with cedar siding above the entry and a front garden of native plants'),
+        ],
+        [
+          p('wood-clad-two-story-home', 2000, 1125, 'A two-story home with vertical wood siding and wide windows at dusk'),
+          p('ranch-home-deck-fire-pit', 2000, 1125, 'The back of a ranch home at sunset, with a deck, a sunken fire pit and a pool'),
+        ],
+        [
+          p('black-siding-home-wood-garage', 1902, 827, 'A single-story home with black vertical siding and a wood garage door at sunset'),
+        ],
+        [
+          p('exterior-painting', 1536, 1024, 'A blue-green Craftsman bungalow with bright white trim and porch columns'),
+          p('craftsman-garden', 760, 504, 'A white Craftsman bungalow with a charcoal roof and a landscaped entry'),
+          p('sage-ranch', 760, 504, 'A sage green ranch house with white trim and a garden path'),
+        ],
+        [
+          p('home-pool-covered-patio-dusk', 2000, 1125, 'A two-story home with a covered patio and a long pool at dusk'),
+          p('room-addition-two-story-home', 2000, 1125, 'A two-story stucco home with wood siding around the entry'),
+        ],
+        [
+          p('cedar-metal-pavilion-pool-deck', 1902, 827, 'A wood and black metal living space with glass walls, opening onto a deck by a pool'),
+          p('stucco-at-dusk', 760, 504, 'A two-story stucco home with a wood garage door at dusk'),
+        ],
+        [
+          p('home-pool-fire-pit-dusk', 2000, 1125, 'A two-story home above a pool and a sunken fire pit at dusk'),
+          p('full-home-remodeling-drone', 2048, 1152, 'A white and black two-story home with a pool, seen from above'),
+        ],
+        [
+          p('lifetime-paint', 1536, 1024, 'Ivory stucco around an arched oak entry beneath a clay tile roof'),
+          p('glass-wall-home-wood-deck', 2000, 1125, 'A home with floor-to-ceiling windows and sliding glass doors onto a wood deck at dusk'),
+        ],
+        [
+          p('wood-clad-home-pool-glass-doors', 2000, 1125, 'A home with vertical wood siding and glass doors open to a pool'),
+          p('charcoal-siding-home-backyard', 1902, 827, 'A charcoal two-story home lit up at dusk behind a lawn and pool'),
+        ],
+      ],
+    },
+    {
+      id: 'kitchens', label: 'Kitchens', title: 'Kitchens with room to gather.', accent: 'room to gather.',
+      text: 'We start with the layout, then choose the cabinets, stone and light that suit it.',
+      href: '/kitchen-remodeling/', link: 'Kitchen remodeling',
+      rows: [
+        [
+          p('kitchen-oak-black-stone-island', 2000, 1125, 'A kitchen with oak cabinets, a black stone island and tall windows onto a garden'),
+        ],
+        [
+          p('kitchen-marble-island-skylights', 2000, 1125, 'A kitchen with oak and white cabinets and a marble island under two skylights'),
+          p('kitchen-black-island-garden-windows', 2000, 1125, 'An open kitchen with dark cabinets, a long island and a wood dining table by garden windows'),
+        ],
+        [
+          p('kitchen-green-cabinets-marble-island', 2000, 1125, 'A kitchen with dark green cabinets, a veined marble island, woven leather stools and three brass pendant lights'),
+        ],
+        [
+          p('kitchen-black-oak-hanging-shelf', 1902, 827, 'A black and oak kitchen with a long island, wood stools and a hanging shelf'),
+          p('oak-kitchen', 760, 504, 'A light oak kitchen with a stone island and two brass pendant lights'),
+        ],
+        [
+          p('kitchen-oak-bar-picture-window', 1902, 827, 'A black and oak kitchen beside a wide picture window with a garden view'),
+          p('kitchen-oak-island-skylights', 2000, 1125, 'A kitchen with oak cabinets, a white stone island and two skylights'),
+        ],
+        [
+          p('kitchen-walnut-shaker-marble-island', 1902, 827, 'A kitchen with brown wood cabinets, brass handles, white marble counters and an island under two pendant lights'),
+        ],
+      ],
+    },
+    {
+      id: 'living', label: 'Living spaces', title: 'Rooms that open to the light.', accent: 'open to the light.',
+      text: 'We take down walls, raise openings and add rooms where the house needs them.',
+      href: '/room-additions/', link: 'Room additions',
+      rows: [
+        [
+          p('staircase-oak-black-railing', 2000, 1125, 'An open oak staircase with a black metal railing beside tall black-framed windows'),
+        ],
+        [
+          p('living-room-open-to-deck', 1899, 828, 'A living room with a fireplace, its sliding doors open to a covered deck'),
+          p('window-replacement', 1536, 1024, 'A living room corner with black-framed windows open to a garden'),
+        ],
+        [
+          p('living-room-kitchen-vaulted', 2000, 1125, 'A vaulted living room with wood beams and skylights, open to the kitchen'),
+          p('living-room-tall-black-windows', 2000, 1125, 'A living room with skylights and tall black-framed windows'),
+        ],
+        [
+          p('living-room-skylight-garden-window', 1902, 827, 'A bright living room and white kitchen with a wide garden window'),
+          p('whole-home-remodel-living-room-kitchen', 2000, 1125, 'An open living room and kitchen with wood beams and glass doors to the garden'),
+        ],
+        [
+          p('staircase-gold-pendants', 1902, 827, 'An oak staircase with a black railing under a row of gold pendant lights'),
+          p('remodel-kitchen-wall-opening', 2000, 1125, 'Two workers fitting a header beam into a new opening between a kitchen and a living room'),
+        ],
+        [
+          p('living-room-skylight-white-kitchen', 1902, 827, 'A bright living room under a large skylight, open to a white kitchen'),
+        ],
+      ],
+    },
+    {
+      id: 'bathrooms', label: 'Bathrooms', title: 'Bathrooms made for slow mornings.', accent: 'slow mornings.',
+      text: 'We plan the shower, the tub and the vanity around the people who use them.',
+      href: '/bathroom-remodeling/', link: 'Bathroom remodeling',
+      rows: [
+        [
+          p('bathroom-black-tub-floating-vanity', 2000, 1125, 'A dark plaster bathroom with a black freestanding tub by tall windows, a floating stone vanity and a herringbone oak floor'),
+        ],
+        [
+          p('bathroom-stone-wall-tub-glass-shower', 2000, 1125, 'A dark bathroom with a glass shower, a walnut vanity under a lit round mirror and a white tub by a stone wall'),
+          p('bathroom-remodel-tub-walk-in-shower', 2000, 1125, 'A bathroom with a freestanding tub by a window, a marble walk-in shower and a double vanity'),
+        ],
+        [
+          p('bathroom-walnut-double-vanity-marble', 2000, 1125, 'A walnut vanity with two sinks and a veined marble top, beside a glass shower'),
+          p('bathroom-oak-vanity-marble-glass-shower-tub', 1899, 828, 'A pale oak vanity with two sinks and brass mirrors against marble, beside a glass shower and a white tub'),
+        ],
+      ],
+    },
+    {
+      id: 'adus', label: 'ADUs', title: 'A second home in the back yard.', accent: 'in the back yard.',
+      text: 'We build detached and attached ADUs and turn garages into homes with their own front door.',
+      href: '/adu-garage-conversions/', link: 'ADUs and garage conversions',
+      rows: [
+        [
+          p('adu-backyard-patio-olive-tree', 2000, 1125, 'A detached backyard ADU with its sliding doors open to a patio'),
+        ],
+        [
+          p('adu-kitchenette', 760, 504, 'Inside a compact ADU, with a skylight, an oak kitchenette and doors to the garden'),
+          p('adu-pergola', 760, 504, 'A backyard ADU opening onto a stone dining patio under a pergola'),
+        ],
+        [
+          p('backyard-studio-wood-black-metal', 1902, 827, 'A small backyard building with black metal and wood siding, lit up among trees at dusk'),
+          p('adu-backyard-wood-stucco', 2000, 1125, 'A backyard ADU with wood siding and wide glass doors under a deep roof overhang'),
+        ],
+      ],
+    },
+    {
+      id: 'outdoors', label: 'Outdoors', title: 'Patios, pavers and evenings outside.', accent: 'evenings outside.',
+      text: 'We build the cover overhead and lay the ground beneath it.',
+      href: '/patio-covers/', link: 'Patio covers',
+      rows: [
+        [
+          p('ranch-home-pavers-pool-pergola', 2000, 1125, 'Large concrete pavers with greenery in the joints between a pool and a fire pit'),
+        ],
+        [
+          p('backyard-pergola-lawn-fire-pit', 1903, 826, 'A wood pergola over a backyard patio with a fire pit, a lawn and a deck'),
+          p('garden-lounge', 760, 504, 'A white timber patio cover above a garden seating area'),
+        ],
+        [
+          p('paver-path', 1536, 1024, 'Rectangular concrete pavers with a dark border along a garden path'),
+          p('paver-patio', 1536, 1024, 'A patio of large pale pavers with wood lounge chairs and garden beds'),
+          p('concrete-paver-driveway-grass-joints', 2000, 1333, 'A driveway of large concrete pavers with grass between them, leading to a wood garage door'),
+        ],
+        [
+          p('patio-pergola-fire-pit-sunset', 1902, 827, 'A wood pergola on a patio with a fire pit and a deck at sunset'),
+          p('paver-driveway', 1672, 941, 'A herringbone paver driveway in front of a wood garage door'),
+        ],
+        [
+          p('covered-deck-outdoor-kitchen', 1900, 828, 'A covered deck with an outdoor kitchen and a long dining table, seen from the living room'),
+        ],
+      ],
+    },
+    {
+      id: 'solar', label: 'Solar', title: 'Roofs that make their own power.', accent: 'their own power.',
+      text: 'We set the panels low on the roof, in straight rows.',
+      href: '/solar-panel/', link: 'Solar panels',
+      rows: [
+        [
+          p('solar-panel-home', 1672, 941, 'Two rows of solar panels on the shingle roof of a single-story stucco home'),
+          p('solar-panel-aerial', 1536, 1024, 'Rooftop solar panels above a landscaped backyard, seen from the air'),
+          p('solar-panel-detail', 1536, 1024, 'Black solar panels on a shingle roof, close up'),
+        ],
+      ],
+    },
+  ],
+};
+
+export const GALLERY_PHOTOS = GALLERY.chapters.flatMap((c) => c.rows.flat());

@@ -4,21 +4,23 @@ import { PATIO } from '@/data/patio';
 import ArrowButton from './ArrowButton';
 import CoverWeather from './CoverWeather';
 import { CallLink } from './HomeSections';
+import InView from './InView';
 import PatioPlanner from './PatioPlanner';
 import { iconForPath } from './RemodelIcon';
+import ServiceGallery from './ServiceGallery';
 import { AreaCards, Head, NextServices, Questions } from './ServiceParts';
 import { PageHero, PageShell } from './SubPage';
+import WallStory from './WallStory';
 
 // The Patio Covers page (owner, December 22 2026), with parts only this job needs: a yard you furnish, the three covers in sun, rain and dark,
-// a yard plan with four things to try, the ground under the posts, the steps on a string of lights, and carports. Words in data/patio.js;
-// styles in the "Patio Covers page" block of app/globals.css.
+// a yard plan with four things to try, the ground under the posts, one yard in five steps, and carports. The pictures are rendered (owner,
+// December 23 2026: "high end luxurious quality"; see scripts/patio-covers/). Words in data/patio.js; styles in the "Patio Covers page"
+// block of app/globals.css.
 const P = PATIO;
+const PICS = '/images/patio-covers/';
 
-// A cut through the ground: the post on the patio that's there, or on new pavers over a fresh base
-const GROUND = {
-  keep: <><path fill="#cfe0e6" d="M0 0H480V126H0Z" /><path fill="#7c6a4f" d="M0 158H480V240H0Z" /><path fill="#bdbab1" d="M0 126H480V158H0Z" /><path stroke="#9a978e" strokeWidth="3" d="M160 126V158M330 126V158" /><path fill="#a9763d" d="M228 0H252V116H228Z" /><path fill="#59636a" d="M214 114H266V126H214Z" /></>,
-  new: <><path fill="#cfe0e6" d="M0 0H480V126H0Z" /><path fill="#7c6a4f" d="M0 194H480V240H0Z" /><path fill="#a59a86" d="M0 170H480V194H0Z" /><path fill="#e0cfa4" d="M0 156H480V170H0Z" />{Array.from({ length: 8 }, (_, i) => <path key={i} fill={['#b98b6a', '#a9785a', '#c79d7c'][i % 3]} d={`M${i * 60 + 2} 126h56v28h-56Z`} />)}<path fill="#a9763d" d="M228 0H252V116H228Z" /><path fill="#59636a" d="M214 114H266V126H214Z" /></>,
-};
+// Lines and numbers over the plan, in its pixels (1280 x 1000): the door's swing, the chairs, the low sun, the hose
+const PLAN = { lines: ['M418 170L417 183L415 195L412 207L409 219L404 231L399 242L393 253L386 264L378 274L370 283L361 292L352 300L342 308L331 315L320 321L309 326L297 331L285 334L273 337', 'M640 723L640 800M623 779L640 800L657 779M958 491L1042 491M1021 508L1042 491L1021 475M322 491L238 491M259 475L238 491L259 508', 'M1275 430L1082 360M1107 351L1082 360L1096 383M1274 350L1114 291M1139 282L1114 291L1128 314', 'M0 901L50 909L100 915L150 920L201 922L251 922L301 920L351 915L402 908L452 899L502 890L552 882L603 874L653 868L703 865L753 865L804 866L854 871L904 877L954 884L1005 891L1055 898L1105 903L1155 906'], marks: [[399, 296], [640, 832], [1206, 446], [125, 890]] };
 
 export default function PatioPage({ page, crumbs, badge }) {
   return (
@@ -46,17 +48,13 @@ export default function PatioPage({ page, crumbs, badge }) {
 
       <section className="rm rm-cream" aria-labelledby="pc-measure">
         <div className="container ep-two">
-          <svg className="pc-plan" viewBox="0 0 560 440" fill="none" aria-hidden="true">
-            <path fill="#dfe6d6" d="M0 0H560V440H0Z" /><path fill="#fff" stroke="#3c5164" strokeWidth="7" d="M0 -10H560V84H0Z" />
-            <path fill="#e7dcc4" d="M70 88H490V330H70Z" /><path stroke="#c9b993" strokeWidth="2" d="M70 148H490M70 208H490M70 268H490M154 88V330M238 88V330M322 88V330M406 88V330" />
-            <path stroke="#fff" strokeWidth="9" d="M120 84H196" /><path stroke="#3c5164" strokeWidth="4" d="M120 84V160" /><path stroke="#3c5164" strokeWidth="2" strokeDasharray="6 6" d="M120 160A76 76 0 0 0 196 84" />
-            <circle cx="318" cy="214" r="46" fill="#c99d62" />
-            {[0, 90, 180, 270].map((a) => <path key={a} transform={`rotate(${a} 318 214)`} fill="#fff" stroke="#3c5164" strokeWidth="4" d="M300 118H336V146H300Z" />)}
-            {[0, 90, 180, 270].map((a) => <path key={a} transform={`rotate(${a} 318 214)`} stroke="#8a680d" strokeWidth="3" d="M318 162V150M312 156L318 150L324 156" />)}
-            <path stroke="#4c8a4e" strokeWidth="9" strokeLinecap="round" d="M52 352Q160 336 270 354T508 346" /><circle cx="516" cy="372" r="30" stroke="#4c8a4e" strokeWidth="9" />
-            <circle cx="524" cy="214" r="20" fill="#e6b93a" /><path stroke="#e6b93a" strokeWidth="5" strokeLinecap="round" d="M492 200L436 184M492 220L436 228M494 236L446 262" />
-            {[[222, 124], [402, 146], [524, 160], [150, 386]].map(([x, y], i) => <g key={x}><circle cx={x} cy={y} r="19" fill="#8a680d" /><text x={x} y={y + 7}>{i + 1}</text></g>)}
-          </svg>
+          <InView className="pc-plan" amount={0.4} aria-hidden="true">
+            <img src={`${PICS}plan-x.webp`} alt="" loading="lazy" decoding="async" />
+            <svg viewBox="0 0 1280 1000" fill="none">
+              {PLAN.lines.map((d, i) => <path key={d} d={d} pathLength="100" style={{ '--i': i }} />)}
+              {PLAN.marks.map(([x, y], i) => <g key={x} style={{ '--i': i }}><circle cx={x} cy={y} r="34" /><text x={x} y={y + 12}>{i + 1}</text></g>)}
+            </svg>
+          </InView>
           <div>
             <Head s={P.measure} id="pc-measure" left ghost="Yard" />
             <ol className="fr-do">{P.measure.items.map((m) => <li key={m.title}><h3>{m.title}</h3><p>{m.text}</p></li>)}</ol>
@@ -70,7 +68,7 @@ export default function PatioPage({ page, crumbs, badge }) {
           <ul className="pc-ground">
             {P.ground.items.map((g) => (
               <li key={g.id}>
-                <svg viewBox="0 0 480 240" fill="none" aria-hidden="true">{GROUND[g.id]}</svg>
+                <InView amount={0.35}><img src={`${PICS}ground-${g.id}.webp`} alt="" loading="lazy" decoding="async" /></InView>
                 <h3>{g.title}</h3><p>{g.text}</p>
                 {g.link ? <a href={g.link.href}>{g.link.label}</a> : null}
               </li>
@@ -80,10 +78,11 @@ export default function PatioPage({ page, crumbs, badge }) {
         </div>
       </section>
 
-      <section className="rm rm-wall pc-night" aria-labelledby="pc-steps">
+      <section className="rm rm-wall" aria-labelledby="pc-steps">
         <div className="container">
           <Head s={P.steps} id="pc-steps" light />
-          <ol className="pc-lights" role="list">{P.steps.items.map((s, i) => <li key={s.title}><span aria-hidden="true">{i + 1}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}</ol>
+          <div className="pc-steps"><WallStory steps={P.steps.items} src={`${PICS}step`} play={P.steps.play} pause={P.steps.pause} /></div>
+          <p className="pw-scale pc-illus">{P.steps.note}</p>
         </div>
       </section>
 
@@ -98,6 +97,7 @@ export default function PatioPage({ page, crumbs, badge }) {
         </div>
       </section>
 
+      <ServiceGallery path={page.path} />
       <Questions s={P.faq} path={page.path} />
       <NextServices s={P.next} />
       <AreaCards s={P.areas} plain />

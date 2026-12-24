@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 // One job in stages, pictured from the same spot (owner, December 23 2026: "high end and luxurious"): the kitchen wall on the Full Home
-// Remodel page and the build on the Room Additions page. `src` is the pictures' path without the number and ending. The large
+// Remodel page and the build on the Room Additions page. `src` is the pictures' path without the number and ending; a step's `tag` is a label over its card (the kitchen page's phases). The large
 // picture sweeps from one stage to the next by itself while it is on screen; a card shows its stage and stops the tour. Pictures:
 // scripts/residential-remodeling/ and scripts/room-additions/.
 export default function WallStory({ steps, src: path, play = 'Play', pause = 'Pause' }) {
@@ -37,6 +37,7 @@ export default function WallStory({ steps, src: path, play = 'Play', pause = 'Pa
       <ol className="rl-cards" role="list">
         {steps.map((s, i) => (
           <li key={s.title} className={i === now ? 'on' : ''}>
+            {s.tag ? <p className={s.out ? 'rl-tag is-out' : 'rl-tag'}>{s.tag}</p> : null}
             <div className="rl-thumb"><img src={src(i, true)} alt="" loading="lazy" decoding="async" /></div>
             {i === now && auto ? <i className="lx-time" key={now} style={{ animationPlayState: run ? 'running' : 'paused' }} onAnimationEnd={() => go((i + 1) % steps.length)} aria-hidden="true" /> : null}
             <h3><button type="button" aria-pressed={i === now} onClick={() => { go(i); setPaused(true); }}><span aria-hidden="true">{i + 1}</span>{s.title}</button></h3>

@@ -4,6 +4,7 @@ import ArrowButton from './ArrowButton';
 import { CallLink } from './HomeSections';
 import OrderPath from './OrderPath';
 import { iconForPath } from './RemodelIcon';
+import ServiceGallery from './ServiceGallery';
 import { AreaCards, Head, NextServices, Questions } from './ServiceParts';
 import SpacePlanner from './SpacePlanner';
 import { PageHero, PageShell } from './SubPage';
@@ -104,6 +105,7 @@ export default function CommercialRemodelPage({ page, crumbs, badge }) {
         </div>
       </section>
 
+      <ServiceGallery path={page.path} />
       <Questions s={C.faq} path={page.path} />
       <NextServices s={C.next} />
       <AreaCards s={C.areas} plain />

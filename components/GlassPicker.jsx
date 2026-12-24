@@ -1,34 +1,49 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { WINDOWS } from '@/data/windows';
+import InView from './InView';
 
-// A window cut through and seen edge on: heat and noise come from the left, and the picked glass decides how much is left on the right. The
-// widths show the idea only; no ratings are given.
+// A window cut through and seen edge on: heat and noise come from the left, and the picked glass decides how much is left on the right. An
+// idea, not ratings. The lines are pixels on the pictures (the panes of SCENES.glass at y = 1.1 and .6): work them out again if a picture
+// changes. scripts/window-replacement/
 const G = WINDOWS.glass;
-const PANES = { single: [250], double: [228, 272], triple: [206, 250, 294], laminated: [242, 256] };
-const LEFT = { single: [11, 5], double: [5, 4], triple: [3, 2], laminated: [8, 2] }; // [heat line width, noise arcs] that get through
+const FACE = { single: [663, 684], double: [611, 737], triple: [569, 781], laminated: [640, 708] }; // the outer and inner face of the glass
+const LEFT = { single: [0.95, 5], double: [0.42, 3], triple: [0.26, 1], laminated: [0.72, 1] }; // [heat, noise] that get through
+const HEAT = 257;
+const NOISE = 460;
+const pic = (id) => ({ src: `/images/window-replacement/glass-${id}.webp`, srcSet: `/images/window-replacement/glass-${id}-s.webp 800w, /images/window-replacement/glass-${id}.webp 1440w`, sizes: '(min-width: 1200px) 800px, 140vw' });
 
 export default function GlassPicker() {
   const [type, setType] = useState(G.types[1]);
-  const panes = PANES[type.id];
-  const [heat, sound] = LEFT[type.id];
-  const first = panes[0] - 8;
-  const last = panes[panes.length - 1] + 8;
+  const [shown, setShown] = useState([G.types[1].id]); // the glass on top is the last one
+  const want = useRef(type.id);
+  useEffect(() => {
+    want.current = type.id;
+    Object.assign(new window.Image(), pic(type.id)).decode().catch(() => {}).then(() => {
+      if (want.current === type.id) setShown((s) => (s.at(-1) === type.id ? s : [s.at(-1), type.id]));
+    });
+  }, [type.id]);
+  const id = shown.at(-1);
+  const [a, b] = FACE[id];
+  const [heat, noise] = LEFT[id];
   return (
-    <div className="wr-glass">
-      <svg viewBox="0 0 500 330" fill="none" aria-hidden="true">
-        <path fill="#4c5b64" d={`M0 0H${first}V330H0Z`} /><path fill="#55514a" d={`M${last} 0H500V330H${last}Z`} />
-        {type.id === 'double' || type.id === 'triple' ? <path fill="#8fb7c9" fillOpacity=".34" d={`M${first} 0H${last}V330H${first}Z`} /> : null}
-        {type.id === 'laminated' ? <path fill="#e6c26a" d="M246 0H252V330H246Z" /> : null}
-        {panes.map((x) => <path key={x} fill="#dcecf3" d={`M${x - 5} 0H${x + 5}V330H${x - 5}Z`} />)}
-        <path stroke="#e58a52" strokeWidth="13" d={`M40 110H${first - 26}`} /><path fill="#e58a52" d={`M${first - 30} 92L${first - 6} 110L${first - 30} 128Z`} />
-        <path stroke="#e58a52" strokeWidth={heat} d={`M${last + 10} 110H430`} /><path fill="#e58a52" d={`M430 ${110 - heat - 5}L${440 + heat} 110L430 ${110 + heat + 5}Z`} />
-        {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} stroke="#cfe3ec" strokeWidth="4" strokeLinecap="round" d={`M${50 + i * 21} ${224 - i * 5}Q${62 + i * 21} 246 ${50 + i * 21} ${268 + i * 5}`} />)}
-        {Array.from({ length: sound }, (_, i) => <path key={i} stroke="#cfe3ec" strokeWidth={sound > 3 ? 4 : 2.5} strokeLinecap="round" d={`M${last + 28 + i * 24} 228Q${last + 38 + i * 24} 246 ${last + 28 + i * 24} 264`} />)}
-        <text x="40" y="36">{G.outside}</text><text x="460" y="36" textAnchor="end">{G.inside}</text>
-        <text x="40" y="84">{G.heat}</text><text x="40" y="204">{G.sound}</text>
-      </svg>
+    <div className="ww-glass">
+      <InView className="ww-cut" amount={0.4} aria-hidden="true">
+        <div>
+          {shown.map((k, i) => <img key={k} {...pic(k)} alt="" loading="lazy" decoding="async" className={i ? 'al-next' : undefined} />)}
+          <svg viewBox="0 0 1440 810" fill="none" key={id}>
+            <path className="ww-heat" d={`M150 ${HEAT}H${a}`} /><path className="ww-heat go" d={`M150 ${HEAT}H${a}`} pathLength="100" />
+            {id === 'double' || id === 'triple' ? <path className="ww-heat" style={{ opacity: 0.35 }} d={`M${a} ${HEAT}H${b}`} /> : null}
+            <circle className="ww-spot" cx={a} cy={HEAT} r="26" />
+            <g style={{ opacity: heat }}><path className="ww-heat" strokeWidth={3 + heat * 9} d={`M${b} ${HEAT}H1215`} /><path className="ww-heat go late" d={`M${b} ${HEAT}H1215`} pathLength="100" /></g>
+            {Array.from({ length: 7 }, (_, i) => <path key={i} className="ww-wave" style={{ '--i': i }} d={`M${190 + i * 56} ${NOISE - 26 - i * 5}Q${214 + i * 56} ${NOISE} ${190 + i * 56} ${NOISE + 26 + i * 5}`} />)}
+            {Array.from({ length: noise }, (_, i) => <path key={i} className="ww-wave in" style={{ '--i': i + 7, '--s': noise > 3 ? 0.9 : noise > 1 ? 0.5 : 0.32 }} d={`M${b + 60 + i * 62} ${NOISE - 34 + i * 3}Q${b + 86 + i * 62} ${NOISE} ${b + 60 + i * 62} ${NOISE + 34 - i * 3}`} />)}
+            {id === 'double' ? [[650, 150], [690, 205], [664, 300], [700, 352], [646, 398], [682, 120], [672, 420]].map(([x, y], i) => <circle key={y} className="ww-argon" style={{ '--i': i }} cx={x} cy={y} r="5" />) : null}
+          </svg>
+          <b className="ww-out">{G.outside}</b><b className="ww-in">{G.inside}</b><span className="ww-l1">{G.heat}</span><span className="ww-l2">{G.sound}</span>
+        </div>
+      </InView>
       <fieldset className="lot-set">
         <legend>{G.label}</legend>
         <div>

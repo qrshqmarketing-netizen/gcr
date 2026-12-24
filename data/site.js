@@ -113,6 +113,7 @@ export const MENU = [
     href: '/about-us/',
     items: [
       { label: 'About Us', href: '/about-us/' },
+      { label: 'Gallery', href: '/gallery/' },
       { label: 'All Services', href: '/services/' },
       { label: 'Blog', href: '/blogs/' },
       { label: 'Careers', href: '/careers/' },
@@ -126,12 +127,14 @@ export const MENU = [
 const residential = MENU.find(group => group.label === 'Residential').items;
 const primary = residential.slice(0, 3);
 export const HEADER_MENU = [
-  ...primary,
+  // the bar has room for a shorter name only
+  ...primary.map((i) => (i.href === '/adu-garage-conversions/' ? { ...i, label: 'ADUs & Garages' } : i)),
   { label: 'Other Services', href: '/services/', items: [
     { label: 'All Services', href: '/services/' },
     ...residential.slice(3),
     ...MENU.find(group => group.label === 'Commercial').items,
   ] },
+  { label: 'Gallery', href: '/gallery/' },
   { label: 'About Us', href: '/about-us/' },
   { label: 'Contact', href: '/contact-us/' },
 ];
@@ -146,19 +149,15 @@ export const HERO = {
   image: '/images/kitchen-oak-island-skylights.webp',
   imageAlt: 'A kitchen with oak cabinets, a white stone island and two skylights',
   // The photo slider behind the headline (the first one is the page's main photo). Each slide names the kind of work and links to its page.
-  // (owner's photos, December 23 2026; the ADU slide keeps its own, as the new set has no ADU, and the video comes last)
+  // (owner's photos, December 23 2026: the video slide is gone and every slide is one of the sharpest, largest photos)
   slides: [
-    { image: '/images/glass-corner-home-pool-dusk.webp', alt: 'A single-story home with a glass corner and a deep wood overhang beside a pool at dusk', title: 'Home remodel', tag: 'Residential', href: '/residential-remodeling/' },
+    { image: '/images/glass-corner-home-pool-dusk.webp', alt: 'A single-story home with a glass corner and a deep wood overhang beside a pool at dusk', title: 'Remodels', tag: 'Residential', href: '/residential-remodeling/' },
     { image: '/images/kitchen-oak-black-stone-island.webp', alt: 'A kitchen with oak cabinets, a black stone island and tall windows onto a garden', title: 'Kitchens', tag: 'Residential', href: '/kitchen-remodeling/' },
-    { image: '/images/living-room-open-to-deck.webp', alt: 'A living room with a fireplace, its sliding doors open to a covered deck', title: 'Room additions', tag: 'Residential', href: '/room-additions/' },
-    { image: '/images/adu-backyard-patio-olive-tree.webp', alt: 'A detached backyard ADU with its sliding doors open to a patio', title: 'ADUs & garages', tag: 'Residential', href: '/adu-garage-conversions/' },
-    { image: '/images/backyard-pergola-lawn-fire-pit.webp', alt: 'A wood pergola over a backyard patio with a fire pit, a lawn and a deck', title: 'Patio covers', tag: 'Residential', href: '/patio-covers/' },
-    {
-      image: '/images/gcr-hero.webp',
-      video: { webm: '/videos/gcr-hero.webm', mp4: '/videos/gcr-hero.mp4' },
-      ms: 16100,
-      alt: 'A single-story home with a stone base behind a front garden',
-      title: 'On the job', tag: 'Residential', href: '/residential-remodeling/' },
+    { image: '/images/staircase-oak-black-railing.webp', alt: 'An open oak staircase with a black metal railing beside tall black-framed windows', title: 'Additions', tag: 'Residential', href: '/room-additions/' },
+    { image: '/images/bathroom-black-tub-floating-vanity.webp', alt: 'A dark plaster bathroom with a black freestanding tub by tall windows, a floating stone vanity and a herringbone oak floor', title: 'Bathrooms', tag: 'Residential', href: '/bathroom-remodeling/' },
+    { image: '/images/adu-backyard-patio-olive-tree.webp', alt: 'A detached backyard ADU with its sliding doors open to a patio', title: 'ADUs', tag: 'Residential', href: '/adu-garage-conversions/' },
+    { image: '/images/ranch-home-pavers-pool-pergola.webp', alt: 'A ranch home at dusk with a wood pergola, a fire pit and pale pavers around a pool', title: 'Patios', tag: 'Residential', href: '/patio-covers/' },
+    { image: '/images/home-pool-covered-patio-dusk.webp', alt: 'A two-story home with a covered patio and a long pool at dusk', title: 'Gallery', tag: 'Gallery', href: '/gallery/' },
   ],
   // The bar under the headline: pick the work and the area, and the estimate form opens with both filled in
   finder: { service: 'What do you need?', area: 'Where is the property?', otherArea: 'Somewhere else', button: 'Get a free estimate' },

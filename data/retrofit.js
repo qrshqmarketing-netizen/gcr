@@ -51,7 +51,7 @@ export const RETROFIT = {
       { until: 5, text: 'The ground shifts. The house without bolts starts to slide on its foundation.' },
       { until: 10, text: 'The house without bolts slips off the edge. The bolted one moves with its foundation.' },
     ],
-    note: 'This drawing shows the idea. It can’t predict what an earthquake would do to your home.',
+    note: 'These models show the idea. They can’t predict what an earthquake would do to your home.',
   },
   quakes: {
     badge: 'Two kinds of shaking',
@@ -68,6 +68,9 @@ export const RETROFIT = {
     title: 'We look, we bolt, we finish.',
     accent: 'we finish.',
     text: 'We finish many retrofits in only a few days.',
+    play: 'Play',
+    pause: 'Pause',
+    note: 'The pictures on this page, apart from the crawl space photo and the gallery, are illustrations, not photos of a finished job.',
     items: [
       { title: 'Assessment', text: 'We visit your home, check the condition of the foundation and find the weak points.' },
       { title: 'Bolting', text: 'We fasten your house to its foundation with specialized tools, where it does the most good.' },
@@ -80,11 +83,11 @@ export const RETROFIT = {
     accent: 'can tell you.',
     text: 'If you have a crawl space, shine a light in from the opening. You don’t need to go in. That’s our job.',
     items: [
-      { title: 'Nuts and washers', text: 'Look along the wood that lies on the concrete. If you see none, tell us.' },
-      { title: 'Rust', text: 'Old bolts and brackets can rust until they no longer hold well.' },
-      { title: 'Zig-zag cracks', text: 'Hairline cracks are usually fine. Large ones need a closer look.' },
-      { title: 'Posts that lean', text: 'A post should stand straight and touch the beam above it.' },
-      { title: 'Damp wood', text: 'Bolts need solid wood to hold on to.' },
+      { id: 'bolts', title: 'Nuts and washers', text: 'Look along the wood that lies on the concrete. If you see none, tell us.' },
+      { id: 'rust', title: 'Rust', text: 'Old bolts and brackets can rust until they no longer hold well.' },
+      { id: 'crack', title: 'Zig-zag cracks', text: 'Hairline cracks are usually fine. Large ones need a closer look.' },
+      { id: 'lean', title: 'Posts that lean', text: 'A post should stand straight and touch the beam above it.' },
+      { id: 'damp', title: 'Damp wood', text: 'Bolts need solid wood to hold on to.' },
     ],
     end: 'Take a few photos and have them ready for our visit.',
   },
@@ -94,8 +97,8 @@ export const RETROFIT = {
     accent: 'under one house.',
     text: 'Some homes need one and some need both. We’ll tell you which after we look.',
     items: [
-      { title: 'Retrofit', say: 'The foundation is sound, but the house isn’t tied to it.', points: ['Often an older home', 'You may see no signs at all', 'We add bolts, and posts where needed'] },
-      { title: 'Repair', say: 'The foundation itself is damaged or has moved.', points: ['Large zig-zag cracks', 'Floors that slope, doors out of square', 'We fix the damage first'], link: { label: 'See foundation repair', href: '/foundation-repair/' } },
+      { id: 'sound', title: 'Retrofit', say: 'The foundation is sound, but the house isn’t tied to it.', points: ['Often an older home', 'You may see no signs at all', 'We add bolts, and posts where needed'] },
+      { id: 'moved', title: 'Repair', say: 'The foundation itself is damaged or has moved.', points: ['Large zig-zag cracks', 'Floors that slope, doors out of square', 'We fix the damage first'], link: { label: 'See foundation repair', href: '/foundation-repair/' } },
     ],
   },
   paper: {

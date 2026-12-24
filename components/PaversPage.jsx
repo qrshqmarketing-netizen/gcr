@@ -6,6 +6,7 @@ import GroundUp from './GroundUp';
 import { CallLink } from './HomeSections';
 import PaverPlanner from './PaverPlanner';
 import { iconForPath } from './RemodelIcon';
+import ServiceGallery from './ServiceGallery';
 import { AreaCards, Head, NextServices, Questions } from './ServiceParts';
 import { PageHero, PageShell } from './SubPage';
 
@@ -97,6 +98,7 @@ export default function PaversPage({ page, crumbs, badge }) {
         </div>
       </section>
 
+      <ServiceGallery path={page.path} />
       <Questions s={P.faq} path={page.path} />
       <NextServices s={P.next} />
       <AreaCards s={P.areas} plain />

@@ -8,6 +8,7 @@ import HousePainter from './HousePainter';
 import InView from './InView';
 import PrepReveal from './PrepReveal';
 import { iconForPath } from './RemodelIcon';
+import ServiceGallery from './ServiceGallery';
 import { AreaCards, Head, NextServices, Questions } from './ServiceParts';
 import SheenStudio from './SheenStudio';
 import { PageHero, PageShell } from './SubPage';
@@ -142,6 +143,7 @@ export default function ExteriorPage({ page, crumbs, badge }) {
         </div>
       </section>
 
+      <ServiceGallery path={page.path} />
       <Questions s={E.faq} path={page.path} />
       <NextServices s={E.next} />
       <AreaCards s={E.areas} plain />

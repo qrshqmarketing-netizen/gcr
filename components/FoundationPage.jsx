@@ -6,6 +6,7 @@ import CrackReader from './CrackReader';
 import FloorTilt from './FloorTilt';
 import { CallLink } from './HomeSections';
 import { iconForPath } from './RemodelIcon';
+import ServiceGallery from './ServiceGallery';
 import { AreaCards, Head, NextServices, Questions } from './ServiceParts';
 import SignFinder from './SignFinder';
 import { PageHero, PageShell } from './SubPage';
@@ -99,6 +100,7 @@ export default function FoundationPage({ page, crumbs, badge }) {
         </div>
       </section>
 
+      <ServiceGallery path={page.path} />
       <Questions s={F.faq} path={page.path} />
       <NextServices s={F.next} />
       <AreaCards s={F.areas} plain />

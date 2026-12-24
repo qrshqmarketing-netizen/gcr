@@ -71,10 +71,6 @@ export const BATHROOM = {
     ],
   },
   choices: {
-    photos: [
-      { image: '/images/bathroom-walnut-double-vanity-marble.webp', alt: 'A walnut vanity with two sinks, drawers and doors under two mirrors, with wall lights beside them and a glass shower at the left' },
-      { image: '/images/bathroom-oak-vanity-marble-glass-shower-tub.webp', alt: 'A pale oak vanity with two sinks and brass mirrors against marble, beside a glass shower and a white tub' },
-    ],
     badge: 'At the mirror',
     title: 'Four small choices you’ll notice every morning.',
     accent: 'every morning.',
@@ -83,14 +79,15 @@ export const BATHROOM = {
     pairs: [
       { a: 'One sink', b: 'Two sinks', icon: 'sinks', text: 'We fit the vanity to the room and the people using it.' },
       { a: 'Drawers', b: 'Doors', icon: 'drawers', text: 'Drawers keep small things in reach. Doors leave room for tall ones.' },
-      { a: 'Medicine cabinet', b: 'Open shelves', icon: 'shelves', text: 'One hides things. The other keeps them at hand.' },
-      { a: 'Light at the mirror', b: 'Light on the ceiling', icon: 'lights', text: 'We usually plan both. A ceiling light alone can leave your face in shadow.' },
+      { a: 'Medicine cabinet', b: 'Open shelves', icon: 'store', text: 'One hides things. The other keeps them at hand.' },
+      { a: 'Light at the mirror', b: 'Light on the ceiling', icon: 'light', text: 'We usually plan both. A ceiling light alone can leave your face in shadow.' },
     ],
   },
   // The reference's process, as a tiled wall
   steps: {
-    image: '/images/bathroom-stone-wall-tub-glass-shower.webp',
-    alt: 'A dark bathroom with a glass shower, a walnut vanity under a lit round mirror and a white tub by a stone wall',
+    play: 'Play',
+    pause: 'Pause',
+    note: 'The pictures on this page are illustrations, not photos of a finished job.',
     badge: 'How it goes',
     title: 'Eight steps, one project manager.',
     accent: 'one project manager.',

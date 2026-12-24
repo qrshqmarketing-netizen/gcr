@@ -6,6 +6,7 @@ import ArrowButton from './ArrowButton';
 import BuildingPlanner from './BuildingPlanner';
 import { CallLink } from './HomeSections';
 import { iconForPath } from './RemodelIcon';
+import ServiceGallery from './ServiceGallery';
 import { AreaCards, Head, NextServices, Questions } from './ServiceParts';
 import { PageHero, PageShell } from './SubPage';
 import SwingStage from './SwingStage';
@@ -94,6 +95,7 @@ export default function CommercialPaintPage({ page, crumbs, badge }) {
         </div>
       </section>
 
+      <ServiceGallery path={page.path} />
       <Questions s={C.faq} path={page.path} />
       <NextServices s={C.next} />
       <AreaCards s={C.areas} plain />

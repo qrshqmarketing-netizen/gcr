@@ -27,6 +27,7 @@ export const PATHS = [
  "/exterior-painting/",
  "/foundation-repair/",
  "/free-estimates/",
+ "/gallery/",
  "/how-to-choose-the-right-exterior-house-paint-colors/",
  "/how-to-cool-your-roof-in-the-summer/",
  "/how-to-repair-a-roof-leak/",
