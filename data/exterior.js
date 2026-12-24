@@ -29,7 +29,7 @@ export const EXTERIOR = {
       { id: 'unsure', name: 'Not sure yet', walls: '#cfcabf', trim: '#f4f2ec', door: '#9a917f', text: 'Our painters can suggest colors that suit your home.' },
     ],
   },
-  what: { badge: 'What it is', title: 'A new look, and a layer of protection.', accent: 'a layer of protection.', image: '/images/exterior-painting.webp', alt: 'Blue-green Craftsman bungalow with bright white trim and porch columns' },
+  what: { badge: 'What it is', title: 'A new look, and a layer of protection.', accent: 'a layer of protection.', image: '/images/green-craftsman-porch.webp', alt: 'Green Craftsman bungalow with cream trim and stone porch piers' },
   // The steps, on one length of siding
   steps: {
     pause: 'Pause',

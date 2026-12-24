@@ -10,8 +10,7 @@ const TITLES = {
   'wood-clad-two-story-home': 'Two-story wood home',
   'ranch-home-deck-fire-pit': 'Ranch home with deck',
   'black-siding-home-wood-garage': 'Black siding home',
-  'exterior-painting': 'Blue-green Craftsman',
-  'craftsman-garden': 'White Craftsman',
+  'green-craftsman-porch': 'Green Craftsman',
   'sage-ranch': 'Sage green ranch',
   'home-pool-covered-patio-dusk': 'Family home with covered patio',
   'room-addition-two-story-home': 'Stucco and wood home',
@@ -97,8 +96,7 @@ export const GALLERY = {
           p('black-siding-home-wood-garage', 1902, 827, 'A single-story home with black vertical siding and a wood garage door at sunset'),
         ],
         [
-          p('exterior-painting', 1536, 1024, 'A blue-green Craftsman bungalow with bright white trim and porch columns'),
-          p('craftsman-garden', 760, 504, 'A white Craftsman bungalow with a charcoal roof and a landscaped entry'),
+          p('green-craftsman-porch', 2720, 1530, 'A green Craftsman bungalow with cream trim and stone porch piers'),
           p('sage-ranch', 760, 504, 'A sage green ranch house with white trim and a garden path'),
         ],
         [

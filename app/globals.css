@@ -2259,6 +2259,17 @@ html body .bento-step.is-dark p { color: #d6d6d4; }
   html body .header-bar .header-actions { flex: none; }
 }
 
+/* Scale the artwork around its left center, preserving the link and menu layout. */
+.header-bar .header-logo { display: flex; align-items: center; min-height: 44px; }
+.header-bar .header-logo .logo { transform-origin: left center; }
+.header.is-scrolled .header-bar .header-logo .logo { transform: scale(.8); }
+@media (max-width: 809px) {
+  .header.is-scrolled .header-bar .header-logo .logo { transform: scale(.73); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .header-bar .header-logo .logo { transition: transform .4s var(--ease); }
+}
+
 /* Scrolled navigation: refract only the page beneath the controls. */
 html body .header.is-scrolled .header-bar {
   -webkit-backdrop-filter: none;

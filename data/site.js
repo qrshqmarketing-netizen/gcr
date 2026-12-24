@@ -190,7 +190,7 @@ export const ABOUT = {
   video: '/videos/about-staircase-zoom.webm',
   // the moving row of photos under the intro
   photos: [
-    { src: '/images/craftsman-garden.webp', alt: 'White Craftsman bungalow with a charcoal roof and landscaped entry' },
+    { src: '/images/green-craftsman-porch.webp', alt: 'Green Craftsman bungalow with cream trim and a covered wood porch' },
     { src: '/images/staircase-gold-pendants.webp', alt: 'An oak staircase with a black railing under a row of gold pendant lights' },
     { src: '/images/adu-backyard-patio-olive-tree.webp', alt: 'A detached backyard ADU with its sliding doors open to a patio' },
     { src: '/images/whole-home-remodel-living-room-kitchen.webp', alt: 'An open living room and kitchen with wood beams and glass doors to the garden' },
@@ -399,7 +399,7 @@ export const META = {
 // Gemini's inviting, second-person voice since December 15 2026: short three large photo tiles, the service areas as a line of city names, a journal row). Facts only from the sections above.
 // The brand panel under the footer on every page (owner, December 21 2026): this photo, the gold logo (HERO.logo) and the full name as a
 // wordmark. The photo is the owner's, not a GCR job, so it carries no caption.
-export const BRAND_PANEL = { image: '/images/home-pool-fire-pit-dusk.webp', word: 'Golden City Remodeling' };
+export const BRAND_PANEL = { image: '/images/green-craftsman-porch.webp', word: 'Golden City Remodeling' };
 
 export const HOME = {
   listingLink: { label: 'View all roofing', href: '/roofing/' },
@@ -420,7 +420,7 @@ export const HOME = {
   areas: {
     label: 'Areas we serve',
     items: [
-      { name: 'Los Angeles', href: '/roofing-company-in-los-angeles/', image: '/images/craftsman-garden.webp' },
+      { name: 'Los Angeles', href: '/roofing-company-in-los-angeles/', image: '/images/green-craftsman-porch.webp' },
       { name: 'Pasadena', href: '/roofing-in-pasadena-ca/', image: '/images/stucco-at-dusk.webp' },
       { name: 'Whittier', href: '/roofing-contractors-in-whittier-ca/', image: '/images/sage-ranch.webp' },
       { name: 'Burbank', href: '/roofing-contractors-in-burbank-ca/', image: '/images/cedar-entry.webp' },
