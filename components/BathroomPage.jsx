@@ -43,7 +43,7 @@ function WaterCut() {
 export default function BathroomPage({ page, crumbs, badge }) {
   return (
     <PageShell path={page.path}>
-      <PageHero crumbs={crumbs} badge={badge} icon={iconForPath(page.path)} title={page.h1} text={page.description} image={page.image} imageAlt={page.imageAlt} />
+      <PageHero path={page.path} crumbs={crumbs} badge={badge} icon={iconForPath(page.path)} title={page.h1} text={page.description} image={page.image} imageAlt={page.imageAlt} />
       <BathroomPlanner />
 
       <section className="rm rm-what" aria-labelledby="bt-what">

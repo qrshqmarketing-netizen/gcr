@@ -60,13 +60,14 @@ export const GALLERY = {
       href: '/kitchen-remodeling/', link: 'Kitchen remodeling',
       rows: [
         [
+          p('kitchen-marble-waterfall-island-dark-oak', 2000, 1125, 'A bright kitchen with a veined marble island, white cabinets, a dark oak wall of ovens and linen curtains by the garden doors'),
+        ],
+        [
           p('kitchen-oak-black-stone-island', 2000, 1125, 'A kitchen with oak cabinets, a black stone island and tall windows onto a garden'),
-        ],
-        [
           p('kitchen-marble-island-skylights', 2000, 1125, 'A kitchen with oak and white cabinets and a marble island under two skylights'),
-          p('kitchen-black-island-garden-windows', 2000, 1125, 'An open kitchen with dark cabinets, a long island and a wood dining table by garden windows'),
         ],
         [
+          p('kitchen-black-island-garden-windows', 2000, 1125, 'An open kitchen with dark cabinets, a long island and a wood dining table by garden windows'),
           p('kitchen-green-cabinets-marble-island', 2000, 1125, 'A kitchen with dark green cabinets, a veined marble island, woven leather stools and three brass pendant lights'),
         ],
         [
@@ -104,9 +105,6 @@ export const GALLERY = {
         ],
         [
           p('staircase-gold-pendants', 1902, 827, 'An oak staircase with a black railing under a row of gold pendant lights'),
-          p('remodel-kitchen-wall-opening', 2000, 1125, 'Two workers fitting a header beam into a new opening between a kitchen and a living room'),
-        ],
-        [
           p('living-room-skylight-white-kitchen', 1902, 827, 'A bright living room under a large skylight, open to a white kitchen'),
         ],
       ],

@@ -25,7 +25,7 @@ const PLAN = { lines: ['M418 170L417 183L415 195L412 207L409 219L404 231L399 242
 export default function PatioPage({ page, crumbs, badge }) {
   return (
     <PageShell path={page.path}>
-      <PageHero crumbs={crumbs} badge={badge} icon={iconForPath(page.path)} title={page.h1} text={page.description} image={page.image} imageAlt={page.imageAlt} />
+      <PageHero path={page.path} crumbs={crumbs} badge={badge} icon={iconForPath(page.path)} title={page.h1} text={page.description} image={page.image} imageAlt={page.imageAlt} />
       <PatioPlanner />
 
       <section className="rm rm-what" aria-labelledby="pc-what">

@@ -4546,3 +4546,57 @@ html body .hero-shot img { object-fit: cover; border-radius: 0; transform: none;
     linear-gradient(180deg, rgb(226 170 96 / 9%), rgb(92 66 44 / 15%) 58%, rgb(38 46 48 / 24%));
 }
 .sub-hero > .hero-film { z-index: -2; }
+
+/* ======================================================================================================================================
+   Service page hero slides (owner, December 24 2026: "do a 3 slide hero on all services pages"). components/HeroSlides.jsx, photos in
+   data/heroSlides.js. Three still photos wipe in from the left ("Hero wipe" below); three thin bars fill with the time left, with a pause button. .is-short: the hero of
+   the contact, estimate and blog pages, which got a photo but keep their height so the form stays near the top.
+   ====================================================================================================================================== */
+.hs-slide { position: absolute; inset: 0; }
+.hs-bar { position: absolute; z-index: 2; right: var(--gutter); bottom: 44px; display: flex; align-items: center; gap: 10px; }
+html body .hs-bar button { position: relative; display: grid; align-items: center; width: 54px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: #fff; cursor: pointer; }
+.hs-bar i { position: relative; display: block; width: 100%; height: 2px; overflow: hidden; background: rgb(255 255 255 / 38%); transition: background .3s; }
+.hs-bar i::after { content: ''; position: absolute; inset: 0; background: var(--dh-gold-light, #f3d58a); transform: scaleX(0); transform-origin: 0 50%; }
+.hs-bar .on i::after { transform: scaleX(1); }
+.hs-bar .on[data-run='true'] i::after { animation: hsFill var(--slide) linear both; }
+@keyframes hsFill { from { transform: scaleX(0); } }
+html body .hs-bar .hs-pause { width: 44px; place-items: center; }
+.hs-pause svg { width: 13px; height: 13px; }
+.hs-bar button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (hover: hover) { .hs-bar button:hover i { background: rgb(255 255 255 / 70%); } }
+html body .sub-hero.is-short { min-height: 0; padding-top: 180px; padding-bottom: 90px; }
+@media (max-width: 809px) {
+  html body .sub-hero.has-slides { padding-bottom: 92px; }
+  .hs-bar { right: auto; left: var(--gutter); bottom: 28px; }
+  html body .sub-hero.is-short { padding-top: 130px; padding-bottom: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .hs-bar i::after { animation: none !important; } }
+@media print { .hs-bar { display: none; } }
+/* A lighter shade than the other page heroes, so the photos show: dark at the left behind the words and along the bottom, clear at the right */
+html body .sub-hero.has-slides { --hero-veil: 0.06; }
+html body .sub-hero.has-slides:not(.no-media)::after { background: linear-gradient(90deg, rgb(0 0 0 / 58%), rgb(0 0 0 / 34%) 38%, transparent 68%), linear-gradient(180deg, rgb(0 0 0 / 34%) 0%, rgb(0 0 0 / 6%) 36%, rgb(0 0 0 / 58%) 100%); }
+@media (max-width: 809px) { html body .sub-hero.has-slides:not(.no-media)::after { background: linear-gradient(180deg, rgb(0 0 0 / 46%) 0%, rgb(0 0 0 / 38%) 40%, rgb(0 0 0 / 70%) 100%); } }
+
+/* ---------- Hero wipe (owner, December 24 2026: "wipe from left to right faded transition") ----------
+   Home hero and service page heroes: the new photo is uncovered from left to right by a mask whose edge fades over about half the width, on top
+   of the photo it replaces. The classes come from components/useSlideWipe.js. Reduced motion: the photo just changes. */
+html body :is(.hero-slide, .hs-slide) { z-index: 0; opacity: 0; transition: none; }
+html body :is(.hero-slide, .hs-slide).was { z-index: 1; opacity: 1; }
+html body :is(.hero-slide, .hs-slide).on { z-index: 2; opacity: 1; }
+html body :is(.hero-slide, .hs-slide).wipe {
+  -webkit-mask: linear-gradient(90deg, #000 40%, rgb(0 0 0 / 50%) 50%, transparent 60%) 0 0 / 250% 100% no-repeat;
+  mask: linear-gradient(90deg, #000 40%, rgb(0 0 0 / 50%) 50%, transparent 60%) 0 0 / 250% 100% no-repeat;
+  animation: heroWipe 2.2s cubic-bezier(.45, .05, .35, 1) both;
+}
+@keyframes heroWipe { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
+html body :is(.hero-slides, .sub-hero-media) > .hero-film, html body .hero-slides::after { z-index: 3; }
+@media (prefers-reduced-motion: reduce) { html body :is(.hero-slide, .hs-slide).wipe { -webkit-mask: none; mask: none; animation: none; } }
+
+/* ---------- Slider zoom (owner, December 24 2026: "a little zoom on the image in the slider") ----------
+   Sliders only (home hero and service pages): each photo grows 7% while it shows and holds there, also while the next one wipes over it, so it
+   never jumps back in view. The single-photo heroes stand still. Stops with the pause button; none for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html body :is(.hero-slide, .hs-slide):is(.on, .was) .hero-shot img { animation: slideZoom 9.5s cubic-bezier(.25, .45, .45, .95) both; will-change: transform; }
+  html body :is(.hero[data-paused='true'], .sub-hero:has(.hs-pause[aria-label^='Resume'])) .hero-shot img { animation-play-state: paused; }
+}
+@keyframes slideZoom { from { transform: scale(1); } to { transform: scale(1.07); } }

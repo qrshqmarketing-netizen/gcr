@@ -32,7 +32,7 @@ const TRACE = Array.from({ length: 372 }, (_, n) => {
 export default function RetrofitPage({ page, crumbs, badge }) {
   return (
     <PageShell path={page.path}>
-      <PageHero crumbs={crumbs} badge={badge} icon={iconForPath(page.path)} title={page.h1} text={page.description} image={page.image} imageAlt={page.imageAlt} />
+      <PageHero path={page.path} crumbs={crumbs} badge={badge} icon={iconForPath(page.path)} title={page.h1} text={page.description} image={page.image} imageAlt={page.imageAlt} />
       <HouseCheck />
 
       <section className="rm rm-what" aria-labelledby="eq-what">

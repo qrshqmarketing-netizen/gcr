@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight } from './icons';
 import Flip from './Flip';
 import HeroPhoto from './HeroPhoto';
 import TiltLogo from './TiltLogo';
+import useSlideWipe from './useSlideWipe';
 
 const SLIDE_MS = 7000;
 
@@ -31,6 +32,7 @@ export default function Hero() {
   const [service, setService] = useState('');
   const slides = HERO.slides;
   const n = slides.length;
+  const wipe = useSlideWipe(active);
   const logoRef = useRef(null);
 
   // The gold logo above the headline fades out over the first third of a screen of scrolling. Browsers with scroll-driven animations do it
@@ -88,7 +90,7 @@ export default function Hero() {
     <section className="hero" id="top" data-paused={paused} aria-roledescription="carousel" aria-label="Our work">
       <div className="hero-slides">
         {slides.map((s, i) => (
-          <div className={'hero-slide' + (i === active ? ' on' : '')} key={s.image} aria-hidden={i !== active}>
+          <div className={'hero-slide' + wipe(i)} key={s.image} aria-hidden={i !== active}>
             <HeroPhoto src={s.image} alt={i === active ? s.alt : ''} priority={i === 0} sizes="(max-width: 809px) 370vw, (max-width: 1199px) 200vw, 115vw" />
           </div>
         ))}

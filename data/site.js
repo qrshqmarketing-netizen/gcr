@@ -152,7 +152,7 @@ export const HERO = {
   // (owner's photos, December 23 2026: the video slide is gone and every slide is one of the sharpest, largest photos)
   slides: [
     { image: '/images/glass-corner-home-pool-dusk.webp', alt: 'A single-story home with a glass corner and a deep wood overhang beside a pool at dusk', title: 'Remodels', tag: 'Residential', href: '/residential-remodeling/' },
-    { image: '/images/kitchen-oak-black-stone-island.webp', alt: 'A kitchen with oak cabinets, a black stone island and tall windows onto a garden', title: 'Kitchens', tag: 'Residential', href: '/kitchen-remodeling/' },
+    { image: '/images/kitchen-marble-waterfall-island-dark-oak.webp', alt: 'A bright kitchen with a veined marble island, white cabinets, a dark oak wall of ovens and linen curtains by the garden doors', title: 'Kitchens', tag: 'Residential', href: '/kitchen-remodeling/' },
     { image: '/images/staircase-oak-black-railing.webp', alt: 'An open oak staircase with a black metal railing beside tall black-framed windows', title: 'Additions', tag: 'Residential', href: '/room-additions/' },
     { image: '/images/bathroom-black-tub-floating-vanity.webp', alt: 'A dark plaster bathroom with a black freestanding tub by tall windows, a floating stone vanity and a herringbone oak floor', title: 'Bathrooms', tag: 'Residential', href: '/bathroom-remodeling/' },
     { image: '/images/adu-backyard-patio-olive-tree.webp', alt: 'A detached backyard ADU with its sliding doors open to a patio', title: 'ADUs', tag: 'Residential', href: '/adu-garage-conversions/' },
@@ -475,7 +475,7 @@ export const PROCESS = {
     { title: 'First visit', text: 'We visit your home for a free estimate, listen to how you use it and measure the rooms.', image: '/images/black-siding-home-wood-garage.webp', alt: 'A single-story home with black vertical siding and a wood garage door at sunset' },
     { title: 'Design', text: 'We draw the new layout and review it with you before anything is built.', image: '/images/kitchen-marble-island-skylights.webp', alt: 'A kitchen with oak and white cabinets and a marble island under two skylights' },
     { title: 'Plans and permits', text: 'We prepare the plans and apply for the permits your city requires.', image: '/images/wood-clad-two-story-home.webp', alt: 'A two-story home with vertical wood siding and wide windows at dusk' },
-    { title: 'Construction', text: 'We build, the city inspects along the way, and our project manager keeps you posted.', image: '/images/remodel-kitchen-wall-opening.webp', alt: 'Two workers fitting a header beam into a new opening between a kitchen and a living room, the floor covered for protection' },
+    { title: 'Construction', text: 'We build, the city inspects along the way, and our project manager keeps you posted.', image: '/images/whole-home-remodel-living-room-kitchen.webp', alt: 'An open living room and kitchen with wood beams and glass doors to the garden' },
     { title: 'Final walkthrough', text: 'Our project manager walks through the finished rooms with you before we call the job done.', image: '/images/living-room-skylight-white-kitchen.webp', alt: 'A bright living room under a large skylight, open to a white kitchen' },
   ],
 };

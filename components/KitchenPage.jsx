@@ -37,7 +37,7 @@ export default function KitchenPage({ page, crumbs, badge }) {
   const steps = K.steps.phases.flatMap((p) => p.items.map(([title, text]) => ({ title, text, tag: p.name, out: p.out })));
   return (
     <PageShell path={page.path}>
-      <PageHero crumbs={crumbs} badge={badge} icon={iconForPath(page.path)} title={page.h1} text={page.description} image={page.image} imageAlt={page.imageAlt} />
+      <PageHero path={page.path} crumbs={crumbs} badge={badge} icon={iconForPath(page.path)} title={page.h1} text={page.description} image={page.image} imageAlt={page.imageAlt} />
       <KitchenPlanner />
 
       <section className="rm rm-what" aria-labelledby="kt-what">

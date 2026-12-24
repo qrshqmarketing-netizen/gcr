@@ -9,6 +9,7 @@ import { UPLOADS } from './site';
 const EXTRA = {
   'bathroom-remodeling-vanity': { w: 2048, h: 1152, alt: 'A bathroom with a freestanding tub, a marble walk-in shower and a wood double vanity with lights beside the mirrors' },
   'retrofit-post-and-beam': { w: 1443, h: 987, alt: 'Metal brackets securing wood posts to a beam in a crawl space' },
+  'hero-old-site-poster': { w: 1600, h: 900, alt: 'A white apartment building with green balconies, seen from the air' },
   'foundation-repair': { w: 1672, h: 941, alt: 'Diagonal crack in a concrete foundation beneath a stucco wall' },
 };
 const LINES = {
@@ -35,6 +36,8 @@ const LINES = {
   'kitchen-black-island-garden-windows': ["Cook facing the garden", "Windows on two sides keep dark cabinets from feeling heavy."],
   'oak-kitchen': ["Light oak and brass", "Two pendants mark the island without closing it in."],
   'kitchen-oak-bar-picture-window': ["A bar at the window", "A long counter turns a wide window into a place to sit."],
+  'kitchen-marble-waterfall-island-dark-oak': ["Stone to the floor", "The marble runs down to the floor, so the island reads as one block."],
+  'kitchen-green-cabinets-marble-island': ["Deep green and brass", "A strong cabinet color sits well beside a veined stone."],
   'bathroom-black-tub-floating-vanity': ["A black tub in the trees", "Dark plaster and warm oak let the garden be the picture."],
   'bathroom-stone-wall-tub-glass-shower': ["A wall of dark stone", "One strong wall, one white tub, and little else."],
   'bathroom-walnut-double-vanity-marble': ["Walnut and marble", "Two sinks and deep drawers share one long top."],
@@ -156,7 +159,7 @@ const PAGES = {
   '/residential-remodeling/': ["Whole homes, room by room.", "room by room.", 'glass-corner-home-pool-dusk whole-home-remodel-living-room-kitchen staircase-oak-black-railing full-home-remodeling-drone living-room-kitchen-vaulted kitchen-oak-island-skylights home-pool-covered-patio-dusk'],
   '/room-additions/': ["Rooms worth adding.", "worth adding.", 'room-addition-two-story-home living-room-open-to-deck living-room-skylight-garden-window home-pool-fire-pit-dusk living-room-tall-black-windows living-room-skylight-white-kitchen'],
   '/adu-garage-conversions/': ["Small homes, beautifully made.", "beautifully made.", 'adu-backyard-patio-olive-tree adu-backyard-wood-stucco adu-pergola backyard-studio-wood-black-metal cedar-metal-pavilion-pool-deck'],
-  '/kitchen-remodeling/': ["Kitchens to linger in.", "to linger in.", 'kitchen-oak-black-stone-island kitchen-marble-island-skylights kitchen-black-island-garden-windows oak-kitchen kitchen-oak-bar-picture-window kitchen-oak-island-skylights living-room-skylight-white-kitchen'],
+  '/kitchen-remodeling/': ["Kitchens to linger in.", "to linger in.", 'kitchen-marble-waterfall-island-dark-oak kitchen-green-cabinets-marble-island kitchen-oak-black-stone-island kitchen-marble-island-skylights kitchen-black-island-garden-windows oak-kitchen kitchen-oak-bar-picture-window kitchen-oak-island-skylights living-room-skylight-white-kitchen'],
   '/bathroom-remodeling/': ["Bathrooms with a quiet kind of luxury.", "quiet kind of luxury.", 'bathroom-black-tub-floating-vanity bathroom-stone-wall-tub-glass-shower bathroom-walnut-double-vanity-marble bathroom-remodel-tub-walk-in-shower bathroom-oak-vanity-marble-glass-shower-tub bathroom-remodeling-vanity'],
   '/lifetime-paint/': ["Walls worth protecting.", "worth protecting.", 'room-addition-two-story-home home-pool-covered-patio-dusk full-home-remodeling-drone sage-ranch exterior-painting stucco-at-dusk craftsman-garden charcoal-siding-home-backyard'],
   '/exterior-painting/': ["Color, from the street.", "from the street.", 'black-siding-home-wood-garage lifetime-paint sage-ranch charcoal-siding-home-backyard craftsman-garden full-home-remodeling-drone stucco-at-dusk'],
@@ -182,6 +185,12 @@ function photo(path, key) {
   const { w, h, alt } = BY_NAME[key] ?? EXTRA[key];
   const [title, text] = own ?? LINES[key];
   return { src: `/images/${key}.webp`, w, h, alt, title, text };
+}
+
+// A photo by name for the page heroes (data/heroSlides.js): its address and alt text
+export function heroPhoto(key) {
+  if (key.startsWith('r:')) return { src: `${UPLOADS}/${SITE[key.slice(2)][0]}`, alt: SITE[key.slice(2)][5] };
+  return { src: `/images/${key}.webp`, alt: (BY_NAME[key] ?? EXTRA[key]).alt };
 }
 
 export const SERVICE_GALLERY = {

@@ -47,7 +47,7 @@ export default function PaintPage({ page, crumbs, badge }) {
   const review = REVIEWS.items.find((r) => r.name === P.colors.review);
   return (
     <PageShell path={page.path}>
-      <PageHero crumbs={crumbs} badge={badge} icon={iconForPath(page.path)} title={page.h1} text={page.description} image={page.image} imageAlt={page.imageAlt} />
+      <PageHero path={page.path} crumbs={crumbs} badge={badge} icon={iconForPath(page.path)} title={page.h1} text={page.description} image={page.image} imageAlt={page.imageAlt} />
       <WallCheck />
 
       <section className="rm rm-what" aria-labelledby="pt-what">

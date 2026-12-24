@@ -6,7 +6,9 @@ import { PAGES } from '@/data/pages';
 import { POSTS } from '@/data/posts';
 import ArrowButton from './ArrowButton';
 import Blocks, { makeLinker } from './Blocks';
+import { heroSlides } from '@/data/heroSlides';
 import HeroPhoto from './HeroPhoto';
+import HeroSlides from './HeroSlides';
 import RemodelIcon, { iconForPath } from './RemodelIcon';
 import ServiceGallery from './ServiceGallery';
 import { Contact, Footer } from './Contact';
@@ -17,9 +19,11 @@ import { RevealRoot } from './Motion';
 // form, the footer. The hero is a dark rounded card like the home hero: breadcrumbs, a badge, the headline, a line, the two actions, and a
 // photo at the right when the page has one.
 
-export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions = true, meta, icon }) {
+// `path`: a service page's address, for its three photos (data/heroSlides.js) in place of `image`; `short`: a photo without the tall hero
+export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions = true, meta, icon, path, short }) {
+  const slides = path ? heroSlides(path) : null;
   return (
-    <section className={'sub-hero' + (image ? '' : ' no-media')}>
+    <section className={'sub-hero' + (slides ? ' has-slides' : image ? '' : ' no-media') + (short ? ' is-short' : '')}>
       <div className="sub-hero-copy">
         <nav aria-label="Breadcrumb" className="crumbs">
           <ol>
@@ -48,7 +52,7 @@ export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions 
           </div>
         ) : null}
       </div>
-      {image ? (
+      {slides ? <HeroSlides photos={slides} /> : image ? (
         <div className="sub-hero-media">
           <HeroPhoto src={image} alt={imageAlt || ''} priority sizes="(min-width: 1200px) 115vw, (min-width: 810px) 160vw, 260vw" />
           <div className="hero-film" aria-hidden="true" />
@@ -227,7 +231,7 @@ export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, child
   const [introBlocks, ...sectionBlocks] = short ? fitBlocks(groups) : groups.map((g) => g.blocks);
   return (
     <PageShell path={page.path}>
-      <PageHero crumbs={crumbs} badge={badge} icon={iconForPath(page.path)} title={page.h1} text={heroText ?? page.description} image={hero?.src} imageAlt={hero?.alt} />
+      <PageHero path={page.path} crumbs={crumbs} badge={badge} icon={iconForPath(page.path)} title={page.h1} text={heroText ?? page.description} image={hero?.src} imageAlt={hero?.alt} />
       <div className="container sub-body">
         <article className="prose">
           {page.intro.length ? (

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Blocks, { makeLinker } from '@/components/Blocks';
+import { heroOne } from '@/data/heroSlides';
 import { Aside, ContentPage, PageHero, PageShell, RelatedServices } from '@/components/SubPage';
 import GalleryPage from '@/components/GalleryPage';
 import AduPage from '@/components/AduPage';
@@ -292,12 +293,12 @@ export default async function Page({ params }) {
           <Post post={f.post} crumbs={crumbs} />
         ) : f.kind === 'services' ? (
           <>
-            <PageHero crumbs={crumbs} badge="Services" title="Remodel, add a room or build an ADU." text={f.meta.description} />
+            <PageHero path="/services/" crumbs={crumbs} badge="Services" title="Remodel, add a room or build an ADU." text={f.meta.description} />
             <ServicesHub />
           </>
         ) : f.kind === 'blogs' ? (
           <>
-            <PageHero crumbs={crumbs} badge="Blog" title="Plan your next home improvement." text={f.meta.description} actions={false} />
+            <PageHero short image={heroOne('/blogs/').src} imageAlt={heroOne('/blogs/').alt} crumbs={crumbs} badge="Blog" title="Plan your next home improvement." text={f.meta.description} actions={false} />
             <BlogIndex />
           </>
         ) : f.kind === 'gallery' ? (
@@ -306,9 +307,9 @@ export default async function Page({ params }) {
             <GalleryPage />
           </>
         ) : f.kind === 'contact-us' ? (
-          <PageHero crumbs={crumbs} badge="Contact" title="Talk through your plans with our team." text={f.meta.description} />
+          <PageHero short image={heroOne('/contact-us/').src} imageAlt={heroOne('/contact-us/').alt} crumbs={crumbs} badge="Contact" title="Talk through your plans with our team." text={f.meta.description} />
         ) : (
-          <PageHero crumbs={crumbs} badge="Free estimate" title="Get a free estimate at home." text={f.meta.description} />
+          <PageHero short image={heroOne('/free-estimates/').src} imageAlt={heroOne('/free-estimates/').alt} crumbs={crumbs} badge="Free estimate" title="Get a free estimate at home." text={f.meta.description} />
         )}
       </PageShell>
     </>
