@@ -9,7 +9,7 @@ export default function Trust() {
         <ul className="trust-logos">
           {TRUST.logos.map((l) => (
             <li key={l.alt}>
-              <Image src={l.src} alt={l.alt} width={l.w} height={l.h} sizes="140px" quality={75} />
+              <Image src={l.src} alt={l.alt} width={l.w} height={l.h} sizes="(max-width: 809px) 45vw, (max-width: 1199px) 24vw, 190px" quality={75} />
             </li>
           ))}
         </ul>

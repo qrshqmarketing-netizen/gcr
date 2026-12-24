@@ -843,8 +843,6 @@ html[data-js] [data-image-reveal].is-in img { clip-path: inset(0 0 0 0); scale: 
 .trust-logos li:first-child { border-left: 1px solid var(--line); }
 .trust-logos li::before, .trust-logos li:first-child::after { content: ''; position: absolute; top: -7px; right: -7px; width: 13px; height: 13px; background: linear-gradient(var(--gold), var(--gold)) center / 13px 1px no-repeat, linear-gradient(var(--gold), var(--gold)) center / 1px 13px no-repeat; }
 .trust-logos li:first-child::after { right: auto; left: -7px; }
-.trust-logos img { filter: grayscale(1); opacity: 0.8; transition: filter 0.4s var(--ease), opacity 0.4s var(--ease); }
-@media (hover: hover) { .trust-logos li:hover img { filter: none; opacity: 1; } }
 .trust-text { align-self: center; max-width: none; padding: 24px 0 24px 40px; text-align: left; font: 400 12px/1.7 var(--mono); text-transform: uppercase; color: var(--ink-3); }
 .trust-text p:first-child { font: 500 13px/1.6 var(--mono); color: var(--c-ink); }
 
@@ -1526,8 +1524,6 @@ html body .hero-arrows button { border-radius: 50%; border-color: rgb(255 255 25
 html body :is(.project-choice, .about, .testimony, .trust) { padding-block: clamp(64px, 8vw, 128px); }
 html body .trust { padding-block: 40px; background: var(--c-page); border-bottom: 1px solid var(--lux-line); }
 html body .trust-text, html body .trust-text * { font: 700 11px/1.8 var(--mono) !important; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lux-grey); }
-html body .trust-logos img { filter: grayscale(1); opacity: 0.75; transition: filter 0.3s, opacity 0.3s; }
-html body .trust-logos a:hover img { filter: none; opacity: 1; }
 html body .project-choice { background: var(--lux-page); }
 html body .project-intro .h2, html body .about .about-title { font: 400 clamp(26px, 1rem + 1.6vw, 42px)/1.25 var(--head); letter-spacing: 0.1em; text-transform: uppercase; max-width: 18ch; }
 html body .project-picker { border-top-color: var(--lux-line); }
@@ -4684,7 +4680,7 @@ html[data-theme='dark'] body .contact dd { color: #ded6c9; }
 html[data-theme='dark'] body .footer :is(p, li, .footer-cols a, small) { color: rgb(255 246 228 / 76%); }
 html[data-theme='dark'] body .footer :is(.footer-cols, .footer-side, .footer-brand) :is(ul, p) { color: rgb(255 246 228 / 76%); }
 /* The review sites' logos are drawn for white: each sits on a small ivory tile */
-html[data-theme='dark'] body .trust-logos img { padding: 6px 10px; border-radius: 6px; background: #f6f0e4; opacity: 0.92; }
+html[data-theme='dark'] body .trust-logos img { padding: 6px 10px; border-radius: 6px; background: #f6f0e4; }
 html[data-theme='dark'] body .fr-diary text { fill: #26384a; }
 html[data-theme='dark'] body .sl-year li.on { color: #22343c; }
 html[data-theme='dark'] body .sl-year li.on * { color: inherit; }
@@ -4780,3 +4776,44 @@ html body main:has(> .hero) .offer-name {
   .offer .offer-photo img { transition: scale 1s cubic-bezier(.22,1,.36,1); }
 }
 @keyframes gcrEnter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Review badges: equal tiles with room for the square and landscape marks. */
+html body .trust-logos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(52vw, 800px);
+  gap: 14px;
+  padding-block: 18px;
+}
+html body .trust-logos li {
+  height: auto;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+html body .trust-logos li img {
+  width: 100%;
+  height: clamp(94px, 7.8vw, 128px);
+  object-fit: contain;
+}
+@media (max-width: 1199px) {
+  html body .trust-logos { width: 100%; }
+}
+@media (max-width: 809px) {
+  html body .trust-logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-block: 12px;
+  }
+  html body .trust-logos li img { height: clamp(96px, 29vw, 156px); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trust-logos li:hover img {
+    box-shadow: 0 0 0 2px #e6c26a, 0 10px 24px #110c0640, 0 0 20px #e6c26a33;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .trust-logos li img { transition: transform .4s var(--ease), box-shadow .4s ease; }
+    .trust-logos li:hover img { transform: translateY(-5px); }
+  }
+}
