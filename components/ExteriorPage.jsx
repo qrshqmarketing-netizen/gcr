@@ -146,7 +146,7 @@ export default function ExteriorPage({ page, crumbs, badge }) {
       <ServiceGallery path={page.path} />
       <Questions s={E.faq} path={page.path} />
       <NextServices s={E.next} />
-      <AreaCards s={E.areas} plain />
+      <AreaCards path={page.path} s={E.areas} plain />
     </PageShell>
   );
 }

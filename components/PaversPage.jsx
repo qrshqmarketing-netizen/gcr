@@ -101,7 +101,7 @@ export default function PaversPage({ page, crumbs, badge }) {
       <ServiceGallery path={page.path} />
       <Questions s={P.faq} path={page.path} />
       <NextServices s={P.next} />
-      <AreaCards s={P.areas} plain />
+      <AreaCards path={page.path} s={P.areas} plain />
     </PageShell>
   );
 }

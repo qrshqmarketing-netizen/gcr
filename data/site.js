@@ -32,7 +32,7 @@ export const BUSINESS = {
 
 export const OFFICES = [
   { name: 'Main office', street: '171 5th Ave, Suite 104', city: 'Redwood City', region: 'CA', zip: '94063', phone: '(650) 610-2484', tel: 'tel:+16506102484', geo: [37.4693928, -122.2073279],
-    area: 'the Peninsula', nearby: ['Redwood City', 'San Carlos', 'Belmont', 'San Mateo', 'Menlo Park', 'Palo Alto'] },
+    area: 'the Peninsula and South Bay', nearby: ['Redwood City', 'San Carlos', 'Belmont', 'San Mateo', 'Menlo Park', 'Palo Alto', 'San Jose'] },
   { name: 'Catalina St office', street: '611 S Catalina St, Suite 208', city: 'Los Angeles', region: 'CA', zip: '90005', phone: '(310) 361-3271', tel: 'tel:+13103613271',
     area: 'Los Angeles', nearby: ['Los Angeles', 'West Hollywood', 'Beverly Hills', 'Glendale', 'Burbank', 'Pasadena'] },
   { name: 'Vanowen St office', street: '23705 Vanowen St, #211', city: 'West Hills', region: 'CA', zip: '91307', phone: '(818) 647-9595', tel: 'tel:+18186479595',
@@ -74,6 +74,13 @@ export function areaSentence(topic) {
   return `We take on ${what} from our ${COUNT[OFFICES.length] ?? OFFICES.length} offices, in ${joinAnd(ORDER.map((o) => `${o.area} (${o.nearby.filter((c) => !o.area.includes(c)).join(', ')})`))}.`;
 }
 export const AREA_OFFICES = ORDER;
+// A page's service in plain words, for the areas section and the gallery ("Kitchen remodeling"); the menu's own label, in sentence case
+const PLAIN = { '/adu-garage-conversions/': 'ADUs and garage conversions', '/lifetime-paint/': 'Lifetime paint' };
+export function serviceName(path) {
+  if (PLAIN[path]) return PLAIN[path];
+  const label = MENU.flatMap((m) => m.items ?? []).find((i) => i.href === path)?.label;
+  return label ? label.charAt(0) + label.slice(1).toLowerCase() : null;
+}
 
 // The main menu, the same groups as the current site's header. Paths match the current site's addresses (trailing slash).
 // Labels only: the pages themselves are in data/pages.js and data/posts.js (kept out of the header so the browser doesn't load them).
@@ -179,6 +186,8 @@ export const ABOUT = {
   text: 'Our family has worked in the building trades for more than 30 years, and in 2014 we put that experience into Golden City Remodeling. We price every job in person, we take care of the permits, and our project manager walks through the finished work with you before we call it done.',
   // the second paragraph beside it (December 2026 design), from the license and office facts above
   text2: 'We’re a licensed, bonded and insured general contractor, CSLB #1011228.',
+  // plays over the staircase photo beside the text (photos[1], its fallback; components/PhotoVideo.jsx)
+  video: '/videos/about-staircase-zoom.webm',
   // the moving row of photos under the intro
   photos: [
     { src: '/images/craftsman-garden.webp', alt: 'White Craftsman bungalow with a charcoal roof and landscaped entry' },

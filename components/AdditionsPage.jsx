@@ -1,10 +1,10 @@
-import Image from 'next/image';
 import { ESTIMATE } from '@/data/site';
 import { ADDITIONS } from '@/data/additions';
 import ArrowButton from './ArrowButton';
 import { CallLink } from './HomeSections';
 import InView from './InView';
 import LotPlanner from './LotPlanner';
+import PhotoVideo from './PhotoVideo';
 import PrepReveal from './PrepReveal';
 import RemodelIcon, { iconForPath } from './RemodelIcon';
 import ServiceGallery from './ServiceGallery';
@@ -33,7 +33,7 @@ export default function AdditionsPage({ page, crumbs, badge }) {
             <Head s={A.what} id="ad-what" left ghost="Add on" />
             {page.intro.map((b, i) => <p key={i} className={i ? undefined : 'ruled'}>{b.p}</p>)}
           </div>
-          <div className="welcome-photo" data-image-reveal=""><Image src={A.what.image} alt={A.what.alt} fill sizes="(min-width: 1200px) 860px, (min-width: 810px) 70vw, 130vw" quality={75} /></div>
+          <div className="welcome-photo" data-image-reveal=""><PhotoVideo image={A.what.image} alt={A.what.alt} video={A.what.video} sizes="(min-width: 1200px) 860px, (min-width: 810px) 70vw, 130vw" /></div>
         </div>
       </section>
 
@@ -110,7 +110,7 @@ export default function AdditionsPage({ page, crumbs, badge }) {
       <ServiceGallery path={page.path} />
       <Questions s={A.faq} path={page.path} />
       <NextServices s={A.next} />
-      <AreaCards s={A.areas} plain />
+      <AreaCards path={page.path} s={A.areas} plain />
     </PageShell>
   );
 }

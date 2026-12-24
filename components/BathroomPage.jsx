@@ -118,7 +118,7 @@ export default function BathroomPage({ page, crumbs, badge }) {
       <ServiceGallery path={page.path} />
       <Questions s={B.faq} path={page.path} />
       <NextServices s={B.next} />
-      <AreaCards s={B.areas} plain />
+      <AreaCards path={page.path} s={B.areas} plain />
     </PageShell>
   );
 }

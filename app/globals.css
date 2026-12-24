@@ -4600,3 +4600,19 @@ html body :is(.hero-slides, .sub-hero-media) > .hero-film, html body .hero-slide
   html body :is(.hero[data-paused='true'], .sub-hero:has(.hs-pause[aria-label^='Resume'])) .hero-shot img { animation-play-state: paused; }
 }
 @keyframes slideZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+
+/* ---------- Photo titles and service areas (owner, December 24 2026: "simple titles", "all the areas we cover") ----------
+   A short title under each gallery photo (data/gallery.js TITLES), the cities line in each chapter's head, and the service's name in the area cards. */
+.gl-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; margin: 12px 0 8px; font: 500 16px/1.4 var(--head); color: var(--dh-text); }
+.gl-title span { color: var(--dh-gold-text); }
+html body .gl-head .gl-where { margin-top: 10px; font-size: 15px; color: var(--dh-gold-text); }
+html body .area-cards .area-service { margin: 0 0 6px; font: 600 14px/1.4 var(--body); color: var(--dh-gold-text); }
+@media (max-width: 809px) { .gl-title { padding: 0 20px; margin: 10px 0 14px; } }
+
+/* ---------- Photo with video (components/PhotoVideo.jsx; owner, December 24 2026) ---------- */
+.pv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s ease; }
+.pv.on { opacity: 1; }
+html body .pv-pause { position: absolute; z-index: 2; right: 14px; bottom: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgb(255 255 255 / 55%); border-radius: 50%; background: rgb(24 24 23 / 45%); color: #fff; cursor: pointer; }
+.pv-pause svg { width: 13px; height: 13px; }
+.pv-pause:focus-visible { outline: 3px solid var(--dh-gold); outline-offset: 3px; }
+@media print { .pv, .pv-pause { display: none; } }

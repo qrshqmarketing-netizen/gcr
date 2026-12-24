@@ -141,7 +141,7 @@ export default function SidingPage({ page, crumbs, badge }) {
       <ServiceGallery path={page.path} />
       <Questions s={S.faq} path={page.path} />
       <NextServices s={S.next} />
-      <AreaCards s={S.areas} plain />
+      <AreaCards path={page.path} s={S.areas} plain />
     </PageShell>
   );
 }

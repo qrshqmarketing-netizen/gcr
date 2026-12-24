@@ -8,6 +8,7 @@ import KitchenMove from './KitchenMove';
 import KitchenPlanner from './KitchenPlanner';
 import { iconForPath } from './RemodelIcon';
 import ServiceGallery from './ServiceGallery';
+import PhotoVideo from './PhotoVideo';
 import { AreaCards, Head, NextServices, Questions } from './ServiceParts';
 import { PageHero, PageShell } from './SubPage';
 import WallStory from './WallStory';
@@ -46,7 +47,7 @@ export default function KitchenPage({ page, crumbs, badge }) {
             <Head s={K.what} id="kt-what" left ghost="Kitchen" />
             {page.intro.map((b, i) => <p key={i} className={i ? undefined : 'ruled'}>{b.p}</p>)}
           </div>
-          <div className="welcome-photo" data-image-reveal=""><Image src={K.what.image} alt={K.what.alt} fill sizes="(min-width: 1200px) 1600px, (min-width: 810px) 170vw, 280vw" quality={80} /></div>
+          <div className="welcome-photo" data-image-reveal=""><PhotoVideo image={K.what.image} alt={K.what.alt} video={K.what.video} sizes="(min-width: 1200px) 1600px, (min-width: 810px) 170vw, 280vw" /></div>
         </div>
       </section>
 
@@ -110,7 +111,7 @@ export default function KitchenPage({ page, crumbs, badge }) {
       <ServiceGallery path={page.path} />
       <Questions s={K.faq} path={page.path} />
       <NextServices s={K.next} />
-      <AreaCards s={K.areas} plain />
+      <AreaCards path={page.path} s={K.areas} plain />
     </PageShell>
   );
 }

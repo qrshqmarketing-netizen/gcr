@@ -117,7 +117,7 @@ export default function RetrofitPage({ page, crumbs, badge }) {
       <ServiceGallery path={page.path} />
       <Questions s={R.faq} path={page.path} />
       <NextServices s={R.next} />
-      <AreaCards s={R.areas} plain />
+      <AreaCards path={page.path} s={R.areas} plain />
     </PageShell>
   );
 }

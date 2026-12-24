@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { AREA_OFFICES, SERVICES } from '@/data/site';
+import { AREA_OFFICES, SERVICES, serviceName } from '@/data/site';
 import { PAGE_FAQS } from '@/data/faqs';
 import Accent from './Accent';
 import RemodelIcon from './RemodelIcon';
@@ -16,7 +16,8 @@ export function Head({ s, id, light = false, left = false, ghost }) {
   );
 }
 
-export function AreaCards({ s, plain = false }) {
+// Every city we cover, by office (data/site.js OFFICES), under the page's own service name
+export function AreaCards({ s, plain = false, path, name = serviceName(path) }) {
   return (
     <section className={plain ? 'rm' : 'rm rm-cream'} aria-labelledby="rm-areas">
       <div className="container">
@@ -24,6 +25,7 @@ export function AreaCards({ s, plain = false }) {
         <ul className="area-cards">
           {AREA_OFFICES.map((o) => (
             <li key={o.name}>
+              {name ? <p className="area-service">{name}</p> : null}
               <h3>{o.area.charAt(0).toUpperCase() + o.area.slice(1)}</h3>
               <a href={o.tel}>{o.phone}</a>
               <ul>{o.nearby.map((c) => <li key={c}><RemodelIcon name="map-pin" />{c}</li>)}</ul>

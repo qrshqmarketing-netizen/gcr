@@ -10,6 +10,7 @@ import { ArrowRight, Plus } from './icons';
 // The photo gallery on /gallery/ (owner, December 23 2026): chapters of whole, uncropped photos in rows of even height, a chapter bar that
 // follows the page, and a full-screen viewer (PhotoViewer). Photos and words in data/gallery.js; styles
 // in the "Gallery page" block of app/globals.css.
+const CITIES = 'San Jose, Redwood City, Palo Alto, Los Angeles, West Hills and nearby cities';
 const G = GALLERY;
 const L = G.labels;
 const ALL = G.chapters.flatMap((c) => c.rows.flat().map((photo) => ({ ...photo, href: c.href, link: c.link })));
@@ -50,6 +51,7 @@ export default function GalleryPage() {
             <h2 className="h2" id={`gl-${c.id}`}><Accent text={c.title} accent={c.accent} /></h2>
             <div>
               <p>{c.text}</p>
+              <p className="gl-where">{c.link} in {CITIES}</p>
               <a href={c.href}>{c.link}<ArrowRight /></a>
             </div>
           </div>
@@ -61,6 +63,7 @@ export default function GalleryPage() {
                     <Image src={x.src} alt="" width={x.w} height={x.h} sizes={row.length === 1 ? '(min-width: 1760px) 1680px, 100vw' : '(min-width: 1760px) 1000px, (min-width: 810px) 58vw, 100vw'} quality={row.length === 1 ? 80 : 75} />
                     <i aria-hidden="true"><Plus /></i>
                   </button>
+                  <p className="gl-title">{x.title}{x.place ? <span>{x.place}</span> : null}</p>
                 </li>
               ))}
             </ul>

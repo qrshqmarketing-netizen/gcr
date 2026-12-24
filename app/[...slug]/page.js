@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Blocks, { makeLinker } from '@/components/Blocks';
+import { AreaCards } from '@/components/ServiceParts';
 import { heroOne } from '@/data/heroSlides';
 import { Aside, ContentPage, PageHero, PageShell, RelatedServices } from '@/components/SubPage';
 import GalleryPage from '@/components/GalleryPage';
@@ -305,6 +306,7 @@ export default async function Page({ params }) {
           <>
             <PageHero crumbs={crumbs} badge="Gallery" title="The looks we’d love to build for you." text={f.meta.description} image={f.meta.image} imageAlt={f.meta.imageAlt} />
             <GalleryPage />
+            <AreaCards name="Remodels, additions and ADUs" s={{ badge: 'Where we work', title: 'Every city we cover.', accent: 'we cover.', text: 'Three offices, one phone call away from each of these cities.' }} />
           </>
         ) : f.kind === 'contact-us' ? (
           <PageHero short image={heroOne('/contact-us/').src} imageAlt={heroOne('/contact-us/').alt} crumbs={crumbs} badge="Contact" title="Talk through your plans with our team." text={f.meta.description} />

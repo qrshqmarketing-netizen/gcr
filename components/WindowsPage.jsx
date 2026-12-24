@@ -99,7 +99,7 @@ export default function WindowsPage({ page, crumbs, badge }) {
       <ServiceGallery path={page.path} />
       <Questions s={W.faq} path={page.path} />
       <NextServices s={W.next} />
-      <AreaCards s={W.areas} plain />
+      <AreaCards path={page.path} s={W.areas} plain />
     </PageShell>
   );
 }

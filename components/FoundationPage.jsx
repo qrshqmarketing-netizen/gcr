@@ -103,7 +103,7 @@ export default function FoundationPage({ page, crumbs, badge }) {
       <ServiceGallery path={page.path} />
       <Questions s={F.faq} path={page.path} />
       <NextServices s={F.next} />
-      <AreaCards s={F.areas} plain />
+      <AreaCards path={page.path} s={F.areas} plain />
     </PageShell>
   );
 }

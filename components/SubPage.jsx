@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { AREA_OFFICES, BUSINESS, ESTIMATE, MENU, SERVICE_GROUPS, areaSentence, pageTopic } from '@/data/site';
+import { AREA_OFFICES, BUSINESS, ESTIMATE, MENU, SERVICE_GROUPS, areaSentence, pageTopic, serviceName } from '@/data/site';
 import { PAGE_FAQS } from '@/data/faqs';
 import { RELATED, navFor, postsForService } from '@/data/links';
 import { PAGES } from '@/data/pages';
@@ -9,6 +9,7 @@ import Blocks, { makeLinker } from './Blocks';
 import { heroSlides } from '@/data/heroSlides';
 import HeroPhoto from './HeroPhoto';
 import HeroSlides from './HeroSlides';
+import { AreaCards } from './ServiceParts';
 import RemodelIcon, { iconForPath } from './RemodelIcon';
 import ServiceGallery from './ServiceGallery';
 import { Contact, Footer } from './Contact';
@@ -251,8 +252,9 @@ export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, child
           {services ? <RelatedPosts posts={postsForService(page.path, POSTS)} /> : null}
           {children}
         </article>
-        <Aside path={page.path} areas={local} nav={navFor(page.path, page.group)} />
+        <Aside path={page.path} nav={navFor(page.path, page.group)} />
       </div>
+      {local ? <AreaCards path={page.path} name={serviceName(page.path) ?? pageTopic(page.title)} s={{ badge: 'Where we work', title: 'We work around our three offices.', accent: 'our three offices.' }} plain /> : null}
       {local ? <ServiceGallery path={page.path} /> : <Gallery photos={gallery} title={galleryTitle || 'Project photos'} />}
     </PageShell>
   );

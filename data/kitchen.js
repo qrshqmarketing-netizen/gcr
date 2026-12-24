@@ -33,6 +33,7 @@ export const KITCHEN = {
     accent: 'than in front.',
     image: '/images/kitchen-walnut-shaker-marble-island.webp', // owner's photo, December 23 2026
     alt: 'A kitchen with brown wood cabinets, brass handles, white marble counters and an island under two pendant lights',
+    video: '/videos/kitchen-walnut-zoom.webm', // plays over the photo, its fallback
   },
   // The reference's "finding the real source of the leak": what you notice, and where we look for the cause
   causes: {

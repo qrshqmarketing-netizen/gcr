@@ -9,7 +9,7 @@ const SLIDES = {
 
   '/residential-remodeling/': 'glass-corner-home-pool-dusk whole-home-remodel-living-room-kitchen staircase-oak-black-railing',
   '/room-additions/': 'wood-clad-two-story-home living-room-kitchen-vaulted room-addition-two-story-home',
-  '/adu-garage-conversions/': 'adu-backyard-wood-stucco adu-backyard-patio-olive-tree backyard-studio-wood-black-metal',
+  '/adu-garage-conversions/': 'adu-metal-roof-front-door-garden adu-backyard-wood-stucco adu-backyard-patio-olive-tree',
   '/kitchen-remodeling/': 'kitchen-marble-waterfall-island-dark-oak kitchen-green-cabinets-marble-island kitchen-oak-black-stone-island',
   '/bathroom-remodeling/': 'bathroom-black-tub-floating-vanity bathroom-remodeling-vanity bathroom-stone-wall-tub-glass-shower',
   '/lifetime-paint/': 'home-pool-covered-patio-dusk lifetime-paint charcoal-siding-home-backyard',

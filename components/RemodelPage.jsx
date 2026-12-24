@@ -4,6 +4,7 @@ import { REMODEL } from '@/data/remodel';
 import ArrowButton from './ArrowButton';
 import { CallLink } from './HomeSections';
 import InView from './InView';
+import PhotoVideo from './PhotoVideo';
 import PrepReveal from './PrepReveal';
 import RemodelIcon, { iconForPath } from './RemodelIcon';
 import RoomPicker from './RoomPicker';
@@ -32,7 +33,7 @@ export default function RemodelPage({ page, crumbs, badge }) {
             <Head s={R.what} id="rm-what" left ghost="Remodel" />
             {page.intro.map((b, i) => <p key={i} className={i ? undefined : 'ruled'}>{b.p}</p>)}
           </div>
-          <div className="welcome-photo" data-image-reveal=""><Image src={R.what.image} alt={R.what.alt} fill sizes="(min-width: 1200px) 860px, (min-width: 810px) 70vw, 130vw" quality={75} /></div>
+          <div className="welcome-photo" data-image-reveal=""><PhotoVideo image={R.what.image} alt={R.what.alt} video={R.what.video} sizes="(min-width: 1200px) 860px, (min-width: 810px) 70vw, 130vw" /></div>
         </div>
       </section>
 
@@ -120,7 +121,7 @@ export default function RemodelPage({ page, crumbs, badge }) {
         </div>
       </section>
 
-      <AreaCards s={R.areas} />
+      <AreaCards path={page.path} s={R.areas} />
       <ServiceGallery path={page.path} />
       <Questions s={R.faq} path={page.path} />
       <NextServices s={R.next} />

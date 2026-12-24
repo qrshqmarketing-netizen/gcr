@@ -108,7 +108,7 @@ export default function CommercialRemodelPage({ page, crumbs, badge }) {
       <ServiceGallery path={page.path} />
       <Questions s={C.faq} path={page.path} />
       <NextServices s={C.next} />
-      <AreaCards s={C.areas} plain />
+      <AreaCards path={page.path} s={C.areas} plain />
     </PageShell>
   );
 }

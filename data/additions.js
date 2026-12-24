@@ -29,8 +29,9 @@ export const ADDITIONS = {
     badge: 'What it is',
     title: 'More house, on the lot you already have.',
     accent: 'you already have.',
-    image: '/images/cedar-metal-pavilion-pool-deck.webp',
+    image: '/images/cedar-metal-pavilion-pool-deck.webp', // stays as the fallback for the video
     alt: 'A wood and black metal living space with glass walls, opening onto a deck by a pool',
+    video: '/videos/room-addition-pavilion-zoom.webm',
   },
   // The reference's "signs you need a new roof", on a growth chart
   signs: {

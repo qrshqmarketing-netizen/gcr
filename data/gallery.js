@@ -2,7 +2,76 @@
 // content/image gallery"). Seven chapters; each row is shown as one line of photos at the same height, whole, never cropped (w and h are the
 // files' own size, so keep them right). None of these are confirmed GCR jobs, so the captions only say what is in the picture and `note`
 // says so. New photo: add it to a row (two or three to a row, or one alone for a wide one).
-const p = (name, w, h, alt) => ({ src: `/images/${name}.webp`, w, h, alt });
+// The short title under each photo. It says what the picture shows, never whose home it is.
+const TITLES = {
+  'glass-corner-home-pool-dusk': 'Glass corner home',
+  'charcoal-siding-home-pool': 'Charcoal home with pool',
+  'cedar-entry': 'Cedar entry',
+  'wood-clad-two-story-home': 'Two-story wood home',
+  'ranch-home-deck-fire-pit': 'Ranch home with deck',
+  'black-siding-home-wood-garage': 'Black siding home',
+  'exterior-painting': 'Blue-green Craftsman',
+  'craftsman-garden': 'White Craftsman',
+  'sage-ranch': 'Sage green ranch',
+  'home-pool-covered-patio-dusk': 'Family home with covered patio',
+  'room-addition-two-story-home': 'Stucco and wood home',
+  'cedar-metal-pavilion-pool-deck': 'Poolside living room',
+  'stucco-at-dusk': 'Two-story stucco home',
+  'home-pool-fire-pit-dusk': 'Pool and fire pit home',
+  'full-home-remodeling-drone': 'White and black home',
+  'lifetime-paint': 'Arched oak entry',
+  'glass-wall-home-wood-deck': 'Glass wall home',
+  'wood-clad-home-pool-glass-doors': 'Wood home with pool',
+  'charcoal-siding-home-backyard': 'Charcoal home backyard',
+  'kitchen-marble-waterfall-island-dark-oak': 'Marble waterfall kitchen',
+  'kitchen-oak-black-stone-island': 'Oak and black stone kitchen',
+  'kitchen-marble-island-skylights': 'Skylight kitchen',
+  'kitchen-black-island-garden-windows': 'Garden window kitchen',
+  'kitchen-green-cabinets-marble-island': 'Green and marble kitchen',
+  'kitchen-black-oak-hanging-shelf': 'Black and oak kitchen',
+  'oak-kitchen': 'Light oak kitchen',
+  'kitchen-oak-bar-picture-window': 'Picture window kitchen',
+  'kitchen-oak-island-skylights': 'White stone island kitchen',
+  'kitchen-walnut-shaker-marble-island': 'Walnut kitchen',
+  'staircase-oak-black-railing': 'Oak staircase',
+  'living-room-open-to-deck': 'Living room open to the deck',
+  'window-replacement': 'Garden windows',
+  'living-room-kitchen-vaulted': 'Vaulted living room',
+  'living-room-tall-black-windows': 'Living room with tall windows',
+  'living-room-skylight-garden-window': 'Bright living room',
+  'whole-home-remodel-living-room-kitchen': 'Open living room and kitchen',
+  'staircase-gold-pendants': 'Staircase with gold pendants',
+  'living-room-skylight-white-kitchen': 'Skylight living room',
+  'bathroom-black-tub-floating-vanity': 'Black tub bathroom',
+  'bathroom-stone-wall-tub-glass-shower': 'Stone wall bathroom',
+  'bathroom-remodel-tub-walk-in-shower': 'Tub and walk-in shower',
+  'bathroom-walnut-double-vanity-marble': 'Walnut double vanity',
+  'bathroom-oak-vanity-marble-glass-shower-tub': 'Oak and marble bathroom',
+  'bathroom-glass-shower-arabesque-tile-double-vanity': 'Glass corner shower',
+  'bathroom-marble-walk-in-shower-white-vanity': 'Marble walk-in shower',
+  'adu-metal-roof-front-door-garden': 'ADU with its own front door',
+  'adu-backyard-patio-olive-tree': 'ADU with a patio',
+  'adu-backyard-wood-stucco': 'Wood and stucco ADU',
+  'adu-kitchenette': 'ADU kitchen',
+  'adu-pergola': 'ADU with a pergola',
+  'backyard-studio-wood-black-metal': 'Backyard studio',
+  'ranch-home-pavers-pool-pergola': 'Pavers, pool and pergola',
+  'backyard-pergola-lawn-fire-pit': 'Backyard pergola',
+  'garden-lounge': 'White patio cover',
+  'paver-path': 'Garden path',
+  'paver-patio': 'Paver patio',
+  'concrete-paver-driveway-grass-joints': 'Concrete paver driveway',
+  'patio-pergola-fire-pit-sunset': 'Patio with a fire pit',
+  'paver-driveway': 'Herringbone driveway',
+  'covered-deck-outdoor-kitchen': 'Covered outdoor kitchen',
+  'solar-panel-home': 'Solar on a stucco home',
+  'solar-panel-aerial': 'Solar from above',
+  'solar-panel-detail': 'Black solar panels',
+};
+// The city of a finished GCR job, shown after its title: 'photo-name': 'San Jose'. Only for our own photos of our own jobs, never for the design images
+// (a city on one of those would claim a job that never happened).
+const PLACES = {};
+const p = (name, w, h, alt) => ({ src: `/images/${name}.webp`, w, h, alt, title: TITLES[name], place: PLACES[name] });
 
 export const GALLERY = {
   note: 'We gathered these photos as design ideas. They aren’t all homes we’ve worked on.',
@@ -125,6 +194,10 @@ export const GALLERY = {
           p('bathroom-walnut-double-vanity-marble', 2000, 1125, 'A walnut vanity with two sinks and a veined marble top, beside a glass shower'),
           p('bathroom-oak-vanity-marble-glass-shower-tub', 1899, 828, 'A pale oak vanity with two sinks and brass mirrors against marble, beside a glass shower and a white tub'),
         ],
+        [
+          p('bathroom-glass-shower-arabesque-tile-double-vanity', 2000, 1125, 'A white bathroom with a glass corner shower, a marble bench and patterned tile, beside a floating vanity with two sinks'),
+          p('bathroom-marble-walk-in-shower-white-vanity', 1900, 828, 'A marble-tiled bathroom with a large glass walk-in shower, a built-in bench and a floating white vanity under a wide mirror'),
+        ],
       ],
     },
     {
@@ -133,7 +206,11 @@ export const GALLERY = {
       href: '/adu-garage-conversions/', link: 'ADUs and garage conversions',
       rows: [
         [
+          p('adu-metal-roof-front-door-garden', 2000, 1125, 'A white stucco ADU with a dark metal roof, wood accents, its own covered front door and a garden path'),
+        ],
+        [
           p('adu-backyard-patio-olive-tree', 2000, 1125, 'A detached backyard ADU with its sliding doors open to a patio'),
+          p('adu-backyard-wood-stucco', 2000, 1125, 'A backyard ADU with wood siding and wide glass doors under a deep roof overhang'),
         ],
         [
           p('adu-kitchenette', 760, 504, 'Inside a compact ADU, with a skylight, an oak kitchenette and doors to the garden'),
@@ -141,7 +218,6 @@ export const GALLERY = {
         ],
         [
           p('backyard-studio-wood-black-metal', 1902, 827, 'A small backyard building with black metal and wood siding, lit up among trees at dusk'),
-          p('adu-backyard-wood-stucco', 2000, 1125, 'A backyard ADU with wood siding and wide glass doors under a deep roof overhang'),
         ],
       ],
     },
