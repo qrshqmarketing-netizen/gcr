@@ -33,7 +33,7 @@ export const PAVERS = {
     ],
     note: 'Colors here are only a guide. We’ll bring real choices to you.',
   },
-  what: { badge: 'What it is', title: 'Stones that lock together, set by hand.', accent: 'set by hand.', image: '/images/paver-path.webp', alt: 'Rectangular concrete pavers with a dark border along a garden path' },
+  what: { badge: 'What it is', title: 'Stones that lock together, set by hand.', accent: 'set by hand.' },
   where: {
     badge: 'Where we lay them',
     title: 'Follow the pavers from the street in.',
@@ -101,13 +101,12 @@ export const PAVERS = {
       { title: 'We lay', text: 'We set each stone with care, then clean up.' },
     ],
   },
+  drawn: 'The scenes on this page are 3D illustrations we made to show the work. They aren’t photos of our jobs, and the stones are drawn as a guide to their shapes.',
   start: {
     badge: 'Get started',
     title: 'Walk the space with us.',
     accent: 'with us.',
     paras: ['Tell us what bothers you about it now. Puddles after rain, stones that rock and a path nobody uses all help us plan.', 'We offer flexible financing, so you can start now instead of saving up.'],
-    image: '/images/ranch-home-pavers-pool-pergola.webp',
-    alt: 'Large concrete pavers with greenery in the joints between a pool and a fire pit',
   },
   areas: { badge: 'Where we work', title: 'We lay pavers around our three offices.', accent: 'our three offices.' },
   faq: { badge: 'Questions', title: 'What to know before you choose pavers.', accent: 'before you choose pavers.' },

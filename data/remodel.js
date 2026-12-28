@@ -54,8 +54,6 @@ export const REMODEL = {
     title: 'We build every room from the inside out.',
     accent: 'from the inside out.',
     text: 'Follow one kitchen wall from the day we open it to the day you cook beside it.',
-    pause: 'Pause',
-    play: 'Play',
     steps: [
       { title: 'We open it up', text: 'We cover the floors, check what the wall carries and take out what has to go.' },
       { title: 'We frame', text: 'New studs and beams shape the opening, the doorway or the wall you asked for.' },
@@ -65,6 +63,7 @@ export const REMODEL = {
       { title: 'We finish the room', text: 'Cabinets, counters, tile and lights go in, and we walk through it with you.' },
     ],
   },
+  drawn: 'The 3D scenes on this page are illustrations, not photos of our jobs.',
   keep: {
     badge: 'Your budget',
     title: 'We keep what works and spend on what doesn’t.',

@@ -1,22 +1,20 @@
-import Image from 'next/image';
 import { ESTIMATE, REVIEWS } from '@/data/site';
 import { REMODEL } from '@/data/remodel';
 import ArrowButton from './ArrowButton';
 import { CallLink } from './HomeSections';
 import InView from './InView';
 import PhotoVideo from './PhotoVideo';
-import PrepReveal from './PrepReveal';
 import RemodelIcon, { iconForPath } from './RemodelIcon';
+import { ChooseDesk, KeepRoom, Pair, VisitClip, WallSteps } from './RemodelScenes';
 import RoomPicker from './RoomPicker';
 import ServiceGallery from './ServiceGallery';
 import { AreaCards, Head, NextServices, Questions } from './ServiceParts';
 import { PageHero, PageShell } from './SubPage';
-import WallStory from './WallStory';
 import { ArrowRight, Stars } from './icons';
 
 // The Full Home Remodel page (owner, December 22 2026), laid out after roofreplacementca.com/roof-replacement/ with parts that only make
-// sense for a remodel: a house whose rooms light up, whole home vs. room by room, one wall in six stages, keep or change. Realistic pictures and
-// slow motion since December 23 2026 (scripts/residential-remodeling/). Words in data/remodel.js; styles in the "Full Home Remodel page"
+// sense for a remodel: a house whose rooms change, whole home vs. room by room, one wall in six stages, keep or change. In 3D since December 28
+// 2026 (RoomPicker.jsx, RemodelScenes.jsx, components/remodel/). Words in data/remodel.js; styles in the "Full Home Remodel page"
 // block of app/globals.css.
 const R = REMODEL;
 
@@ -40,20 +38,7 @@ export default function RemodelPage({ page, crumbs, badge }) {
       <section className="rm rm-cream" aria-labelledby="rm-compare">
         <div className="container">
           <Head s={R.compare} id="rm-compare" ghost="Compare" />
-          <InView as="table" className="versus" role="table" amount={0.2}>
-            <thead role="rowgroup">
-              <tr role="row"><td role="cell" /><th role="columnheader" scope="col">{R.compare.whole}</th><th role="columnheader" scope="col">{R.compare.single}</th></tr>
-            </thead>
-            <tbody role="rowgroup">
-              {R.compare.rows.map((r, i) => (
-                <tr role="row" key={r.name} style={{ '--i': i }}>
-                  <th role="rowheader" scope="row"><RemodelIcon name={r.icon} />{r.name}</th>
-                  <td role="cell"><b aria-hidden="true">{R.compare.whole}</b>{r.whole}</td>
-                  <td role="cell"><b aria-hidden="true">{R.compare.single}</b>{r.single}</td>
-                </tr>
-              ))}
-            </tbody>
-          </InView>
+          <Pair icons={R.compare.rows.map((r) => <RemodelIcon key={r.icon} name={r.icon} />)} />
           <p className="versus-note">
             {R.compare.note} {R.compare.links.map((l) => <a key={l.href} href={l.href}>{l.label}<ArrowRight /></a>)}
           </p>
@@ -63,7 +48,8 @@ export default function RemodelPage({ page, crumbs, badge }) {
       <section className="rm rm-wall" aria-labelledby="rm-wall">
         <div className="container">
           <Head s={R.wall} id="rm-wall" light />
-          <WallStory src="/images/residential-remodeling/wall" {...R.wall} />
+          <WallSteps />
+          <p className="pv3-note">{R.drawn}</p>
         </div>
       </section>
 
@@ -75,7 +61,7 @@ export default function RemodelPage({ page, crumbs, badge }) {
           </div>
           <div className="rl-keep">
             <figure>
-              <PrepReveal src="/images/residential-remodeling/room" {...R.keep.split} />
+              <KeepRoom />
               <figcaption>{R.keep.note}</figcaption>
             </figure>
             {R.keep.lists.map((l, i) => (
@@ -89,14 +75,12 @@ export default function RemodelPage({ page, crumbs, badge }) {
       </section>
 
       <section className="rm rm-cream" aria-labelledby="rm-choose">
-        <div className="container choose">
-          <div className="choose-head">
+        <div className="container">
+          <div className="lx-top rh-ask">
             <Head s={R.choose} id="rm-choose" left ghost="Ask" />
             <div className="cta-row"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
           </div>
-          <dl className="choose-list">
-            {R.choose.rows.map((r) => <InView key={r.q} amount={0.5}><dt>{r.q}</dt><dd>{r.a}</dd></InView>)}
-          </dl>
+          <ChooseDesk />
         </div>
       </section>
 
@@ -112,12 +96,7 @@ export default function RemodelPage({ page, crumbs, badge }) {
               </figure>
             ) : null}
           </div>
-          <InView className="rl-clip">
-            <div>
-              <h3>{R.visit.card}</h3>
-              <ul>{R.visit.items.map((t, i) => <li key={t} style={{ '--i': i }}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3H21V21H3Z" /><path d="M7 12.5L11 16.5L20 5" /></svg>{t}</li>)}</ul>
-            </div>
-          </InView>
+          <VisitClip />
         </div>
       </section>
 
