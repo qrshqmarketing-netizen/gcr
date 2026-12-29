@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { offered } from '@/data/site';
 import RemodelIcon from './RemodelIcon';
 
 // Renders a page's content blocks (data/pages.js, data/posts.js): { p }, { h3 }, { h4 }, { list }, { img, alt }.
@@ -9,30 +8,15 @@ import RemodelIcon from './RemodelIcon';
 // are reachable from the text too; a phrase is a regular expression fragment, matched case-insensitively from a word start.
 
 const LINKS = [
-  ['new roof installation', '/roofing/new-roof-installation/'],
-  ['emergency roof repair', '/roofing/emergency-roof-repair/'],
-  ['roof leak', '/roofing/roof-leak-repair/'],
-  ['storm damage', '/roofing/storm-damage-roof-repair/'],
-  ['wind damage', '/roofing/wind-damage-roof-repair/'],
-  ['roof inspection', '/roofing/roof-inspections/'],
-  ['roof replacement', '/roofing/roof-replacement/'],
-  ['roof repair', '/roofing/roof-repair/'],
-  ['insurance claim', '/roofing/roof-insurance-claim/'],
-  ['accurate roof quote', '/roofing/accurate-roof-quote/'],
-  ['roof quote', '/roofing/accurate-roof-quote/'],
+  ['roof leak', '/roofing/'],
+  ['roof inspection', '/roofing/'],
+  ['roof replacement', '/roofing/'],
+  ['roof repair', '/roofing/'],
   ['roofing contractor', '/roofing/'],
-  ['commercial roofing', '/commercial-roofing-services/'],
-  ['commercial roof\\b', '/commercial-roofing-services/'],
-  ['commercial remodeling', '/commercial-remodeling/'],
-  ['exterior painting', '/exterior-painting/'],
-  ['elastomeric paint', '/lifetime-paint/'],
-  ['lifetime paint', '/lifetime-paint/'],
-  ['window replacement', '/window-replacement/'],
   ['hardscape', '/landscape-hardscape/'],
   ['swimming pool', '/pools/'],
-  ['patio cover', '/patio-covers/'],
-  ['pavers and cement', '/pavers-and-cement/'],
-  ['solar panel', '/solar-panel/'],
+  ['patio cover', '/landscape-hardscape/'],
+  ['pavers and cement', '/landscape-hardscape/'],
   ['room addition', '/room-additions/'],
   ['home addition', '/room-additions/'],
   ['garage conversion', '/adu-garage-conversions/'],
@@ -41,13 +25,7 @@ const LINKS = [
   ['bathroom remodeling', '/bathroom-remodeling/'],
   ['whole-home remodel', '/residential-remodeling/'],
   ['home remodel', '/residential-remodeling/'],
-  ['pavers', '/pavers-and-cement/'],
-  ['house siding', '/siding-replacement/'],
-  ['foundation repair', '/foundation-repair/'],
-  ['earthquake retrofitting', '/earthquake-retrofitting/'],
-  ['foundation retrofitting', '/earthquake-retrofitting/'],
-  ['retrofit', '/earthquake-retrofitting/'],
-  ['siding replacement', '/siding-replacement/'],
+  ['pavers', '/landscape-hardscape/'],
   ['free consultation', '/free-estimates/'],
 ];
 const MAX_LINKS = 6;
@@ -58,7 +36,7 @@ export function makeLinker(currentPath) {
   return function link(text, keyBase) {
     if (used.size > MAX_LINKS) return text;
     for (const [phrase, href] of LINKS) {
-      if (used.has(href) || !offered(href)) continue;
+      if (used.has(href)) continue;
       const m = new RegExp(`\\b${phrase}`, 'i').exec(text);
       if (!m) continue;
       used.add(href);

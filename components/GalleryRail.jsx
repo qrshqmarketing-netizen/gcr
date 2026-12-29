@@ -53,7 +53,7 @@ export default function GalleryRail({ photos, labels, children }) {
           {photos.map((x, i) => (
             <li key={x.src} className={x.w < 1200 ? 'sg-small' : undefined} style={{ '--r': x.w / x.h, '--i': Math.min(i, 3) }}>
               <button type="button" data-photo={x.src} onClick={() => { setAt(i); dialog.current.showModal(); }} aria-label={`${labels.open}: ${x.alt}`}>
-                <Image src={x.src} alt="" width={x.w} height={x.h} sizes={x.w < 1200 ? '(min-width: 810px) 640px, 70vw' : `(min-width: 810px) ${Math.round(560 * x.w / x.h)}px, 130vw`} quality={75} />
+                <Image src={x.src} alt={x.alt} width={x.w} height={x.h} sizes={x.w < 1200 ? '(min-width: 810px) 640px, 70vw' : `(min-width: 810px) ${Math.round(560 * x.w / x.h)}px, 130vw`} quality={75} />
                 <i aria-hidden="true"><Plus /></i>
               </button>
               <h3>{x.title}</h3>

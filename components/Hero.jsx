@@ -100,7 +100,7 @@ export default function Hero() {
       <div className="hero-slides">
         {slides.map((s, i) => (
           <div className={'hero-slide' + wipe(i)} key={s.image} aria-hidden={i !== active}>
-            <HeroPhoto src={s.image} alt={i === active ? s.alt : ''} priority={i === 0} sizes="(max-width: 809px) 370vw, (max-width: 1199px) 200vw, 115vw" />
+            <HeroPhoto src={s.image} alt={s.alt} priority={i === 0} sizes="(max-width: 809px) 370vw, (max-width: 1199px) 200vw, 115vw" />
           </div>
         ))}
         <div className="hero-film" aria-hidden="true" />
@@ -113,7 +113,7 @@ export default function Hero() {
           </p>
           <div className="hero-logo" ref={logoRef} aria-hidden="true">
             <TiltLogo>
-              <Image className="hero-late" style={{ '--late': 0 }} src={HERO.logo} alt="" width={384} height={414} priority sizes="(max-width: 809px) 100px, 150px" quality={80} />
+              <Image className="hero-late" style={{ '--late': 0 }} src={HERO.logo} alt="Golden City Remodeling logo" width={384} height={414} priority sizes="(max-width: 809px) 100px, 150px" quality={80} />
             </TiltLogo>
           </div>
           <div className="hero-frame">

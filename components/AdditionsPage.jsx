@@ -79,7 +79,7 @@ export default function AdditionsPage({ page, crumbs, badge }) {
             {A.match.items.map((m, i) => (
               <InView as="li" key={m.id} amount={0.45} style={{ '--i': i % 3 }}>
                 <div aria-hidden="true">
-                  {['old', 'new'].map((half) => <span key={half}><img src={`${PICS}/match-${m.id}.webp`} alt="" width="800" height="533" loading="lazy" decoding="async" /></span>)}
+                  {['old', 'new'].map((half) => <span key={half}><img src={`${PICS}/match-${m.id}.webp`} alt={`${m.title}, ${half === 'old' ? 'on the house' : 'on the addition'}`} width="800" height="533" loading="lazy" decoding="async" /></span>)}
                   <i />
                 </div>
                 <h3>{m.title}</h3>

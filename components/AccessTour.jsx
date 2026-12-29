@@ -20,7 +20,7 @@ export default function AccessTour() {
     <>
       <InView className="bx-room" amount={0.4} aria-hidden="true">
         <div style={{ transform: `translate(${move(x, 1600)}%, ${move(y, 900)}%) scale(${k})` }}>
-          <img src={`${PIC}.webp`} srcSet={`${PIC}-s.webp 800w, ${PIC}.webp 1600w`} sizes="(min-width: 1400px) 1312px, 100vw" alt="" loading="lazy" decoding="async" />
+          <img src={`${PIC}.webp`} srcSet={`${PIC}-s.webp 800w, ${PIC}.webp 1600w`} sizes="(min-width: 1400px) 1312px, 100vw" alt="Illustration of a bathroom planned for easier access" loading="lazy" decoding="async" />
           {AT.map(([a, b], i) => <span key={a} className={i === on ? 'on' : undefined} style={{ left: `${a / 16}%`, top: `${b / 9}%`, '--k': 1 / k, '--i': i }}>{i + 1}</span>)}
         </div>
       </InView>

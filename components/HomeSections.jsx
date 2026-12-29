@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { altOf } from '@/data/alt';
 import { BUSINESS, ESTIMATE, FACTS, HOME, OFFICES, PLANNER, SERVICES, WHY } from '@/data/site';
 import { POSTS } from '@/data/posts';
 import Accent from './Accent';
@@ -62,7 +63,7 @@ export function ServiceGrid() {
           {SERVICES.cards.map((c, i) => (
             <li key={c.href} data-reveal="" data-reveal-delay={(i % 4) * 0.08}>
               <a href={c.href}>
-                <span className="offer-photo"><Image src={c.image} alt="" fill sizes={CARD_SIZES} quality={75} /></span>
+                <span className="offer-photo"><Image src={c.image} alt={altOf(c.image)} fill sizes={CARD_SIZES} quality={75} /></span>
                 <span className="offer-name">{c.title}<i aria-hidden="true"><ArrowRight /></i></span>
               </a>
             </li>
@@ -147,7 +148,7 @@ export function Articles() {
           {posts.map((p, i) => (
             <li key={p.path} data-reveal="" data-reveal-delay={i * 0.08}>
               <a href={p.path}>
-                <span className="offer-photo"><Image src={p.image} alt="" fill sizes="(min-width: 810px) 480px, 110vw" quality={75} /></span>
+                <span className="offer-photo"><Image src={p.image} alt={altOf(p.image)} fill sizes="(min-width: 810px) 480px, 110vw" quality={75} /></span>
                 <span className="article-tag">{p.category}</span>
                 <span className="article-title">{p.title}</span>
               </a>

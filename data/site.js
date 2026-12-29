@@ -42,7 +42,7 @@ export const OFFICES = [
 // Page targeting by the cities around the offices (owner, December 18 2026; reverses the December 15 "no city names" rule for these):
 // every service page's meta title and description name the office cities, its text names the cities near each office, and its
 // structured data lists them in areaServed. `nearby` above holds each office's cities (the office's own city first).
-export const SERVICE_GROUPS = ['roofing', 'residential', 'commercial'];
+export const SERVICE_GROUPS = ['roofing', 'residential'];
 export const AREA_CITIES = OFFICES.flatMap((o) => o.nearby);
 const joinAnd = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
 // Los Angeles first (the largest market), then West Hills, then Redwood City
@@ -75,7 +75,7 @@ export function areaSentence(topic) {
 }
 export const AREA_OFFICES = ORDER;
 // A page's service in plain words, for the areas section and the gallery ("Kitchen remodeling"); the menu's own label, in sentence case
-const PLAIN = { '/adu-garage-conversions/': 'ADUs and garage conversions', '/landscape-hardscape/': 'Landscape and hardscape', '/patio-covers/': 'Patio covers', '/pavers-and-cement/': 'Pavers and concrete' };
+const PLAIN = { '/adu-garage-conversions/': 'ADUs and garage conversions', '/landscape-hardscape/': 'Landscape and hardscape' };
 export function serviceName(path) {
   if (PLAIN[path]) return PLAIN[path];
   const label = MENU.flatMap((m) => m.items ?? []).find((i) => i.href === path)?.label;
@@ -86,10 +86,6 @@ export function serviceName(path) {
 // Labels only: the pages themselves are in data/pages.js and data/posts.js (kept out of the header so the browser doesn't load them).
 export const FINANCING_URL = 'https://www.mysynchrony.com/MMC/P1200514502';
 export const ESTIMATE = { label: 'Free Consultation', href: '/free-estimates/' };
-// Services we no longer list (owner, December 29 2026). Their addresses redirect to the closest service we do provide
-// (next.config.mjs), and nothing on the site points to them. To bring one back: take it out of this list, remove its redirect and add it to MENU.
-const RETIRED = ['/lifetime-paint/', '/exterior-painting/', '/window-replacement/', '/earthquake-retrofitting/', '/foundation-repair/', '/solar-panel/', '/siding-replacement/', '/commercial-exterior-services/', '/commercial-remodeling/'];
-export const offered = (path) => !RETIRED.includes(path);
 export const MENU = [
   {
     label: 'Services',
@@ -382,10 +378,6 @@ export const META = {
 
 // Home page sections added with the December 2026 design (the layout follows the reference the owner chose; headings are sentence case in
 // Gemini's inviting, second-person voice since December 15 2026: short three large photo tiles, the service areas as a line of city names, a journal row). Facts only from the sections above.
-// The brand panel under the footer on every page (owner, December 21 2026): this photo, the gold logo (HERO.logo) and the full name as a
-// wordmark. The photo is the owner's, not a GCR job, so it carries no caption.
-export const BRAND_PANEL = { image: '/images/hillside-home-pool-bay-view-dusk.webp', word: 'Golden City Remodeling' };
-
 export const HOME = {
   listingLink: { label: 'View all roofing', href: '/roofing/' },
   tiles: {
@@ -393,7 +385,7 @@ export const HOME = {
     items: [
       { label: 'Roofing', text: 'Inspections, repairs, re-roofs and new roofs', href: '/roofing/', image: img('2020/08/rsz_re-roofing-scaled.jpg'), alt: 'Close view of new dark architectural shingles on a roof' },
       { label: 'Residential', text: 'Paint, windows, patios, foundations and remodels', href: '/residential-remodeling/', image: img('2020/08/IMG_3671.jpg'), alt: 'A large two-story home painted blue with white trim' },
-      { label: 'Commercial', text: 'Roofing, exterior painting and remodeling for business property', href: '/commercial-roofing-services/', image: '/images/commercial-office-glass-tower-wood-eaves.webp', alt: 'A two-story office building with a glass corner, wood eaves and white walls beside a parking lot' },
+      { label: 'Commercial', text: 'Roofing, exterior painting and remodeling for business property', href: '/services/', image: '/images/commercial-office-glass-tower-wood-eaves.webp', alt: 'A two-story office building with a glass corner, wood eaves and white walls beside a parking lot' },
     ],
   },
   steps: [
@@ -444,9 +436,9 @@ export const ESTIMATE_FLOW = {
     { value: 'ADU or garage conversion', icon: 'garage', match: ['ADUs & Garages', '/adu-garage-conversions/'] },
     { value: 'Kitchen remodeling', icon: 'cooking-pot', match: ['Kitchen Remodeling', '/kitchen-remodeling/'] },
     { value: 'Bathroom remodeling', icon: 'bathtub', match: ['Bathroom Remodeling', '/bathroom-remodeling/'] },
-    { value: 'Landscape and hardscape', icon: 'plant', match: ['Landscape & Hardscape', 'Patio cover or pavers', '/landscape-hardscape/', '/patio-covers/', '/pavers-and-cement/'] },
+    { value: 'Landscape and hardscape', icon: 'plant', match: ['Landscape & Hardscape', 'Patio cover or pavers', '/landscape-hardscape/'] },
     { value: 'Pool', icon: 'waves', match: ['Pools', '/pools/'] },
-    { value: 'Roofing', icon: 'house-line', match: ['/roofing/', '/commercial-roofing-services/'] },
+    { value: 'Roofing', icon: 'house-line', match: ['/roofing/'] },
     { value: 'Something else', icon: 'toolbox', match: ['Other', 'Painting', 'Windows or siding', 'Foundation work', 'Solar panels', 'Commercial project'] },
   ],
   property: ['House', 'Condo or townhouse', 'Rental property', 'Business property'],

@@ -8,26 +8,24 @@ import { BATHROOM } from './bathroom';
 import { KITCHEN } from './kitchen';
 import { OUTDOOR } from './outdoor';
 import { PAGES } from './pages';
-import { PATIO } from './patio';
-import { PAVERS } from './pavers';
 import { REMODEL } from './remodel';
 import { ROOFING } from './roofing';
 import { POSTS } from './posts';
 import { PAGE_FAQS } from './faqs';
 import { POST_SERVICES, RELATED } from './links';
-import { BUSINESS, FAQS, META, OFFICES, SERVICE_GROUPS, SITE_URL, areaSentence, offered, pageTopic } from './site';
+import { BUSINESS, FAQS, META, OFFICES, SERVICE_GROUPS, SITE_URL, areaSentence, pageTopic } from './site';
 
 // The date the site's content last changed, for the sitemap and the OKF log (Cache Components: no clock reads while rendering).
 export const SITE_UPDATED = '2026-12-29';
 
-const GROUP_LABEL = { roofing: 'Roofing', residential: 'Luxury home remodeling and outdoor living', commercial: 'Commercial roofing' };
+const GROUP_LABEL = { roofing: 'Roofing', residential: 'Luxury home remodeling and outdoor living' };
 const url = (path) => `${SITE_URL}${path}`;
 const text = (b) => b.p ?? (b.list ? b.list.map((x) => `- ${x}`).join('\n') : b.h3 ? `### ${b.h3}` : b.h4 ? `#### ${b.h4}` : null);
 const dayOf = (iso) => `${iso}T00:00:00Z`;
 
 const LAYOUT_WORDS = {
   '/roofing/': ROOFING, '/residential-remodeling/': REMODEL, '/room-additions/': ADDITIONS, '/adu-garage-conversions/': ADU, '/kitchen-remodeling/': KITCHEN,
-  '/bathroom-remodeling/': BATHROOM, '/patio-covers/': PATIO, '/pavers-and-cement/': PAVERS, ...OUTDOOR,
+  '/bathroom-remodeling/': BATHROOM, ...OUTDOOR,
 };
 // Left out: the interactive planners' labels, headings that only introduce other parts of the page, and the reviews (they belong to the people who wrote them)
 const SKIP = new Set(['planner', 'finder', 'lot', 'layout', 'rooms', 'areas', 'faq', 'next', 'drawn', 'strip', 'review', 'labels']);
@@ -66,8 +64,8 @@ const bodyOf = (p) => (LAYOUT_WORDS[p.path] ? wordsOf(p.path) : p.sections.flatM
 const introOf = (p) => p.intro.map(text).filter(Boolean).flatMap((t) => [t, '']);
 const faqsOf = (p) => (PAGE_FAQS[p.path] ?? []).flatMap((f) => [`### ${f.q}`, '', f.a, '']);
 
-export const SERVICES = Object.values(PAGES).filter((p) => SERVICE_GROUPS.includes(p.group) && offered(p.path));
-// "/roofing/roof-repair/" -> "roof-repair"
+export const SERVICES = Object.values(PAGES).filter((p) => SERVICE_GROUPS.includes(p.group));
+// "/pools/" -> "pools"
 export const okfSlug = (path) => path.split('/').filter(Boolean).at(-1);
 
 const facts = () => [
@@ -173,7 +171,7 @@ const officeLine = (o) => `Office at ${o.street}, ${o.city}, ${o.region} ${o.zip
 
 function serviceConcept(p) {
   const hub = SERVICES.find((s) => s.group === p.group && s.path.split('/').filter(Boolean).length === 1 && s.path !== p.path && p.path.startsWith(s.path));
-  const near = (RELATED[p.path] ?? []).filter(offered).map((path) => SERVICES.find((s) => s.path === path)).filter(Boolean);
+  const near = (RELATED[p.path] ?? []).map((path) => SERVICES.find((s) => s.path === path)).filter(Boolean);
   const posts = POSTS.filter((x) => (POST_SERVICES[postSlug(x)] ?? []).includes(p.path));
   return [
     frontmatter({ type: 'Service', title: p.label, description: p.description, resource: url(p.path), tags: [GROUP_LABEL[p.group].toLowerCase(), pageTopic(p.title).toLowerCase()] }),
@@ -208,12 +206,13 @@ const rootIndex = () => [
   '---', 'okf_version: "0.2"', '---',
   '# Company', '', `* [${BUSINESS.legalName}](business.md) - ${META.description}`, `* [Offices](offices/index.md) - The ${OFFICES.length} offices, with phone numbers and the cities each one serves.`, '',
   ...serviceList('services/'),
-  '# Articles', '', `* [All articles](articles/index.md) - ${POSTS.length} articles on roofing, remodeling and home care, in full.`, '',
+  '# Articles', '', `* [All articles](articles/index.md) - ${POSTS.length} articles on roof tiles, patio covers and paving stones, in full.`, '',
 ].join('\n');
 
 const log = () => [
   '# Directory Update Log', '',
   `## ${SITE_UPDATED}`, '',
+  '* **Removal**: Took out the roofing sub pages, services we no longer list and all but three articles; their addresses redirect to the closest page.',
   `* **Update**: The ${SERVICES.length} service files now hold each page’s full text; links between files are relative.`, `* **Creation**: Added ${OFFICES.length} offices, ${POSTS.length} articles and an index in every folder.`, '',
   '## 2026-12-18', '', '* **Initialization**: Published the company and its services.', '',
 ].join('\n');

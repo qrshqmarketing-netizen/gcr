@@ -1,9 +1,9 @@
 import Image from 'next/image';
-import { BRAND_PANEL, BUSINESS, CONTACT, ESTIMATE, HERO, HOME, MENU, OFFICES, REVIEWS } from '@/data/site';
+import { altOf } from '@/data/alt';
+import { BUSINESS, CONTACT, ESTIMATE, HOME, MENU, OFFICES, REVIEWS } from '@/data/site';
 import ContactForm from './ContactForm';
 import { Logo, SocialIcon } from './icons';
 import Flip from './Flip';
-import TiltLogo from './TiltLogo';
 import RemodelIcon from './RemodelIcon';
 import Accent from './Accent';
 
@@ -17,7 +17,7 @@ export function Contact({ path }) {
   const r = quoteFor(path);
   return (
     <section className="contact" id="contact">
-      <Image className="contact-bg" src={HOME.cta.image} alt="" fill sizes="100vw" quality={70} />
+      <Image className="contact-bg" src={HOME.cta.image} alt={altOf(HOME.cta.image)} fill sizes="100vw" quality={70} />
       <div className="contact-inner">
         <div className="container contact-grid">
           <div data-reveal>
@@ -62,11 +62,11 @@ export function Offices() {
 
 // The footer (December 11 2026 design, after formed.framer.media): black, split by hairlines into columns: the logo with a line about the
 // company, the social links and the estimate button; the main menu groups as large links; the contact lines and hours; then the pages of each
-// group and the small print. The "Golden City" wordmark is in the brand panel under it.
+// group, the small print and, last, the full name in large letters that rise one by one (owner, December 29 2026: "below the copyright").
+const NAME = BUSINESS.name.split(' ').map((text, i, all) => ({ text, at: all.slice(0, i).join('').length }));
 export function Footer({ year }) {
   const groups = MENU.filter((g) => g.items);
   return (
-    <>
     <footer className="footer">
       <div className="container">
         <div className="footer-top">
@@ -148,41 +148,11 @@ export function Footer({ year }) {
           </p>
         </div>
       </div>
+      <p className="footer-name" aria-hidden="true" data-word-reveal>
+        {NAME.map((w) => (
+          <span key={w.text}>{[...w.text].map((c, i) => <span key={i} style={{ '--c': w.at + i }}>{c}</span>)}</span>
+        ))}
+      </p>
     </footer>
-    <BrandPanel />
-    </>
-  );
-}
-
-// The brand panel under the footer (owner, December 21 2026): one screen of a house photo under a dark shade, the gold logo large
-// in the middle (tilts toward the mouse) and "Golden City Remodeling" in large letters along the bottom (moved here from the footer). From browsers with
-// scroll-driven animations, the photo stays put while the footer slides up off it like a curtain ("Brand panel" in globals.css). Decorative:
-// the name, logo and links are all in the footer above.
-function BrandPanel() {
-  return (
-    <div className="brand-panel" aria-hidden="true" data-word-reveal>
-      <div className="brand-panel-inner">
-        <Image className="brand-panel-photo" src={BRAND_PANEL.image} alt="" fill sizes="(max-width: 809px) 390vw, (max-width: 1199px) 240vw, 115vw" quality={75} />
-        <div className="brand-panel-logo">
-          <TiltLogo>
-            <Image src={HERO.logo} alt="" width={384} height={414} sizes="(max-width: 809px) 180px, 300px" quality={80} />
-          </TiltLogo>
-        </div>
-        <p className="footer-word">
-          {BRAND_PANEL.word.split(' ').map((w, wi, words) => {
-            const start = words.slice(0, wi).join('').length;
-            return (
-              <span className="footer-word-w" key={wi}>
-                {w.split('').map((c, i) => (
-                  <span key={i} style={{ '--c': start + i }}>
-                    {c}
-                  </span>
-                ))}
-              </span>
-            );
-          })}
-        </p>
-      </div>
-    </div>
   );
 }

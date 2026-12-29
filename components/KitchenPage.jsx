@@ -25,7 +25,7 @@ const SPOTS = [['M6 190H266V752H6Z', [136, 480]], ['M838 60H1156V282H838ZM855 48
 function ApplianceWall() {
   return (
     <InView className="kx-appl" amount={0.4} aria-hidden="true">
-      <img src={`${PICS}appliances.webp`} srcSet={`${PICS}appliances-s.webp 900w, ${PICS}appliances.webp 1680w`} sizes="(min-width: 1400px) 1312px, 130vw" alt="" loading="lazy" decoding="async" />
+      <img src={`${PICS}appliances.webp`} srcSet={`${PICS}appliances-s.webp 900w, ${PICS}appliances.webp 1680w`} sizes="(min-width: 1400px) 1312px, 130vw" alt="A kitchen wall with the fridge, range, ovens and dishwasher in place" loading="lazy" decoding="async" />
       <svg viewBox="0 0 1680 800" fill="none">
         {SPOTS.map(([d, [x, y]], i) => <g key={d} style={{ '--i': i }}><path d={d} pathLength="1" /><g><circle cx={x} cy={y} r="27" /><text x={x} y={y + 10}>{i + 1}</text></g></g>)}
       </svg>
@@ -57,7 +57,7 @@ export default function KitchenPage({ page, crumbs, badge }) {
           <ul className="kx-causes">
             {K.causes.items.map((c, i) => (
               <InView as="li" key={c.title} amount={0.25} style={{ '--i': i % 3 }}>
-                <div><img src={`${PICS}look-${c.pic}.webp`} srcSet={`${PICS}look-${c.pic}-s.webp 640w, ${PICS}look-${c.pic}.webp 1020w`} sizes="(min-width: 1200px) 430px, (min-width: 810px) 48vw, 100vw" alt="" loading="lazy" decoding="async" /></div>
+                <div><img src={`${PICS}look-${c.pic}.webp`} srcSet={`${PICS}look-${c.pic}-s.webp 640w, ${PICS}look-${c.pic}.webp 1020w`} sizes="(min-width: 1200px) 430px, (min-width: 810px) 48vw, 100vw" alt={`Close-up: ${c.title}`} loading="lazy" decoding="async" /></div>
                 <h3>{c.title}</h3><p><b>{K.causes.look}</b>{c.text}</p>
               </InView>
             ))}

@@ -143,7 +143,7 @@ export default function Header({ path = '/' }) {
 
       <div className="menu" id="site-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden={!open} ref={panelRef}>
         <div className="menu-media" aria-hidden="true">
-          <Image src={HERO.image} alt="" fill sizes="50vw" quality={75} />
+          <Image src={HERO.image} alt={HERO.imageAlt} fill sizes="50vw" quality={75} />
           <p>{BUSINESS.legalName}</p>
         </div>
         <div className="menu-body">

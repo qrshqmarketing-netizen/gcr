@@ -18,7 +18,7 @@ export default function TilePeel() {
       <InView className="bx-stack" amount={0.45} aria-hidden="true">
         {L.items.map((l, i) => (
           <div key={l.id} style={{ '--w': `${width(i)}%`, zIndex: L.items.length - i }}>
-            <img src={src(l.id)} srcSet={`${src(l.id, true)} 640w, ${src(l.id)} 1080w`} sizes="(min-width: 1200px) 640px, 100vw" alt="" loading="lazy" decoding="async" />
+            <img src={src(l.id)} srcSet={`${src(l.id, true)} 640w, ${src(l.id)} 1080w`} sizes="(min-width: 1200px) 640px, 100vw" alt={`Shower wall, layer ${i + 1}: ${l.name}`} loading="lazy" decoding="async" />
             {i < L.items.length - 1 ? <i /> : null}
           </div>
         ))}

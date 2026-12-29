@@ -43,7 +43,6 @@ export const ROOFING = {
       { title: 'The attic and the wood', text: 'Damp spots, daylight or rot under the roof.' },
       { title: 'Your report', text: 'What to fix now, and what to keep an eye on.' },
     ],
-    links: [{ href: '/roofing/roof-inspections/', label: 'Roof inspections' }],
   },
   repair: {
     badge: 'Repair', title: 'We find the cause, then we fix it.', accent: 'then we fix it.',
@@ -53,7 +52,6 @@ export const ROOFING = {
       { title: 'A cracked tile', text: 'We slide the broken tile out and set a matching one.' },
       { title: 'A leaking skylight', text: 'We take off the old seal and flash the frame again.' },
     ],
-    links: [{ href: '/roofing/roof-repair/', label: 'Roof repair' }, { href: '/roofing/roof-leak-repair/', label: 'Leaks' }, { href: '/roofing/emergency-roof-repair/', label: 'Emergencies' }, { href: '/roofing/storm-damage-roof-repair/', label: 'Storm damage' }, { href: '/roofing/wind-damage-roof-repair/', label: 'Wind damage' }, { href: '/roofing/roof-insurance-claim/', label: 'Insurance claims' }],
   },
   replace: {
     badge: 'Replacement', title: 'When repairs stop paying off, we start again at the wood.', accent: 'start again at the wood.',
@@ -64,7 +62,6 @@ export const ROOFING = {
       { title: 'Underlayment down', text: 'It goes on in rows, each one lapped over the last.' },
       { title: 'New roof on', text: 'Shingles or clay tile, from the bottom edge up.' },
     ],
-    links: [{ href: '/roofing/roof-replacement/', label: 'Roof replacement' }, { href: '/roofing/new-roof-installation/', label: 'New roofs' }, { href: '/roofing/accurate-roof-quote/', label: 'Your roof quote' }, { href: '/commercial-roofing-services/', label: 'Commercial roofing' }],
   },
   relay: {
     badge: 'Lift & relay', title: 'Keep your clay tile. Renew what’s under it.', accent: 'Renew what’s under it.',

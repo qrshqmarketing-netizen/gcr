@@ -7,11 +7,11 @@ export const OUTDOOR = {
     kinds: {
       badge: 'What we build', title: 'Soft edges, solid ground.', accent: 'solid ground.', text: 'Landscape is what grows. Hardscape is what you walk, sit and cook on. We plan both together.',
       items: [
-        { title: 'Patios and terraces', text: 'Large pavers or poured concrete, set level with the door.', image: '/images/paver-patio.webp', href: '/pavers-and-cement/' },
-        { title: 'Pergolas and patio covers', text: 'Shade by day, soft light at dinner.', image: '/images/patio-pergola-louvered-fire-pit-palms-dusk.webp', href: '/patio-covers/' },
+        { title: 'Patios and terraces', text: 'Large pavers or poured concrete, set level with the door.', image: '/images/paver-patio.webp' },
+        { title: 'Pergolas and patio covers', text: 'Shade by day, soft light at dinner.', image: '/images/patio-pergola-louvered-fire-pit-palms-dusk.webp' },
         { title: 'Outdoor kitchens', text: 'A grill, a counter and a sink, close to the indoor one.', image: '/images/patio-cover-wood-ceiling-outdoor-kitchen-dusk.webp' },
         { title: 'Fire pits and seating', text: 'A warm place to land after the sun goes down.', image: '/images/patio-pergola-fire-pit-sunset.webp' },
-        { title: 'Driveways and paths', text: 'Stone that carries the car and leads guests to the door.', image: '/images/concrete-paver-driveway-grass-joints.webp', href: '/pavers-and-cement/' },
+        { title: 'Driveways and paths', text: 'Stone that carries the car and leads guests to the door.', image: '/images/concrete-paver-driveway-grass-joints.webp' },
         { title: 'Planting', text: 'Trees, beds and lawn chosen for your sun, soil and water.', image: '/images/craftsman-garden.webp' },
       ],
     },
@@ -46,8 +46,8 @@ export const OUTDOOR = {
       items: [
         { title: 'The pool', text: 'A long lap shape, a wide family pool or something in between.', image: '/images/hillside-home-pool-bay-view-dusk.webp' },
         { title: 'The spa', text: 'Beside the pool or built into it, near the door you’ll use.', image: '/images/charcoal-siding-home-pool.webp' },
-        { title: 'The deck', text: 'Stone, pavers or wood that stays comfortable underfoot.', image: '/images/ranch-home-pavers-pool-pergola.webp', href: '/pavers-and-cement/' },
-        { title: 'The shade', text: 'A covered place to sit, dry off and have lunch.', image: '/images/patio-cover-poolside-lounge-swings.webp', href: '/patio-covers/' },
+        { title: 'The deck', text: 'Stone, pavers or wood that stays comfortable underfoot.', image: '/images/ranch-home-pavers-pool-pergola.webp' },
+        { title: 'The shade', text: 'A covered place to sit, dry off and have lunch.', image: '/images/patio-cover-poolside-lounge-swings.webp' },
         { title: 'The pool house', text: 'A bathroom, a bar or a guest room a few steps away.', image: '/images/cedar-metal-pavilion-pool-deck.webp', href: '/adu-garage-conversions/' },
         { title: 'The garden', text: 'Planting that gives privacy and keeps leaves out of the water.', image: '/images/wood-clad-home-pool-glass-doors.webp', href: '/landscape-hardscape/' },
       ],

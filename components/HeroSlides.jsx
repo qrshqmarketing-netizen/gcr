@@ -56,7 +56,7 @@ export default function HeroSlides({ photos }) {
       <div className="sub-hero-media">
         {photos.map((p, i) => (i === 0 || ready ? (
           <div className={'hs-slide' + wipe(i)} key={p.src} aria-hidden={i !== active}>
-            <HeroPhoto src={p.src} alt={i === active ? p.alt : ''} {...(i === 0 ? { priority: true } : { loading: 'eager' })} sizes={SIZES} />
+            <HeroPhoto src={p.src} alt={p.alt} {...(i === 0 ? { priority: true } : { loading: 'eager' })} sizes={SIZES} />
           </div>
         ) : null))}
         <div className="hero-film" aria-hidden="true" />

@@ -1,9 +1,11 @@
 import Image from 'next/image';
-import { AREA_OFFICES, BUSINESS, ESTIMATE, MENU, SERVICE_GROUPS, areaSentence, offered, pageTopic, serviceName } from '@/data/site';
+import { AREA_OFFICES, BUSINESS, ESTIMATE, MENU, SERVICE_GROUPS, areaSentence, pageTopic, serviceName } from '@/data/site';
 import { PAGE_FAQS } from '@/data/faqs';
-import { RELATED, navFor, postsForService } from '@/data/links';
+import { RELATED } from '@/data/links';
 import { PAGES } from '@/data/pages';
 import { POSTS } from '@/data/posts';
+import { finaleFor } from '@/data/finale';
+import Finale from './Finale';
 import ArrowButton from './ArrowButton';
 import Blocks, { makeLinker } from './Blocks';
 import { heroSlides } from '@/data/heroSlides';
@@ -249,10 +251,9 @@ export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, child
           ))}
           <PageFaq items={PAGE_FAQS[page.path]} />
           {services ? <RelatedServices paths={RELATED[page.path]} /> : null}
-          {services ? <RelatedPosts posts={postsForService(page.path, POSTS)} /> : null}
           {children}
         </article>
-        <Aside path={page.path} nav={navFor(page.path, page.group)} />
+        <Aside path={page.path}  />
       </div>
       {local ? <AreaCards path={page.path} name={serviceName(page.path) ?? pageTopic(page.title)} s={{ badge: 'Where we work', title: 'We work around our three offices.', accent: 'our three offices.' }} plain /> : null}
       {local ? <ServiceGallery path={page.path} /> : <Gallery photos={gallery} title={galleryTitle || 'Project photos'} />}
@@ -262,7 +263,7 @@ export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, child
 
 // Internal links (data/links.js): the services to look at next, with each page's own headline as its line
 export function RelatedServices({ paths, heading = 'Plan your next step' }) {
-  const pages = (paths || []).filter(offered).map((h) => PAGES[h]).filter(Boolean);
+  const pages = (paths || []).map((h) => PAGES[h]).filter(Boolean);
   if (!pages.length) return null;
   return (
     <section className="prose-section related-links" data-reveal>
@@ -275,28 +276,6 @@ export function RelatedServices({ paths, heading = 'Plan your next step' }) {
               <span>
                 <strong>{p.path === '/roofing/' ? 'Roofing services' : p.label}</strong>
                 <span>{p.h1}</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-// The blog posts written for a service page
-export function RelatedPosts({ posts, heading = 'Learn more before you decide' }) {
-  if (!posts?.length) return null;
-  return (
-    <section className="prose-section related-links related-posts" data-reveal>
-      <h2>{heading}</h2>
-      <ul>
-        {posts.map((p) => (
-          <li key={p.slug}>
-            <a href={p.path}>
-              <span>
-                <strong>{p.title}</strong>
-                <span>{p.description}</span>
               </span>
             </a>
           </li>
@@ -324,12 +303,14 @@ function PageFaq({ items }) {
 }
 
 export function PageShell({ children, path, year = 2026 }) {
+  const finale = finaleFor(path);
   return (
     <>
       <Header path={path} />
       <main className="sub">
         {children}
         <Contact path={path} />
+        {finale ? <Finale {...finale} /> : null}
       </main>
       <Footer year={year} />
       <RevealRoot />

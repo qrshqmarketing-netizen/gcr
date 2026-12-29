@@ -100,7 +100,7 @@ export const ADDITIONS = {
   strip: { title: 'Have a spot in mind?', text: 'We’ll visit, measure it with you and price the work in writing. The consultation is free.' },
   areas: { badge: 'Where we work', title: 'We build additions around our three offices.', accent: 'our three offices.' },
   faq: { badge: 'Questions', title: 'What to know before you add on.', accent: 'before you add on.' },
-  next: { badge: 'Other ways to gain space', title: 'We can also build out back or rework what’s inside.', accent: 'rework what’s inside.', services: ['/adu-garage-conversions/', '/residential-remodeling/', '/kitchen-remodeling/', '/window-replacement/'] },
+  next: { badge: 'Other ways to gain space', title: 'We can also build out back or rework what’s inside.', accent: 'rework what’s inside.', services: ['/adu-garage-conversions/', '/residential-remodeling/', '/kitchen-remodeling/', '/bathroom-remodeling/'] },
 };
 
 // The section list the /okf/ files print for this page (data/knowledge.js)

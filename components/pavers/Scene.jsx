@@ -6,13 +6,13 @@ import { useEffect, useRef, useState } from 'react';
 // scene over it once it scrolls near; stage.js and the scene's own file are fetched only then. Without WebGL the pictures stay and still follow
 // what is picked. With reduced motion a scene is drawn once per change and nothing moves by itself. `state` is what the visitor picked.
 const LOAD = {
-  planner: () => import('./planner'), setting: () => import('./setting'), lot: () => import('./lot'), layers: () => import('./layers'),
-  versus: () => import('./versus'), stones: () => import('./stones'), steps: () => import('./steps'), rain: () => import('./rain'),
   house: () => import('../remodel/house'), pair: () => import('../remodel/pair'), wall: () => import('../remodel/wall'), room: () => import('../remodel/room'), desk: () => import('../remodel/desk'), clip: () => import('../remodel/clip'),
-  check: () => import('../siding/check'), coat: () => import('../siding/coat'), swap: () => import('../siding/swap'), mend: () => import('../siding/mend'), open: () => import('../siding/open'), lap: () => import('../siding/lap'), order: () => import('../siding/order'), job: () => import('../siding/job'),
-  who: () => import('../building/who'), fresh: () => import('../building/fresh'), arrive: () => import('../building/arrive'), moves: () => import('../building/moves'), notice: () => import('../building/notice'), covers: () => import('../building/covers'), seven: () => import('../building/seven'), ready: () => import('../building/ready'),
   roofcheck: () => import('../roof/roofcheck'), strata: () => import('../roof/strata'), pair2: () => import('../roof/pair2'), inspect: () => import('../roof/inspect'), trace: () => import('../roof/trace'), reroof: () => import('../roof/reroof'), relay: () => import('../roof/relay'),
-  space: () => import('../business/space'), call: () => import('../business/call'), kitchen: () => import('../business/kitchen'), offices: () => import('../business/offices'), units: () => import('../business/units'), stay: () => import('../business/stay'), openclose: () => import('../business/openclose'), floors: () => import('../business/floors'),
+};
+// What each scene's still picture shows (its alt text)
+const ALT = {
+  house: 'Model of a house at dusk with its rooms open', pair: 'Two model houses, one remodeled at once and one room by room', wall: 'A kitchen wall during a remodel', room: 'Model of a living room after the remodel', desk: 'A desk with plans and papers for choosing a contractor', clip: 'A clipboard with a checklist for the first visit',
+  roofcheck: 'Model of a house showing the roof work you picked', strata: 'The four layers of a roof, spread apart', pair2: 'A shingle roof beside a clay tile roof', inspect: 'A roof inspection on a model house', trace: 'A roof repair on a model roof', reroof: 'A roof being replaced on a model house', relay: 'Clay tiles lifted, stacked and set back on a roof',
 };
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -61,7 +61,7 @@ export default function PaverScene({ name, pic = name, state = 0, held = false, 
   const src = `/images/${dir}/${kept.current}`;
   return (
     <div className={`pv3 ${className}`} ref={box} data-live={shown || undefined} {...rest}>
-      <picture><source media="(max-width: 1199px)" srcSet={`${src}-s.webp`} /><img src={`${src}.webp`} alt="" loading="lazy" decoding="async" /></picture>
+      <picture><source media="(max-width: 1199px)" srcSet={`${src}-s.webp`} /><img src={`${src}.webp`} alt={ALT[name]} loading="lazy" decoding="async" /></picture>
       <canvas ref={canvas} aria-hidden="true" />
       {dissolve !== undefined ? <canvas ref={old} className="pv3-old" aria-hidden="true" /> : null}
       {children}

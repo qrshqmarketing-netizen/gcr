@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { altOf } from '@/data/alt';
 import PhotoVideo from './PhotoVideo';
 import { ABOUT_PAGE as A } from '@/data/about';
 import { PageHero, PageShell } from './SubPage';
@@ -36,7 +37,7 @@ export default function AboutPage({ page, crumbs, badge }) {
       </section>
 
       <section className="ab-quote">
-        <PhotoVideo image={A.quote.image} alt="" video={A.quote.video} sizes="(min-width: 810px) 100vw, 200vw" />
+        <PhotoVideo image={A.quote.image} alt={altOf(A.quote.image)} video={A.quote.video} sizes="(min-width: 810px) 100vw, 200vw" />
         <div className="container">
           <blockquote><em>{A.quote.text[0]}</em> {A.quote.text[1]}</blockquote>
         </div>
@@ -63,7 +64,7 @@ export default function AboutPage({ page, crumbs, badge }) {
           {A.cards.map((c) => (
             <li key={c.href}>
               <a href={c.href}>
-                <Image src={c.image} alt="" fill sizes="(min-width: 810px) 33vw, 100vw" style={{ objectPosition: c.position }} />
+                <Image src={c.image} alt={altOf(c.image)} fill sizes="(min-width: 810px) 33vw, 100vw" style={{ objectPosition: c.position }} />
                 <span className="ab-card">
                   <b>{c.title}</b>
                   <span className="ab-more"><span>{c.text}</span><i>Learn more</i></span>

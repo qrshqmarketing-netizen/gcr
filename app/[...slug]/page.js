@@ -1,5 +1,6 @@
 import { markdownFor } from '@/data/knowledge';
 import Image from 'next/image';
+import { altOf } from '@/data/alt';
 import { notFound } from 'next/navigation';
 import Blocks, { makeLinker } from '@/components/Blocks';
 import { AreaCards } from '@/components/ServiceParts';
@@ -8,19 +9,8 @@ import { Aside, ContentPage, PageHero, PageShell, RelatedServices } from '@/comp
 import GalleryPage from '@/components/GalleryPage';
 import AduPage from '@/components/AduPage';
 import AdditionsPage from '@/components/AdditionsPage';
-import CommercialPaintPage from '@/components/CommercialPaintPage';
 import AboutPage from '@/components/AboutPage';
-import CommercialRemodelPage from '@/components/CommercialRemodelPage';
 import RoofingPage from '@/components/RoofingPage';
-import SidingPage from '@/components/SidingPage';
-import SolarPage from '@/components/SolarPage';
-import PaversPage from '@/components/PaversPage';
-import PatioPage from '@/components/PatioPage';
-import FoundationPage from '@/components/FoundationPage';
-import RetrofitPage from '@/components/RetrofitPage';
-import WindowsPage from '@/components/WindowsPage';
-import ExteriorPage from '@/components/ExteriorPage';
-import PaintPage from '@/components/PaintPage';
 import BathroomPage from '@/components/BathroomPage';
 import OutdoorPage from '@/components/OutdoorPage';
 import KitchenPage from '@/components/KitchenPage';
@@ -70,7 +60,7 @@ const SPECIAL = {
 };
 
 // Pages with their own layout; every other page in data/pages.js uses ContentPage
-const OWN_LAYOUT = { '/roofing/': RoofingPage, '/landscape-hardscape/': OutdoorPage, '/pools/': OutdoorPage, '/about-us/': AboutPage, '/residential-remodeling/': RemodelPage, '/room-additions/': AdditionsPage, '/adu-garage-conversions/': AduPage, '/kitchen-remodeling/': KitchenPage, '/bathroom-remodeling/': BathroomPage, '/lifetime-paint/': PaintPage, '/exterior-painting/': ExteriorPage, '/window-replacement/': WindowsPage, '/earthquake-retrofitting/': RetrofitPage, '/foundation-repair/': FoundationPage, '/patio-covers/': PatioPage, '/pavers-and-cement/': PaversPage, '/solar-panel/': SolarPage, '/siding-replacement/': SidingPage, '/commercial-exterior-services/': CommercialPaintPage, '/commercial-remodeling/': CommercialRemodelPage };
+const OWN_LAYOUT = { '/roofing/': RoofingPage, '/landscape-hardscape/': OutdoorPage, '/pools/': OutdoorPage, '/about-us/': AboutPage, '/residential-remodeling/': RemodelPage, '/room-additions/': AdditionsPage, '/adu-garage-conversions/': AduPage, '/kitchen-remodeling/': KitchenPage, '/bathroom-remodeling/': BathroomPage };
 const BADGE = { roofing: 'Roofing', residential: 'Residential services', commercial: 'Commercial services', areas: 'Service area' };
 const POST_BY_SLUG = Object.fromEntries(POSTS.map((p) => [p.slug, p]));
 
@@ -189,7 +179,7 @@ function ServicesHub() {
                 return (
                   <li key={i.href} data-reveal data-reveal-delay={(n % 3) * 0.06}>
                     <a className="card" href={i.href}>
-                      <span className="card-photo">{img ? <Image src={img} alt="" fill sizes="(min-width: 1200px) 400px, (min-width: 810px) 45vw, 100vw" quality={70} /> : null}</span>
+                      <span className="card-photo">{img ? <Image src={img} alt={altOf(img)} fill sizes="(min-width: 1200px) 400px, (min-width: 810px) 45vw, 100vw" quality={70} /> : null}</span>
                       <span className="card-title">
                         <span className="card-icon"><RemodelIcon name={iconForPath(i.href)} /></span>
                         {p.label}
@@ -214,7 +204,7 @@ function BlogIndex() {
           <li key={p.slug} data-reveal data-reveal-delay={(n % 3) * 0.06}>
             <a className="card" href={p.path}>
               <span className="card-photo">
-                <Image src={p.image} alt="" fill sizes="(min-width: 1200px) 400px, (min-width: 810px) 45vw, 100vw" quality={70} />
+                <Image src={p.image} alt={altOf(p.image)} fill sizes="(min-width: 1200px) 400px, (min-width: 810px) 45vw, 100vw" quality={70} />
               </span>
               <span className="card-meta">
                 {p.category} · <time dateTime={p.date}>{fmtDate(p.date)}</time>

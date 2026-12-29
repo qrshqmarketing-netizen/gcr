@@ -26,7 +26,7 @@ const SPLITS = { garage: { src: `${PICS}convert`, from: `${PICS}convert-a` }, ya
 function LinesPicture() {
   return (
     <InView className="ag-lines" amount={0.4} aria-hidden="true">
-      <img src={`${PICS}lines.webp`} srcSet={`${PICS}lines-s.webp 800w, ${PICS}lines.webp 1600w`} sizes="(min-width: 1320px) 1240px, 100vw" alt="" loading="lazy" decoding="async" />
+      <img src={`${PICS}lines.webp`} srcSet={`${PICS}lines-s.webp 800w, ${PICS}lines.webp 1600w`} sizes="(min-width: 1320px) 1240px, 100vw" alt="A house and a backyard ADU cut open to show the power, water and sewer lines under the yard" loading="lazy" decoding="async" />
       <svg viewBox="0 0 1600 800" fill="none">
         {[['power', 'M560 392V562H1095V402'], ['water', 'M0 620H1405V494'], ['water', 'M0 620H280V494'], ['sewer', 'M1440 494V702L0 730'], ['sewer', 'M170 494V727L0 730']].map(([c, d]) => <path key={d} className={`ag-${c}`} d={d} pathLength="100" />)}
         {[[830, 562], [640, 620], [900, 713]].map(([x, y], i) => <g key={x} className="ag-mark" style={{ '--i': i }}><circle cx={x} cy={y} r="25" /><text x={x} y={y + 9}>{i + 1}</text></g>)}
@@ -40,7 +40,7 @@ function DoorsPicture() {
   const L = A.privacy.labels;
   return (
     <InView className="ag-doors" amount={0.4} aria-hidden="true">
-      <img src={`${PICS}doors.webp`} srcSet={`${PICS}doors-s.webp 700w, ${PICS}doors.webp 1200w`} sizes="(min-width: 1320px) 620px, (min-width: 810px) 46vw, 100vw" alt="" loading="lazy" decoding="async" />
+      <img src={`${PICS}doors.webp`} srcSet={`${PICS}doors-s.webp 700w, ${PICS}doors.webp 1200w`} sizes="(min-width: 1320px) 620px, (min-width: 810px) 46vw, 100vw" alt="A house and its ADU from above, each with its own front door" loading="lazy" decoding="async" />
       <svg viewBox="0 0 100 80" fill="none"><path d="M34.5 62.3L37.17 52.9" pathLength="1" /><path d="M65.6 69L71.1 29.2" pathLength="1" /></svg>
       {Object.entries(L).map(([k, t]) => <span key={k} className={`ag-at-${k}`}>{t}</span>)}
     </InView>

@@ -654,7 +654,7 @@ html[data-js] [data-split] .sw > span { transition: transform 0.9s var(--expo); 
   .fcard::before { opacity: 0; }
 }
 @media print {
-  .header, .ticker, .cursor, .hero-bar, .finder, .footer-word { display: none; }
+  .header, .ticker, .cursor, .hero-bar, .finder { display: none; }
   html[data-js] [data-reveal] { opacity: 1; transform: none; }
 }
 
@@ -1020,11 +1020,6 @@ html[data-js] [data-image-reveal].is-in img { clip-path: inset(0 0 0 0); scale: 
 .footer-bottom { border-top: 1px solid var(--line-light); font: 400 11px/1.6 var(--mono); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 .footer .social a { border-color: var(--line-light); }
 @media (hover: hover) { .footer a:hover { color: var(--gold); } .footer .btn:hover { color: var(--ink); } }
-.footer-word { display: flex; justify-content: center; margin-top: 56px; overflow: hidden; font: 500 19.6vw/0.82 var(--head); letter-spacing: -0.075em; white-space: nowrap; user-select: none; }
-.footer-word span { display: inline-block; padding-bottom: 0.06em; background: linear-gradient(180deg, #3a3a3a 0%, #121212 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-html[data-js] .footer-word span { transform: translateY(105%); transition: transform 1.2s var(--spring); transition-delay: calc(var(--c) * 45ms); }
-html[data-js] .footer-word.is-in span { transform: none; }
-@media (hover: hover) { .footer-word span { transition: transform 1.2s var(--spring), color 0.3s; } }
 
 /* ---------- Pages other than the home page ---------- */
 .sub-hero { padding-bottom: 80px; }
@@ -1123,7 +1118,6 @@ html[data-js] .footer-word.is-in span { transform: none; }
   .faq-item .accordion-panel p { padding: 0 20px 22px; }
   .form { padding: 24px; }
   .footer { padding-top: 72px; }
-  .footer-word { margin-top: 40px; }
   .sub-hero-copy { padding: 0 20px 18px 0; }
 }
 
@@ -1136,7 +1130,6 @@ html[data-js] .footer-word.is-in span { transform: none; }
   .testimony-track[aria-hidden] { display: none; }
   .hero-steps .on i::after { animation: none; transform: none; }
   html[data-js] [data-image-reveal] img { clip-path: none; transition: none; }
-  html[data-js] .footer-word span { transform: none; transition: none; }
 }
 
 /* Short home page (owner, December 15 2026): three Google reviews side by side, one hero column */
@@ -1579,8 +1572,6 @@ html body :is(.footer-side h2, .footer-cols h2) { font: 700 11px/1.4 var(--mono)
 html body .footer-side a { font: 600 16px/1.5 var(--body); letter-spacing: 0.02em; }
 html body .footer-cols a, html body .footer-side li { font-size: 14px; letter-spacing: 0.02em; }
 html body .footer-bottom { font: 700 10px/1.8 var(--mono); letter-spacing: 0.2em; }
-html body .footer-word { font: 400 12.4vw/1 var(--head); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 64px; }
-html body .footer-word span { background: linear-gradient(180deg, #2e2e2e 0%, #141414 90%); -webkit-background-clip: text; background-clip: text; }
 @media (hover: hover) { html body .footer a:hover { color: #fff; opacity: 0.7; } }
 
 /* ---------- Pages other than the home page ---------- */
@@ -1610,7 +1601,6 @@ html body .sub-hero-text, html body .sub-hero-meta { font-family: var(--body); }
   html body .hero-text { font-size: 16px; }
   html body .hero-inner { align-items: end; }
   html body :is(.h2, .sub-h2, main h2) { font-size: clamp(22px, 6.2vw, 28px); letter-spacing: 0.08em; }
-  html body .footer-word { font-size: 11.4vw; letter-spacing: 0.04em; }
   html body .header-logo .logo { font-size: 15px; letter-spacing: 0.12em; }
 }
 
@@ -1733,35 +1723,10 @@ html body .tilt-logo img { display: block; }
    Brand panel (owner, December 21 2026): one screen under the footer on every page; components/Contact.jsx BrandPanel. The curtain: the
    panel is exactly one screen tall, so moving its content from -100% to 0 over the panel's entry keeps the photo still on screen while the
    footer slides up off it. Without scroll-driven animations (or with reduced motion) the panel simply scrolls in. */
-html body .brand-panel { position: relative; height: 100svh; min-height: 520px; overflow: hidden; background: var(--lux-ink); color: #fff; view-timeline: --brand-panel block; }
-html body .brand-panel-inner { position: absolute; inset: 0; display: grid; place-items: center; }
-html body .brand-panel-photo { object-fit: cover; object-position: 45% 50%; }
-html body .brand-panel-inner::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgb(16 16 16 / 85%) 0%, rgb(16 16 16 / 25%) 30%, rgb(16 16 16 / 30%) 55%, rgb(16 16 16 / 92%) 100%); }
-html body .brand-panel-logo { position: relative; z-index: 1; margin-bottom: 14vh; filter: drop-shadow(0 24px 50px rgb(0 0 0 / 55%)); }
-html body .brand-panel-logo img { width: clamp(200px, 22vw, 300px); height: auto; }
-html body .brand-panel .footer-word { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; margin: 0; padding: 0 2vw 4vh; gap: 0 0.32em;
-  flex-wrap: wrap; font-size: 6vw; letter-spacing: 0.04em; line-height: 1.05; }
-html body .footer-word-w { display: inline-flex; overflow: hidden; }
-html body .brand-panel .footer-word .footer-word-w { transform: none; transition: none; padding: 0; background: none; color: inherit; } /* the word wraps; only its letters rise */
-html body .brand-panel .footer-word span { background: linear-gradient(180deg, #fff 10%, #e9d7a2 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-html[data-js] .brand-panel.is-in .footer-word span { transform: none; }
 html body .footer { padding-bottom: 48px; }
-@keyframes brandCurtain { from { transform: translateY(-100%); } to { transform: none; } }
-@keyframes brandLogoIn { from { opacity: 0; transform: translateY(40px) scale(0.82); } to { opacity: 1; transform: none; } }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    html body .brand-panel-inner { animation: brandCurtain linear both; animation-timeline: --brand-panel; animation-range: entry 0% entry 100%; }
-    html body .brand-panel-logo { animation: brandLogoIn linear both; animation-timeline: --brand-panel; animation-range: entry 35% entry 100%; }
-  }
-}
 @media (max-width: 809px) {
-  html body .brand-panel-logo { margin-bottom: 10vh; }
-  html body .brand-panel-logo img { width: 180px; }
-  html body .brand-panel .footer-word { font-size: 10.8vw; letter-spacing: 0.03em; gap: 0 0.28em; padding-bottom: 5vh; } /* two lines: GOLDEN CITY / REMODELING */
   html body .footer { padding-bottom: 32px; }
 }
-@media print { html body .brand-panel { display: none; } }
 
 /* ======================================================================================================================================
    Warm gold theme (owner, December 21 2026, after dream-home-remodeling.com: "analyze the theme colors and match them"). Restyles the luxury
@@ -1910,8 +1875,6 @@ html body :is(.footer-side h2, .footer-cols h2) { font: 600 12px/1.4 var(--head)
 html body .footer-side a[href^="tel:"] { display: inline-block; padding: 10px 16px; background: var(--dh-gold-deep); color: #fff; font: 600 17px/1 var(--head); letter-spacing: 0.02em; }
 @media (hover: hover) { html body .footer-side a[href^="tel:"]:hover { background: #fff; color: var(--dh-charcoal); opacity: 1; } }
 html body .footer-bottom { font: 500 10px/1.8 var(--head); letter-spacing: 0.14em; }
-html body .brand-panel .footer-word { font-family: var(--head); font-weight: 700; letter-spacing: 0.02em; }
-html body .brand-panel .footer-word span span { background-image: linear-gradient(180deg, #fff 0%, #f3dfa6 100%); }
 
 /* ---------- Pages other than the home page ---------- */
 html body .sub-hero h1 { font: 700 clamp(30px, 1rem + 2.4vw, 52px)/1.15 var(--head); letter-spacing: -0.01em; text-transform: none; }
@@ -5077,17 +5040,8 @@ html body .hero-logo { filter: drop-shadow(0 2px 5px rgb(0 0 0 / 55%)) drop-shad
 html body :is(.hero-arrows button, .hs-bar button) { filter: drop-shadow(0 1px 3px rgb(0 0 0 / 75%)); }
 
 /* Brand panel, half a screen tall (owner, December 29 2026): the logo sits low, right above the name */
-html body .brand-panel { height: 50svh; min-height: 380px; }
-html body .brand-panel-inner { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: clamp(10px, 1.8svh, 18px); padding-bottom: clamp(18px, 3svh, 30px); }
-html body .brand-panel-photo { object-position: 50% 62%; }
-html body .brand-panel-logo { margin: 0; }
-html body .brand-panel-logo img { width: auto; height: clamp(150px, 23svh, 230px); }
-html body .brand-panel .footer-word { position: relative; left: auto; right: auto; bottom: auto; padding: 0 2vw; }
-@media (max-width: 809px) { html body .brand-panel-logo img { width: auto; height: clamp(130px, 19svh, 170px); } html body .brand-panel .footer-word { padding: 0 2vw; } }
 
 /* Brand panel under the footer: the photo keeps its light, with a soft shade only under the name */
-html body .brand-panel-inner::after { background: linear-gradient(180deg, transparent 62%, rgb(10 10 12 / 58%)); }
-html body .brand-panel .footer-word { filter: drop-shadow(0 2px 6px rgb(0 0 0 / 55%)); }
 
 /* The band under the home hero, light */
 html:not([data-theme='dark']) body main:has(> .hero) .planner { background: linear-gradient(rgb(60 81 100 / 6%) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgb(60 81 100 / 6%) 1px, transparent 1px) 0 0 / 40px 40px, #fbf8f1; color: var(--dh-text); }
@@ -5258,3 +5212,51 @@ html body .rf .pv3-table .on th { color: #7d5e0b; }
 html body .rf .pv3-table { max-width: 1140px; margin: 34px auto 0; }
 @media (max-width: 1199px) { html body .rf .pv3-deck { background: none; box-shadow: none; } html body .rf .pv3-panel { background: none; box-shadow: none; } }
 
+
+/* ======================================================================================================================================
+   Closing photo (owner, December 29 2026: "a section above the footer on all services page … with load animation and parallax"): the last thing
+   before the footer on the service pages. No shade on the photo: the words are dark ink in its sky. components/Finale.jsx, data/finale.js.
+   ====================================================================================================================================== */
+.finale { position: relative; isolation: isolate; height: clamp(600px, 56vw, 1060px); overflow: clip; background: linear-gradient(90deg, #a1b3cd, #839fbf); --drift: 0; }
+.finale-frame { position: absolute; inset: 0; overflow: clip; }
+/* The photo starts lower than the section, its sky fading into the same blue above it: room for the words, and the car clears the footer's edge */
+.finale-drift { position: absolute; inset: 9.8% 0 -1.6%; translate: 0 calc(var(--drift) * 6%); will-change: translate; }
+.finale-drift img { object-fit: cover; object-position: 14% 50%; -webkit-mask-image: linear-gradient(transparent, #000 24%); mask-image: linear-gradient(transparent, #000 24%); }
+.finale-copy { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 24px 60px; padding-top: clamp(40px, 4vw, 76px); }
+html body .finale-copy h2 { max-width: 21ch; margin: 0; color: #1b2530; font-size: clamp(32px, 3.7vw, 68px); line-height: 1.12; text-wrap: balance; }
+html body .finale-copy h2 em { color: #1b2530; }
+html body .finale-copy p { flex: none; margin: 0; }
+html body .finale-copy p a { min-height: 44px; color: #1b2530; font-size: 17px !important; }
+.finale-copy .arrow-link i { display: none; } /* the link already ends in an arrow */
+@media (max-width: 809px) {
+  .finale { height: 660px; background: #a5b7d0; }
+  .finale-drift { inset: 84px 0 -10px; }
+  .finale-drift img { object-position: 11% 50%; }
+  .finale-copy { flex-direction: column; gap: 6px; padding-top: 40px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-js] .finale-frame { clip-path: inset(9% 7% 9% 7% round 28px); transition: clip-path 1.6s cubic-bezier(.22, .8, .2, 1); }
+  html[data-js] .finale-frame .finale-drift img { scale: 1.16; opacity: 0; transition: scale 2.2s cubic-bezier(.22, .8, .2, 1), opacity .9s ease; }
+  html[data-js] .finale-copy > * { opacity: 0; transform: translateY(44px); transition: opacity .9s ease .45s, transform 1.2s cubic-bezier(.22, .8, .2, 1) .45s; }
+  html[data-js] .finale-copy > p { transition-delay: .65s; }
+  html[data-js] .finale[data-in] .finale-frame { clip-path: inset(0 round 0px); }
+  html[data-js] .finale[data-in] .finale-drift img { scale: 1; opacity: 1; }
+  html[data-js] .finale[data-in] .finale-copy > * { opacity: 1; transform: none; }
+  @supports (animation-timeline: view()) {
+    .finale { view-timeline: --finale block; }
+    .finale-drift { animation: finaleDrift linear both; animation-timeline: --finale; }
+  }
+}
+@keyframes finaleDrift { from { translate: 0 -6%; } to { translate: 0 6%; } }
+
+/* The full name in large letters, the last thing in the footer, under the copyright line (owner, December 29 2026; it replaces the photo panel that sat below the footer) */
+html body .footer { padding-bottom: clamp(18px, 2.4vw, 40px); }
+.footer-name { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .32em; margin: clamp(30px, 4vw, 64px) 0 0; padding: 0 2vw; font: 700 6vw/1.08 var(--head); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; user-select: none; }
+.footer-name > span { display: inline-flex; overflow: hidden; }
+.footer-name > span > span { background: linear-gradient(180deg, #c9961a, #7d5e0b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 809px) { .footer-name { font-size: 10.8vw; } }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-js] .footer-name > span > span { transform: translateY(105%); transition: transform 1.2s var(--spring) calc(var(--c) * 35ms); }
+  html[data-js] .footer-name.is-in > span > span { transform: none; }
+}
+@media print { .footer-name { display: none; } }

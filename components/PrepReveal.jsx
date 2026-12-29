@@ -16,8 +16,8 @@ export default function PrepReveal({ id, src = `/images/exterior-painting/fix-${
   }, []);
   return (
     <div className={held ? 'lx-split held' : 'lx-split'} ref={ref} style={{ '--at': `${x}%` }}>
-      <img src={`${to}.webp`} alt="" loading="lazy" decoding="async" />
-      <img className="lx-before" src={`${from}.webp`} alt="" loading="lazy" decoding="async" />
+      <img src={`${to}.webp`} alt={`Illustration: ${after}`} loading="lazy" decoding="async" />
+      <img className="lx-before" src={`${from}.webp`} alt={`Illustration: ${before}`} loading="lazy" decoding="async" />
       <i aria-hidden="true" />
       <span aria-hidden="true">{before}</span><span aria-hidden="true">{after}</span>
       <input type="range" min="4" max="96" value={x} aria-label={label} onChange={(e) => { setHeld(true); setX(+e.target.value); }} />

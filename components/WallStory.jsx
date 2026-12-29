@@ -28,7 +28,7 @@ export default function WallStory({ steps, src: path, play = 'Play', pause = 'Pa
     <div className="rl-wall">
       <div className="lx-board" ref={ref}>
         <div aria-hidden="true">
-          {steps.map((s, i) => <img key={s.title} src={src(i)} srcSet={`${src(i, true)} 800w, ${src(i)} 1440w`} sizes="(min-width: 1320px) 1240px, 100vw" alt="" loading="lazy" decoding="async" className={i === now ? 'on' : i === was ? 'was' : ''} />)}
+          {steps.map((s, i) => <img key={s.title} src={src(i)} srcSet={`${src(i, true)} 800w, ${src(i)} 1440w`} sizes="(min-width: 1320px) 1240px, 100vw" alt={`Step ${i + 1}: ${s.title}`} loading="lazy" decoding="async" className={i === now ? 'on' : i === was ? 'was' : ''} />)}
           {was !== null ? <i key={now} className="lx-edge" /> : null}
         </div>
         <p aria-hidden="true"><b>{now + 1}</b>{steps[now].title}</p>
@@ -38,7 +38,7 @@ export default function WallStory({ steps, src: path, play = 'Play', pause = 'Pa
         {steps.map((s, i) => (
           <li key={s.title} className={i === now ? 'on' : ''}>
             {s.tag ? <p className={s.out ? 'rl-tag is-out' : 'rl-tag'}>{s.tag}</p> : null}
-            <div className="rl-thumb"><img src={src(i, true)} alt="" loading="lazy" decoding="async" /></div>
+            <div className="rl-thumb"><img src={src(i, true)} alt={`Illustration of step ${i + 1}: ${s.title}`} loading="lazy" decoding="async" /></div>
             {i === now && auto ? <i className="lx-time" key={now} style={{ animationPlayState: run ? 'running' : 'paused' }} onAnimationEnd={() => go((i + 1) % steps.length)} aria-hidden="true" /> : null}
             <h3><button type="button" aria-pressed={i === now} onClick={() => { go(i); setPaused(true); }}><span aria-hidden="true">{i + 1}</span>{s.title}</button></h3>
             <p>{s.text}</p>

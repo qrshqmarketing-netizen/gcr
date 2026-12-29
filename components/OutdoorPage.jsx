@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { altOf } from '@/data/alt';
 import { ESTIMATE } from '@/data/site';
 import { OUTDOOR } from '@/data/outdoor';
 import ArrowButton from './ArrowButton';
@@ -33,7 +34,7 @@ export default function OutdoorPage({ page, crumbs, badge }) {
           <ul className="od-kinds">
             {O.kinds.items.map((k) => (
               <li key={k.title}>
-                <Image src={k.image} alt="" fill sizes="(min-width: 1200px) 900px, (min-width: 810px) 90vw, 170vw" quality={75} />
+                <Image src={k.image} alt={altOf(k.image)} fill sizes="(min-width: 1200px) 900px, (min-width: 810px) 90vw, 170vw" quality={75} />
                 <div><h3>{k.href ? <a href={k.href}>{k.title}<ArrowRight /></a> : k.title}</h3><p>{k.text}</p></div>
               </li>
             ))}

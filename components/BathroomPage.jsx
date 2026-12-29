@@ -27,7 +27,7 @@ function WaterCut() {
   return (
     <InView className="bx-cut" amount={0.35} aria-hidden="true">
       <div>
-        <img src={`${PICS}water.webp`} srcSet={`${PICS}water-s.webp 720w, ${PICS}water.webp 1200w`} sizes="(min-width: 1400px) 760px, 100vw" alt="" loading="lazy" decoding="async" />
+        <img src={`${PICS}water.webp`} srcSet={`${PICS}water-s.webp 720w, ${PICS}water.webp 1200w`} sizes="(min-width: 1400px) 760px, 100vw" alt="A house cut open to show the bathroom’s water, drain and vent lines" loading="lazy" decoding="async" />
         <svg viewBox="0 0 1200 1080" fill="none">
           <path className="bx-in" d="M0 916H909L877 881V470" pathLength="100" />
           <path className="bx-rain" d="M866 482V772M880 490V782M894 482V776" />

@@ -334,10 +334,10 @@ export const GALLERY = {
       ],
     },
     {
-      hidden: true, // a service we no longer list: its photos stay for its own page (data/site.js, RETIRED)
+      hidden: true, // a service we no longer list: not shown on /gallery/
       id: 'commercial', label: 'Commercial', title: 'Buildings that work all day.', accent: 'work all day.',
       text: 'We paint, roof and remodel the places people do business.',
-      href: '/commercial-exterior-services/', link: 'Commercial exterior painting',
+      href: '/services/', link: 'Services',
       rows: [
         [
           p('commercial-office-glass-tower-wood-eaves', 2400, 1029, 'A two-story office building with a glass corner, wood eaves and white walls beside a parking lot'),
@@ -359,7 +359,7 @@ export const GALLERY = {
       hidden: true,
       id: 'solar', label: 'Solar', title: 'Roofs that make their own power.', accent: 'their own power.',
       text: 'We set the panels low on the roof, in straight rows.',
-      href: '/solar-panel/', link: 'Solar panels',
+      href: '/roofing/', link: 'Roofing',
       rows: [
         [
           p('solar-panel-home', 1672, 941, 'Two rows of solar panels on the shingle roof of a single-story stucco home'),

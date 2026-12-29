@@ -12,7 +12,6 @@ import { PageHero, PageShell } from './SubPage';
 // The Roofing page (owner, December 29 2026: its own page in 3D for "shingle and clay tile roofs": "Repair, replacement, inspections, lift & relay"). Words in
 // data/roofing.js, questions in data/faqs.js; scenes in RoofingScenes.jsx and components/roof/; styles in the "Roofing page in 3D" block of app/globals.css.
 const R = ROOFING;
-const More = ({ links, center }) => <ul className={center ? 'rf-more is-center' : 'rf-more'}>{links.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul>;
 
 export default function RoofingPage({ page, crumbs, badge }) {
   return (
@@ -32,15 +31,15 @@ export default function RoofingPage({ page, crumbs, badge }) {
         </section>
 
         <section className="rm" id="inspections" aria-labelledby="rf-inspect">
-          <div className="container"><Inspect><Head s={R.inspect} id="rf-inspect" left ghost="Look" /></Inspect><More links={R.inspect.links} /></div>
+          <div className="container"><Inspect><Head s={R.inspect} id="rf-inspect" left ghost="Look" /></Inspect></div>
         </section>
 
         <section className="rm rm-cream" id="repair" aria-labelledby="rf-repair">
-          <div className="container"><Trace><Head s={R.repair} id="rf-repair" left ghost="Fix" /></Trace><More links={R.repair.links} /></div>
+          <div className="container"><Trace><Head s={R.repair} id="rf-repair" left ghost="Fix" /></Trace></div>
         </section>
 
         <section className="rm" id="replacement" aria-labelledby="rf-replace">
-          <div className="container"><Head s={R.replace} id="rf-replace" ghost="Renew" /><Reroof /><More links={R.replace.links} center /></div>
+          <div className="container"><Head s={R.replace} id="rf-replace" ghost="Renew" /><Reroof /></div>
         </section>
 
         <section className="rm rm-cream" id="lift-and-relay" aria-labelledby="rf-relay">

@@ -61,7 +61,7 @@ export default function GalleryPage() {
                 {row.map((x, k) => (
                   <li key={x.src} style={{ '--r': x.w / x.h }} data-reveal="" data-reveal-delay={k * 0.12}>
                     <button type="button" data-photo={x.src} onClick={() => open(indexOf.get(x.src))} aria-label={`${L.open}: ${x.alt}`}>
-                      <Image src={x.src} alt="" width={x.w} height={x.h} sizes={row.length === 1 ? '(min-width: 1760px) 1680px, 100vw' : '(min-width: 1760px) 1000px, (min-width: 810px) 58vw, 100vw'} quality={row.length === 1 ? 80 : 75} />
+                      <Image src={x.src} alt={x.alt} width={x.w} height={x.h} sizes={row.length === 1 ? '(min-width: 1760px) 1680px, 100vw' : '(min-width: 1760px) 1000px, (min-width: 810px) 58vw, 100vw'} quality={row.length === 1 ? 80 : 75} />
                       <i aria-hidden="true"><Plus /></i>
                     </button>
                     <p className="gl-title">{x.title}{x.place ? <span>{x.place}</span> : null}</p>
