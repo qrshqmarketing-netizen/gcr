@@ -75,7 +75,7 @@ export function areaSentence(topic) {
 }
 export const AREA_OFFICES = ORDER;
 // A page's service in plain words, for the areas section and the gallery ("Kitchen remodeling"); the menu's own label, in sentence case
-const PLAIN = { '/adu-garage-conversions/': 'ADUs and garage conversions', '/lifetime-paint/': 'Lifetime paint' };
+const PLAIN = { '/adu-garage-conversions/': 'ADUs and garage conversions', '/landscape-hardscape/': 'Landscape and hardscape', '/patio-covers/': 'Patio covers', '/pavers-and-cement/': 'Pavers and concrete' };
 export function serviceName(path) {
   if (PLAIN[path]) return PLAIN[path];
   const label = MENU.flatMap((m) => m.items ?? []).find((i) => i.href === path)?.label;
@@ -85,34 +85,24 @@ export function serviceName(path) {
 // The main menu, the same groups as the current site's header. Paths match the current site's addresses (trailing slash).
 // Labels only: the pages themselves are in data/pages.js and data/posts.js (kept out of the header so the browser doesn't load them).
 export const FINANCING_URL = 'https://www.mysynchrony.com/MMC/P1200514502';
-export const ESTIMATE = { label: 'Free estimate', href: '/free-estimates/' };
+export const ESTIMATE = { label: 'Free Consultation', href: '/free-estimates/' };
+// Services we no longer list (owner, December 29 2026). Their addresses redirect to the closest service we do provide
+// (next.config.mjs), and nothing on the site points to them. To bring one back: take it out of this list, remove its redirect and add it to MENU.
+const RETIRED = ['/lifetime-paint/', '/exterior-painting/', '/window-replacement/', '/earthquake-retrofitting/', '/foundation-repair/', '/solar-panel/', '/siding-replacement/', '/commercial-exterior-services/', '/commercial-remodeling/'];
+export const offered = (path) => !RETIRED.includes(path);
 export const MENU = [
   {
-    label: 'Residential',
+    label: 'Services',
     href: '/services/',
     items: [
       { label: 'Full Home Remodel', href: '/residential-remodeling/', cardImage: '/images/hillside-home-pool-bay-view-dusk.webp' },
       { label: 'Room Additions', href: '/room-additions/' },
-      { label: 'ADU & Garage Conversions', href: '/adu-garage-conversions/' },
+      { label: 'ADUs & Garages', href: '/adu-garage-conversions/' },
       { label: 'Kitchen Remodeling', href: '/kitchen-remodeling/' },
       { label: 'Bathroom Remodeling', href: '/bathroom-remodeling/' },
-      { label: 'Lifetime Paint', href: '/lifetime-paint/' },
-      { label: 'Exterior Painting', href: '/exterior-painting/' },
-      { label: 'Window Replacement', href: '/window-replacement/', cardImage: '/images/living-room-tall-black-windows.webp' },
-      { label: 'Foundation Retrofitting', href: '/earthquake-retrofitting/' },
-      { label: 'Foundation Repair', href: '/foundation-repair/' },
-      { label: 'Patio Covers', href: '/patio-covers/' },
-      { label: 'Pavers and Cement', href: '/pavers-and-cement/' },
-      { label: 'Solar Panels', href: '/solar-panel/' },
-      { label: 'Siding Replacement', href: '/siding-replacement/' },
-    ],
-  },
-  {
-    label: 'Commercial',
-    href: '/services/',
-    items: [
-      { label: 'Commercial Exterior Painting', href: '/commercial-exterior-services/' },
-      { label: 'Commercial Remodeling', href: '/commercial-remodeling/' },
+      { label: 'Landscape & Hardscape', href: '/landscape-hardscape/' },
+      { label: 'Pools', href: '/pools/' },
+      { label: 'Roofing', href: '/roofing/', cardImage: '/images/full-home-remodeling-drone.webp' },
     ],
   },
   {
@@ -130,17 +120,12 @@ export const MENU = [
   { label: 'Contact', href: '/contact-us/' },
 ];
 
-// Keep the service directory and footer grouped while prioritizing remodeling in the header.
-const residential = MENU.find(group => group.label === 'Residential').items;
-const primary = residential.slice(0, 3);
+// The services we provide (owner, December 29 2026): the first three lead the header, the rest sit under "Other Services".
+const services = MENU.find((group) => group.label === 'Services').items;
+const primary = services.slice(0, 3);
 export const HEADER_MENU = [
-  // the bar has room for a shorter name only
-  ...primary.map((i) => (i.href === '/adu-garage-conversions/' ? { ...i, label: 'ADUs & Garages' } : i)),
-  { label: 'Other Services', href: '/services/', items: [
-    { label: 'All Services', href: '/services/' },
-    ...residential.slice(3),
-    ...MENU.find(group => group.label === 'Commercial').items,
-  ] },
+  ...primary,
+  { label: 'Other Services', href: '/services/', items: services.slice(3) },
   { label: 'Gallery', href: '/gallery/' },
   { label: 'About Us', href: '/about-us/' },
   { label: 'Contact', href: '/contact-us/' },
@@ -151,8 +136,8 @@ export const HERO = {
   badge: 'Golden City Remodeling · General Contractor',
   title: 'Design. Build. Enjoy.', // owner, December 24 2026
   accent: 'Enjoy.', // set in the italic serif (devart8.com idea, December 21 2026); must be the end of the title
-  text: 'Golden City Remodeling is a family-run home remodeling contractor. We plan, permit and build whole-home remodels, room additions and ADUs, with one project manager on every job.',
-  cta: { label: 'Get a free estimate', href: '/free-estimates/' },
+  text: 'Golden City Remodeling is a family-run luxury home remodeling contractor. We design, permit and build whole-home remodels, room additions and ADUs, with one project manager on every job.',
+  cta: { label: 'Free Consultation', href: '/free-estimates/' },
   image: '/images/kitchen-oak-island-skylights.webp',
   imageAlt: 'A kitchen with oak cabinets, a white stone island and two skylights',
   // The photo slider behind the headline (the first one is the page's main photo). Each slide names the kind of work and links to its page.
@@ -163,15 +148,16 @@ export const HERO = {
     { image: '/images/staircase-oak-black-railing.webp', alt: 'An open oak staircase with a black metal railing beside tall black-framed windows', title: 'Additions', tag: 'Residential', href: '/room-additions/' },
     { image: '/images/bathroom-dark-slate-tub-glass-shower.webp', alt: 'A dark slate bathroom with a white freestanding tub, a glass walk-in shower and a lit wall shelf', title: 'Bathrooms', tag: 'Residential', href: '/bathroom-remodeling/' },
     { image: '/images/adu-detached-charcoal-siding-sloped-roof.webp', alt: 'A detached backyard ADU with charcoal siding, a sloped roof on exposed wood beams and glass doors onto a paver patio at dusk', title: 'ADUs', tag: 'Residential', href: '/adu-garage-conversions/' },
-    { image: '/images/ranch-home-pavers-pool-pergola.webp', alt: 'A ranch home at dusk with a wood pergola, a fire pit and pale pavers around a pool', title: 'Patios', tag: 'Residential', href: '/patio-covers/' },
+    { image: '/images/patio-pergola-louvered-fire-pit-palms-dusk.webp', alt: 'A black pergola with wood slats over a sofa and a fire pit on a raised patio with wide steps, among palms at dusk', title: 'Landscape', tag: 'Outdoors', href: '/landscape-hardscape/' },
+    { image: '/images/patio-cover-poolside-lounge-swings.webp', alt: 'A covered wood deck with two sofas and two hanging daybeds, looking down a long pool', title: 'Pools', tag: 'Outdoors', href: '/pools/' },
     { image: '/images/stone-wood-home-desert-garden.webp', alt: 'A single-story home with pale stone, warm wood siding, dark metal roof edges and a concrete driveway through a dry garden', title: 'Gallery', tag: 'Gallery', href: '/gallery/' },
   ],
   // The bar under the headline: pick the work and the area, and the estimate form opens with both filled in
-  finder: { service: 'What do you need?', area: 'Where is the property?', otherArea: 'Somewhere else', button: 'Get a free estimate' },
+  finder: { service: 'What do you need?', area: 'Where is the property?', otherArea: 'Somewhere else', button: 'Free Consultation' },
   // The block at the right of the hero, under the newest article
-  work: { label: 'Work with us', text: 'Book a free, in-person estimate for your remodel, addition or ADU.', button: 'Start your project' },
+  work: { label: 'Work with us', text: 'Book a free, in-person consultation for your luxury remodel, addition or ADU.', button: 'Free Consultation' },
   // The line of facts under the hero's buttons (after roofreplacementca.com, December 22 2026)
-  proof: ['Licensed, bonded and insured', 'Free in-person estimates', 'Financing available', '30+ years in the trades'],
+  proof: ['Licensed, bonded and insured', 'Free in-person consultations', 'Financing available', '30+ years in the trades'],
   review: {
     text: 'Their team is really friendly and polite. They kept the project clean and got it done in the allotted time.',
     name: 'Glynis Folse',
@@ -183,7 +169,7 @@ export const ABOUT = {
   badge: 'About us',
   title: 'Building runs in our family.',
   accent: 'our family.',
-  text: 'Our family has worked in the building trades for more than 30 years, and in 2014 we put that experience into Golden City Remodeling. We price every job in person, we take care of the permits, and our project manager walks through the finished work with you before we call it done.',
+  text: 'Our family has worked in the building trades for more than 30 years, and in 2014 we put that experience into Golden City Remodeling, a luxury home remodeling contractor. We price every job in person, we take care of the permits, and our project manager walks through the finished work with you before we call it done.',
   // the second paragraph beside it (December 2026 design), from the license and office facts above
   text2: 'We’re a licensed, bonded and insured general contractor, CSLB #1011228.',
   // plays over the staircase photo beside the text (photos[1], its fallback; components/PhotoVideo.jsx)
@@ -276,7 +262,7 @@ export const SERVICES = {
   badge: 'What we build',
   title: 'Three ways we make more room.',
   accent: 'more room.',
-  text: 'Our residential remodeling services',
+  text: 'Our luxury remodeling services',
   items: [
     { href: primary[0].href, icon: 'window', title: primary[0].label, text: 'When the layout, not the size, is the problem, we rework the kitchen, bathrooms and living areas together.', image: img('2020/08/rsz_amsterdam-home-renovation-project-livingroom-scaled.jpg'), alt: 'A living room with wood floors' },
     { href: primary[1].href, icon: 'foundation', title: primary[1].label, text: 'We add the bedroom or family room you need, plan where it goes and tie it into the rest of your house.', image: HERO.slides[2].image, alt: HERO.slides[2].alt },
@@ -285,26 +271,24 @@ export const SERVICES = {
   // Every main service as a photo card on the home page (after roofreplacementca.com's service grid, December 22 2026)
   gridTitle: 'We remodel the whole house, inside and out.',
   gridAccent: 'inside and out.',
-  gridText: 'We take on one room, a new addition or the entire home, with design, permits and construction under one contractor.',
-  // The photo and video of a card are the ones from that service page's "What it is" section (`what` in data/remodel.js, kitchen.js, additions.js,
-  // adu.js; owner, December 24 2026); public/videos/cards/ holds smaller copies. The bathroom, window,
-  // painting and roofing clips are slow zooms made from their photos (December 29 2026), so all eight cards move.
+  gridText: 'Luxury home remodeling, additions and outdoor living, with design, renderings, permits and construction under one contractor.',
+  // Every service we list, in the menu's order; the photo zooms on hover (owner, December 29 2026: no video on the cards)
   cards: [
-    { title: 'Full home remodel', href: '/residential-remodeling/', image: '/images/home-pool-fire-pit-dusk.webp', video: '/videos/cards/whole-home-pool-zoom.webm' },
-    { title: 'Kitchen remodeling', href: '/kitchen-remodeling/', image: '/images/kitchen-greige-walnut-marble-range-hood.webp', video: '/videos/cards/kitchen-greige-marble-zoom.webm' },
-    { title: 'Bathroom remodeling', href: '/bathroom-remodeling/', image: '/images/bathroom-terracotta-plaster-curved-tile-shower.webp', video: '/videos/cards/bathroom-terracotta-zoom.webm' },
-    { title: 'Room additions', href: '/room-additions/', image: '/images/cedar-metal-pavilion-pool-deck.webp', video: '/videos/cards/room-addition-pavilion-zoom.webm' },
-    { title: 'ADUs and garage conversions', href: '/adu-garage-conversions/', image: '/images/adu-kitchenette-garden-doors.webp', video: '/videos/cards/adu-kitchenette-zoom.webm' },
-    { title: 'Window replacement', href: '/window-replacement/', image: '/images/living-room-tall-black-windows.webp', video: '/videos/cards/window-living-room-zoom.webm' },
-    { title: 'Exterior painting', href: '/exterior-painting/', image: '/images/charcoal-siding-home-pool.webp', video: '/videos/cards/exterior-charcoal-home-zoom.webm' },
-    { title: 'Roofing', href: '/roofing/', image: '/images/full-home-remodeling-drone.webp', video: '/videos/cards/roofing-home-aerial-zoom.webm' },
+    { title: 'Full home remodel', href: '/residential-remodeling/', image: '/images/hillside-home-pool-bay-view-dusk.webp' },
+    { title: 'Room additions', href: '/room-additions/', image: '/images/cedar-metal-pavilion-pool-deck.webp' },
+    { title: 'ADUs and garages', href: '/adu-garage-conversions/', image: '/images/adu-detached-white-stucco-stone-cedar.webp' },
+    { title: 'Kitchen remodeling', href: '/kitchen-remodeling/', image: '/images/kitchen-greige-walnut-marble-range-hood.webp' },
+    { title: 'Bathroom remodeling', href: '/bathroom-remodeling/', image: '/images/bathroom-terracotta-plaster-curved-tile-shower.webp' },
+    { title: 'Landscape and hardscape', href: '/landscape-hardscape/', image: '/images/patio-pergola-louvered-fire-pit-palms-dusk.webp' },
+    { title: 'Pools', href: '/pools/', image: '/images/home-pool-covered-patio-dusk.webp' },
+    { title: 'Roofing', href: '/roofing/', image: '/images/full-home-remodeling-drone.webp' },
   ],
   strip: { title: 'Not sure where to start?', text: 'We’ll walk through your home with you and help you decide what to do first.' },
   questions: [
     ['What changes the cost of a remodel?', 'We price the work, not the square footage. Keeping the sink and appliances where they are limits utility changes; moving them to an island can mean opening floors, rerouting plumbing and adding electrical work. We go over those choices with you on site.'],
     ['Should we remodel or add a room?', 'We always start with the rooms you already have. An unused dining room might be enough for a home office. If every room is in use, we look at where an addition could fit and how much yard you want to keep.'],
     ['What should I bring to the first visit?', 'We ask for a short list of what you want to change. Floor plans, photos of finishes you like or a target budget help too, so we can set priorities together.'],
-    ['What happens after the estimate?', 'We go over the proposed work, materials, labor and cleanup with you. Once you decide to go ahead, we handle the planning, permits and inspections, and our project manager walks through the finished work with you.'],
+    ['What happens after the estimate?', 'We go over the proposed work, materials, labor and cleanup with you. Once you decide to go ahead, we handle the plans, renderings, permits and inspections, and our project manager walks through the finished work with you.'],
     ['Do you serve my area?', 'We work around our three offices. Call (650) 610-2484 or add your city to the form below and we’ll confirm a visit.'],
   ],
 
@@ -319,7 +303,7 @@ export const APPROACH = {
     {
       title: 'In-person estimates, transparent quotes',
       text: 'Someone from our team comes out, looks at the job and prices it on the spot where possible. The quote spells out materials, labor and cleanup with nothing hidden, and financing is there if you want to spread the cost.',
-      tags: ['Free estimate', 'Financing available'],
+      tags: ['Free consultation', 'Financing available'],
       quote: 'I originally called for an estimate, but after speaking to them about the many different options, I was confident they could get the job done.',
       name: 'Abdiel Thaddeus',
       image: img('2020/08/rsz_amsterdam-home-renovation-project-livingroom-scaled.jpg'),
@@ -328,7 +312,7 @@ export const APPROACH = {
     {
       title: 'We handle everything, start to finish',
       text: 'You won’t be chasing paperwork. We draw up the plan, pull the permits, do the work and book the inspections. Holding a General B license alongside our specialty licenses means our crews can solve whatever turns up on site.',
-      tags: ['Planning and permits', 'Inspections arranged'],
+      tags: ['Plans and renderings', 'Permits and inspections'],
       quote: 'They were extremely professional and they walked me through the entire process. The final work was perfect. I didn’t have any issues.',
       name: 'Gray Brooks',
       image: img('2020/08/Roofing-1.png'),
@@ -370,37 +354,37 @@ export const FAQS = {
   text: 'Got more questions? Send us a message below.',
   cta: { label: 'Get in touch', href: '/contact-us/' },
   items: [
-    { q: 'What areas do you serve?', a: 'We work on homes and businesses around our three offices. Give us a call to check your address.' },
+    { q: 'What areas do you serve?', a: 'We work on homes around our three offices. Give us a call to check your address.' },
     { q: 'Are you licensed and insured?', a: 'Yes. We are licensed, bonded and insured, and we hold three California contractor licenses under CSLB #1011228: General B, C-39 Roofing and C-33 Painting.' },
-    { q: 'Do you offer free estimates?', a: 'Yes, and they happen in person. We look at the actual job before we price it, and the quote lists materials, installation and cleanup up front.' },
+    { q: 'Do you offer free consultations?', a: 'Yes, and they happen in person. We look at the actual job before we price it, and the quote lists materials, installation and cleanup up front.' },
     { q: 'Do you offer financing?', a: 'Yes. Financing lets you start the project now and pay over time. Bring it up during your estimate and we’ll go through the options.' },
     { q: 'Do you guarantee your work?', a: 'Yes. On top of each manufacturer’s warranty we guarantee our own workmanship: if something we built gives you trouble, we pay for the labor, parts and whatever else the fix takes.' },
-    { q: 'Do you handle permits and inspections?', a: 'Yes. Planning, permits, the work itself and booking the inspections are all part of the job, so you don’t have to deal with the city yourself.' },
+    { q: 'Do you handle permits and inspections?', a: 'Yes. Plans, renderings, permits, the work itself and booking the inspections are all part of the job, so you don’t have to deal with the city yourself.' },
     { q: 'Do you offer any discounts?', a: 'Yes. Seniors, veterans, active duty military, police and front-line medical workers get a discount. Mention it when you book your estimate.' },
     { q: 'What roofing services do you offer?', a: 'Inspections, repairs, full replacements and re-roofs, new installations, leak repair, storm and wind damage repair, emergency repairs, and help with roof insurance claims, for houses and commercial buildings.' },
     { q: 'What roofing materials do you install?', a: 'Homes get asphalt shingles or tile. Flat residential roofs and commercial buildings get CertainTeed commercial systems, and our roofing materials come from CertainTeed and Owens Corning.' },
-    { q: 'What kinds of projects do you take on?', a: 'Roofs first, plus exterior painting, heat-resistant paint, windows, patio covers, pavers and concrete, foundation retrofits and solar, on homes and commercial property. Kitchens, bathrooms, electric panels, stucco and siding too.' },
+    { q: 'What kinds of projects do you take on?', a: 'Full home remodels, room additions, ADUs and garage conversions, plus kitchens, bathrooms, landscape and hardscape, pools and roofing.' },
   ],
 };
 
 export const CONTACT = {
   badge: 'Contact',
-  title: 'Let’s walk through your project.',
-  accent: 'your project.',
-  text: 'Tell us what you’d like to change, and we’ll call to set up a free estimate at your home.',
-  services: [...primary.map(item => item.label), 'Exterior painting', 'Commercial exterior painting', 'Heat-resistant (lifetime) paint', 'Windows', 'Patio covers', 'Pavers and cement', 'Foundation retrofitting', 'Solar', 'Other'],
+  title: 'Let’s design your dream home.',
+  accent: 'your dream home.',
+  text: 'Tell us what you’d like to change, and we’ll call to set up a free consultation at your home.',
+  services: ['Full Home Remodel', 'Room Additions', 'ADUs & Garages', 'Kitchen Remodeling', 'Bathroom Remodeling', 'Landscape & Hardscape', 'Pools', 'Roofing', 'Other'],
 };
 
 export const META = {
-  title: 'Home remodeling contractor for additions, ADUs and roofs',
-  description: 'Hire a family-run home remodeling contractor for whole-home remodels, room additions, garage conversions and roofing. Request a free in-home estimate.',
+  title: 'Luxury home remodeling contractor — remodels, additions, ADUs',
+  description: 'Hire a family-run luxury home remodeling contractor for whole-home remodels, additions, ADUs, kitchens, bathrooms, pools and landscapes. Free consultation.',
 };
 
 // Home page sections added with the December 2026 design (the layout follows the reference the owner chose; headings are sentence case in
 // Gemini's inviting, second-person voice since December 15 2026: short three large photo tiles, the service areas as a line of city names, a journal row). Facts only from the sections above.
 // The brand panel under the footer on every page (owner, December 21 2026): this photo, the gold logo (HERO.logo) and the full name as a
 // wordmark. The photo is the owner's, not a GCR job, so it carries no caption.
-export const BRAND_PANEL = { image: '/images/green-craftsman-porch.webp', word: 'Golden City Remodeling' };
+export const BRAND_PANEL = { image: '/images/hillside-home-pool-bay-view-dusk.webp', word: 'Golden City Remodeling' };
 
 export const HOME = {
   listingLink: { label: 'View all roofing', href: '/roofing/' },
@@ -409,7 +393,7 @@ export const HOME = {
     items: [
       { label: 'Roofing', text: 'Inspections, repairs, re-roofs and new roofs', href: '/roofing/', image: img('2020/08/rsz_re-roofing-scaled.jpg'), alt: 'Close view of new dark architectural shingles on a roof' },
       { label: 'Residential', text: 'Paint, windows, patios, foundations and remodels', href: '/residential-remodeling/', image: img('2020/08/IMG_3671.jpg'), alt: 'A large two-story home painted blue with white trim' },
-      { label: 'Commercial', text: 'Roofing, exterior painting and remodeling for business property', href: '/commercial-roofing-services/', image: img('2021/01/flat-tile-roof.png'), alt: 'A building’s white flat roof with vents and skylights, seen from above between tile roofs' },
+      { label: 'Commercial', text: 'Roofing, exterior painting and remodeling for business property', href: '/commercial-roofing-services/', image: '/images/commercial-office-glass-tower-wood-eaves.webp', alt: 'A two-story office building with a glass corner, wood eaves and white walls beside a parking lot' },
     ],
   },
   steps: [
@@ -433,7 +417,7 @@ export const HOME = {
     badge: 'From our blog',
     title: 'We share what we’ve learned on the job.',
     accent: 'on the job.',
-    posts: ['/how-to-choose-the-right-exterior-house-paint-colors/', '/patio-roof-vs-pergola/', '/what-is-the-purpose-of-argon-gas-windows/'],
+    posts: ['/patio-roof-vs-pergola/', '/just-5-of-our-favorite-angelus-paving-stones/', '/4-types-of-roof-tiles/'],
   },
   faq: {
     badge: 'Answers',
@@ -446,28 +430,24 @@ export const HOME = {
     ],
   },
   journal: { title: 'Read our journal', link: { label: 'View all articles', href: '/blogs/' } },
-  cta: { image: '/images/living-room-kitchen-vaulted.webp', text: 'Planning a remodel, room addition or ADU? Tell us about it and we’ll set up a free, in-person estimate.' },
-  footer: 'We remodel homes, build room additions and convert garages into ADUs.',
+  cta: { image: '/images/living-room-kitchen-vaulted.webp', text: 'Planning a luxury remodel, room addition or ADU? Tell us about it and we’ll set up a free, in-person consultation.' },
+  footer: 'We build luxury home remodels, room additions, ADUs, pools and outdoor living spaces.',
 };
 
-// The free estimate steps (owner, December 21 2026: "click cta to a free estimate as an onboarding stepper form"). Every link to the
+// The free consultation steps (owner, December 21 2026: "click cta to a free consultation as an onboarding stepper form"). Every link to the
 // estimate page or to #contact opens components/EstimateStepper.jsx over the page; the answers are sent through /api/contact as one
 // message. `match` lists other names a service arrives under (the hero finder, the home picker's ?service=, the page the visitor is on).
 export const ESTIMATE_FLOW = {
   services: [
     { value: 'Full home remodel', icon: 'blueprint', match: ['Full Home Remodel', '/residential-remodeling/'] },
-    { value: 'Kitchen remodeling', icon: 'cooking-pot', match: ['/kitchen-remodeling/'] },
-    { value: 'Bathroom remodeling', icon: 'bathtub', match: ['/bathroom-remodeling/'] },
     { value: 'Room addition', icon: 'bed', match: ['Room Additions', '/room-additions/'] },
-    { value: 'ADU or garage conversion', icon: 'garage', match: ['ADU & Garage Conversions', '/adu-garage-conversions/'] },
-    { value: 'Roofing', icon: 'house-line', match: ['/roofing/'] },
-    { value: 'Painting', icon: 'paint-roller', match: ['Exterior painting', 'Heat-resistant (lifetime) paint', '/exterior-painting/', '/lifetime-paint/'] },
-    { value: 'Windows or siding', icon: 'frame-corners', match: ['Windows', '/window-replacement/', '/siding-replacement/'] },
-    { value: 'Patio cover or pavers', icon: 'sun-horizon', match: ['Patio covers', 'Pavers and cement', '/patio-covers/', '/pavers-and-cement/'] },
-    { value: 'Foundation work', icon: 'pulse', match: ['Foundation retrofitting', '/earthquake-retrofitting/', '/foundation-repair/'] },
-    { value: 'Solar panels', icon: 'solar-panel', match: ['Solar', '/solar-panel/'] },
-    { value: 'Commercial project', icon: 'storefront', match: ['Commercial exterior painting', '/commercial-remodeling/', '/commercial-exterior-services/', '/commercial-roofing-services/'] },
-    { value: 'Something else', icon: 'toolbox', match: ['Other'] },
+    { value: 'ADU or garage conversion', icon: 'garage', match: ['ADUs & Garages', '/adu-garage-conversions/'] },
+    { value: 'Kitchen remodeling', icon: 'cooking-pot', match: ['Kitchen Remodeling', '/kitchen-remodeling/'] },
+    { value: 'Bathroom remodeling', icon: 'bathtub', match: ['Bathroom Remodeling', '/bathroom-remodeling/'] },
+    { value: 'Landscape and hardscape', icon: 'plant', match: ['Landscape & Hardscape', 'Patio cover or pavers', '/landscape-hardscape/', '/patio-covers/', '/pavers-and-cement/'] },
+    { value: 'Pool', icon: 'waves', match: ['Pools', '/pools/'] },
+    { value: 'Roofing', icon: 'house-line', match: ['/roofing/', '/commercial-roofing-services/'] },
+    { value: 'Something else', icon: 'toolbox', match: ['Other', 'Painting', 'Windows or siding', 'Foundation work', 'Solar panels', 'Commercial project'] },
   ],
   property: ['House', 'Condo or townhouse', 'Rental property', 'Business property'],
   timing: ['As soon as possible', 'In the next 1–3 months', 'In 3–6 months', 'Just exploring'],
@@ -484,9 +464,9 @@ export const PROCESS = {
   accent: 'the same way.',
   text: 'Five steps and one project manager, who keeps you posted at each one.',
   steps: [
-    { title: 'First visit', text: 'We visit your home for a free estimate, listen to how you use it and measure the rooms.', image: '/images/black-siding-home-wood-garage.webp', alt: 'A single-story home with black vertical siding and a wood garage door at sunset' },
-    { title: 'Design', text: 'We draw the new layout and review it with you before anything is built.', image: '/images/kitchen-cream-marble-island-garden-doors.webp', alt: 'A cream kitchen with a marble island, a walnut-lined range alcove and tall glass doors to the garden' },
-    { title: 'Plans and permits', text: 'We prepare the plans and apply for the permits your city requires.', image: '/images/wood-clad-two-story-home.webp', alt: 'A two-story home with vertical wood siding and wide windows at dusk' },
+    { title: 'First visit', text: 'We visit your home for a free consultation, listen to how you use it and measure the rooms.', image: '/images/black-siding-home-wood-garage.webp', alt: 'A single-story home with black vertical siding and a wood garage door at sunset' },
+    { title: 'Design', text: 'We draw the new layout and show it to you in renderings before anything is built.', image: '/images/kitchen-cream-marble-island-garden-doors.webp', alt: 'A cream kitchen with a marble island, a walnut-lined range alcove and tall glass doors to the garden' },
+    { title: 'Plans, renderings and permits', text: 'We finish the plans and renderings with you, then apply for the permits your city requires.', image: '/images/wood-clad-two-story-home.webp', alt: 'A two-story home with vertical wood siding and wide windows at dusk' },
     { title: 'Construction', text: 'We build, the city inspects along the way, and our project manager keeps you posted.', image: '/images/whole-home-remodel-living-room-kitchen.webp', alt: 'An open living room and kitchen with wood beams and glass doors to the garden' },
     { title: 'Final walkthrough', text: 'Our project manager walks through the finished rooms with you before we call the job done.', image: '/images/kitchen-white-shaker-navy-island.webp', alt: 'A white shaker kitchen with a navy island, white tile, black handles and oak floors' },
   ],
@@ -503,15 +483,15 @@ export const PLANNER = {
     { icon: 'house-line', text: 'Tell us about your home' },
     { icon: 'handshake', text: 'We call to set up a visit' },
   ],
-  button: 'Plan my remodel',
+  button: 'Free Consultation',
 };
 export const WHY = {
   badge: 'Why homeowners hire us',
-  title: 'We stay with your remodel from start to finish.',
+  title: 'We stay with your luxury remodel from start to finish.',
   accent: 'from start to finish.',
   items: [
     { icon: 'hard-hat', title: 'One project manager', text: 'Our project manager keeps you posted from the first visit to the final walkthrough.' },
-    { icon: 'blueprint', title: 'Plans and permits', text: 'We draw the plans, apply for the permits and book the inspections.' },
+    { icon: 'blueprint', title: 'Plans, renderings and permits', text: 'We draw the plans, show you the finished rooms in renderings, then handle the permits and inspections.' },
     { icon: 'handshake', title: 'Clear estimates', text: 'We look at the job in person, then list the materials, labor and cleanup.' },
     { icon: 'certificate', title: 'Licensed for the job', text: 'We hold general building, roofing and painting licenses, and we’re bonded and insured.' },
   ],

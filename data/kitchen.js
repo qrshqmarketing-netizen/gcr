@@ -8,12 +8,12 @@ export const KITCHEN = {
     badge: 'Kitchen planner',
     title: 'Which layout fits your kitchen?',
     accent: 'fits your kitchen?',
-    text: 'Pick a layout and what bugs you today. We’ll add both to your free estimate request.',
+    text: 'Pick a layout and what bugs you today. We’ll add both to your free consultation request.',
     layoutLabel: 'What shape could work?',
     bugLabel: 'What bugs you today?',
     spots: ['Fridge', 'Sink', 'Range'],
     path: 'The gold line is the walk between the fridge, the sink and the range.',
-    button: 'Plan my kitchen',
+    button: 'Free Consultation',
     layouts: [
       { id: 'galley', name: 'Galley', text: 'Two facing runs of counter make good use of a narrow room.' },
       { id: 'l', name: 'L-shape', text: 'Counters along two walls leave the room open to a table.' },
@@ -92,7 +92,7 @@ export const KITCHEN = {
     phases: [
       { name: 'You can still cook', items: [
         ['We visit', 'We listen and measure your kitchen.'],
-        ['We draw', 'You compare layouts drawn to scale.'],
+        ['We draw', 'You compare layouts and renderings of your kitchen.'],
         ['You choose', 'Cabinets, counters and appliances.'],
         ['We get permits', 'We prepare the plans, apply, and arrange the inspections.'],
       ] },

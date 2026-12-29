@@ -9,10 +9,10 @@ import InView from './InView';
 
 // The lot on the Room Additions page (owner, December 23 2026: "high end luxurious quality"): an architect's model at dusk with the new room
 // lit up inside. Two radio groups (which room, which side of the house) choose one of twelve pictures; the next one comes up like a light
-// once it has loaded. Once the visitor has picked something, the button carries it to the free estimate steps (EstimateStepper reads
+// once it has loaded. Once the visitor has picked something, the button carries it to the free consultation steps (EstimateStepper reads
 // ?addition=). Pictures: scripts/room-additions/.
 const L = ADDITIONS.lot;
-const pic = (id) => ({ src: `/images/room-additions/lot-${id}.webp`, srcSet: `/images/room-additions/lot-${id}-s.webp 800w, /images/room-additions/lot-${id}.webp 1440w`, sizes: '(min-width: 1320px) 1240px, 110vw' });
+const pic = (id) => ({ src: `/images/room-additions/lot-${id}-light.webp`, srcSet: `/images/room-additions/lot-${id}-light-s.webp 800w, /images/room-additions/lot-${id}-light.webp 1440w`, sizes: '(min-width: 1320px) 1240px, 110vw' });
 
 export default function LotPlanner() {
   const [room, setRoom] = useState(L.rooms[0]);

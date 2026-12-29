@@ -78,7 +78,7 @@ export default function RemodelPage({ page, crumbs, badge }) {
         <div className="container">
           <div className="lx-top rh-ask">
             <Head s={R.choose} id="rm-choose" left ghost="Ask" />
-            <div className="cta-row"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
+            <div className="cta-row"><ArrowButton href={ESTIMATE.href} tone="gold">Free Consultation</ArrowButton><CallLink /></div>
           </div>
           <ChooseDesk />
         </div>
@@ -103,7 +103,7 @@ export default function RemodelPage({ page, crumbs, badge }) {
       <AreaCards path={page.path} s={R.areas} />
       <ServiceGallery path={page.path} />
       <Questions s={R.faq} path={page.path} />
-      <NextServices s={R.next} />
+      <NextServices s={R.next} path={page.path} />
     </PageShell>
   );
 }

@@ -96,7 +96,7 @@ export default function KitchenPage({ page, crumbs, badge }) {
         <div className="container kt-bring">
           <div>
             <Head s={K.bring} id="kt-bring" left ghost="Visit" />
-            <div className="cta-row"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
+            <div className="cta-row"><ArrowButton href={ESTIMATE.href} tone="gold">Free Consultation</ArrowButton><CallLink /></div>
             {review ? (
               <figure className="visit-review">
                 <blockquote>“{review.text}”</blockquote>
@@ -110,7 +110,7 @@ export default function KitchenPage({ page, crumbs, badge }) {
 
       <ServiceGallery path={page.path} />
       <Questions s={K.faq} path={page.path} />
-      <NextServices s={K.next} />
+      <NextServices s={K.next} path={page.path} />
       <AreaCards path={page.path} s={K.areas} plain />
     </PageShell>
   );

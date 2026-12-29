@@ -8,10 +8,10 @@ export const BATHROOM = {
     badge: 'Bathroom planner',
     title: 'Shower, tub or both?',
     accent: 'or both?',
-    text: 'Pick one, then tell us who uses the room. We’ll add both to your free estimate request.',
+    text: 'Pick one, then tell us who uses the room. We’ll add both to your free consultation request.',
     bathLabel: 'How do you want to bathe?',
     whoLabel: 'Who uses it most?',
-    button: 'Plan my bathroom',
+    button: 'Free Consultation',
     baths: [
       { id: 'shower', name: 'Walk-in shower', text: 'A walk-in shower is easier to step into and to clean.' },
       { id: 'tub', name: 'Tub', text: 'A tub suits small children and long soaks.' },
@@ -93,7 +93,7 @@ export const BATHROOM = {
     accent: 'one project manager.',
     items: [
       ['We visit', 'We listen and measure your bathroom.'],
-      ['We plan', 'We go over the layout with you.'],
+      ['We plan', 'We go over the layout and renderings with you.'],
       ['You choose', 'Tile, fixtures and vanity.'],
       ['We get permits', 'We prepare the plans, apply, and arrange the inspections.'],
       ['We take out', 'The old finishes go. We check the framing and pipes.'],

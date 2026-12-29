@@ -8,11 +8,11 @@ export const SOLAR = {
     badge: 'Roof planner',
     title: 'What does your roof give us?',
     accent: 'give us?',
-    text: 'Tell us three things about your roof. We’ll add them to your free estimate request.',
+    text: 'Tell us three things about your roof. We’ll add them to your free consultation request.',
     faceLabel: 'Which way does the biggest side face?',
     onLabel: 'What’s on it or over it?',
     ageLabel: 'How old is the roof?',
-    button: 'Plan my solar',
+    button: 'Free Consultation',
     faces: [
       { id: 'south', name: 'South', text: 'A south side gets sun for most of the day.' },
       { id: 'eastwest', name: 'East and west', text: 'One side works in the morning and the other in the afternoon.' },

@@ -8,10 +8,10 @@ export const PATIO = {
     badge: 'Patio planner',
     title: 'What will you do in the shade?',
     accent: 'in the shade?',
-    text: 'Pick a cover and what goes under it. We’ll add both to your free estimate request.',
+    text: 'Pick a cover and what goes under it. We’ll add both to your free consultation request.',
     coverLabel: 'Which cover do you like?',
     useLabel: 'What goes under it?',
-    button: 'Plan my cover',
+    button: 'Free Consultation',
     covers: [
       { id: 'solid', name: 'Solid', text: 'A solid Alumawood cover gives full shade and needs no wiring.' },
       { id: 'insulated', name: 'Insulated', text: 'We build an insulated cover to take lights and a ceiling fan.' },
@@ -25,7 +25,7 @@ export const PATIO = {
       { id: 'car', name: 'A car or boat', text: 'We build carports the same way we build patio covers.' },
     ],
   },
-  what: { badge: 'What it is', title: 'One more room, without the walls.', accent: 'without the walls.', image: '/images/garden-lounge.webp', alt: 'White timber patio cover above a garden seating area' },
+  what: { badge: 'What it is', title: 'One more room, without the walls.', accent: 'without the walls.', image: '/images/patio-cover-poolside-lounge-swings.webp', alt: 'A covered wood deck with two sofas and two hanging daybeds, looking down a long pool' },
   weather: {
     badge: 'Three covers, one yard',
     title: 'See each one in sun, rain and dark.',

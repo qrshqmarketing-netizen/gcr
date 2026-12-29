@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { AREA_OFFICES, SERVICES, serviceName } from '@/data/site';
+import { AREA_OFFICES, SERVICES, offered, serviceName } from '@/data/site';
 import { PAGE_FAQS } from '@/data/faqs';
 import Accent from './Accent';
 import RemodelIcon from './RemodelIcon';
@@ -51,13 +51,16 @@ export function Questions({ s, path }) {
 }
 
 // Related services as the home page's photo cards: a path takes its photo and name from SERVICES.cards, or give { title, href, image }
-export function NextServices({ s }) {
+export function NextServices({ s, path }) {
+  // Only services we list; the rest of the menu fills any gap
+  const named = s.services.map((x) => (typeof x === 'string' ? SERVICES.cards.find((c) => c.href === x) : x)).filter((c) => c && offered(c.href));
+  const cards = [...named, ...SERVICES.cards.filter((c) => c.href !== path && !named.some((n) => n.href === c.href))].slice(0, 4);
   return (
     <section className="rm rm-cream rm-next" aria-labelledby="rm-next">
       <div className="container">
         <Head s={s} id="rm-next" ghost="Next" />
         <ul className="offer-grid">
-          {s.services.map((x) => (typeof x === 'string' ? SERVICES.cards.find((c) => c.href === x) : x)).map((c) => (
+          {cards.map((c) => (
             <li key={c.href}>
               <a href={c.href}>
                 <span className="offer-photo"><Image src={c.image} alt="" fill sizes="(min-width: 1200px) 420px, (min-width: 810px) 60vw, 70vw" quality={75} /></span>

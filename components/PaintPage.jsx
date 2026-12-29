@@ -128,7 +128,7 @@ export default function PaintPage({ page, crumbs, badge }) {
             <Head s={P.quote} id="pt-quote" left ghost="Price" />
             <h3>{P.quote.ask.title}</h3>
             <ul>{P.quote.ask.items.map((q) => <li key={q}>{q}</li>)}</ul>
-            <div className="cta-row"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
+            <div className="cta-row"><ArrowButton href={ESTIMATE.href} tone="gold">Free Consultation</ArrowButton><CallLink /></div>
           </div>
           <InView className="pw-sheet" amount={0.4}><div>
             <h3>{P.quote.sheet}</h3>
@@ -142,7 +142,7 @@ export default function PaintPage({ page, crumbs, badge }) {
 
       <ServiceGallery path={page.path} />
       <Questions s={P.faq} path={page.path} />
-      <NextServices s={P.next} />
+      <NextServices s={P.next} path={page.path} />
       <AreaCards path={page.path} s={P.areas} plain />
     </PageShell>
   );

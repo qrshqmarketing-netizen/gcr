@@ -5,24 +5,24 @@
 import { PAGES } from './pages';
 import { POSTS } from './posts';
 import { PAGE_FAQS } from './faqs';
-import { BUSINESS, FAQS, META, OFFICES, SERVICE_GROUPS, SITE_URL, areaSentence, pageTopic } from './site';
+import { BUSINESS, FAQS, META, OFFICES, SERVICE_GROUPS, SITE_URL, areaSentence, offered, pageTopic } from './site';
 
 // The date the site's content last changed, for the sitemap and the OKF log (Cache Components: no clock reads while rendering).
-export const SITE_UPDATED = '2026-12-24';
+export const SITE_UPDATED = '2026-12-29';
 
-const GROUP_LABEL = { roofing: 'Roofing', residential: 'Residential remodeling and exteriors', commercial: 'Commercial' };
+const GROUP_LABEL = { roofing: 'Roofing', residential: 'Luxury home remodeling and outdoor living', commercial: 'Commercial roofing' };
 const url = (path) => `${SITE_URL}${path}`;
 const text = (b) => b.p ?? (b.list ? b.list.map((x) => `- ${x}`).join('\n') : null);
 
-export const SERVICES = Object.values(PAGES).filter((p) => SERVICE_GROUPS.includes(p.group));
+export const SERVICES = Object.values(PAGES).filter((p) => SERVICE_GROUPS.includes(p.group) && offered(p.path));
 // "/roofing/roof-repair/" -> "roof-repair"
 export const okfSlug = (path) => path.split('/').filter(Boolean).at(-1);
 
 const facts = () => [
   `Founded in ${BUSINESS.founded}, family-owned.`,
   `California contractor licenses General B, C-39 Roofing and C-33 Painting under CSLB #${BUSINESS.license}; licensed, bonded and insured.`,
-  'Free estimates, in person: we look at the job before we price it, and the quote lists materials, installation and cleanup up front.',
-  'Plans, permits and inspections are handled as part of the job.',
+  'Free consultations, in person: we look at the job before we price it, and the quote lists materials, installation and cleanup up front.',
+  'Plans, renderings, permits and inspections are handled as part of the job.',
   'Financing is available.',
   'Discounts for seniors, veterans, active duty military, police and front-line medical workers.',
 ];
@@ -51,10 +51,10 @@ export function llmsTxt() {
     '## Company',
     '',
     `- [About us](${url('/about-us/')}): ${PAGES['/about-us/'].description}`,
-    `- [Free estimates](${url('/free-estimates/')}): Book a free in-person estimate.`,
+    `- [Free consultations](${url('/free-estimates/')}): Book a free in-person consultation.`,
     `- [Contact](${url('/contact-us/')}): Phone numbers, office addresses and hours.`,
     `- [All services](${url('/services/')}): Every service on one page.`,
-    `- [Photo gallery](${url('/gallery/')}): Design ideas for homes, kitchens, living spaces, bathrooms, ADUs, patios and solar.`,
+    `- [Photo gallery](${url('/gallery/')}): Design ideas for homes, kitchens, living spaces, bathrooms, ADUs, patios and pools.`,
     `- [Careers](${url('/careers/')}): ${PAGES['/careers/'].description}`,
     '',
     '## Knowledge bundle',
@@ -77,7 +77,7 @@ const generated = `generated:\n  by: "process:gcr-site"\n  at: "${SITE_UPDATED}T
 
 function businessConcept() {
   return [
-    frontmatter({ type: 'Organization', title: BUSINESS.legalName, description: META.description, resource: url('/'), tags: ['home remodeling contractor', 'roofing contractor', 'general contractor'] }).replace(/---\n$/, `${generated}\n---\n`),
+    frontmatter({ type: 'Organization', title: BUSINESS.legalName, description: META.description, resource: url('/'), tags: ['luxury home remodeling contractor', 'roofing contractor', 'general contractor'] }).replace(/---\n$/, `${generated}\n---\n`),
     `# ${BUSINESS.legalName}`,
     '',
     ...facts().map((f) => `- ${f}`),

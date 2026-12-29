@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { BRAND_PANEL, BUSINESS, CONTACT, ESTIMATE, HERO, HOME, MENU, OFFICES } from '@/data/site';
+import { BRAND_PANEL, BUSINESS, CONTACT, ESTIMATE, HERO, HOME, MENU, OFFICES, REVIEWS } from '@/data/site';
 import ContactForm from './ContactForm';
 import { Logo, SocialIcon } from './icons';
 import Flip from './Flip';
@@ -7,9 +7,14 @@ import TiltLogo from './TiltLogo';
 import RemodelIcon from './RemodelIcon';
 import Accent from './Accent';
 
-// Contact, as the reference's closing call to action: a full-width photo under a dark shade, the heading ("Interested? Get in touch") with
-// the line, the three offices with their own numbers, the hours and the social profiles at the left, and the form on a white card at the right.
-export function Contact() {
+// The review beside the form (owner, December 29 2026: "a testimonial instead of the addresses"): the one closest to the page, word for word from REVIEWS
+const QUOTE = [[/kitchen|bathroom/, 'Aubrie Beasley'], [/roof/, 'Gray Brooks']];
+const quoteFor = (path = '/') => REVIEWS.items.find((r) => r.name === (QUOTE.find(([re]) => re.test(path))?.[1] ?? 'Violet Vivao'));
+
+// Contact, as the reference's closing call to action: a full-width photo under a dark shade, the heading with a client's review at the left and the form on a
+// white card at the right. The offices, hours and social profiles are in the footer right below.
+export function Contact({ path }) {
+  const r = quoteFor(path);
   return (
     <section className="contact" id="contact">
       <Image className="contact-bg" src={HOME.cta.image} alt="" fill sizes="100vw" quality={70} />
@@ -19,39 +24,11 @@ export function Contact() {
             <p className="eyebrow light">{CONTACT.badge}</p>
             <h2 className="h2" data-ghost="Contact" data-split><Accent text={CONTACT.title} accent={CONTACT.accent} /></h2>
             <p className="lead">{CONTACT.text}</p>
-            <dl className="details">
-              {OFFICES.map((o) => (
-                <div key={o.name}>
-                  <dt>{o.name}</dt>
-                  <dd>
-                    {o.street}, {o.city}, {o.region} {o.zip}
-                    <br />
-                    <a href={o.tel}>{o.phone}</a>
-                  </dd>
-                </div>
-              ))}
-              <div>
-                <dt>Hours</dt>
-                <dd>
-                  {BUSINESS.hours.map((h) => (
-                    <span key={h.days}>
-                      {h.days}: {h.time}
-                      <br />
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            </dl>
-            <p className="follow">Follow us</p>
-            <ul className="social light">
-              {BUSINESS.social.map((s) => (
-                <li key={s.name}>
-                  <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}>
-                    <SocialIcon name={s.name} />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <figure className="ct-quote">
+              <RemodelIcon name="quotes" />
+              <blockquote><p>{r.text}</p></blockquote>
+              <figcaption><b>{r.name}</b>Google review</figcaption>
+            </figure>
           </div>
           <div data-reveal data-reveal-delay="0.1">
             <ContactForm />
@@ -59,6 +36,27 @@ export function Contact() {
         </div>
       </div>
     </section>
+  );
+}
+
+// The three offices as cards: the city, the address on its own lines, the office's own number and directions
+export function Offices() {
+  return (
+    <ul className="ft-offices">
+      {OFFICES.map((o) => {
+        const where = `${o.street}, ${o.city}, ${o.region} ${o.zip}`;
+        return (
+          <li key={o.name}>
+            <h3>{o.city}</h3>
+            <address>{o.street}<br />{o.city}, {o.region} {o.zip}</address>
+            <p>
+              <a href={o.tel}>{o.phone}</a>
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(where)}`} target="_blank" rel="noopener" aria-label={`Directions to our ${o.city} office`}>Directions</a>
+            </p>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -87,7 +85,7 @@ export function Footer({ year }) {
               ))}
             </ul>
             <a className="btn btn-light" href={ESTIMATE.href}>
-              <Flip text="Get a free estimate" />
+              <Flip text="Free Consultation" />
             </a>
           </div>
           <nav className="footer-big" aria-label="Footer">
@@ -107,29 +105,20 @@ export function Footer({ year }) {
           </nav>
           <div className="footer-side">
             <div>
-              <h2>Contact</h2>
-              <ul>
-                <li>
-                  <a href={BUSINESS.tel}>{BUSINESS.phone}</a>
-                </li>
-                {OFFICES.map((o) => (
-                  <li key={o.name}>
-                    {o.street}, {o.city}, {o.region} {o.zip}
-                  </li>
-                ))}
-              </ul>
+              <h2>Call us</h2>
+              <ul><li><a href={BUSINESS.tel}>{BUSINESS.phone}</a></li></ul>
             </div>
             <div>
               <h2>Hours</h2>
               <ul>
-                {BUSINESS.hours.map((h) => (
-                  <li key={h.days}>
-                    {h.days}: {h.time}
-                  </li>
-                ))}
+                {BUSINESS.hours.map((h) => <li key={h.days} className="ft-hours"><span>{h.days}</span><span>{h.time}</span></li>)}
               </ul>
             </div>
           </div>
+        </div>
+        <div className="ft-where">
+          <h2>Our offices</h2>
+          <Offices />
         </div>
         <div className="footer-cols">
           {groups.map((g) => (
@@ -161,7 +150,6 @@ export function Footer({ year }) {
       </div>
     </footer>
     <BrandPanel />
-      <CallButton />
     </>
   );
 }
@@ -196,18 +184,5 @@ function BrandPanel() {
         </p>
       </div>
     </div>
-  );
-}
-
-// A floating call button, bottom right on every page (the warm gold theme, after dream-home-remodeling.com's "Contact us" bubble): the main
-// office's number. On phones only the gold circle shows.
-function CallButton() {
-  return (
-    <a className="call-fab" href={BUSINESS.tel} aria-label={`Call us at ${BUSINESS.phone}`}>
-      <span className="call-fab-label" aria-hidden="true">Call {BUSINESS.phone}</span>
-      <span className="call-fab-icon" aria-hidden="true">
-        <RemodelIcon name="phone" />
-      </span>
-    </a>
   );
 }

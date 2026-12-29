@@ -8,10 +8,10 @@ export const COMMERCIAL_PAINT = {
     badge: 'Building planner',
     title: 'Who’s inside while we paint?',
     accent: 'while we paint?',
-    text: 'Pick your building and who uses it. We’ll add both to your free estimate request.',
+    text: 'Pick your building and who uses it. We’ll add both to your free consultation request.',
     typeLabel: 'What kind of building is it?',
     whoLabel: 'Who needs to get in and out?',
-    button: 'Plan my building',
+    button: 'Free Consultation',
     types: [
       { id: 'office', name: 'Office' },
       { id: 'shop', name: 'Storefront' },
@@ -26,7 +26,7 @@ export const COMMERCIAL_PAINT = {
     ],
     lease: 'FOR LEASE',
   },
-  what: { badge: 'What it is', title: 'A fresh coat for a working building.', accent: 'a working building.', image: 'https://gcr-socal.com/wp-content/uploads/2020/08/Eastown-exterior-1024x686-1.jpg', alt: 'The Eastown apartment building after its exterior was repainted gray' },
+  what: { badge: 'What it is', title: 'A fresh coat for a working building.', accent: 'a working building.' },
   arrive: {
     badge: 'First impressions',
     title: 'Walk up to your building like a customer.',
@@ -106,6 +106,7 @@ export const COMMERCIAL_PAINT = {
       { title: 'Color rules', text: 'Anything your landlord, association or brand requires' },
       { title: 'Known trouble', text: 'Leaks, cracks and spots that keep peeling' },
     ],
+    drawn: 'The 3D scenes on this page are illustrations, not photos of our jobs.',
   },
   areas: { badge: 'Where we work', title: 'We paint buildings around our three offices.', accent: 'our three offices.' },
   faq: { badge: 'Questions', title: 'What to know before we paint your building.', accent: 'before we paint your building.' },
@@ -114,7 +115,7 @@ export const COMMERCIAL_PAINT = {
     title: 'More for your building.',
     accent: 'your building.',
     services: [
-      { title: 'Commercial remodeling', href: '/commercial-remodeling/', image: 'https://gcr-socal.com/wp-content/uploads/2021/05/Commercial-office-building.png' },
+      { title: 'Commercial remodeling', href: '/commercial-remodeling/', image: '/images/commercial-office-reception-brick-loft.webp' },
       { title: 'Commercial roofing', href: '/commercial-roofing-services/', image: 'https://gcr-socal.com/wp-content/uploads/2020/08/3.-Foam-anf-1st-Elastomeric-commercial-roof.jpeg' },
       { title: 'Lifetime paint', href: '/lifetime-paint/', image: '/images/lifetime-paint.webp' },
       '/window-replacement/',

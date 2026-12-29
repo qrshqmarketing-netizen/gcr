@@ -11,7 +11,7 @@ import InView from './InView';
 // up on an architect's model of the property at dusk (owner, December 23 2026: "high end luxurious quality"). Once something is picked the
 // button carries it to the estimate steps (EstimateStepper reads ?adu=). Pictures: scripts/adu-garage-conversions/.
 const F = ADU.finder;
-const pic = (id) => ({ src: `/images/adu-garage-conversions/lot-${id}.webp`, srcSet: `/images/adu-garage-conversions/lot-${id}-s.webp 800w, /images/adu-garage-conversions/lot-${id}.webp 1440w`, sizes: '(min-width: 1320px) 1240px, 110vw' });
+const pic = (id) => ({ src: `/images/adu-garage-conversions/lot-${id}-light.webp`, srcSet: `/images/adu-garage-conversions/lot-${id}-light-s.webp 800w, /images/adu-garage-conversions/lot-${id}-light.webp 1440w`, sizes: '(min-width: 1320px) 1240px, 110vw' });
 
 export default function AduFinder() {
   const [who, setWho] = useState(F.who[0]);

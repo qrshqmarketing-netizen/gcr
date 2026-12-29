@@ -7,10 +7,10 @@ export const FOUNDATION = {
     badge: 'Sign finder',
     title: 'What have you noticed at home?',
     accent: 'noticed at home?',
-    text: 'Pick everything that fits. We’ll add it to your free estimate request.',
+    text: 'Pick everything that fits. We’ll add it to your free consultation request.',
     signsLabel: 'What do you see?',
     whenLabel: 'When did it start?',
-    button: 'Have us take a look',
+    button: 'Free Consultation',
     signs: [
       { id: 'base', name: 'Crack in the foundation', note: 'foundation crack' },
       { id: 'wall', name: 'Crack in a wall', note: 'wall crack' },
@@ -106,7 +106,7 @@ export const FOUNDATION = {
     items: [
       { title: 'We inspect it', text: 'We check the foundation and the signs you’ve seen, inside and out.' },
       { title: 'We explain what we found', text: 'You hear what’s wrong, what isn’t and what can wait.' },
-      { title: 'You get a free estimate', text: 'We give it to you in person before any work starts.' },
+      { title: 'You get a free consultation', text: 'We give it to you in person before any work starts.' },
       { title: 'We make the repairs', text: 'We carry out the work your foundation needs.' },
     ],
     side: { title: 'Would bolts help too?', text: 'Once the foundation is sound, we can also bolt your house to it, to help it ride out future tremors.', link: { label: 'See earthquake retrofitting', href: '/earthquake-retrofitting/' } },

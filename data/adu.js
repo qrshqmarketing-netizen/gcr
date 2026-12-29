@@ -8,11 +8,11 @@ export const ADU = {
     badge: 'ADU finder',
     title: 'Which ADU fits your property?',
     accent: 'fits your property?',
-    text: 'Answer two questions and see where we’d start. Your answers go into the free estimate request.',
+    text: 'Answer two questions and see where we’d start. Your answers go into the free consultation request.',
     whoLabel: 'Who’s moving in?',
     spaceLabel: 'What space could you use?',
     startLabel: 'We’d start with',
-    button: 'Plan my ADU',
+    button: 'Free Consultation',
     note: 'Your city’s rules decide which kinds your lot allows. We check them on the first visit.',
     who: [
       { id: 'parent', name: 'A parent', short: 'for a parent', text: 'For a parent, we keep the path to your house short and give them their own front door.' },
@@ -109,7 +109,7 @@ export const ADU = {
   },
   // The reference's process, as a set of plan sheets
   plans: {
-    badge: 'Plans and permits',
+    badge: 'Plans, renderings and permits',
     title: 'One set of plans, from first visit to front door.',
     accent: 'first visit to front door.',
     text: 'An ADU is a home of its own, so the city reviews the plans before we build.',
@@ -118,13 +118,13 @@ export const ADU = {
     note: 'The pictures on this page are illustrations.',
     sheets: [
       { title: 'First visit', text: 'We walk the lot, look at the garage and check your city’s rules.' },
-      { title: 'Drawings', text: 'We draw the entrance, kitchen, bathroom and sleeping area.' },
+      { title: 'Drawings and renderings', text: 'We draw every room, then show you the finished home in renderings.' },
       { title: 'City review', text: 'We handle the permit application. Your project manager keeps you updated.' },
       { title: 'Construction', text: 'We build it, with city inspections along the way.' },
       { title: 'Walkthrough', text: 'We walk the finished home with you.' },
     ],
   },
-  strip: { title: 'Not sure what your lot allows?', text: 'We’ll visit, look at the garage and the yard, and tell you which options fit. The estimate is free.' },
+  strip: { title: 'Not sure what your lot allows?', text: 'We’ll visit, look at the garage and the yard, and tell you which options fit. The consultation is free.' },
   areas: { badge: 'Where we work', title: 'We build ADUs around our three offices.', accent: 'our three offices.' },
   faq: { badge: 'Questions', title: 'What to know before you build an ADU.', accent: 'before you build an ADU.' },
   next: { badge: 'Related work', title: 'We can also give your own family more room.', accent: 'more room.', services: ['/room-additions/', '/residential-remodeling/', '/kitchen-remodeling/', '/bathroom-remodeling/'] },

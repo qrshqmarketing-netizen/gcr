@@ -137,16 +137,16 @@ export default function AduPage({ page, crumbs, badge }) {
 
       <section className="rm ag-offer">
         <div className="container">
-          <aside className="offer-strip" aria-label="Free estimate">
+          <aside className="offer-strip" aria-label="Free consultation">
             <div><h3>{A.strip.title}</h3><p>{A.strip.text}</p></div>
-            <div className="cta-row"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
+            <div className="cta-row"><ArrowButton href={ESTIMATE.href} tone="gold">Free Consultation</ArrowButton><CallLink /></div>
           </aside>
         </div>
       </section>
 
       <ServiceGallery path={page.path} />
       <Questions s={A.faq} path={page.path} />
-      <NextServices s={A.next} />
+      <NextServices s={A.next} path={page.path} />
       <AreaCards path={page.path} s={A.areas} plain />
     </PageShell>
   );

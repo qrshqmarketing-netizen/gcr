@@ -134,7 +134,7 @@ export default function SolarPage({ page, crumbs, badge }) {
           <div>
             <Head s={S.care} id="sl-care" left ghost="Care" />
             {S.care.paras.map((t) => <p key={t} className="pt-p">{t}</p>)}
-            <div className="cta-row ep-cta"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
+            <div className="cta-row ep-cta"><ArrowButton href={ESTIMATE.href} tone="gold">Free Consultation</ArrowButton><CallLink /></div>
           </div>
           <div className="sl-year" aria-hidden="true">
             <p>{S.care.caption}</p>
@@ -145,7 +145,7 @@ export default function SolarPage({ page, crumbs, badge }) {
 
       <ServiceGallery path={page.path} />
       <Questions s={S.faq} path={page.path} />
-      <NextServices s={S.next} />
+      <NextServices s={S.next} path={page.path} />
       <AreaCards path={page.path} s={S.areas} plain />
     </PageShell>
   );

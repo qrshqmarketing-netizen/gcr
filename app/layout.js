@@ -47,7 +47,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         {children}
-        {/* The free estimate steps, opened by any estimate link; icons rendered here so the icon file stays off the browser bundle */}
+        {/* The free consultation steps, opened by any estimate link; icons rendered here so the icon file stays off the browser bundle */}
         <EstimateStepper icons={Object.fromEntries(ESTIMATE_FLOW.services.map((s) => [s.icon, <RemodelIcon key={s.icon} name={s.icon} />]))} />
       </body>
     </html>

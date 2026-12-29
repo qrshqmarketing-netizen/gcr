@@ -80,7 +80,7 @@ export default function WindowsPage({ page, crumbs, badge }) {
             <h3 className="wr-brands">{W.label.brandsTitle}</h3>
             <ul className="wr-brand-list">{W.label.brands.map((b) => <li key={b}>{b}</li>)}</ul>
             <p className="pt-p">{W.label.brandsText}</p>
-            <div className="cta-row ep-cta"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
+            <div className="cta-row ep-cta"><ArrowButton href={ESTIMATE.href} tone="gold">Free Consultation</ArrowButton><CallLink /></div>
           </div>
         </div>
       </section>
@@ -98,7 +98,7 @@ export default function WindowsPage({ page, crumbs, badge }) {
 
       <ServiceGallery path={page.path} />
       <Questions s={W.faq} path={page.path} />
-      <NextServices s={W.next} />
+      <NextServices s={W.next} path={page.path} />
       <AreaCards path={page.path} s={W.areas} plain />
     </PageShell>
   );

@@ -8,10 +8,10 @@ export const EXTERIOR = {
     badge: 'Paint the house',
     title: 'What would you like painted?',
     accent: 'like painted?',
-    text: 'Tap the parts and pick a color to repaint this home. We’ll add your choices to your free estimate request.',
+    text: 'Tap the parts and pick a color to repaint this home. We’ll add your choices to your free consultation request.',
     partLabel: 'Which parts?',
     colorLabel: 'What color are you leaning toward?',
-    button: 'Paint my house',
+    button: 'Free Consultation',
     none: 'Pick a part to start.',
     note: 'Screens shift colors a little, so test a real sample on your wall before you decide.',
     parts: [

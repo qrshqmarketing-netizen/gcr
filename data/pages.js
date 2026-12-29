@@ -2,6 +2,7 @@
 // photos come from the company's current site (gcr-socal.com, read November 30 2026); every word was rewritten for this site at the owner's
 // request (no copied text). Blocks: { p }, { h3 }, { h4 }, { list }, { img, alt }. A paragraph or list item may open with "Label: ", shown
 // in bold. "image" is the page photo for pages with no photo in their text, "gallery" holds the page's project photos (still served from the current site, see next.config.mjs).
+import { outdoorSections } from './outdoor.js';
 import { ABOUT_SECTIONS } from './about';
 import { COMMERCIAL_PAINT_SECTIONS } from './commercialPaint';
 import { COMMERCIAL_REMODEL_SECTIONS } from './commercialRemodel';
@@ -26,9 +27,9 @@ export const PAGES = {
   "group": "roofing",
   "label": "Roofing",
   "title": "Roofing services — repairs, replacements and new roofs",
-    "metaTopic": "Roof contractor",
-  "description": "Hire a roof contractor for residential and commercial roofs. Compare repair and replacement with a project manager who oversees every step.",
-  "h1": "We’re your roof contractor, estimate to final check.",
+    "metaTopic": "Luxury home roofing contractor",
+  "description": "Hire a roof contractor for luxury homes and commercial buildings. Compare repair and replacement with a project manager who oversees every step.",
+  "h1": "Luxury home roofing, first visit to final check.",
   "intro": [
    {
     "p": "Golden City Remodeling is the roof contractor homeowners call when the part of the house they think about least finally lets them down. We repair, replace and install residential roofs, and we take on commercial roofing work as well."
@@ -107,7 +108,7 @@ export const PAGES = {
       "alt": "Home with a tile roof and a flat roof section"
      },
      {
-      "p": "We’re happy to compare the two options with you in detail during a free estimate. It’s your home, so the final choice is always yours."
+      "p": "We’re happy to compare the two options with you in detail during a free consultation. It’s your home, so the final choice is always yours."
      }
     ]
    },
@@ -153,7 +154,7 @@ export const PAGES = {
       "h3": "What will a new roof cost?"
      },
      {
-      "p": "We price a roof only once we know its size and the material you want. The condition of your existing roof, and of the layers underneath it, also affects the total. Call Golden City Remodeling for a free estimate, and we’ll list every cost up front, with no hidden fees."
+      "p": "We price a roof only once we know its size and the material you want. The condition of your existing roof, and of the layers underneath it, also affects the total. Call Golden City Remodeling for a free consultation, and we’ll list every cost up front, with no hidden fees."
      },
      {
       "h3": "How often does a roof need replacing?"
@@ -194,7 +195,7 @@ export const PAGES = {
       "p": "We pair current roofing products with careful, old-fashioned attention to detail. Before we call a project finished, we make sure you are completely satisfied with your roof."
      },
      {
-      "p": "Golden City Remodeling is ready to protect your home. Contact us to schedule your free estimate, and our project manager will help you decide between a repair, a replacement or a brand-new roof."
+      "p": "Golden City Remodeling is ready to protect your home. Contact us to schedule your free consultation, and our project manager will help you decide between a repair, a replacement or a brand-new roof."
      },
      {
       "img": "https://gcr-socal.com/wp-content/uploads/2020/08/Roofing_workers_fall_prevention_9253637735.jpg",
@@ -275,7 +276,7 @@ export const PAGES = {
     "heading": "Schedule your roof inspection with us",
     "blocks": [
      {
-      "p": "Golden City Remodeling gives you a free estimate whether you want an inspection, a replacement or both. Reach out, and one of our project managers will contact you to find an inspection time that suits your schedule."
+      "p": "Golden City Remodeling gives you a free consultation whether you want an inspection, a replacement or both. Reach out, and one of our project managers will contact you to find an inspection time that suits your schedule."
      },
      {
       "p": "While we have you on the phone, we can walk you through our other roofing services, from repairs to complete new roofs. We aim for every client to be fully satisfied with the work."
@@ -406,7 +407,7 @@ export const PAGES = {
     "heading": "Book a roof repair with us",
     "blocks": [
      {
-      "p": "We built our repair service to save you money and keep your roof in good shape. Call us to set up an appointment, or fill out our free estimate form and we’ll reach out to you. Our roofing page shows everything else we do."
+      "p": "We built our repair service to save you money and keep your roof in good shape. Call us to set up an appointment, or fill out our free consultation form and we’ll reach out to you. Our roofing page shows everything else we do."
      }
     ]
    }
@@ -574,7 +575,7 @@ export const PAGES = {
   "group": "roofing",
   "label": "New Roof Installation",
   "title": "New roof installation — from decking to flashing",
-  "description": "See how we install a new roof in five steps, from tear-off to flashing, and get a free estimate for your home or business.",
+  "description": "See how we install a new roof in five steps, from tear-off to flashing, and get a free consultation for your home or business.",
   "h1": "We start every new roof at the deck.",
   "intro": [
    {
@@ -635,7 +636,7 @@ export const PAGES = {
     "heading": "Request your new roof estimate from us",
     "blocks": [
      {
-      "p": "Golden City Remodeling is ready to put a new roof on your home. Phone us to book your free estimate, and we’ll answer any questions about the installation. Our roofing overview page covers the rest of our services."
+      "p": "Golden City Remodeling is ready to put a new roof on your home. Phone us to book your free consultation, and we’ll answer any questions about the installation. Our roofing overview page covers the rest of our services."
      }
     ]
    }
@@ -743,7 +744,7 @@ export const PAGES = {
     "heading": "Get a free storm damage estimate from us",
     "blocks": [
      {
-      "p": "Golden City Remodeling gives you a free estimate whether the storm calls for a repair or a whole new roof. If you spot any of the signs above, or just have a feeling the last storm did some harm, give our team a call or send in the estimate request form on our site."
+      "p": "Golden City Remodeling gives you a free consultation whether the storm calls for a repair or a whole new roof. If you spot any of the signs above, or just have a feeling the last storm did some harm, give our team a call or send in the estimate request form on our site."
      }
     ]
    }
@@ -1033,7 +1034,7 @@ export const PAGES = {
     "heading": "We handle emergency roof repairs",
     "blocks": [
      {
-      "p": "Golden City Remodeling is the call to make when unexpected damage hits your roof. Our team moves quickly to get the roof repaired so the damage stops where it is. We take calls for an emergency repair or a free estimate, and the roofing section of our website describes the full range of repairs our crews take on."
+      "p": "Golden City Remodeling is the call to make when unexpected damage hits your roof. Our team moves quickly to get the roof repaired so the damage stops where it is. We take calls for an emergency repair or a free consultation, and the roofing section of our website describes the full range of repairs our crews take on."
      }
     ]
    }
@@ -1224,15 +1225,15 @@ export const PAGES = {
   "path": "/residential-remodeling/",
   "group": "residential",
   "label": "Full Home Remodel",
-  "title": "Whole-home remodeling — layouts, permits and construction",
-  "metaTopic": "Home remodeling contractor",
-  "description": "Hire one home remodeling contractor for your kitchen, bathrooms and living spaces. We coordinate the design, permits and construction of your remodel.",
+  "title": "Luxury home remodeling — layouts, permits and construction",
+  "metaTopic": "Luxury home remodeling",
+  "description": "One luxury home remodeling contractor for your kitchen, bathrooms and living spaces, from design and renderings to permits and construction.",
   "image": "/images/ranch-home-deck-fire-pit.webp",
   "imageAlt": "The back of a remodeled ranch home at sunset, with a deck, a sunken fire pit and a pool",
-  "h1": "One home remodeling contractor for every room.",
+  "h1": "Luxury home remodeling, planned as one project.",
   "intro": [
    {
-    "p": "As your home remodeling contractor, we walk through the house with you before we plan a full remodel. We want to see where everyone crowds into the kitchen, which rooms sit empty and where you need more storage, because those details shape the floor plan."
+    "p": "As your luxury home remodeling contractor, we walk through the house with you before we plan a full remodel. We want to see where everyone crowds into the kitchen, which rooms sit empty and where you need more storage, because those details shape the floor plan."
    },
    {
     "p": "We treat a whole-home remodel as one project, from the kitchen and bathrooms to the living spaces, instead of a string of separate jobs. Because we plan them together, we decide the layout, the plumbing and the wiring once and build each room to fit the others."
@@ -1245,15 +1246,15 @@ export const PAGES = {
   "path": "/room-additions/",
   "group": "residential",
   "label": "Room Additions",
-  "title": "Room additions — bedrooms, family rooms and more",
-    "metaTopic": "Home addition contractor",
-  "description": "Plan a home addition with one contractor for design, permits and construction. See where a new bedroom or family room could fit on your lot.",
-  "image": "/images/wood-clad-two-story-home.webp",
-  "imageAlt": "A two-story home with vertical wood siding and wide windows at dusk",
-  "h1": "We build a home addition that belongs.",
+  "title": "Luxury room additions — bedrooms, family rooms and more",
+    "metaTopic": "Luxury home additions",
+  "description": "Plan a luxury home addition with one contractor for design, renderings, permits and construction. See where a new bedroom or family room could fit on your lot.",
+  "image": "/images/room-addition-sunroom-dining-oak-beams.webp",
+  "imageAlt": "A sunroom with black steel doors on both sides, oak ceiling beams and a round dining table with leather chairs",
+  "h1": "Luxury home additions that belong.",
   "intro": [
    {
-    "p": "Golden City Remodeling is a home addition contractor that designs and builds room additions, from bedrooms to family rooms. We start where the new room meets the house. A bedroom needs a quiet approach, while a family room might open directly off the kitchen."
+    "p": "Golden City Remodeling is a luxury home addition contractor that designs and builds room additions, from bedrooms to family rooms. We start where the new room meets the house. A bedroom needs a quiet approach, while a family room might open directly off the kitchen."
    },
    {
     "p": "Our team plans the foundation, the roof connection and the exterior finishes together. Inside, we look at floor levels, trim and door placement, so walking from the old part of the house to the new one feels natural."
@@ -1265,16 +1266,16 @@ export const PAGES = {
  "/adu-garage-conversions/": {
   "path": "/adu-garage-conversions/",
   "group": "residential",
-  "label": "ADU & Garage Conversions",
-  "title": "ADUs and garage conversions — compare your options",
-    "metaTopic": "ADU contractor & garage conversions",
-  "description": "Convert your garage into living space or build a backyard ADU. Compare both with an ADU contractor who plans the entrance, kitchen and bath.",
+  "label": "ADUs & Garages",
+  "title": "Luxury ADUs and garage conversions — compare your options",
+    "metaTopic": "Luxury ADUs & garage conversions",
+  "description": "Convert your garage into living space or build a luxury backyard ADU. Compare both with an ADU contractor who plans the entrance, kitchen and bath.",
   "image": "/images/adu-detached-charcoal-siding-sloped-roof.webp",
   "imageAlt": "A detached backyard ADU with charcoal siding, a sloped roof on exposed wood beams and glass doors onto a paver patio at dusk",
-  "h1": "We build ADUs and garage conversions with private entrances.",
+  "h1": "Luxury ADUs and garage conversions with private entrances.",
   "intro": [
    {
-    "p": "Golden City Remodeling is an ADU contractor that plans ADUs and garage conversions around the person who will live there. For a parent moving closer to family, we know a short path to the main house and a private entrance can both matter."
+    "p": "Golden City Remodeling is a luxury ADU contractor that plans ADUs and garage conversions around the person who will live there. For a parent moving closer to family, we know a short path to the main house and a private entrance can both matter."
    },
    {
     "p": "ADU is short for accessory dwelling unit: a smaller second home on the same lot as yours. It can be a converted garage, a new building in the back yard, or space added to or made inside your house. We handle the design, the permits and the construction."
@@ -1287,15 +1288,15 @@ export const PAGES = {
   "path": "/kitchen-remodeling/",
   "group": "residential",
   "label": "Kitchen Remodeling",
-  "title": "Kitchen remodeling — layouts, cabinets and permits",
-  "metaTopic": "Kitchen remodeling contractor",
-  "description": "Plan your kitchen remodel with one contractor for the layout, cabinets, plumbing, wiring and permits.",
+  "title": "Luxury kitchen remodeling — layouts, cabinets and permits",
+  "metaTopic": "Luxury kitchen remodeling",
+  "description": "Plan a luxury kitchen remodel with one contractor for the layout, renderings, cabinets, plumbing, wiring and permits.",
   "image": "/images/kitchen-greige-walnut-marble-range-hood.webp",
   "imageAlt": "A kitchen with warm gray cabinets, a marble range hood framed in walnut, a marble island and green stools",
-  "h1": "We plan kitchen remodeling around how you cook.",
+  "h1": "Luxury kitchen remodeling around how you cook.",
   "intro": [
    {
-    "p": "Golden City Remodeling is a kitchen remodeling contractor that starts with how your household uses the room: who cooks, where the groceries land and where everyone gathers while dinner is made. Those habits tell us where the sink, the range and the refrigerator belong."
+    "p": "Golden City Remodeling is a luxury kitchen remodeling contractor that starts with how your household uses the room: who cooks, where the groceries land and where everyone gathers while dinner is made. Those habits tell us where the sink, the range and the refrigerator belong."
    },
    {
     "p": "A kitchen holds more plumbing, wiring and ventilation than almost any other room, so our remodels reach into the walls and the floor as much as the cabinets. We plan all of it as one project, and our project manager runs it from the first visit to the final walkthrough."
@@ -1310,13 +1311,13 @@ export const PAGES = {
   "imageAlt": "A terracotta plaster bathroom with a curved tile shower under a skylight, a planter and a round lit mirror",
   "group": "residential",
   "label": "Bathroom Remodeling",
-  "title": "Bathroom remodeling — showers, tubs, vanities and permits",
-  "metaTopic": "Bathroom remodeling contractor",
-  "description": "Remodel your bathroom with one contractor for the shower or tub, vanity, tile, plumbing and permits.",
-  "h1": "Our bathroom remodeling starts behind the walls.",
+  "title": "Luxury bathroom remodeling — showers, tubs, vanities and permits",
+  "metaTopic": "Luxury bathroom remodeling",
+  "description": "Plan a luxury bathroom remodel with one contractor for the shower or tub, vanity, tile, renderings, plumbing and permits.",
+  "h1": "Luxury bathroom remodeling starts behind the walls.",
   "intro": [
    {
-    "p": "As a bathroom remodeling contractor, we open the walls and the floor where we need to, so the new tile goes over sound framing, updated plumbing and a proper waterproof layer. We know most of a bathroom remodel is about water, from where it comes in and drains to where it must never reach."
+    "p": "As a luxury bathroom remodeling contractor, we open the walls and the floor where we need to, so the new tile goes over sound framing, updated plumbing and a proper waterproof layer. We know most of a bathroom remodel is about water, from where it comes in and drains to where it must never reach."
    },
    {
     "p": "We start by asking who uses the room and when. We plan a bathroom shared by children before school differently from a primary bath, or from a guest bath that sees use a few nights a month."
@@ -1325,12 +1326,54 @@ export const PAGES = {
   "sections": BATHROOM_SECTIONS, // this page has its own layout: components/BathroomPage.jsx, words in data/bathroom.js
   "gallery": []
  },
+ "/landscape-hardscape/": {
+  "path": "/landscape-hardscape/",
+  "group": "residential",
+  "label": "Landscape & Hardscape",
+  "title": "Luxury landscaping and hardscape — patios, pergolas and gardens",
+  "metaTopic": "Luxury landscape & hardscape design",
+  "description": "Luxury landscape and hardscape design and construction: patios, pergolas, outdoor kitchens, fire pits, driveways and planting.",
+  "image": "/images/patio-pergola-louvered-fire-pit-palms-dusk.webp",
+  "imageAlt": "A black pergola with wood slats over a sofa and a fire pit on a raised patio with wide steps, among palms at dusk",
+  "h1": "Luxury landscape and hardscape, built to live in.",
+  "intro": [
+   {
+    "p": "We design and build luxury landscapes and hardscapes for homes: the patio, the shade above it, the path to the gate and the planting around them all."
+   },
+   {
+    "p": "One contractor handles the whole yard. The drainage, stone, structures and plants are planned together, so nothing has to come out later to make room for something else."
+   }
+  ],
+  "sections": outdoorSections('/landscape-hardscape/'), // this page has its own layout: components/OutdoorPage.jsx, words in data/outdoor.js
+  "gallery": []
+ },
+ "/pools/": {
+  "path": "/pools/",
+  "group": "residential",
+  "label": "Pools",
+  "title": "Luxury pools — design, permits and construction",
+  "metaTopic": "Luxury pool design & construction",
+  "description": "Plan a luxury pool with one contractor for the design, renderings, permits, construction, deck and garden around it.",
+  "image": "/images/patio-cover-poolside-lounge-swings.webp",
+  "imageAlt": "A covered wood deck with two sofas and two hanging daybeds, looking down a long pool",
+  "h1": "Luxury pools designed with your home.",
+  "intro": [
+   {
+    "p": "A luxury pool starts with the house. We look at the doors, the views and the afternoon light, then place the water where it looks like it was always there."
+   },
+   {
+    "p": "The pool, the deck, the shade and the garden are one project with one project manager. You see it all in renderings before anyone digs."
+   }
+  ],
+  "sections": outdoorSections('/pools/'), // this page has its own layout: components/OutdoorPage.jsx, words in data/outdoor.js
+  "gallery": []
+ },
  "/lifetime-paint/": {
   "path": "/lifetime-paint/",
   "group": "residential",
   "label": "Lifetime Paint",
   "title": "Cool Life exterior paint — a heat-reflective coating",
-  "description": "Protect your home’s exterior with Cool Life lifetime paint, a thick UV-reflective coating applied by factory-trained crews. Get a free estimate.",
+  "description": "Protect your home’s exterior with Cool Life lifetime paint, a thick UV-reflective coating applied by factory-trained crews. Get a free consultation.",
   "image": "/images/lifetime-paint.webp",
   "imageAlt": "Ivory stucco around an arched oak entry beneath a clay tile roof",
   "h1": "Our Cool Life coating reflects the sun’s heat.",
@@ -1351,7 +1394,7 @@ export const PAGES = {
   "label": "Exterior Painting",
   "title": "Exterior house painting — prep, primer and finish coats",
     "metaTopic": "Exterior painting contractor",
-  "description": "Refresh your home with exterior painting that starts with full prep and a complete primer coat, in Cool Life or Dunn-Edwards paint. Free estimates.",
+  "description": "Refresh your home with exterior painting that starts with full prep and a complete primer coat, in Cool Life or Dunn-Edwards paint. Free consultations.",
   "image": "/images/charcoal-siding-home-pool.webp",
   "imageAlt": "The back of a charcoal two-story home with its doors open to a lawn and pool",
   "h1": "Our exterior painting starts before the first coat.",
@@ -1410,10 +1453,10 @@ export const PAGES = {
   "path": "/patio-covers/",
   "group": "residential",
   "label": "Patio Covers",
-  "title": "Patio covers — insulated, lattice and Alumawood options",
-  "description": "Choose an Alumawood, insulated or lattice patio cover, designed, permitted and built by Golden City Remodeling. Carports too. Request a free estimate.",
-  "image": "/images/patio-pergola-fire-pit-sunset.webp",
-  "imageAlt": "A wood pergola on a patio with a fire pit and a deck at sunset",
+  "title": "Luxury patio covers — insulated, lattice and Alumawood options",
+  "description": "Choose an Alumawood, insulated or lattice patio cover, designed, permitted and built by Golden City Remodeling. Carports too. Request a free consultation.",
+  "image": "/images/patio-cover-wood-ceiling-outdoor-kitchen-dusk.webp",
+  "imageAlt": "A dark metal patio cover with a lit wood ceiling over an outdoor kitchen and dining table, beside a fire pit at dusk",
   "h1": "We build patio covers that shade your yard.",
   "intro": [
    {
@@ -1430,7 +1473,7 @@ export const PAGES = {
   "path": "/pavers-and-cement/",
   "group": "residential",
   "label": "Pavers and Cement",
-  "title": "Pavers and concrete for driveways, paths and patios",
+  "title": "Luxury pavers and concrete for driveways, paths and patios",
   "description": "Lay interlocking Angelus Paving Stones or concrete for your driveway, walkway or patio, installed by Golden City Remodeling. Ask about financing.",
   "image": "/images/concrete-paver-driveway-grass-joints.webp",
   "imageAlt": "A driveway of large concrete pavers with grass between them, leading to a wood garage door",
@@ -1492,7 +1535,7 @@ export const PAGES = {
   "group": "residential",
   "label": "Siding Replacement",
   "title": "Siding replacement — vinyl and stucco options",
-  "description": "Repair or replace damaged vinyl or stucco house siding with an exterior home remodeling contractor. Free estimates.",
+  "description": "Repair or replace damaged vinyl or stucco house siding with an exterior home remodeling contractor. Free consultations.",
   "image": "/images/black-siding-home-wood-garage.webp",
   "imageAlt": "A single-story home with black vertical siding and a wood garage door at sunset",
   "h1": "We replace cracked stucco and worn vinyl siding.",
@@ -1513,8 +1556,8 @@ export const PAGES = {
   "label": "Commercial Exterior Painting",
   "title": "Commercial exterior painting for offices, shops and apartments",
   "description": "Repaint offices, retail, industrial and apartment buildings with careful prep, a full primer coat and a clear price with no hidden fees.",
-  "image": "https://gcr-socal.com/wp-content/uploads/2020/08/Commercial-Exterior-painters-1024x683-1.jpg",
-  "imageAlt": "A painter in a high-visibility vest brushing pale yellow paint onto the trim around a window",
+  "image": "/images/commercial-office-glass-tower-wood-eaves.webp",
+  "imageAlt": "A two-story office building with a glass corner, wood eaves and white walls beside a parking lot",
   "h1": "We give your commercial building a fresh coat.",
   "intro": [
    {
@@ -1646,9 +1689,9 @@ export const PAGES = {
   "group": "commercial",
   "label": "Commercial Remodeling",
   "title": "Commercial remodeling for offices, restaurants and hotels",
-  "description": "Expand or update your office, restaurant, bar, hotel or apartment building with commercial remodeling. Get a free estimate.",
-  "image": "https://gcr-socal.com/wp-content/uploads/2021/05/Commercial-office-building.png",
-  "imageAlt": "A modern glass and metal office building",
+  "description": "Expand or update your office, restaurant, bar, hotel or apartment building with commercial remodeling. Get a free consultation.",
+  "image": "/images/commercial-office-reception-brick-loft.webp",
+  "imageAlt": "An office reception with a black and white marble desk, wood slats, brick walls and steel-framed windows",
   "h1": "We remodel commercial spaces around your staff.",
   "intro": [
    {
@@ -1668,7 +1711,7 @@ export const PAGES = {
   "group": "company",
   "label": "About Us",
   "title": "About Golden City Remodeling — our family and licenses",
-  "description": "Meet Golden City Remodeling, a family-owned home remodeling contractor founded in 2014 and licensed General B, C-39 and C-33, with in-person estimates.",
+  "description": "Meet Golden City Remodeling, a family-owned luxury home remodeling contractor founded in 2014 and licensed General B, C-39 and C-33, with in-person estimates.",
   "h1": "Meet the family behind your remodel.",
   "intro": [],
   "sections": ABOUT_SECTIONS, // this page has its own layout: components/AboutPage.jsx, words in data/about.js

@@ -45,7 +45,7 @@ export default function Services({ icons = [] }) {
           <h3><a href={service.href}>{service.title} <ArrowUpRight /></a></h3>
           <p>{service.text}</p>
           <a className="project-estimate" href={ESTIMATE.href + '?service=' + encodeURIComponent(service.title) + '#contact'}>
-            Get a free estimate<span className="sr-only"> for {service.title}</span>
+            Free Consultation<span className="sr-only"> for {service.title}</span>
           </a>
         </div>
       </div>

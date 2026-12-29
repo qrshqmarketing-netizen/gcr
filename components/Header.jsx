@@ -33,7 +33,7 @@ const lensMap = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
   </svg>`);
 
 // The site's navigation (December 2026 design, after the reference the owner chose): a slim bar over the top of every page with the logo at
-// the left and, at the right, the phone number, the free estimate button and a "Menu" pill. The bar is see-through over the photo heroes and
+// the left and, at the right, the phone number, the free consultation button and a "Menu" pill. The bar is see-through over the photo heroes and
 // turns into a refractive glass bar once the page scrolls. "Menu" opens a full-screen panel: a photo at the left (from 1200px) and the menu groups
 // (data/site.js, MENU) as large links at the right, each group folding open to its pages, with the contact lines at the bottom.
 // Escape, the close button or a link closes it; while it is open the page behind doesn't scroll and focus stays inside it.
@@ -183,7 +183,7 @@ export default function Header({ path = '/' }) {
           </nav>
           <div className="menu-bottom">
             <a className="btn btn-light" href={ESTIMATE.href} onClick={close}>
-              <Flip text="Get a free estimate" />
+              <Flip text="Free Consultation" />
             </a>
             <a className="menu-phone" href={BUSINESS.tel}>
               {BUSINESS.phone}

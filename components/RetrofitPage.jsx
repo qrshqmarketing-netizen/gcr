@@ -110,13 +110,13 @@ export default function RetrofitPage({ page, crumbs, badge }) {
         <div className="container">
           <Head s={R.paper} id="eq-paper" ghost="Paper" />
           <ul className="eq-folders">{R.paper.items.map((p, i) => <li key={p.tab}><img src={`${PICS}folder-${i + 1}.webp`} alt="" loading="lazy" decoding="async" /><span aria-hidden="true">{p.tab}</span><div><h3>{p.title}</h3><p>{p.text}</p></div></li>)}</ul>
-          <div className="cta-row eq-cta"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
+          <div className="cta-row eq-cta"><ArrowButton href={ESTIMATE.href} tone="gold">Free Consultation</ArrowButton><CallLink /></div>
         </div>
       </section>
 
       <ServiceGallery path={page.path} />
       <Questions s={R.faq} path={page.path} />
-      <NextServices s={R.next} />
+      <NextServices s={R.next} path={page.path} />
       <AreaCards path={page.path} s={R.areas} plain />
     </PageShell>
   );

@@ -11,9 +11,9 @@ export const ABOUT_PAGE = {
   ],
   overview: {
     statement: ['A family business', 'with more than 30 years in the building trades'], // [in gold, the rest]
-    lead: 'Golden City Remodeling is a family-owned home remodeling contractor, founded in 2014. We remodel, repair and add on to homes and commercial buildings.',
+    lead: 'Golden City Remodeling is a family-owned luxury home remodeling contractor, founded in 2014. We remodel, add on to and build around fine homes.',
     text: [
-      'We visit every property before we price a job, so the number we give you is more accurate. We handle the planning, the permits and the inspections.',
+      'We visit every property before we price a job, so the number we give you is more accurate. We handle the plans, the renderings, the permits and the inspections.',
       'That approach keeps people coming back. About 70% of our work comes from returning clients or from people they sent our way.',
     ],
     photo: { src: '/images/green-craftsman-porch.webp', alt: 'Green Craftsman bungalow with cream trim and a covered wood porch', position: '56% 50%' },
@@ -35,7 +35,7 @@ export const ABOUT_PAGE = {
     ],
   },
   cards: [
-    { title: 'Services', href: '/services/', image: '/images/kitchen-cream-marble-island-garden-doors.webp', position: '50% 50%', text: 'Whole-home remodels, room additions, kitchens, bathrooms and ADUs.' },
+    { title: 'Services', href: '/services/', image: '/images/kitchen-cream-marble-island-garden-doors.webp', position: '50% 50%', text: 'Luxury home remodels, room additions, ADUs, kitchens, bathrooms, landscapes, pools and roofing.' },
     { title: 'Gallery', href: '/gallery/', image: '/images/hillside-home-pool-bay-view-dusk.webp', position: '45% 50%', text: 'Kitchens, bathrooms, living spaces, patios and whole homes, for ideas of your own.' },
     { title: 'Careers', href: '/careers/', image: '/images/exterior-painting.webp', position: '50% 50%', text: 'Roofer and crew manager roles, training and how to apply.' },
   ],

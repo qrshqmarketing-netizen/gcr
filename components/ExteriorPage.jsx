@@ -114,7 +114,7 @@ export default function ExteriorPage({ page, crumbs, badge }) {
         <div className="container ep-two">
           <div>
             <Head s={E.ready} id="ep-ready" left ghost="Ready" />
-            <div className="cta-row ep-cta"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
+            <div className="cta-row ep-cta"><ArrowButton href={ESTIMATE.href} tone="gold">Free Consultation</ArrowButton><CallLink /></div>
           </div>
           <InView className="lx-door" amount={0.45}>
             <div className="lx-hang">
@@ -145,7 +145,7 @@ export default function ExteriorPage({ page, crumbs, badge }) {
 
       <ServiceGallery path={page.path} />
       <Questions s={E.faq} path={page.path} />
-      <NextServices s={E.next} />
+      <NextServices s={E.next} path={page.path} />
       <AreaCards path={page.path} s={E.areas} plain />
     </PageShell>
   );

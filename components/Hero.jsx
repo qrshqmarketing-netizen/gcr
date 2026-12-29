@@ -90,7 +90,7 @@ export default function Hero() {
     e.preventDefault();
     const q = new URLSearchParams();
     if (service) q.set('service', service);
-    // The free estimate steps (components/EstimateStepper.jsx) open over the page when they are there; otherwise go to the estimate page
+    // The free consultation steps (components/EstimateStepper.jsx) open over the page when they are there; otherwise go to the estimate page
     if (document.querySelector('dialog.est')) return void window.dispatchEvent(new CustomEvent('estimate:open', { detail: { service } }));
     window.location.href = `${ESTIMATE.href}${q.size ? '?' + q : ''}#contact`;
   };
@@ -126,7 +126,7 @@ export default function Hero() {
           <p className="hero-text hero-late" style={{ '--late': 1 }}>
             {HERO.text}
           </p>
-          <form className="finder hero-late" style={{ '--late': 2 }} onSubmit={onSubmit} aria-label="Start a free estimate">
+          <form className="finder hero-late" style={{ '--late': 2 }} onSubmit={onSubmit} aria-label="Start a free consultation">
             <label className="finder-field">
               <span className="sr-only">{HERO.finder.service}</span>
               <select value={service} onChange={(e) => setService(e.target.value)}>

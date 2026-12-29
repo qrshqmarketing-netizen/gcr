@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { AREA_OFFICES, BUSINESS, ESTIMATE, MENU, SERVICE_GROUPS, areaSentence, pageTopic, serviceName } from '@/data/site';
+import { AREA_OFFICES, BUSINESS, ESTIMATE, MENU, SERVICE_GROUPS, areaSentence, offered, pageTopic, serviceName } from '@/data/site';
 import { PAGE_FAQS } from '@/data/faqs';
 import { RELATED, navFor, postsForService } from '@/data/links';
 import { PAGES } from '@/data/pages';
@@ -45,7 +45,7 @@ export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions 
         {actions ? (
           <div className="sub-hero-actions">
             <ArrowButton href="#contact" tone="gold">
-              Get a free estimate
+              Free Consultation
             </ArrowButton>
             <a className="sub-hero-call" href={BUSINESS.tel}>
               or call {BUSINESS.phone}
@@ -63,21 +63,21 @@ export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions 
   );
 }
 
-// The side column: the free estimate card, then the other pages in the same menu group (roofing and commercial pages, which aren't in the
+// The side column: the free consultation card, then the other pages in the same menu group (roofing and commercial pages, which aren't in the
 // header menu, get their own list from data/links.js)
 export function Aside({ path, group, extra, areas = false, nav }) {
-  const g = nav || MENU.find((m) => m.items && m.items.some((i) => i.href === path)) || (group && MENU.find((m) => m.label === group));
+  const g = nav || MENU.find((m) => m.items && m.items.some((i) => i.href === path)) || (group === 'residential' && MENU.find((m) => m.label === 'Services'));
   const siblings = g ? g.items.filter((i) => !i.external) : [];
   return (
     <aside className="sub-aside">
       <div className="aside-card aside-estimate">
         <h2>
           <RemodelIcon name="calendar-check" className="aside-icon" />
-          Free in-person estimates
+          Free in-person consultations
         </h2>
         <p>One of our team visits, looks at the job and gives you a clear price that covers materials, installation and cleanup. No charge, no obligation.</p>
         <ArrowButton href={ESTIMATE.href} tone="dark">
-          Request an estimate
+          Free Consultation
         </ArrowButton>
         <a className="aside-phone" href={BUSINESS.tel}>
           {BUSINESS.phone}
@@ -88,7 +88,7 @@ export function Aside({ path, group, extra, areas = false, nav }) {
       </div>
       {siblings.length ? (
         <nav className="aside-card aside-links" aria-label={`${g.label} pages`}>
-          <h2>{g.label === 'About' ? 'More about us' : g.label === 'Service Areas' ? 'Areas we serve' : `${g.label} services`}</h2>
+          <h2>{g.label === 'About' ? 'More about us' : g.label === 'Service Areas' ? 'Areas we serve' : g.label === 'Services' ? 'Our services' : `${g.label} services`}</h2>
           <ul>
             {siblings.map((s) => (
               <li key={s.href}>
@@ -262,7 +262,7 @@ export function ContentPage({ page, crumbs, badge, heroText, galleryTitle, child
 
 // Internal links (data/links.js): the services to look at next, with each page's own headline as its line
 export function RelatedServices({ paths, heading = 'Plan your next step' }) {
-  const pages = (paths || []).map((h) => PAGES[h]).filter(Boolean);
+  const pages = (paths || []).filter(offered).map((h) => PAGES[h]).filter(Boolean);
   if (!pages.length) return null;
   return (
     <section className="prose-section related-links" data-reveal>
@@ -329,7 +329,7 @@ export function PageShell({ children, path, year = 2026 }) {
       <Header path={path} />
       <main className="sub">
         {children}
-        <Contact />
+        <Contact path={path} />
       </main>
       <Footer year={year} />
       <RevealRoot />

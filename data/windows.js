@@ -8,10 +8,10 @@ export const WINDOWS = {
     badge: 'Window planner',
     title: 'How should your new windows open?',
     accent: 'windows open?',
-    text: 'Pick a style and a rough count. We’ll add both to your free estimate request.',
+    text: 'Pick a style and a rough count. We’ll add both to your free consultation request.',
     styleLabel: 'Which style do you like?',
     countLabel: 'How many windows?',
-    button: 'Plan my windows',
+    button: 'Free Consultation',
     styles: [
       { id: 'casement', name: 'Casement', text: 'A casement swings out like a door, so the whole window opens to the breeze.' },
       { id: 'slider', name: 'Slider', text: 'A slider moves sideways and never swings into a path or a patio.' },

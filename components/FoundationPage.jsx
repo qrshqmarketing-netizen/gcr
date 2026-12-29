@@ -91,7 +91,7 @@ export default function FoundationPage({ page, crumbs, badge }) {
           <div>
             <Head s={F.report} id="fr-report" left ghost="Repair" />
             <div className="fr-side"><h3>{F.report.side.title}</h3><p>{F.report.side.text}</p><a href={F.report.side.link.href}>{F.report.side.link.label}</a></div>
-            <div className="cta-row ep-cta"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
+            <div className="cta-row ep-cta"><ArrowButton href={ESTIMATE.href} tone="gold">Free Consultation</ArrowButton><CallLink /></div>
           </div>
           <div className="fr-sheet">
             <p>{F.report.sheet}</p>
@@ -102,7 +102,7 @@ export default function FoundationPage({ page, crumbs, badge }) {
 
       <ServiceGallery path={page.path} />
       <Questions s={F.faq} path={page.path} />
-      <NextServices s={F.next} />
+      <NextServices s={F.next} path={page.path} />
       <AreaCards path={page.path} s={F.areas} plain />
     </PageShell>
   );

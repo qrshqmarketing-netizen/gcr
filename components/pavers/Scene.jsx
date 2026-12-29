@@ -9,6 +9,9 @@ const LOAD = {
   planner: () => import('./planner'), setting: () => import('./setting'), lot: () => import('./lot'), layers: () => import('./layers'),
   versus: () => import('./versus'), stones: () => import('./stones'), steps: () => import('./steps'), rain: () => import('./rain'),
   house: () => import('../remodel/house'), pair: () => import('../remodel/pair'), wall: () => import('../remodel/wall'), room: () => import('../remodel/room'), desk: () => import('../remodel/desk'), clip: () => import('../remodel/clip'),
+  check: () => import('../siding/check'), coat: () => import('../siding/coat'), swap: () => import('../siding/swap'), mend: () => import('../siding/mend'), open: () => import('../siding/open'), lap: () => import('../siding/lap'), order: () => import('../siding/order'), job: () => import('../siding/job'),
+  who: () => import('../building/who'), fresh: () => import('../building/fresh'), arrive: () => import('../building/arrive'), moves: () => import('../building/moves'), notice: () => import('../building/notice'), covers: () => import('../building/covers'), seven: () => import('../building/seven'), ready: () => import('../building/ready'),
+  space: () => import('../business/space'), call: () => import('../business/call'), kitchen: () => import('../business/kitchen'), offices: () => import('../business/offices'), units: () => import('../business/units'), stay: () => import('../business/stay'), openclose: () => import('../business/openclose'), floors: () => import('../business/floors'),
 };
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

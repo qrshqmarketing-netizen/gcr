@@ -3,13 +3,13 @@
 // from there. Company-first voice; the facts are the ones the site already states, the rest is general how-it-works guidance. No prices,
 // timelines or guarantees. The title, description, H1 and intro are in data/pages.js, the questions in data/faqs.js.
 export const REMODEL = {
-  // The reference's calculator band becomes a model of a house whose rooms the visitor lights up; the rooms go into the free estimate steps
+  // The reference's calculator band becomes a model of a house whose rooms the visitor lights up; the rooms go into the free consultation steps
   rooms: {
     badge: 'Remodel planner',
     title: 'Which rooms should we work on?',
     accent: 'work on?',
-    text: 'Tap every room you want to change. We’ll add your list to the free estimate request.',
-    button: 'Plan my remodel',
+    text: 'Tap every room you want to change. We’ll add your list to the free consultation request.',
+    button: 'Free Consultation',
     items: [
       { id: 'kitchen', name: 'Kitchen', text: 'We start here on most full remodels. We check where the sink, stove and vent run before we draw a new layout.' },
       { id: 'dining', name: 'Dining room', text: 'We look at both sides of the wall it shares with the kitchen. Moving one doorway can give you a longer counter.' },
@@ -38,7 +38,7 @@ export const REMODEL = {
     rows: [
       { icon: 'blueprint', name: 'Layout', whole: 'We plan every room together, so each one fits the next.', single: 'We plan one room around the rooms you already have.' },
       { icon: 'wall', name: 'Plumbing and wiring', whole: 'We work out the pipes and wires once, for the whole house.', single: 'We may need to open a wall again when the next room starts.' },
-      { icon: 'certificate', name: 'Plans and permits', whole: 'We prepare the plans for all the rooms together.', single: 'We prepare plans for each project as it comes up.' },
+      { icon: 'certificate', name: 'Plans, renderings and permits', whole: 'We plan and render all the rooms together.', single: 'We plan and render each project as it comes up.' },
       { icon: 'paint-roller', name: 'Floors and finishes', whole: 'We choose them together, so they carry from room to room.', single: 'We match the new room to what is already there.' },
       { icon: 'house-line', name: 'Living at home', whole: 'More of the house is open at once. We may talk through a temporary move.', single: 'Most of the house stays in use while we work.' },
     ],
@@ -85,13 +85,13 @@ export const REMODEL = {
     rows: [
       { q: 'Are you licensed?', a: 'Yes. Look us up with the Contractors State License Board: #1011228. We’re bonded and insured too.' },
       { q: 'Who runs the job day to day?', a: 'Our project manager, who keeps you posted at each step.' },
-      { q: 'Who draws the plans and gets the permits?', a: 'We do. The design, permits and construction all run through us.' },
+      { q: 'Who draws the plans and gets the permits?', a: 'We do. The design, renderings, permits and construction all run through us.' },
       { q: 'Will you visit before you price it?', a: 'Always. We look at your home in person, then write the estimate.' },
       { q: 'Who checks the work at the end?', a: 'Our project manager walks through the finished rooms with you.' },
     ],
   },
   visit: {
-    badge: 'Your free estimate',
+    badge: 'Your free consultation',
     title: 'We price it better when you bring notes.',
     accent: 'bring notes.',
     text: 'You don’t need drawings or a finished plan. A few notes help us price the work you actually want.',

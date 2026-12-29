@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BUSINESS, ESTIMATE, ESTIMATE_FLOW } from '@/data/site';
 
-// The free estimate as four short steps (owner, December 21 2026: "click cta to a free estimate as an onboarding stepper form"), in a
+// The free consultation as four short steps (owner, December 21 2026: "click cta to a free consultation as an onboarding stepper form"), in a
 // native <dialog> over the page (focus stays inside, Escape closes). Mounted once in app/layout.js; it opens for any click on a link to the
 // estimate page or to #contact (plain left clicks only, so a new tab still works), and for the hero finder's 'estimate:open' event. Without
 // JavaScript those links simply go to the estimate page and its form. The answers go to /api/contact as one message; like the contact form,
@@ -114,7 +114,7 @@ export default function EstimateStepper({ icons = {} }) {
       f.callTime && `Best time to call: ${f.callTime}`,
       f.reach && `Preferred contact: ${f.reach}`,
       f.details.trim() && `Details: ${f.details.trim()}`,
-      `Sent from the free estimate steps on ${window.location.pathname}`,
+      `Sent from the free consultation steps on ${window.location.pathname}`,
     ].filter(Boolean).join('\n');
     try {
       const res = await fetch('/api/contact/', {
@@ -160,14 +160,14 @@ export default function EstimateStepper({ icons = {} }) {
     'Choose the project that comes closest. You can add details next.',
     'A few answers help us send the right person and plan the visit.',
     'We visit every property before we price a job.',
-    'We’ll call to arrange a time for your free estimate.',
+    'We’ll call to arrange a time for your free consultation.',
   ];
 
   return (
     <dialog className="est" ref={dialog} aria-labelledby="est-title" onClose={onClose} onClick={(e) => e.target === dialog.current && close()}>
       <div className="est-panel">
         <aside className="est-side">
-          <p className="est-kicker">Free estimate</p>
+          <p className="est-kicker">Free consultation</p>
           <p className="est-side-title">
             Your project, <em>step by step.</em>
           </p>
@@ -180,7 +180,7 @@ export default function EstimateStepper({ icons = {} }) {
             ))}
           </ol>
           <ul className="est-promise">
-            <li>Free, in-person estimate</li>
+            <li>Free, in-person consultation</li>
             <li>One project manager from start to finish</li>
             <li>Licensed, bonded and insured · CSLB #{BUSINESS.license}</li>
           </ul>
@@ -189,7 +189,7 @@ export default function EstimateStepper({ icons = {} }) {
         <div className="est-main">
           <div className="est-top">
             <p className="est-count" aria-hidden={done}>{done ? 'All done' : `Step ${step + 1} of ${STEPS.length}`}</p>
-            <button type="button" className="est-close" onClick={close} aria-label="Close the free estimate form">
+            <button type="button" className="est-close" onClick={close} aria-label="Close the free consultation form">
               <span aria-hidden="true">×</span>
             </button>
           </div>
@@ -284,7 +284,7 @@ export default function EstimateStepper({ icons = {} }) {
                 <div className="est-nav">
                   <button type="button" className="est-back" onClick={() => go(step - 1)}>Back</button>
                   <button type="submit" className="btn btn-dark" disabled={status === 'sending'}>
-                    {step < STEPS.length - 1 ? 'Continue' : status === 'sending' ? 'Sending…' : 'Request my free estimate'}
+                    {step < STEPS.length - 1 ? 'Continue' : status === 'sending' ? 'Sending…' : 'Request my free consultation'}
                   </button>
                 </div>
               )}

@@ -92,14 +92,14 @@ export default function PatioPage({ page, crumbs, badge }) {
           <div>
             <Head s={P.carport} id="pc-carport" left ghost="Carport" />
             {P.carport.paras.map((t) => <p key={t} className="pt-p">{t}</p>)}
-            <div className="cta-row ep-cta"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
+            <div className="cta-row ep-cta"><ArrowButton href={ESTIMATE.href} tone="gold">Free Consultation</ArrowButton><CallLink /></div>
           </div>
         </div>
       </section>
 
       <ServiceGallery path={page.path} />
       <Questions s={P.faq} path={page.path} />
-      <NextServices s={P.next} />
+      <NextServices s={P.next} path={page.path} />
       <AreaCards path={page.path} s={P.areas} plain />
     </PageShell>
   );

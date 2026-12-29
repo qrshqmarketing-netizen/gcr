@@ -11,7 +11,7 @@ import InView from './InView';
 // (owner, December 23 2026: "high end luxurious quality"); the view leans toward the part that was just changed. Once something is picked
 // the button carries it to the estimate steps (EstimateStepper reads ?bathroom=). Pictures: scripts/bathroom-remodeling/.
 const B = BATHROOM.planner;
-const pic = (id) => ({ src: `/images/bathroom-remodeling/plan-${id}.webp`, srcSet: `/images/bathroom-remodeling/plan-${id}-s.webp 800w, /images/bathroom-remodeling/plan-${id}.webp 1440w`, sizes: '(min-width: 1320px) 1240px, 110vw' });
+const pic = (id) => ({ src: `/images/bathroom-remodeling/plan-${id}-light.webp`, srcSet: `/images/bathroom-remodeling/plan-${id}-light-s.webp 800w, /images/bathroom-remodeling/plan-${id}-light.webp 1440w`, sizes: '(min-width: 1320px) 1240px, 110vw' });
 
 export default function BathroomPlanner() {
   const [bath, setBath] = useState(B.baths[0]);

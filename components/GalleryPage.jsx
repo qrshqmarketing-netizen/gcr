@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { GALLERY } from '@/data/gallery';
+import { GALLERY, SHOWN_CHAPTERS } from '@/data/gallery';
 import Accent from './Accent';
 import PhotoViewer from './PhotoViewer';
 import { ArrowRight, Plus } from './icons';
@@ -11,7 +11,7 @@ import { ArrowRight, Plus } from './icons';
 // follows the page, and a full-screen viewer (PhotoViewer). Photos and words in data/gallery.js; styles
 // in the "Gallery page" block of app/globals.css.
 const CITIES = 'San Jose, Redwood City, Palo Alto, Los Angeles, West Hills and nearby cities';
-const G = GALLERY;
+const G = { ...GALLERY, chapters: SHOWN_CHAPTERS };
 const L = G.labels;
 const ALL = G.chapters.flatMap((c) => c.rows.flat().map((photo) => ({ ...photo, href: c.href, link: c.link })));
 const indexOf = new Map(ALL.map((x, i) => [x.src, i]));

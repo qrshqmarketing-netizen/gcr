@@ -8,10 +8,10 @@ export const PAINT = {
     badge: 'Wall check',
     title: 'What are your walls telling you?',
     accent: 'telling you?',
-    text: 'Pick your walls and anything you’ve noticed. We’ll add it to your free estimate request.',
+    text: 'Pick your walls and anything you’ve noticed. We’ll add it to your free consultation request.',
     wallLabel: 'What are your walls?',
     signLabel: 'What have you noticed?',
-    button: 'Have my walls checked',
+    button: 'Free Consultation',
     walls: [
       { id: 'stucco', name: 'Stucco', text: 'On stucco, we look for cracks, above all around windows and doors.' },
       { id: 'wood', name: 'Wood siding', text: 'On wood, we look for soft spots, and repair or replace damaged boards.' },

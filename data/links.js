@@ -21,15 +21,7 @@ export const ROOFING_NAV = {
     { label: 'Roof Replacement', href: '/roofing/roof-replacement/' },
     { label: 'New Roof Installation', href: '/roofing/new-roof-installation/' },
     { label: 'Accurate Roof Quote', href: '/roofing/accurate-roof-quote/' },
-  ],
-};
-
-export const COMMERCIAL_NAV = {
-  label: 'Commercial',
-  items: [
     { label: 'Commercial Roofing', href: '/commercial-roofing-services/' },
-    { label: 'Commercial Exterior Painting', href: '/commercial-exterior-services/' },
-    { label: 'Commercial Remodeling', href: '/commercial-remodeling/' },
   ],
 };
 
@@ -43,8 +35,8 @@ export const RELATED = {
   '/roofing/storm-damage-roof-repair/': ['/roofing/roof-insurance-claim/', '/roofing/wind-damage-roof-repair/', '/roofing/emergency-roof-repair/'],
   '/roofing/wind-damage-roof-repair/': ['/roofing/storm-damage-roof-repair/', '/roofing/roof-insurance-claim/', '/roofing/roof-repair/'],
   '/roofing/roof-insurance-claim/': ['/roofing/storm-damage-roof-repair/', '/roofing/wind-damage-roof-repair/', '/roofing/roof-inspections/'],
-  '/roofing/roof-replacement/': ['/roofing/new-roof-installation/', '/roofing/accurate-roof-quote/', '/solar-panel/'],
-  '/roofing/new-roof-installation/': ['/roofing/roof-replacement/', '/roofing/accurate-roof-quote/', '/solar-panel/'],
+  '/roofing/roof-replacement/': ['/roofing/new-roof-installation/', '/roofing/accurate-roof-quote/', '/roofing/roof-inspections/'],
+  '/roofing/new-roof-installation/': ['/roofing/roof-replacement/', '/roofing/accurate-roof-quote/', '/roofing/roof-inspections/'],
   '/roofing/accurate-roof-quote/': ['/roofing/roof-inspections/', '/roofing/roof-replacement/', '/roofing/new-roof-installation/'],
   '/residential-remodeling/': ['/kitchen-remodeling/', '/bathroom-remodeling/', '/room-additions/'],
   '/kitchen-remodeling/': ['/bathroom-remodeling/', '/residential-remodeling/', '/room-additions/'],
@@ -56,11 +48,13 @@ export const RELATED = {
   '/siding-replacement/': ['/exterior-painting/', '/window-replacement/', '/lifetime-paint/'],
   '/window-replacement/': ['/siding-replacement/', '/exterior-painting/', '/solar-panel/'],
   '/solar-panel/': ['/roofing/roof-replacement/', '/roofing/new-roof-installation/', '/window-replacement/'],
-  '/patio-covers/': ['/pavers-and-cement/', '/room-additions/', '/exterior-painting/'],
-  '/pavers-and-cement/': ['/patio-covers/', '/foundation-repair/', '/exterior-painting/'],
+  '/landscape-hardscape/': ['/pools/', '/patio-covers/', '/pavers-and-cement/'],
+  '/pools/': ['/landscape-hardscape/', '/patio-covers/', '/adu-garage-conversions/'],
+  '/patio-covers/': ['/landscape-hardscape/', '/pavers-and-cement/', '/pools/'],
+  '/pavers-and-cement/': ['/landscape-hardscape/', '/patio-covers/', '/pools/'],
   '/foundation-repair/': ['/earthquake-retrofitting/', '/pavers-and-cement/', '/residential-remodeling/'],
   '/earthquake-retrofitting/': ['/foundation-repair/', '/residential-remodeling/', '/adu-garage-conversions/'],
-  '/commercial-roofing-services/': ['/commercial-exterior-services/', '/commercial-remodeling/', '/roofing/roof-inspections/'],
+  '/commercial-roofing-services/': ['/roofing/roof-inspections/', '/roofing/roof-replacement/', '/roofing/roof-repair/'],
   '/commercial-exterior-services/': ['/commercial-remodeling/', '/commercial-roofing-services/', '/lifetime-paint/'],
   '/commercial-remodeling/': ['/commercial-exterior-services/', '/commercial-roofing-services/'],
 };
@@ -83,12 +77,12 @@ export const POST_SERVICES = {
   'what-to-look-for-in-commercial-roofing-contractors': ['/commercial-roofing-services/'],
   'the-4-most-common-roof-repairs': ['/roofing/roof-repair/', '/roofing/roof-leak-repair/'],
   'how-to-repair-a-roof-leak': ['/roofing/roof-leak-repair/', '/roofing/emergency-roof-repair/'],
-  'patio-roof-vs-pergola': ['/patio-covers/', '/pavers-and-cement/'],
+  'patio-roof-vs-pergola': ['/patio-covers/', '/landscape-hardscape/'],
   '3-commercial-roof-types-explained': ['/commercial-roofing-services/'],
   'can-you-use-exterior-paint-inside': ['/exterior-painting/', '/lifetime-paint/'],
   '6-qualities-to-look-for-in-a-roofing-company': ['/roofing/', '/roofing/accurate-roof-quote/'],
   'argon-gas-windows-frequently-asked-questions': ['/window-replacement/'],
-  'just-5-of-our-favorite-angelus-paving-stones': ['/pavers-and-cement/', '/patio-covers/'],
+  'just-5-of-our-favorite-angelus-paving-stones': ['/pavers-and-cement/', '/landscape-hardscape/'],
   'how-to-choose-the-right-exterior-house-paint-colors': ['/exterior-painting/', '/lifetime-paint/'],
   'everything-you-need-to-know-about-primer': ['/exterior-painting/', '/lifetime-paint/'],
   '3-types-of-roof-shingles-explained': ['/roofing/new-roof-installation/', '/roofing/roof-replacement/'],
@@ -121,6 +115,5 @@ export function morePosts(post, posts, max = 4) {
 // The side-column list for a page outside the header menu groups
 export function navFor(path, group) {
   if (group === 'roofing' || ROOFING_NAV.items.some((i) => i.href === path)) return ROOFING_NAV;
-  if (group === 'commercial' || COMMERCIAL_NAV.items.some((i) => i.href === path)) return COMMERCIAL_NAV;
   return null;
 }

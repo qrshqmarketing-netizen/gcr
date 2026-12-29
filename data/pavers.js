@@ -8,11 +8,11 @@ export const PAVERS = {
     badge: 'Pattern planner',
     title: 'What would you like to walk on?',
     accent: 'to walk on?',
-    text: 'Pick a place, a pattern and a color. We’ll add them to your free estimate request.',
+    text: 'Pick a place, a pattern and a color. We’ll add them to your free consultation request.',
     placeLabel: 'Where is it?',
     patternLabel: 'Which pattern?',
     colorLabel: 'Which color?',
-    button: 'Plan my pavers',
+    button: 'Free Consultation',
     places: [
       { id: 'driveway', name: 'Driveway' },
       { id: 'walkway', name: 'Walkway' },

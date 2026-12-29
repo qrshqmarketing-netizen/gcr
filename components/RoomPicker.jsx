@@ -10,7 +10,7 @@ import PaverScene, { Pause, useTour } from './pavers/Scene';
 // The house on the Full Home Remodel page, live in 3D since December 28 2026 (components/remodel/house.js): an open model whose rooms turn from
 // tired to remodeled as they are picked. Until the first pick it shows one room after another by itself. Each room is a checkbox at the foot of its
 // room; the scene moves the names along (--x, --y), and the numbers here are where they stand without it. The button carries the chosen rooms to the
-// free estimate steps (EstimateStepper reads ?rooms=); without JavaScript it opens the estimate page. Without WebGL two pictures do the work: the
+// free consultation steps (EstimateStepper reads ?rooms=); without JavaScript it opens the estimate page. Without WebGL two pictures do the work: the
 // remodeled house is shown inside the outline (`at`) of every picked room.
 const R = REMODEL.rooms; const NONE = R.items.length;
 const SPOT = {

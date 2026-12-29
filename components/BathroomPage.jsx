@@ -111,13 +111,13 @@ export default function BathroomPage({ page, crumbs, badge }) {
         <div className="container">
           <Head s={B.bring} id="bt-bring" ghost="Visit" />
           <InView as="ul" className="bx-towels" amount={0.35}>{B.bring.items.map((t, i) => <li key={t} style={{ '--i': i }}>{t}</li>)}</InView>
-          <div className="cta-row bt-cta"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
+          <div className="cta-row bt-cta"><ArrowButton href={ESTIMATE.href} tone="gold">Free Consultation</ArrowButton><CallLink /></div>
         </div>
       </section>
 
       <ServiceGallery path={page.path} />
       <Questions s={B.faq} path={page.path} />
-      <NextServices s={B.next} />
+      <NextServices s={B.next} path={page.path} />
       <AreaCards path={page.path} s={B.areas} plain />
     </PageShell>
   );

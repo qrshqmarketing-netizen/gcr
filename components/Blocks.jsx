@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { offered } from '@/data/site';
 import RemodelIcon from './RemodelIcon';
 
 // Renders a page's content blocks (data/pages.js, data/posts.js): { p }, { h3 }, { h4 }, { list }, { img, alt }.
@@ -27,6 +28,8 @@ const LINKS = [
   ['elastomeric paint', '/lifetime-paint/'],
   ['lifetime paint', '/lifetime-paint/'],
   ['window replacement', '/window-replacement/'],
+  ['hardscape', '/landscape-hardscape/'],
+  ['swimming pool', '/pools/'],
   ['patio cover', '/patio-covers/'],
   ['pavers and cement', '/pavers-and-cement/'],
   ['solar panel', '/solar-panel/'],
@@ -45,7 +48,7 @@ const LINKS = [
   ['foundation retrofitting', '/earthquake-retrofitting/'],
   ['retrofit', '/earthquake-retrofitting/'],
   ['siding replacement', '/siding-replacement/'],
-  ['free estimate', '/free-estimates/'],
+  ['free consultation', '/free-estimates/'],
 ];
 const MAX_LINKS = 6;
 
@@ -55,7 +58,7 @@ export function makeLinker(currentPath) {
   return function link(text, keyBase) {
     if (used.size > MAX_LINKS) return text;
     for (const [phrase, href] of LINKS) {
-      if (used.has(href)) continue;
+      if (used.has(href) || !offered(href)) continue;
       const m = new RegExp(`\\b${phrase}`, 'i').exec(text);
       if (!m) continue;
       used.add(href);

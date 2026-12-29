@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import { BUSINESS, ESTIMATE, FACTS, HOME, OFFICES, PLANNER, SERVICES, WHY } from '@/data/site';
 import { POSTS } from '@/data/posts';
-import PhotoVideo, { PauseVideos } from './PhotoVideo';
 import Accent from './Accent';
 import ArrowButton, { ArrowLink } from './ArrowButton';
 import RemodelIcon from './RemodelIcon';
@@ -14,7 +13,7 @@ export function CallLink({ light = false }) {
   return <a className={'call-link' + (light ? ' light' : '')} href={BUSINESS.tel}>Call {BUSINESS.phone}</a>;
 }
 
-// The band under the hero (the reference's roof calculator promo): leads into the free estimate steps. The drawing is a plan with a new room.
+// The band under the hero (the reference's roof calculator promo): leads into the free consultation steps. The drawing is a plan with a new room.
 export function Planner() {
   return (
     <section className="planner" aria-labelledby="planner-title">
@@ -63,19 +62,19 @@ export function ServiceGrid() {
           {SERVICES.cards.map((c, i) => (
             <li key={c.href} data-reveal="" data-reveal-delay={(i % 4) * 0.08}>
               <a href={c.href}>
-                <span className="offer-photo">{c.video ? <PhotoVideo image={c.image} alt="" video={c.video} sizes={CARD_SIZES} inLink /> : <Image src={c.image} alt="" fill sizes={CARD_SIZES} quality={75} />}</span>
+                <span className="offer-photo"><Image src={c.image} alt="" fill sizes={CARD_SIZES} quality={75} /></span>
                 <span className="offer-name">{c.title}<i aria-hidden="true"><ArrowRight /></i></span>
               </a>
             </li>
           ))}
         </ul>
-        <p className="offer-all"><ArrowLink href="/services/">View all services</ArrowLink><PauseVideos /></p>
-        <aside className="offer-strip" aria-label="Free estimate">
+        <p className="offer-all"><ArrowLink href="/services/">View all services</ArrowLink></p>
+        <aside className="offer-strip" aria-label="Free consultation">
           <div>
             <h3>{SERVICES.strip.title}</h3>
             <p>{SERVICES.strip.text}</p>
           </div>
-          <div className="cta-row"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
+          <div className="cta-row"><ArrowButton href={ESTIMATE.href} tone="gold">Free Consultation</ArrowButton><CallLink /></div>
         </aside>
       </div>
     </section>
@@ -124,7 +123,7 @@ export function QuickFacts() {
           <h2 className="h2" id="facts-title" data-ghost="Visit"><Accent text={FACTS.title} accent={FACTS.accent} /></h2>
           <p className="ruled">{FACTS.text}</p>
           <p>{FACTS.text2}</p>
-          <div className="cta-row"><ArrowButton href={ESTIMATE.href} tone="gold">Get a free estimate</ArrowButton><CallLink /></div>
+          <div className="cta-row"><ArrowButton href={ESTIMATE.href} tone="gold">Free Consultation</ArrowButton><CallLink /></div>
         </div>
         <div className="facts-card" data-reveal="">
           <h3>Quick facts</h3>

@@ -1,7 +1,7 @@
 // The Commercial Remodeling page's own sections (/commercial-remodeling/, components/CommercialRemodelPage.jsx; owner, December 22 2026:
 // "now adapt the '/commercial-remodeling/' page"), in the approach of the other redesigned service pages (patterns after
 // roofreplacementca.com, no text from there). Company-first voice; the kinds of space, the four reasons to remodel, the restaurant kitchen,
-// the office aims, added apartments, hotel upgrades and the free estimate are what this page already said; plans, permits and the final
+// the office aims, added apartments, hotel upgrades and the free consultation are what this page already said; plans, permits and the final
 // walk are on the site's other service pages; the rest is general guidance. No prices, timelines, rent or revenue figures. The title,
 // description, H1, intro and hero photo are in data/pages.js, the questions in data/faqs.js.
 export const COMMERCIAL_REMODEL = {
@@ -9,10 +9,10 @@ export const COMMERCIAL_REMODEL = {
     badge: 'Space planner',
     title: 'What’s holding your space back?',
     accent: 'your space back?',
-    text: 'Pick your business and the problem. We’ll add both to your free estimate request.',
+    text: 'Pick your business and the problem. We’ll add both to your free consultation request.',
     typeLabel: 'What kind of space is it?',
     whyLabel: 'What’s the problem?',
-    button: 'Plan my remodel',
+    button: 'Free Consultation',
     types: [
       { id: 'office', name: 'Office' },
       { id: 'restaurant', name: 'Restaurant or bar' },
@@ -99,11 +99,12 @@ export const COMMERCIAL_REMODEL = {
     accent: 'one ride up.',
     items: [
       { title: 'We talk', text: 'You tell us your goals and what isn’t working.' },
-      { title: 'We look', text: 'We visit the space and give you a free estimate.' },
+      { title: 'We look', text: 'We visit the space and give you a free consultation.' },
       { title: 'We plan', text: 'We work out the layout and materials, and handle the permits.' },
       { title: 'We build', text: 'Your project manager keeps you up to date as we go.' },
       { title: 'We walk it', text: 'We go through the finished space together.' },
     ],
+    drawn: 'The 3D scenes on this page are illustrations, not photos of our jobs.',
   },
   areas: { badge: 'Where we work', title: 'We remodel businesses around our three offices.', accent: 'our three offices.' },
   faq: { badge: 'Questions', title: 'What to know before you remodel.', accent: 'before you remodel.' },
@@ -112,7 +113,7 @@ export const COMMERCIAL_REMODEL = {
     title: 'More for your building.',
     accent: 'your building.',
     services: [
-      { title: 'Commercial painting', href: '/commercial-exterior-services/', image: 'https://gcr-socal.com/wp-content/uploads/2020/08/Commercial-Exterior-painters-1024x683-1.jpg' },
+      { title: 'Commercial painting', href: '/commercial-exterior-services/', image: '/images/commercial-office-glass-tower-wood-eaves.webp' },
       { title: 'Commercial roofing', href: '/commercial-roofing-services/', image: 'https://gcr-socal.com/wp-content/uploads/2020/08/3.-Foam-anf-1st-Elastomeric-commercial-roof.jpeg' },
       '/window-replacement/',
       { title: 'Solar panels', href: '/solar-panel/', image: '/images/solar-panel-aerial.webp' },

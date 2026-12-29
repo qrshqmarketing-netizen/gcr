@@ -45,6 +45,8 @@ export const PATHS = [
  "/kitchen-remodeling/",
  "/bathroom-remodeling/",
  "/residential-remodeling/",
+ "/landscape-hardscape/",
+ "/pools/",
  "/roofing/",
  "/roofing/accurate-roof-quote/",
  "/roofing/emergency-roof-repair/",

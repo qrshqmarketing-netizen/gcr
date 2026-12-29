@@ -12,7 +12,7 @@ import InView from './InView';
 // quality"). Once something is picked the button carries it to the estimate steps (EstimateStepper reads ?kitchen=). Pictures:
 // scripts/kitchen-remodeling/; the points below are pixels on them (window.project in scenes.js), so work them out again if a picture changes.
 const K = KITCHEN.layout;
-const pic = (id) => ({ src: `/images/kitchen-remodeling/layout-${id}.webp`, srcSet: `/images/kitchen-remodeling/layout-${id}-s.webp 800w, /images/kitchen-remodeling/layout-${id}.webp 1440w`, sizes: '(min-width: 1320px) 1240px, 110vw' });
+const pic = (id) => ({ src: `/images/kitchen-remodeling/layout-${id}-light.webp`, srcSet: `/images/kitchen-remodeling/layout-${id}-light-s.webp 800w, /images/kitchen-remodeling/layout-${id}-light.webp 1440w`, sizes: '(min-width: 1320px) 1240px, 110vw' });
 const WALK = {
   galley: { d: 'M386 545L720 440L825 545Z', at: [[317, 455], [720, 262], [838, 640]] },
   l: { d: 'M916 395L674 392L445 610Z', at: [[937, 128], [673, 330], [333, 585]] },

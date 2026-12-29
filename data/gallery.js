@@ -49,6 +49,9 @@ const TITLES = {
   'window-replacement': 'Garden windows',
   'living-room-kitchen-vaulted': 'Vaulted living room',
   'living-room-tall-black-windows': 'Living room with tall windows',
+  'room-addition-sunroom-dining-oak-beams': 'Oak beam sunroom',
+  'room-addition-primary-suite-desert-view': 'Desert view bedroom suite',
+  'room-addition-covered-outdoor-living-pool': 'Covered outdoor living room',
   'living-room-skylight-garden-window': 'Bright living room',
   'whole-home-remodel-living-room-kitchen': 'Open living room and kitchen',
   'staircase-gold-pendants': 'Staircase with gold pendants',
@@ -76,6 +79,15 @@ const TITLES = {
   'paver-patio': 'Paver patio',
   'concrete-paver-driveway-grass-joints': 'Concrete paver driveway',
   'patio-pergola-fire-pit-sunset': 'Patio with a fire pit',
+  'commercial-warehouse-office-corner-dusk': 'Warehouse and offices',
+  'commercial-office-reception-brick-loft': 'Office reception',
+  'commercial-office-corridor-glass-walls': 'Office with glass rooms',
+  'commercial-restroom-marble-counters': 'Commercial restroom',
+  'commercial-office-stone-entrance': 'Office with a stone entrance',
+  'commercial-office-glass-tower-wood-eaves': 'Office with a glass corner',
+  'patio-cover-wood-ceiling-outdoor-kitchen-dusk': 'Covered outdoor kitchen',
+  'patio-pergola-louvered-fire-pit-palms-dusk': 'Pergola and fire pit',
+  'patio-cover-poolside-lounge-swings': 'Poolside covered deck',
   'paver-driveway': 'Herringbone driveway',
   'covered-deck-outdoor-kitchen': 'Covered outdoor kitchen',
   'solar-panel-home': 'Solar on a stucco home',
@@ -192,6 +204,12 @@ export const GALLERY = {
       href: '/room-additions/', link: 'Room additions',
       rows: [
         [
+          p('room-addition-sunroom-dining-oak-beams', 2400, 1029, 'A sunroom with black steel doors on both sides, oak ceiling beams and a round dining table with leather chairs'),
+        ],
+        [
+          p('room-addition-primary-suite-desert-view', 2400, 1029, 'A primary bedroom with an oak platform bed, a glass-walled bathroom behind it, a fireplace and windows on a desert garden'),
+        ],
+        [
           p('staircase-oak-black-railing', 2000, 1125, 'An open oak staircase with a black metal railing beside tall black-framed windows'),
         ],
         [
@@ -271,9 +289,19 @@ export const GALLERY = {
     },
     {
       id: 'outdoors', label: 'Outdoors', title: 'Patios, pavers and evenings outside.', accent: 'evenings outside.',
-      text: 'We build the cover overhead and lay the ground beneath it.',
-      href: '/patio-covers/', link: 'Patio covers',
+      text: 'We build the cover overhead, lay the ground beneath it and plant what grows around it.',
+      href: '/landscape-hardscape/', link: 'Landscape and hardscape',
       rows: [
+        [
+          p('patio-cover-wood-ceiling-outdoor-kitchen-dusk', 2400, 1029, 'A dark metal patio cover with a lit wood ceiling over an outdoor kitchen and dining table, beside a fire pit at dusk'),
+        ],
+        [
+          p('patio-pergola-louvered-fire-pit-palms-dusk', 2400, 1029, 'A black pergola with wood slats over a sofa and a fire pit on a raised patio with wide steps, among palms at dusk'),
+          p('patio-cover-poolside-lounge-swings', 2400, 1029, 'A covered wood deck with two sofas and two hanging daybeds, looking down a long pool'),
+        ],
+        [
+          p('room-addition-covered-outdoor-living-pool', 2400, 1029, 'A covered outdoor living room with a wood ceiling, two sofas, a dining table and a kitchen, open to a pool and hills'),
+        ],
         [
           p('ranch-home-pavers-pool-pergola', 2000, 1125, 'Large concrete pavers with greenery in the joints between a pool and a fire pit'),
         ],
@@ -296,6 +324,29 @@ export const GALLERY = {
       ],
     },
     {
+      hidden: true, // a service we no longer list: its photos stay for its own page (data/site.js, RETIRED)
+      id: 'commercial', label: 'Commercial', title: 'Buildings that work all day.', accent: 'work all day.',
+      text: 'We paint, roof and remodel the places people do business.',
+      href: '/commercial-exterior-services/', link: 'Commercial exterior painting',
+      rows: [
+        [
+          p('commercial-office-glass-tower-wood-eaves', 2400, 1029, 'A two-story office building with a glass corner, wood eaves and white walls beside a parking lot'),
+        ],
+        [
+          p('commercial-office-stone-entrance', 2400, 1029, 'A two-story office building with a pale stone entrance, dark metal panels and wide steps'),
+          p('commercial-warehouse-office-corner-dusk', 2400, 1029, 'A gray warehouse with a lit two-story glass office at its corner and a row of loading doors at dusk'),
+        ],
+        [
+          p('commercial-office-reception-brick-loft', 2400, 1029, 'An office reception with a black and white marble desk, wood slats, brick walls and steel-framed windows'),
+        ],
+        [
+          p('commercial-office-corridor-glass-walls', 2400, 1029, 'An office corridor with black-framed glass rooms on both sides, a concrete floor and a lit wood wall at the end'),
+          p('commercial-restroom-marble-counters', 2400, 1029, 'A commercial restroom with two long marble counters, white sinks, wide mirrors and wood stall doors'),
+        ],
+      ],
+    },
+    {
+      hidden: true,
       id: 'solar', label: 'Solar', title: 'Roofs that make their own power.', accent: 'their own power.',
       text: 'We set the panels low on the roof, in straight rows.',
       href: '/solar-panel/', link: 'Solar panels',
@@ -310,4 +361,7 @@ export const GALLERY = {
   ],
 };
 
+// What /gallery/ and the sitemap show
+export const SHOWN_CHAPTERS = GALLERY.chapters.filter((c) => !c.hidden);
+export const SHOWN_PHOTOS = SHOWN_CHAPTERS.flatMap((c) => c.rows.flat());
 export const GALLERY_PHOTOS = GALLERY.chapters.flatMap((c) => c.rows.flat());

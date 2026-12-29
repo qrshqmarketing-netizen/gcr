@@ -5,7 +5,7 @@
 export const PAGE_FAQS = {
   '/roofing/': [
     { q: 'Do you work on both residential and commercial roofs?', a: 'Yes. We repair, replace and install roofs on homes, and we take on commercial roofing as well. On flat roofs, for homes and commercial buildings alike, we install CertainTeed systems.' },
-    { q: 'Which roofing materials do you install on homes?', a: 'We install asphalt shingles and tile, with products from CertainTeed and Owens Corning. Our project manager compares the two with you during a free estimate.' },
+    { q: 'Which roofing materials do you install on homes?', a: 'We install asphalt shingles and tile, with products from CertainTeed and Owens Corning. Our project manager compares the two with you during a free consultation.' },
     { q: 'Are you a licensed roof contractor?', a: 'Yes. Golden City Remodeling holds a C-39 roofing license along with a General B and a C-33 painting license under CSLB #1011228, and we are bonded and insured.' },
   ],
   '/roofing/roof-inspections/': [
@@ -64,7 +64,7 @@ export const PAGE_FAQS = {
     { q: 'Can we stay home during a whole-home remodel?', a: 'Often, for part of it. We map out when you’ll lose access to your kitchen, bathrooms and entrances. If the only bathroom needs work or the whole house will be open at once, we talk through a temporary move with you before you settle on a schedule.' },
     { q: 'What changes the cost of a whole-home remodel?', a: 'The work, more than the square footage. Moving a sink, a toilet or a wall adds plumbing, wiring and framing, while keeping them where they are leaves more of the budget for finishes. We go over each choice with you and write the estimate after we visit.' },
     { q: 'Can you take out a wall to open up the kitchen?', a: 'Often, yes. We check what the wall carries and what runs inside it first. If it holds up part of the house, a beam has to take over that load, so we include it in the plans and the permit.' },
-    { q: 'Do you offer financing for a home remodel?', a: 'Yes. We offer financing so you can start now and pay over time. Bring it up during your free estimate and we’ll go through the options with you.' },
+    { q: 'Do you offer financing for a home remodel?', a: 'Yes. We offer financing so you can start now and pay over time. Bring it up during your free consultation and we’ll go through the options with you.' },
   ],
   '/room-additions/': [
     { q: 'Do I need a permit for a home addition?', a: 'Yes. We prepare the plans and apply for the permits your city requires, and we check early how close the addition can sit to the property lines.' },
@@ -117,7 +117,7 @@ export const PAGE_FAQS = {
   '/window-replacement/': [
     { q: 'Which window brands do you install?', a: 'We install Milgard, Crystal and Value Windows. If you have another style in mind, our window specialists are glad to talk it through.' },
     { q: 'Can I replace windows during another remodel?', a: 'Yes. We fit the window work into the larger schedule. When windows are the only job, we can begin right away.' },
-    { q: 'Why is there fog between my window panes?', a: 'The seal has most likely failed. The gas between the panes leaks out, and damp outside air moves in. Our window specialist can look at it during your free estimate.' },
+    { q: 'Why is there fog between my window panes?', a: 'The seal has most likely failed. The gas between the panes leaks out, and damp outside air moves in. Our window specialist can look at it during your free consultation.' },
     { q: 'Which windows are best for blocking noise?', a: 'Triple-pane and laminated glass are both good at shutting out traffic, barking dogs and airplanes. How much quieter a room gets depends on the glass you pick.' },
     { q: 'Why are double-pane windows filled with argon gas?', a: 'Argon is denser than air, so it slows heat better, and it doesn’t carry the moisture that fogs the glass. It has no color or smell.' },
     { q: 'How long does window replacement take?', a: 'It depends on how many windows you are replacing and what type they are. Once we know, our project manager gives you an estimated timeline.' },
@@ -126,9 +126,21 @@ export const PAGE_FAQS = {
     { q: 'Does my house need an earthquake retrofit?', a: 'Many homes, especially those built before 1985, were built without a secure connection to their foundations. We inspect yours and find the weak points.' },
     { q: 'What does foundation retrofitting involve?', a: 'Our crew assesses the foundation, bolts the house to it with specialized tools, then fills cracks and adds posts where they are needed.' },
     { q: 'Is foundation retrofitting the same as foundation repair?', a: 'No. A retrofit ties a house to its foundation. A repair fixes a foundation that is cracked or has moved. Some homes need both, and we tell you which after we inspect it.' },
-    { q: 'Can I check for foundation bolts myself?', a: 'If you have a crawl space, shine a flashlight in from the opening and look for nuts and washers on the wood that lies on the concrete. You don’t need to go in. We check the rest during your free estimate.' },
+    { q: 'Can I check for foundation bolts myself?', a: 'If you have a crawl space, shine a flashlight in from the opening and look for nuts and washers on the wood that lies on the concrete. You don’t need to go in. We check the rest during your free consultation.' },
     { q: 'Will my insurance company ask for a retrofit?', a: 'Some insurers encourage homeowners to reinforce their houses, and some require it. Call yours and ask what it wants to see.' },
     { q: 'How long does a seismic retrofit take?', a: 'We finish many retrofits in only a few days.' },
+  ],
+  '/landscape-hardscape/': [
+    { q: 'What is the difference between landscape and hardscape?', a: 'Landscape is the living part of a yard: trees, beds and lawn. Hardscape is the solid part: patios, paths, walls, steps, driveways and covers. We design and build both.' },
+    { q: 'Can I see the design before you build it?', a: 'Yes. We prepare plans and renderings, so you can look at the layout, the stone and the planting and change them before work starts.' },
+    { q: 'Do patio covers and walls need a permit?', a: 'Many do. It depends on the size, the height and your city. We check the rules and handle the permits as part of the job.' },
+    { q: 'Can you do the yard and the house together?', a: 'Yes. We often look at both on the same visit, so the doors, floor heights and patio line up.' },
+  ],
+  '/pools/': [
+    { q: 'Does a new pool need a permit?', a: 'Yes. Cities review the pool’s location, structure, plumbing, power and safety barrier. We prepare the plans, apply for the permits and arrange the inspections.' },
+    { q: 'Can I see the pool before you dig?', a: 'Yes. We show it to you in renderings on a plan of your own lot, so you can compare shapes, tile and stone first.' },
+    { q: 'Is my yard big enough for a pool?', a: 'We measure it at the free consultation. Property lines, slopes, trees and buried pipes matter as much as the size, and a small, well-placed pool can work on many lots.' },
+    { q: 'Can you build the deck and garden too?', a: 'Yes. We plan the deck, shade, lighting and planting with the pool, so the whole yard is finished as one project.' },
   ],
   '/patio-covers/': [
     { q: 'What types of patio covers do you build?', a: 'We build solid Alumawood, insulated and lattice covers, and we build carports the same way.' },
@@ -158,12 +170,12 @@ export const PAGE_FAQS = {
     { q: 'What are the signs of foundation problems?', a: 'We look for large zig-zag cracks in the foundation or interior walls, doors out of square with cracks above them, floors that drop over an inch or two across 15 feet, and separated expansion joints.' },
     { q: 'Are hairline cracks in a foundation a problem?', a: 'Usually not. We take a closer look at large cracks that run in a zig-zag pattern.' },
     { q: 'How much floor slope is too much?', a: 'Floors that drop over one or two inches across 15 feet are a warning sign. No house is perfectly level, so a small slope on its own is not always a problem.' },
-    { q: 'Why do my doors stick all of a sudden?', a: 'Damp weather can swell a wood door. A door that has gone out of square with cracks above it is different, and may mean the foundation has moved. We can check both at a free estimate.' },
+    { q: 'Why do my doors stick all of a sudden?', a: 'Damp weather can swell a wood door. A door that has gone out of square with cracks above it is different, and may mean the foundation has moved. We can check both at a free consultation.' },
     { q: 'Can I wait to repair a foundation crack?', a: 'You can keep an eye on a hairline crack. Mark its ends, write the date and check it again. If it grows, or if it is large and runs in a zig-zag, call us before it gets worse.' },
     { q: 'Should I have my foundation checked after an earthquake?', a: 'Yes, after a significant quake. We also offer foundation retrofitting, which bolts the house to its foundation.' },
   ],
   '/siding-replacement/': [
-    { q: 'Can damaged siding be repaired instead of replaced?', a: 'We can patch stucco. A damaged vinyl panel can’t be patched, so we replace the whole panel. Our project manager checks yours during a free estimate.' },
+    { q: 'Can damaged siding be repaired instead of replaced?', a: 'We can patch stucco. A damaged vinyl panel can’t be patched, so we replace the whole panel. Our project manager checks yours during a free consultation.' },
     { q: 'Is vinyl or stucco siding better?', a: 'We replace both. Vinyl is affordable and needs little care. Stucco resists fire and water and seals better as one continuous surface, but strong shaking can crack it.' },
     { q: 'How do I know if I need new siding?', a: 'Look for cracks, missing pieces, stains and soft spots. One damaged area can often be repaired. When damage covers a lot of the house, we’ll talk with you about replacing it.' },
     { q: 'Can new siding go over old siding?', a: 'We’d rather take the damaged siding off. That lets us check the wall behind it for water before we cover it up.' },
@@ -189,6 +201,6 @@ export const PAGE_FAQS = {
     { q: 'Can we stay open during the remodel?', a: 'Often, yes. We can build in parts and close off one area at a time. Some jobs go better with the doors closed, so we talk through both before you choose.' },
     { q: 'Should we remodel or expand?', a: 'We look at the space you have first. If a better layout solves the problem, you may not need to add on. If you’ve truly run out of room, we check where the building can grow.' },
     { q: 'Do you handle the plans and permits?', a: 'Yes. We’re a general contractor, so we plan the work, handle the permits and build it.' },
-    { q: 'Is the commercial remodeling estimate free?', a: 'Yes. We talk through your goals, look at the space and give you a free estimate for the project.' },
+    { q: 'Is the commercial remodeling estimate free?', a: 'Yes. We talk through your goals, look at the space and give you a free consultation for the project.' },
   ],
 };

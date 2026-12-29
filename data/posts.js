@@ -108,7 +108,7 @@ export const POSTS = [
       "p": "Knowing how these pieces fit together makes you a better-informed homeowner, but it isn’t a reason to take on roofing work yourself. A roof has many connected parts, and one mistake in any of them can lead to leaks. This is a job for professionals."
      },
      {
-      "p": "Our roofers at Golden City Remodeling work with every component of the roof system, including products from manufacturing partners such as Owens Corning. Call (650) 610-2484 or request a free estimate, and one of our project managers will walk through your project and give you an accurate price."
+      "p": "Our roofers at Golden City Remodeling work with every component of the roof system, including products from manufacturing partners such as Owens Corning. Call (650) 610-2484 or request a free consultation, and one of our project managers will walk through your project and give you an accurate price."
      },
      {
       "p": "Whether you need one part fixed or the whole system renewed, our roof repair and roof replacement services cover every layer from the deck to the gutters."
@@ -200,7 +200,7 @@ export const POSTS = [
     "heading": "Choosing tile with GCR",
     "blocks": [
      {
-      "p": "Picking a tile comes down to three questions: the look you want, the weight your roof can carry and the budget you have in mind. Clay and concrete bring classic style and weight, composite brings variety at a lighter weight, and metal brings a long life at a higher price. To find out which tiles our roofers can install on your home, call (650) 610-2484 or request a free estimate. A project manager will go over the details of your project with you."
+      "p": "Picking a tile comes down to three questions: the look you want, the weight your roof can carry and the budget you have in mind. Clay and concrete bring classic style and weight, composite brings variety at a lighter weight, and metal brings a long life at a higher price. To find out which tiles our roofers can install on your home, call (650) 610-2484 or request a free consultation. A project manager will go over the details of your project with you."
      },
      {
       "p": "When you’re ready to move forward, our residential roofing team can help you choose between tile and shingles and handle the installation from start to finish."
@@ -508,7 +508,7 @@ export const POSTS = [
       "p": "Golden City Remodeling replaces roofs for homeowners, and we also help homeowners work through insurance claims to bring the cost down."
      },
      {
-      "p": "If you’ve spotted any of these signs, call us for a free estimate. We serve homeowners across the region from our offices. Our roof replacement team will give you an honest answer about whether your roof needs replacing or just a repair."
+      "p": "If you’ve spotted any of these signs, call us for a free consultation. We serve homeowners across the region from our offices. Our roof replacement team will give you an honest answer about whether your roof needs replacing or just a repair."
      }
     ]
    }
@@ -607,7 +607,7 @@ export const POSTS = [
     "p": "Commercial roofing contractors are central to keeping a business property in good condition. A neglected roof can cause trouble throughout the building, and it can even endanger the people who work, shop or live there."
    },
    {
-    "p": "Plenty of commercial roofing contractors are out there, and GCR is among them. What we bring is a free estimate up front and a regular maintenance schedule afterward, so your property holds its value and everyone inside stays safe."
+    "p": "Plenty of commercial roofing contractors are out there, and GCR is among them. What we bring is a free consultation up front and a regular maintenance schedule afterward, so your property holds its value and everyone inside stays safe."
    }
   ],
   "sections": [
@@ -674,10 +674,10 @@ export const POSTS = [
     ]
    },
    {
-    "heading": "Get a free estimate for your commercial roof",
+    "heading": "Get a free consultation for your commercial roof",
     "blocks": [
      {
-      "p": "Golden City Remodeling helps business owners keep their properties safe and valuable. Our office can be reached at (310) 361-3271. Ask for a free estimate, and a project manager will go over your roof and what our team can do for it."
+      "p": "Golden City Remodeling helps business owners keep their properties safe and valuable. Our office can be reached at (310) 361-3271. Ask for a free consultation, and a project manager will go over your roof and what our team can do for it."
      },
      {
       "p": "From inspections to full replacements, our commercial roofing services are built to keep your building protected and your business running."
@@ -831,7 +831,7 @@ export const POSTS = [
       "p": "If you’re seeing any of these problems, it’s time for a repair. Catching them early usually keeps the job small and the cost down. Golden City Remodeling offers a free consultation where we explain how the repair will go. We make sure homeowners understand the full process, the materials we’ll use and the price before any work begins."
      },
      {
-      "p": "Don’t give a leak the chance to damage your home. Call our office at (310) 361-3271 to book a free estimate, and our roof repair team will get your roof back in shape."
+      "p": "Don’t give a leak the chance to damage your home. Call our office at (310) 361-3271 to book a free consultation, and our roof repair team will get your roof back in shape."
      }
     ]
    }
@@ -1017,7 +1017,7 @@ export const POSTS = [
     "heading": "Book your commercial roof inspection",
     "blocks": [
      {
-      "p": "If your roof hasn’t been looked at in a while, now is the time. Reach Golden City Remodeling at (310) 361-3271 and ask for a free estimate."
+      "p": "If your roof hasn’t been looked at in a while, now is the time. Reach Golden City Remodeling at (310) 361-3271 and ask for a free consultation."
      },
      {
       "p": "Our roofers bring deep experience and industry knowledge to every job. After the inspection, our crews can take care of any repairs the report calls for, and our commercial roofing services cover everything from inspections to full replacements for your business."
@@ -1130,7 +1130,7 @@ export const POSTS = [
     "heading": "Seeing these signs on your building?",
     "blocks": [
      {
-      "p": "If your roof shows any of these warning signs, it’s time to bring in a commercial roofing contractor. Our team has broad knowledge and hands-on experience replacing commercial roofs. Call our office at (310) 361-3271 to schedule a free estimate."
+      "p": "If your roof shows any of these warning signs, it’s time to bring in a commercial roofing contractor. Our team has broad knowledge and hands-on experience replacing commercial roofs. Call our office at (310) 361-3271 to schedule a free consultation."
      },
      {
       "p": "Our commercial roofing services page explains how we work, which materials we install and how our roof replacement work can protect your property."
@@ -1248,7 +1248,7 @@ export const POSTS = [
     "heading": "Get your leak fixed by GCR",
     "blocks": [
      {
-      "p": "Golden City Remodeling handles commercial roofing, and our roofers have worked on a wide range of commercial roofs. Call (310) 361-3271 to request a free estimate."
+      "p": "Golden City Remodeling handles commercial roofing, and our roofers have worked on a wide range of commercial roofs. Call (310) 361-3271 to request a free consultation."
      },
      {
       "p": "To learn more, visit our commercial roofing services page. Our team will repair the leak, help you maintain your roof and keep water out of your business."
@@ -1343,7 +1343,7 @@ export const POSTS = [
     "heading": "Work with a contractor you can trust",
     "blocks": [
      {
-      "p": "Golden City Remodeling is a commercial roofer that property owners rely on, and we’re glad to work alongside so many other fine roofers in the area. Contact us for a free estimate, and we’ll walk you through how the installation works and answer questions about any of these qualities."
+      "p": "Golden City Remodeling is a commercial roofer that property owners rely on, and we’re glad to work alongside so many other fine roofers in the area. Contact us for a free consultation, and we’ll walk you through how the installation works and answer questions about any of these qualities."
      },
      {
       "p": "Call (310) 361-3271 to get started. The estimate costs you nothing, and you can learn more about how our commercial roofing services can protect your building."
@@ -1455,7 +1455,7 @@ export const POSTS = [
     "heading": "Let GCR handle your roof repairs",
     "blocks": [
      {
-      "p": "Golden City Remodeling’s roofers can take care of all of these repairs and more. Reach out to learn about our services and get a free estimate, or read more on our roofing services page."
+      "p": "Golden City Remodeling’s roofers can take care of all of these repairs and more. Reach out to learn about our services and get a free consultation, or read more on our roofing services page."
      },
      {
       "p": "When you’re ready to check those repairs off your list, call (310) 361-3271 and our roof repair team will get your roof back in working order."
@@ -1562,7 +1562,7 @@ export const POSTS = [
       "p": "Handling a small leak on your own can save you money and time, and the sooner the opening is sealed, the less damage it does. If you cannot find the source, or the repair is more than you want to take on, that is exactly what a roofing crew is for."
      },
      {
-      "p": "Golden City Remodeling offers residential roof repair with free estimates. Call us at (310) 361-3271 and our roofers will find the leak and fix it for you."
+      "p": "Golden City Remodeling offers residential roof repair with free consultations. Call us at (310) 361-3271 and our roofers will find the leak and fix it for you."
      }
     ]
    }
@@ -1576,8 +1576,8 @@ export const POSTS = [
   "description": "Compare a patio roof and a pergola on shade, weather protection, cost and style to choose the right patio cover for your backyard.",
   "date": "2020-12-18",
   "category": "Patio Covers",
-  "image": "https://gcr-socal.com/wp-content/uploads/2020/12/patio-roof-vs-pergola.png",
-  "imageAlt": "Covered patio roof attached to a home",
+  "image": "/images/patio-cover-wood-ceiling-outdoor-kitchen-dusk.webp",
+  "imageAlt": "A dark metal patio cover with a lit wood ceiling over an outdoor kitchen and dining table at dusk",
   "intro": [
    {
     "p": "People often use “patio roof” and “pergola” as if they meant the same thing. They don’t. Both fall under the umbrella of patio covers, but that is where the resemblance mostly ends, and the gap between them matters when you are picking one for your yard."
@@ -1667,7 +1667,7 @@ export const POSTS = [
       "p": "Whichever direction you go, a well-built patio cover adds beauty and value to your property. Golden City Remodeling designs and builds patio covers and handles the roofing that goes with them."
      },
      {
-      "p": "Not sure which type fits your yard? Call us at (310) 361-3271 to book a free estimate and our team will walk you through the options for your patio cover."
+      "p": "Not sure which type fits your yard? Call us at (310) 361-3271 to book a free consultation and our team will walk you through the options for your patio cover."
      }
     ]
    }
@@ -1764,7 +1764,7 @@ export const POSTS = [
       "p": "Golden City Remodeling works with building owners and businesses on commercial roofing, using materials from trusted manufacturers such as CertainTeed. We can help you weigh TPO, PVC and EPDM for your property."
      },
      {
-      "p": "Call (310) 361-3271 for a free estimate on commercial roofing, and bring your questions. Our team will explain the options in plain terms."
+      "p": "Call (310) 361-3271 for a free consultation on commercial roofing, and bring your questions. Our team will explain the options in plain terms."
      }
     ]
    }
@@ -1855,7 +1855,7 @@ export const POSTS = [
       "p": "Picking the right product is not always obvious, and our painters are glad to answer this question and any others you have. Golden City Remodeling provides professional exterior painting for homes and commercial properties."
      },
      {
-      "p": "A project manager stays in touch from start to finish and explains each step of our process. Reach out to schedule a free estimate on exterior painting and we will get your project moving. Hiring a professional saves you the trial and error of doing it yourself and gives you a finish built to last."
+      "p": "A project manager stays in touch from start to finish and explains each step of our process. Reach out to schedule a free consultation on exterior painting and we will get your project moving. Hiring a professional saves you the trial and error of doing it yourself and gives you a finish built to last."
      }
     ]
    }
@@ -2186,7 +2186,7 @@ export const POSTS = [
     "heading": "Pavers installed by Golden City Remodeling",
     "blocks": [
      {
-      "p": "Angelus Paving Stones are what we reach for on paver and cement jobs, and we are glad to put our name next to theirs. Their quality and appearance match the standard we hold ourselves to on every project. If you are planning a driveway, patio, walkway or wall, contact us about our paver and cement services. We will give you a free estimate and help you work out the design."
+      "p": "Angelus Paving Stones are what we reach for on paver and cement jobs, and we are glad to put our name next to theirs. Their quality and appearance match the standard we hold ourselves to on every project. If you are planning a driveway, patio, walkway or wall, contact us about our paver and cement services. We will give you a free consultation and help you work out the design."
      }
     ]
    }
@@ -2867,7 +2867,7 @@ export const POSTS = [
     "heading": "Ready for a roof replacement?",
     "blocks": [
      {
-      "p": "How did your roof measure up? If you spotted any of these warning signs, it is time to call Golden City Remodeling. Our roofers serve homeowners, and we offer free estimates on roof replacement."
+      "p": "How did your roof measure up? If you spotted any of these warning signs, it is time to call Golden City Remodeling. Our roofers serve homeowners, and we offer free consultations on roof replacement."
      }
     ]
    }
@@ -2951,7 +2951,7 @@ export const POSTS = [
       "p": "Choosing between argon and krypton is not always simple, and you may have more questions. We answer many of them in our argon gas windows FAQ, and our team is happy to help with anything more specific."
      },
      {
-      "p": "We can install new windows on their own or as part of a larger home project, and our goal is a result you are completely happy with. Working with manufacturers such as Milgard and Value Windows helps us deliver windows that perform. Contact Golden City Remodeling for a free estimate on window installation."
+      "p": "We can install new windows on their own or as part of a larger home project, and our goal is a result you are completely happy with. Working with manufacturers such as Milgard and Value Windows helps us deliver windows that perform. Contact Golden City Remodeling for a free consultation on window installation."
      }
     ]
    }
@@ -3055,7 +3055,7 @@ export const POSTS = [
     "heading": "Thinking about a tile roof?",
     "blocks": [
      {
-      "p": "If tile sounds like the right fit for your home, Golden City Remodeling can help you compare clay and concrete, choose colors and plan your installation. Ask us about tile roofing and a free estimate."
+      "p": "If tile sounds like the right fit for your home, Golden City Remodeling can help you compare clay and concrete, choose colors and plan your installation. Ask us about tile roofing and a free consultation."
      }
     ]
    }

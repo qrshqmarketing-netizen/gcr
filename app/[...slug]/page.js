@@ -20,14 +20,15 @@ import WindowsPage from '@/components/WindowsPage';
 import ExteriorPage from '@/components/ExteriorPage';
 import PaintPage from '@/components/PaintPage';
 import BathroomPage from '@/components/BathroomPage';
+import OutdoorPage from '@/components/OutdoorPage';
 import KitchenPage from '@/components/KitchenPage';
 import RemodelPage from '@/components/RemodelPage';
 import RemodelIcon, { iconForPath } from '@/components/RemodelIcon';
-import { GALLERY_PHOTOS } from '@/data/gallery';
+import { SHOWN_PHOTOS } from '@/data/gallery';
 import { PAGES } from '@/data/pages';
 import { PATHS } from '@/data/paths';
 import { POSTS } from '@/data/posts';
-import { COMMERCIAL_NAV, POST_SERVICES, morePosts } from '@/data/links';
+import { POST_SERVICES, morePosts } from '@/data/links';
 import { PAGE_FAQS } from '@/data/faqs';
 import { AREA_CITIES, BUSINESS, MENU, SERVICE_GROUPS, SITE_URL, placeDescription, placeTitle } from '@/data/site';
 
@@ -38,36 +39,36 @@ import { AREA_CITIES, BUSINESS, MENU, SERVICE_GROUPS, SITE_URL, placeDescription
 
 const SPECIAL = {
   'services': {
-    title: 'Home remodeling services — remodel, add on or build an ADU',
+    title: 'Luxury home remodeling services — remodel, add on, go outside',
     crumb: 'Services',
-    description: 'Compare a whole-home remodel, a room addition and a garage conversion with one home remodeling contractor.',
+    description: 'Luxury home remodels, room additions, ADUs, kitchens, bathrooms, landscapes, pools and roofing with one contractor.',
   },
   'blogs': {
-    title: 'Home improvement guides — roofing, paint and windows',
+    title: 'Home improvement guides — roofing, patios and paving',
     crumb: 'Blog',
-    description: 'Compare roofing materials, learn when to replace windows and see how to choose exterior paint before you start your next project.',
+    description: 'Compare roofing materials, patio roofs and paving stones, and learn what to ask before you start your next project.',
   },
   'gallery': {
-    title: 'Home remodeling gallery — kitchens, bathrooms and ADUs',
+    title: 'Luxury home remodeling gallery — kitchens, bathrooms, pools',
     crumb: 'Gallery',
-    description: 'Browse photos of kitchens, bathrooms, living spaces, ADUs, patios and whole homes, and find ideas for your own remodel.',
+    description: 'Browse photos of kitchens, bathrooms, living spaces, ADUs, patios, pools and whole homes, and find ideas for your own remodel.',
     image: '/images/wood-clad-home-pool-glass-doors.webp',
     imageAlt: 'A home with vertical wood siding and glass doors open to a pool',
   },
   'contact-us': {
     title: 'Contact Golden City Remodeling — phone and office hours',
     crumb: 'Contact us',
-    description: 'Find office hours and phone numbers or send our team a question about your remodeling project.',
+    description: 'Find office hours and phone numbers or send our team a question about your luxury remodeling project.',
   },
   'free-estimates': {
-    title: 'Free remodeling estimate — schedule an in-home visit',
-    crumb: 'Free estimates',
-    description: 'Find a home remodeling contractor near you and book a free in-home visit for your remodel, addition or ADU.',
+    title: 'Free luxury remodeling consultation — schedule a visit',
+    crumb: 'Free consultation',
+    description: 'Book a free in-home consultation with a luxury home remodeling contractor for your remodel, addition, ADU or pool.',
   },
 };
 
 // Pages with their own layout; every other page in data/pages.js uses ContentPage
-const OWN_LAYOUT = { '/about-us/': AboutPage, '/residential-remodeling/': RemodelPage, '/room-additions/': AdditionsPage, '/adu-garage-conversions/': AduPage, '/kitchen-remodeling/': KitchenPage, '/bathroom-remodeling/': BathroomPage, '/lifetime-paint/': PaintPage, '/exterior-painting/': ExteriorPage, '/window-replacement/': WindowsPage, '/earthquake-retrofitting/': RetrofitPage, '/foundation-repair/': FoundationPage, '/patio-covers/': PatioPage, '/pavers-and-cement/': PaversPage, '/solar-panel/': SolarPage, '/siding-replacement/': SidingPage, '/commercial-exterior-services/': CommercialPaintPage, '/commercial-remodeling/': CommercialRemodelPage };
+const OWN_LAYOUT = { '/landscape-hardscape/': OutdoorPage, '/pools/': OutdoorPage, '/about-us/': AboutPage, '/residential-remodeling/': RemodelPage, '/room-additions/': AdditionsPage, '/adu-garage-conversions/': AduPage, '/kitchen-remodeling/': KitchenPage, '/bathroom-remodeling/': BathroomPage, '/lifetime-paint/': PaintPage, '/exterior-painting/': ExteriorPage, '/window-replacement/': WindowsPage, '/earthquake-retrofitting/': RetrofitPage, '/foundation-repair/': FoundationPage, '/patio-covers/': PatioPage, '/pavers-and-cement/': PaversPage, '/solar-panel/': SolarPage, '/siding-replacement/': SidingPage, '/commercial-exterior-services/': CommercialPaintPage, '/commercial-remodeling/': CommercialRemodelPage };
 const BADGE = { roofing: 'Roofing', residential: 'Residential services', commercial: 'Commercial services', areas: 'Service area' };
 const POST_BY_SLUG = Object.fromEntries(POSTS.map((p) => [p.slug, p]));
 
@@ -157,7 +158,7 @@ function jsonLd(f, crumbs) {
       areaServed: f.page.group === 'areas' ? { '@type': 'City', name: f.page.label } : AREA_CITIES.map((name) => ({ '@type': 'City', name })),
     });
   } else {
-    graph.push({ '@type': f.kind === 'gallery' ? 'ImageGallery' : 'WebPage', name: f.meta.title, description: f.meta.description, url, about: { '@id': `${SITE_URL}/#business` }, ...(f.kind === 'gallery' ? { image: GALLERY_PHOTOS.map((x) => ({ '@type': 'ImageObject', contentUrl: `${SITE_URL}${x.src}`, caption: x.alt, width: x.w, height: x.h })) } : {}) });
+    graph.push({ '@type': f.kind === 'gallery' ? 'ImageGallery' : 'WebPage', name: f.meta.title, description: f.meta.description, url, about: { '@id': `${SITE_URL}/#business` }, ...(f.kind === 'gallery' ? { image: SHOWN_PHOTOS.map((x) => ({ '@type': 'ImageObject', contentUrl: `${SITE_URL}${x.src}`, caption: x.alt, width: x.w, height: x.h })) } : {}) });
   }
   const faqs = f.kind === 'page' ? PAGE_FAQS[f.path] : null;
   if (faqs?.length) {
@@ -169,13 +170,13 @@ function jsonLd(f, crumbs) {
 const fmtDate = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
 function ServicesHub() {
-  const groups = [MENU.find((g) => g.label === 'Residential'), COMMERCIAL_NAV];
+  const groups = [MENU.find((g) => g.label === 'Services')];
   return (
     <div className="container hub">
       {groups.map((g) => (
         <section key={g.label} className="hub-group">
           <h2 className="sub-h2" data-reveal>
-            {g.label} services
+            Our services
           </h2>
           <ul className="card-grid">
             {g.items
@@ -295,7 +296,7 @@ export default async function Page({ params }) {
           <Post post={f.post} crumbs={crumbs} />
         ) : f.kind === 'services' ? (
           <>
-            <PageHero path="/services/" crumbs={crumbs} badge="Services" title="Remodel, add a room or build an ADU." text={f.meta.description} />
+            <PageHero path="/services/" crumbs={crumbs} badge="Services" title="Luxury remodeling, inside and out." text={f.meta.description} />
             <ServicesHub />
           </>
         ) : f.kind === 'blogs' ? (
@@ -307,12 +308,12 @@ export default async function Page({ params }) {
           <>
             <PageHero crumbs={crumbs} badge="Gallery" title="The looks we’d love to build for you." text={f.meta.description} image={f.meta.image} imageAlt={f.meta.imageAlt} />
             <GalleryPage />
-            <AreaCards name="Remodels, additions and ADUs" s={{ badge: 'Where we work', title: 'Every city we cover.', accent: 'we cover.', text: 'Three offices, one phone call away from each of these cities.' }} />
+            <AreaCards name="Luxury remodels, additions and ADUs" s={{ badge: 'Where we work', title: 'Every city we cover.', accent: 'we cover.', text: 'Three offices, one phone call away from each of these cities.' }} />
           </>
         ) : f.kind === 'contact-us' ? (
           <PageHero short image={heroOne('/contact-us/').src} imageAlt={heroOne('/contact-us/').alt} crumbs={crumbs} badge="Contact" title="Talk through your plans with our team." text={f.meta.description} />
         ) : (
-          <PageHero short image={heroOne('/free-estimates/').src} imageAlt={heroOne('/free-estimates/').alt} crumbs={crumbs} badge="Free estimate" title="Get a free estimate at home." text={f.meta.description} />
+          <PageHero short image={heroOne('/free-estimates/').src} imageAlt={heroOne('/free-estimates/').alt} crumbs={crumbs} badge="Free consultation" title="Book a free consultation at home." text={f.meta.description} />
         )}
       </PageShell>
     </>

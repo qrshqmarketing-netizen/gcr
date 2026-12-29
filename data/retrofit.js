@@ -8,10 +8,10 @@ export const RETROFIT = {
     badge: 'House check',
     title: 'What is your house sitting on?',
     accent: 'sitting on?',
-    text: 'Two answers tell us where to look first. We’ll add them to your free estimate request.',
+    text: 'Two answers tell us where to look first. We’ll add them to your free consultation request.',
     ageLabel: 'When was it built?',
     baseLabel: 'What’s under the floor?',
-    button: 'Check my foundation',
+    button: 'Free Consultation',
     ages: [
       { id: 'old', name: 'Before 1985', text: 'Many homes this age have no secure connection to the foundation, so we look for bolts first.' },
       { id: 'new', name: '1985 or later', text: 'Your house may already have bolts. We check that they’re there and in good shape.' },
