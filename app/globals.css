@@ -5055,3 +5055,18 @@ html body .ab-values p { margin: 24px 0 clamp(44px, 4.8vw, 76px); max-width: 68c
   .ab-quote { align-items: flex-end; min-height: 520px; }
   .ab-quote::before { background: linear-gradient(0deg, rgb(20 17 13 / 95%) 30%, rgb(20 17 13 / 55%) 62%, rgb(20 17 13 / 8%)); }
 }
+
+/* ---------- Light theme (owner, December 29 2026) ----------
+   Parts first drawn for the dark theme (Pavers, Full Home Remodel), and the small text on the charcoal bands, with colors that read on light pages */
+html:not([data-theme='dark']) {
+  :is(.pv3-plots > p, .rh-heads) { color: var(--dh-gold-text); }
+  :is(.pv3-list li > span) { color: #a07a1c; }
+  .pv3-list .on > span { color: var(--dh-gold-text); }
+  .pv3-table .on > * { color: var(--dh-slate); }
+  .pv3-table .on th { color: #7a5c0b; }
+  .pv3-five li { border-color: rgb(60 60 59 / 14%); background: radial-gradient(90% 60% at 50% 26%, rgb(230 194 106 / 24%), transparent 72%), #fff; }
+  :is(.pv3-frame, .pv3-garden, .pv3-deck, .rh-clip), .rl-keep .rh-room { box-shadow: 0 40px 70px -44px rgb(40 30 12 / 55%), 0 0 0 1px rgb(145 110 14 / 16%); }
+  body .card-meta, body .card-meta time { color: #6b6b69; }
+  body .contact dd { color: #ded6c9; }
+  body .footer :is(p, li, .footer-cols a, small) { color: rgb(255 246 228 / 78%); }
+}
