@@ -30,6 +30,7 @@ export const metadata = {
   },
   twitter: { card: 'summary_large_image', title: META.title, description: META.description, images: [HERO.image] },
   formatDetection: { telephone: false },
+  verification: { google: 'cFGjLbzdCGfvpg387eRiGwJ-63zGvKdoCAPw0SEtjik' }, // Google Search Console: keep it, or the site loses its verification
 };
 
 export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#ffffff' };
