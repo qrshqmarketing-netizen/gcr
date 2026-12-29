@@ -82,6 +82,9 @@ const LINES = {
   'room-addition-sunroom-dining-oak-beams': ["A sunroom for dinner", "Glass on three sides brings the garden to the table."],
   'room-addition-primary-suite-desert-view': ["A suite of its own", "A glass wall lets the bathroom share the bedroom’s light."],
   'room-addition-covered-outdoor-living-pool': ["A living room outside", "A deep roof covers the sofas, the table and the grill."],
+  'roof-charcoal-shingle-stone-stucco-home': ["Charcoal shingles", "A dark roof sits quietly above pale stone and stucco."],
+  'roof-clay-tile-spanish-courtyard-home': ["Clay tile", "Mixed reds keep a tile roof from looking flat."],
+  'roof-shingle-cream-stucco-pool-home': ["Gables and a pavilion", "One roof color ties the house to the pavilion by the pool."],
   'patio-cover-poolside-lounge-swings': ["A room beside the pool", "A deep roof gives the sofas shade at midday."],
   'commercial-warehouse-office-corner-dusk': ["Offices at the corner", "Glass marks the way in, and the loading doors keep to their own side."],
   'commercial-office-reception-brick-loft': ["A desk that greets", "Stone, dark panels and wood slats point visitors to the front desk."],
@@ -173,7 +176,7 @@ const OWN = {
 };
 // path: [title, its accent, photos]; r: marks a photo from SITE
 const PAGES = {
-  '/roofing/': ["Roofs, close up and from above.", "close up and from above.", 'r:spanish-tile r:two-roofs r:battens-tile r:family-home-tile r:commercial-shingles r:tile-solar'],
+  '/roofing/': ["Roofs, close up and from above.", "close up and from above.", 'roof-charcoal-shingle-stone-stucco-home roof-clay-tile-spanish-courtyard-home roof-shingle-cream-stucco-pool-home r:family-home-tile r:commercial-shingles'],
   '/roofing/roof-inspections/': ["What we look for on a roof.", "on a roof.", 'r:roof-in-progress r:two-roofs r:curling-shingles r:chimney-flashing r:gray-shingles r:flat-roof-units'],
   '/roofing/roof-repair/': ["Repairs, from the first lift to the last row.", "to the last row.", 'r:lifting-shingle r:bare-decking r:new-underlayment r:roof-from-above r:two-roofs r:shingle-drone'],
   '/roofing/roof-replacement/': ["A new roof, layer by layer.", "layer by layer.", 'r:decking-patched r:half-stripped r:nailing-shingles r:laying-tile r:setting-shingle r:clay-tile-hand'],

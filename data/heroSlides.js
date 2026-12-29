@@ -28,7 +28,7 @@ const SLIDES = {
   '/commercial-roofing-services/': 'commercial-warehouse-office-corner-dusk r:flat-behind-tile r:flat-roof-units',
   '/commercial-remodeling/': 'commercial-office-reception-brick-loft commercial-office-corridor-glass-walls commercial-restroom-marble-counters',
 
-  '/roofing/': 'full-home-remodeling-drone r:flat-behind-tile r:laying-tile',
+  '/roofing/': 'roof-charcoal-shingle-stone-stucco-home roof-clay-tile-spanish-courtyard-home roof-shingle-cream-stucco-pool-home',
   '/roofing/roof-inspections/': 'r:curling-shingles r:chimney-flashing r:two-roofs',
   '/roofing/roof-repair/': 'r:lifting-shingle r:clay-tile-hand r:flat-roof-units',
   '/roofing/roof-replacement/': 'r:nailing-shingles r:laying-tile r:decking-patched',

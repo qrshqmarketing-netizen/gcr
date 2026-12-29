@@ -33,10 +33,10 @@ export default function EstimateStepper({ icons = {} }) {
     if (!d || d.open) return;
     const pick = serviceFor(service) || serviceFor(window.location.pathname);
     setF((x) => (status === 'sent' ? { ...EMPTY, service: pick } : { ...x, service: x.service || pick }));
-    // A choice made on a service page's planner (the remodel floor plan, the addition's lot, the ADU finder, the kitchen and bathroom planners, the two paint pages, the window planner, the house check, the sign finder, the patio planner, the pattern planner, the roof planner, the siding check, the building planner) starts the notes; a newer one replaces it, typed notes stay
+    // A choice made on a service page's planner (the remodel floor plan, the addition's lot, the ADU finder, the kitchen and bathroom planners, the two paint pages, the window planner, the house check, the sign finder, the patio planner, the pattern planner, the roof planner, the siding check, the roof planner, the building planner) starts the notes; a newer one replaces it, typed notes stay
     if (note) {
       const line = note.slice(0, 130);
-      setF((x) => ({ ...x, details: /^(Rooms|Addition|ADU|Kitchen|Bathroom|Walls|Paint|Windows|Retrofit|Foundation|Patio|Pavers|Solar|Siding|Building): .*/.test(x.details) ? x.details.replace(/^(Rooms|Addition|ADU|Kitchen|Bathroom|Walls|Paint|Windows|Retrofit|Foundation|Patio|Pavers|Solar|Siding|Building): .*/, () => line) : [line, x.details].filter(Boolean).join('\n') }));
+      setF((x) => ({ ...x, details: /^(Rooms|Addition|ADU|Kitchen|Bathroom|Walls|Paint|Windows|Retrofit|Foundation|Patio|Pavers|Solar|Siding|Roof|Building): .*/.test(x.details) ? x.details.replace(/^(Rooms|Addition|ADU|Kitchen|Bathroom|Walls|Paint|Windows|Retrofit|Foundation|Patio|Pavers|Solar|Siding|Roof|Building): .*/, () => line) : [line, x.details].filter(Boolean).join('\n') }));
     }
     if (status === 'sent' || status === 'failed') setStatus('idle');
     setError('');
@@ -60,7 +60,7 @@ export default function EstimateStepper({ icons = {} }) {
       if (!toEstimate && !toContact) return;
       e.preventDefault();
       const q = url.searchParams;
-      open(q.get('service'), [['rooms', 'Rooms'], ['addition', 'Addition'], ['adu', 'ADU'], ['kitchen', 'Kitchen'], ['bathroom', 'Bathroom'], ['walls', 'Walls'], ['paint', 'Paint'], ['windows', 'Windows'], ['retrofit', 'Retrofit'], ['foundation', 'Foundation'], ['patio', 'Patio'], ['pavers', 'Pavers'], ['solar', 'Solar'], ['siding', 'Siding'], ['building', 'Building']].filter(([k]) => q.get(k)).map(([k, name]) => `${name}: ${q.get(k)}`)[0]);
+      open(q.get('service'), [['rooms', 'Rooms'], ['addition', 'Addition'], ['adu', 'ADU'], ['kitchen', 'Kitchen'], ['bathroom', 'Bathroom'], ['walls', 'Walls'], ['paint', 'Paint'], ['windows', 'Windows'], ['retrofit', 'Retrofit'], ['foundation', 'Foundation'], ['patio', 'Patio'], ['pavers', 'Pavers'], ['solar', 'Solar'], ['siding', 'Siding'], ['roof', 'Roof'], ['building', 'Building']].filter(([k]) => q.get(k)).map(([k, name]) => `${name}: ${q.get(k)}`)[0]);
     };
     const onEvent = (e) => open(e.detail?.service);
     document.addEventListener('click', onClick);

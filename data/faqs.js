@@ -6,6 +6,9 @@ export const PAGE_FAQS = {
   '/roofing/': [
     { q: 'Do you work on both residential and commercial roofs?', a: 'Yes. We repair, replace and install roofs on homes, and we take on commercial roofing as well. On flat roofs, for homes and commercial buildings alike, we install CertainTeed systems.' },
     { q: 'Which roofing materials do you install on homes?', a: 'We install asphalt shingles and tile, with products from CertainTeed and Owens Corning. Our project manager compares the two with you during a free consultation.' },
+    { q: 'What is a tile lift and relay?', a: 'We lift your clay tiles off, replace the worn underlayment and any rotted wood, then set the same tiles back. Broken tiles get a match. It suits a roof whose tile is still good but whose underlayment isn’t.' },
+    { q: 'What does a new roof cost?', a: 'It depends on the size of the roof, the material, and the condition of the roof and the layers under it. After a free consultation we list every cost up front, with no hidden fees.' },
+    { q: 'How long does a roof replacement take?', a: 'It depends on the size of the roof, the weather and how much wood needs replacing. Your project manager gives you a timeline that fits your house and keeps you posted if we find rot.' },
     { q: 'Are you a licensed roof contractor?', a: 'Yes. Golden City Remodeling holds a C-39 roofing license along with a General B and a C-33 painting license under CSLB #1011228, and we are bonded and insured.' },
   ],
   '/roofing/roof-inspections/': [

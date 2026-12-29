@@ -19,6 +19,9 @@ const TITLES = {
   'glass-corner-home-pool-dusk': 'Glass corner home',
   'charcoal-siding-home-pool': 'Charcoal home with pool',
   'cedar-entry': 'Cedar entry',
+  'roof-charcoal-shingle-stone-stucco-home': 'Charcoal shingle roof',
+  'roof-clay-tile-spanish-courtyard-home': 'Clay tile courtyard home',
+  'roof-shingle-cream-stucco-pool-home': 'Cream stucco home and pool',
   'wood-clad-two-story-home': 'Two-story wood home',
   'ranch-home-deck-fire-pit': 'Ranch home with deck',
   'black-siding-home-wood-garage': 'Black siding home',
@@ -125,6 +128,13 @@ export const GALLERY = {
         [
           p('wood-clad-two-story-home', 2000, 1125, 'A two-story home with vertical wood siding and wide windows at dusk'),
           p('ranch-home-deck-fire-pit', 2000, 1125, 'The back of a ranch home at sunset, with a deck, a sunken fire pit and a pool'),
+        ],
+        [
+          p('roof-charcoal-shingle-stone-stucco-home', 2400, 1029, 'A two-story stone and stucco home with a steep charcoal shingle roof and curved dormers'),
+        ],
+        [
+          p('roof-clay-tile-spanish-courtyard-home', 2400, 1029, 'A Spanish-style home from above, with clay tile roofs around a stone courtyard and fountain'),
+          p('roof-shingle-cream-stucco-pool-home', 2400, 1029, 'A cream stucco home with steep gray-brown shingle roofs, stone chimneys, a pool and a covered pavilion'),
         ],
         [
           p('black-siding-home-wood-garage', 1902, 827, 'A single-story home with black vertical siding and a wood garage door at sunset'),

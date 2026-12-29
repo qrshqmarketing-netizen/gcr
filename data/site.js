@@ -3,7 +3,7 @@
 // The wording is our own (the owner asked for copy rewritten, not copied); only the reviews are quoted word for word. Nothing here is
 // invented: when a fact changes on the business side, change it here.
 
-export const SITE_URL = 'https://gcr-socal.com';
+export const SITE_URL = 'https://goldencityremodeling.com';
 export const UPLOADS = 'https://gcr-socal.com/wp-content/uploads'; // photos still live on the current site (see next.config.mjs)
 const img = (path) => `${UPLOADS}/${path}`;
 

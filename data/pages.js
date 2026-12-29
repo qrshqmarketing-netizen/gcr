@@ -6,6 +6,7 @@ import { outdoorSections } from './outdoor.js';
 import { ABOUT_SECTIONS } from './about';
 import { COMMERCIAL_PAINT_SECTIONS } from './commercialPaint';
 import { COMMERCIAL_REMODEL_SECTIONS } from './commercialRemodel';
+import { ROOFING_SECTIONS } from './roofing';
 import { SIDING_SECTIONS } from './siding';
 import { SOLAR_SECTIONS } from './solar';
 import { PAVERS_SECTIONS } from './pavers';
@@ -29,181 +30,18 @@ export const PAGES = {
   "title": "Roofing services — repairs, replacements and new roofs",
     "metaTopic": "Luxury home roofing contractor",
   "description": "Hire a roof contractor for luxury homes and commercial buildings. Compare repair and replacement with a project manager who oversees every step.",
+  "image": "/images/roof-charcoal-shingle-stone-stucco-home.webp",
+  "imageAlt": "A two-story stone and stucco home with a steep charcoal shingle roof and curved dormers",
   "h1": "Luxury home roofing, first visit to final check.",
   "intro": [
    {
-    "p": "Golden City Remodeling is the roof contractor homeowners call when the part of the house they think about least finally lets them down. We repair, replace and install residential roofs, and we take on commercial roofing work as well."
+    "p": "We inspect, repair and replace shingle and clay tile roofs. We also lift and relay clay tile when only the layer under it has worn out."
    },
    {
-    "p": "Here is how we approach a roofing job: the materials we install, the two roof types we offer for homes, what our crew does the day your old roof comes off, and how we tell whether a repair will do."
+    "p": "We take on commercial roofs too. One project manager stays with you from the first visit to the last check."
    }
   ],
-  "sections": [
-   {
-    "heading": "We assign you a project manager",
-    "blocks": [
-     {
-      "p": "We assign a project manager to every roofing job we take on. That person is your single point of contact for the whole project. Our project manager meets you for the estimate, explains the plan and keeps you posted while our roofers work."
-     },
-     {
-      "p": "When a question comes up halfway through, you know exactly who to call. Our project manager answers it, keeps the schedule moving and follows up with you once the new roof is finished. We keep communication clear and steady, a big part of why homeowners are happy with the result."
-     },
-     {
-      "p": "We have roofed both homes and commercial buildings, so whatever kind of roof you have, there’s a good chance our crews have worked on one like it."
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/roofing.jpg",
-      "alt": "Roofer working on the roof of a house"
-     }
-    ]
-   },
-   {
-    "heading": "We build with CertainTeed and Owens Corning",
-    "blocks": [
-     {
-      "p": "We see a new roof as a long-term investment, and the materials decide much of how long it holds up. So we build ours with products from two established manufacturers, CertainTeed and Owens Corning."
-     },
-     {
-      "p": "CertainTeed: We rely on CertainTeed for flat roofs on homes and commercial properties alike. Most commercial buildings have a flat roof, so we install its commercial roofing systems for business owners who need a roof that keeps doing its job year after year."
-     },
-     {
-      "p": "Owens Corning: For homes, we turn to Owens Corning and its more than 60 years in roofing manufacturing. Its shingles are engineered to handle tough conditions, and the company has worked to stretch the service life of asphalt shingles, which traditionally wear out sooner than other roofing materials, while improving their weather resistance."
-     }
-    ]
-   },
-   {
-    "heading": "We help you choose the right roof",
-    "blocks": [
-     {
-      "p": "On homes, we install two materials: asphalt shingles and tile. Both are everywhere here, and our roofers consider both sound choices. The right one depends on your budget, the style of your house and how long you want the roof to last."
-     },
-     {
-      "h3": "Asphalt shingles"
-     },
-     {
-      "p": "Asphalt shingles are the most widely used roof covering in the U.S., and homes across the country have relied on them for well over a century. They are also among the most budget-friendly roofs we put on a house today."
-     },
-     {
-      "p": "We offer shingles in many colors and quality levels. The three main styles are 3-tab, dimensional and luxury shingles, and each has its own strengths and trade-offs. Our project manager lays those out for your home. Kept up with regular care, an asphalt shingle roof can generally be expected to last up to about 20 years."
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/Roofing-1.png",
-      "alt": "Asphalt shingles being installed on a roof"
-     },
-     {
-      "h3": "Tile"
-     },
-     {
-      "p": "Tile gives you even more to choose from: the material, the profile, the color and more. Clay tile leads the way, and concrete, slate, composite and terracotta round out the options. The Spanish look of a tile roof is a big reason it is so popular."
-     },
-     {
-      "p": "Concrete and clay are the most affordable tiles. They cost more than asphalt shingles, but they give you more variety and a far longer life. A clay tile roof commonly lasts somewhere between 50 and 100 years, well beyond even a high-end shingle roof."
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2021/01/clay-tile-roofing.png",
-      "alt": "Clay tile roof on a house"
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2021/01/flat-tile-roof.png",
-      "alt": "Home with a tile roof and a flat roof section"
-     },
-     {
-      "p": "We’re happy to compare the two options with you in detail during a free consultation. It’s your home, so the final choice is always yours."
-     }
-    ]
-   },
-   {
-    "heading": "What our crew does during a roof replacement",
-    "blocks": [
-     {
-      "p": "We start every replacement with a full inspection of your current roof. Our project manager then walks you through what we found and hands you a detailed estimate for the new roof. Once you approve it, our crew follows the same basic order whether you choose shingles or tile."
-     },
-     {
-      "p": "Tear-off: Our crew strips off the old shingles or tiles and hauls them away properly. In many cases, the old material we remove can be recycled into new roofing products."
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2021/01/removing-shingles.png",
-      "alt": "Old shingles being removed from a roof"
-     },
-     {
-      "p": "Decking check: With the old roof gone, we can see the decking, the layer that ties your roof to the rest of the house. Water is the main reason decking rots, and we replace any badly rotted boards. Our project manager tells you about decking problems as soon as we find them, and replacing decking does add time to the job."
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2021/01/replacing-roof-decking.png",
-      "alt": "New decking boards being installed on a roof"
-     },
-     {
-      "p": "Underlayment: Next, we lay the underlayment, a second line of defense that sits on top of the decking and under the roofing. We usually install asphalt-saturated felt, often called tar paper, and rubberized asphalt and synthetic underlayments are other common options."
-     },
-     {
-      "p": "New roof: Last, our roofers install the new shingles or tile from CertainTeed or Owens Corning. We handle this step differently depending on the material you picked."
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2021/01/installing-asphalt-shingles.png",
-      "alt": "Roofer installing new asphalt shingles"
-     },
-     {
-      "p": "Before work begins, our project manager goes over each of these steps with you, stays in touch while the roof goes on and checks back in once the job is complete."
-     }
-    ]
-   },
-   {
-    "heading": "We answer your questions about a new roof",
-    "blocks": [
-     {
-      "h3": "What will a new roof cost?"
-     },
-     {
-      "p": "We price a roof only once we know its size and the material you want. The condition of your existing roof, and of the layers underneath it, also affects the total. Call Golden City Remodeling for a free consultation, and we’ll list every cost up front, with no hidden fees."
-     },
-     {
-      "h3": "How often does a roof need replacing?"
-     },
-     {
-      "p": "We tell homeowners it depends mostly on the material and on how well the roof has been looked after. An asphalt shingle roof that gets regular inspections and maintenance can last up to about 20 years. Tile lasts far longer, often somewhere in the 50- to 100-year range. If you can’t pin down your roof’s age, we suggest watching for warning signs like frequent leaks, missing pieces or moisture in the attic."
-     },
-     {
-      "h3": "How long does the installation take?"
-     },
-     {
-      "p": "A typical home roof measures roughly 1,500 square feet, and our crews can often finish one that size in about a day. Weather, decking repairs or other work happening at the same time can stretch the schedule. Our project managers give you a timeline that fits your house."
-     }
-    ]
-   },
-   {
-    "heading": "We’ll tell you when a repair is enough",
-    "blocks": [
-     {
-      "p": "We know not every problem calls for a new roof. Our roofers fix many common issues with a targeted repair, including leaks, missing shingles, damaged flashing and damaged gutters. How big the fix is depends on how far the damage has spread."
-     },
-     {
-      "p": "Wind is one of the weak spots of an asphalt shingle roof. When gusts hit at the right angle, wind uplift can pull shingles loose. The bare spot they leave behind can lead to a leak or to rotting wood underneath. No one can stop the wind, but we can help you catch the damage early."
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2021/01/roof-repair.png",
-      "alt": "Nail gun fastening shingles during a roof repair"
-     },
-     {
-      "p": "Call us when you notice something wrong. Our roofers replace missing shingles and take care of most other roof problems. Regular repairs from our crew protect your house and keep the roof going longer, which saves you from paying for a replacement before its time."
-     }
-    ]
-   },
-   {
-    "heading": "Count on us to repair or replace",
-    "blocks": [
-     {
-      "p": "We pair current roofing products with careful, old-fashioned attention to detail. Before we call a project finished, we make sure you are completely satisfied with your roof."
-     },
-     {
-      "p": "Golden City Remodeling is ready to protect your home. Contact us to schedule your free consultation, and our project manager will help you decide between a repair, a replacement or a brand-new roof."
-     },
-     {
-      "img": "https://gcr-socal.com/wp-content/uploads/2020/08/Roofing_workers_fall_prevention_9253637735.jpg",
-      "alt": "Roofers working on a tile roof"
-     }
-    ]
-   }
-  ],
+  "sections": ROOFING_SECTIONS,
   "gallery": []
  },
  "/roofing/roof-inspections/": {

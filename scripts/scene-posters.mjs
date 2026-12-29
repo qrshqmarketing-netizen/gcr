@@ -29,7 +29,7 @@ const server = http.createServer((q, s) => {
   if (path === '/done') { s.end(); chrome.kill(); server.close(); return; }
   if (path.startsWith('/save/') && /^[a-zA-Z0-9-]+$/.test(path.slice(6))) { const b = []; q.on('data', (d) => b.push(d)); q.on('end', () => { writeFileSync(join(OUT, `${path.slice(6)}.webp`), Buffer.concat(b)); s.end(); }); return; }
   const base = join(ROOT, path); const f = [base, `${base}.js`].find((x) => existsSync(x) && statSync(x).isFile());
-  if (!f || !/^\/((components\/(pavers|remodel|siding|building|business)|data)|node_modules\/three)\//.test(path)) { s.writeHead(404); s.end(); return; }
+  if (!f || !/^\/((components\/(pavers|remodel|siding|building|business|roof)|data)|node_modules\/three)\//.test(path)) { s.writeHead(404); s.end(); return; }
   s.setHeader('content-type', TYPE[extname(f)] ?? 'application/octet-stream'); s.end(readFileSync(f));
 }).listen(0, '127.0.0.1', () => {
   const dir = mkdtempSync(join(tmpdir(), 'posters-'));

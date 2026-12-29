@@ -60,5 +60,5 @@ December 3 look (after brixsa.webflow.io); the section order and content of that
    contractor in its copy. This page lists the three offices as given and says "Greater Los Angeles Area" only in the service-area FAQ. Decide
    which market the title and headline should name.
 5. **Indexing.** Only a Vercel production deployment is indexable (`INDEXABLE` in `app/layout.js`); `SITE_URL` in `data/site.js` is
-   `https://gcr-socal.com`.
+   `https://goldencityremodeling.com`.
 6. **Sub pages.** Every page of the current site now exists at its own address (see AGENTS.md); review the rewritten copy before launch.

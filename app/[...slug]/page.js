@@ -10,6 +10,7 @@ import AdditionsPage from '@/components/AdditionsPage';
 import CommercialPaintPage from '@/components/CommercialPaintPage';
 import AboutPage from '@/components/AboutPage';
 import CommercialRemodelPage from '@/components/CommercialRemodelPage';
+import RoofingPage from '@/components/RoofingPage';
 import SidingPage from '@/components/SidingPage';
 import SolarPage from '@/components/SolarPage';
 import PaversPage from '@/components/PaversPage';
@@ -68,7 +69,7 @@ const SPECIAL = {
 };
 
 // Pages with their own layout; every other page in data/pages.js uses ContentPage
-const OWN_LAYOUT = { '/landscape-hardscape/': OutdoorPage, '/pools/': OutdoorPage, '/about-us/': AboutPage, '/residential-remodeling/': RemodelPage, '/room-additions/': AdditionsPage, '/adu-garage-conversions/': AduPage, '/kitchen-remodeling/': KitchenPage, '/bathroom-remodeling/': BathroomPage, '/lifetime-paint/': PaintPage, '/exterior-painting/': ExteriorPage, '/window-replacement/': WindowsPage, '/earthquake-retrofitting/': RetrofitPage, '/foundation-repair/': FoundationPage, '/patio-covers/': PatioPage, '/pavers-and-cement/': PaversPage, '/solar-panel/': SolarPage, '/siding-replacement/': SidingPage, '/commercial-exterior-services/': CommercialPaintPage, '/commercial-remodeling/': CommercialRemodelPage };
+const OWN_LAYOUT = { '/roofing/': RoofingPage, '/landscape-hardscape/': OutdoorPage, '/pools/': OutdoorPage, '/about-us/': AboutPage, '/residential-remodeling/': RemodelPage, '/room-additions/': AdditionsPage, '/adu-garage-conversions/': AduPage, '/kitchen-remodeling/': KitchenPage, '/bathroom-remodeling/': BathroomPage, '/lifetime-paint/': PaintPage, '/exterior-painting/': ExteriorPage, '/window-replacement/': WindowsPage, '/earthquake-retrofitting/': RetrofitPage, '/foundation-repair/': FoundationPage, '/patio-covers/': PatioPage, '/pavers-and-cement/': PaversPage, '/solar-panel/': SolarPage, '/siding-replacement/': SidingPage, '/commercial-exterior-services/': CommercialPaintPage, '/commercial-remodeling/': CommercialRemodelPage };
 const BADGE = { roofing: 'Roofing', residential: 'Residential services', commercial: 'Commercial services', areas: 'Service area' };
 const POST_BY_SLUG = Object.fromEntries(POSTS.map((p) => [p.slug, p]));
 
@@ -108,7 +109,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const f = find(slug);
   if (!f) return {};
-  const image = f.kind === 'page' ? firstImage(f.page) : f.kind === 'post' ? f.post.image : f.meta.image;
+  const image = f.kind === 'page' ? f.page.image || firstImage(f.page) : f.kind === 'post' ? f.post.image : f.meta.image;
   return {
     title: { absolute: f.meta.title },
     description: f.meta.description,

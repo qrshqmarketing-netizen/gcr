@@ -5237,3 +5237,24 @@ html:not([data-theme='dark']) body :is(.ag-mark, .b-mark) circle { fill: #e6c26a
 html:not([data-theme='dark']) body .kx-cut { background: none; clip-path: inset(2.6% 0 round var(--r-zen)); }
 html:not([data-theme='dark']) body :is(.kx-cut, .ag-lines, .rl-wall .lx-board, .bx-stack) { box-shadow: 0 40px 70px -40px rgb(60 60 59 / 45%); }
 html:not([data-theme='dark']) body .bx-peel label { border-color: rgb(60 60 59 / 16%); }
+
+/* ======================================================================================================================================
+   Roofing page in 3D (owner, December 29 2026; /roofing/, components/RoofingPage.jsx, scenes in components/roof/): daylight models on a pale table. Uses .pv3-*, .sd3-* too.
+   ====================================================================================================================================== */
+html body .rf .pv3:is(.pv3-frame, .pv3-garden), html body .rf .pv3-deck, html body .rf .pv3-deck > .pv3 { background: radial-gradient(75% 90% at 55% 34%, #fdf9ef, #ece1cb); box-shadow: 0 40px 70px -44px rgb(60 60 59 / 42%), 0 0 0 1px rgb(145 110 14 / 14%); }
+html body .rf .pv3-deck > .pv3 { box-shadow: none; }
+html body .rf .pv3-pause { border-color: rgb(60 60 59 / 26%); background: rgb(255 255 255 / 86%); color: #3c3c3b; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html body .rf .pv3-pause:hover { background: #fff; border-color: #8a680d; }
+html body .rf .sd3-heads span { background: rgb(255 255 255 / 90%); color: #3c5164; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 1px rgb(60 60 59 / 12%); }
+html body .rf .pv3-panel { border-color: rgb(145 110 14 / 20%); box-shadow: 0 30px 60px -30px rgb(60 60 59 / 40%); }
+html body .rf .pv3-panel .pv3-say { color: #4f4f4d; }
+.rf-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin: 34px 0 0; padding: 0; list-style: none; }
+.rf-more a { display: inline-flex; align-items: center; min-height: 44px; border-bottom: 2px solid rgb(201 150 26 / 55%); font: 600 16px/1.4 var(--head); color: #7d5e0b; text-decoration: none; }
+@media (hover: hover) { .rf-more a:hover { border-color: #8a680d; color: #3c3c3b; } }
+.rf-more a:focus-visible { outline: 3px solid #8a680d; outline-offset: 4px; }
+.rf-more.is-center { justify-content: center; }
+html body .rf .pv3-table .on > * { color: #3c3c3b; }
+html body .rf .pv3-table .on th { color: #7d5e0b; }
+html body .rf .pv3-table { max-width: 1140px; margin: 34px auto 0; }
+@media (max-width: 1199px) { html body .rf .pv3-deck { background: none; box-shadow: none; } html body .rf .pv3-panel { background: none; box-shadow: none; } }
+
