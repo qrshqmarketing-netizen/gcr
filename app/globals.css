@@ -5004,7 +5004,7 @@ html body .ab-story .ab-lead { margin-bottom: 24px; color: var(--c-ink); font-si
 .ab-photo img { object-fit: cover; }
 
 .ab-quote { position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(420px, 62svh, 640px); padding: 64px 0; overflow: hidden; background: #171512; }
-.ab-quote > img { z-index: -2; object-fit: cover; }
+.ab-quote > :is(img, .pv) { z-index: -2; object-fit: cover; object-position: 60% 50%; }
 .ab-quote::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(20 17 13 / 92%), rgb(20 17 13 / 76%) 44%, rgb(20 17 13 / 12%) 82%); }
 html body .ab-quote blockquote { position: relative; margin: 0; padding: 0.95em 0 0; border: 0; background: none; max-width: 13em; color: #fff; font: 300 clamp(32px, 4.3vw, 66px)/1.14 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
 .ab-quote blockquote::before { content: '\201C'; position: absolute; top: -0.02em; left: -0.05em; color: #e6c26a; font-size: 1.9em; line-height: 1; }

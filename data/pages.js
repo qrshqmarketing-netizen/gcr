@@ -1290,8 +1290,8 @@ export const PAGES = {
   "title": "Kitchen remodeling — layouts, cabinets and permits",
   "metaTopic": "Kitchen remodeling contractor",
   "description": "Plan your kitchen remodel with one contractor for the layout, cabinets, plumbing, wiring and permits.",
-  "image": "/images/kitchen-black-oak-hanging-shelf.webp",
-  "imageAlt": "A black and oak kitchen with a long island, wood stools and a hanging shelf",
+  "image": "/images/kitchen-greige-walnut-marble-range-hood.webp",
+  "imageAlt": "A kitchen with warm gray cabinets, a marble range hood framed in walnut, a marble island and green stools",
   "h1": "We plan kitchen remodeling around how you cook.",
   "intro": [
    {
@@ -1306,8 +1306,8 @@ export const PAGES = {
  },
  "/bathroom-remodeling/": {
   "path": "/bathroom-remodeling/",
-  "image": "/images/bathroom-remodeling-vanity.webp",
-  "imageAlt": "Remodeled bathroom with a freestanding tub, marble walk-in shower and oak double vanity",
+  "image": "/images/bathroom-terracotta-plaster-curved-tile-shower.webp",
+  "imageAlt": "A terracotta plaster bathroom with a curved tile shower under a skylight, a planter and a round lit mirror",
   "group": "residential",
   "label": "Bathroom Remodeling",
   "title": "Bathroom remodeling — showers, tubs, vanities and permits",

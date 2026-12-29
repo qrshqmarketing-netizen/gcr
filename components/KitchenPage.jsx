@@ -91,7 +91,7 @@ export default function KitchenPage({ page, crumbs, badge }) {
 
       <section className="rm" aria-labelledby="kt-bring">
         <div className="container">
-          <div className="bt-wide" data-image-reveal=""><Image src={K.bring.image} alt={K.bring.alt} fill sizes="(min-width: 1400px) 1312px, (min-width: 810px) 100vw, 140vw" quality={80} /></div>
+          <div className="bt-wide" data-image-reveal=""><PhotoVideo image={K.bring.image} alt={K.bring.alt} video={K.bring.video} sizes="(min-width: 1400px) 1312px, (min-width: 810px) 100vw, 140vw" /></div>
         </div>
         <div className="container kt-bring">
           <div>

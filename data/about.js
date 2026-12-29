@@ -18,7 +18,7 @@ export const ABOUT_PAGE = {
     ],
     photo: { src: '/images/green-craftsman-porch.webp', alt: 'Green Craftsman bungalow with cream trim and a covered wood porch', position: '56% 50%' },
   },
-  quote: { text: ['We see ourselves as your partner,', 'not just your contractor.'], image: '/images/whole-home-remodel-living-room-kitchen.webp', position: '50% 60%' },
+  quote: { text: ['We see ourselves as your partner,', 'not just your contractor.'], image: '/images/kitchen-walnut-bronze-island-steel-doors.webp', video: '/videos/kitchen-walnut-bronze-zoom.webm' },
   promise: {
     title: 'Our service guarantee',
     text: 'Every product we install comes with its manufacturer’s warranty, and we add our own guarantee on top. If a problem ever comes up with our work, we pay for the labor, materials or other expenses it takes to fix it.',
@@ -35,8 +35,8 @@ export const ABOUT_PAGE = {
     ],
   },
   cards: [
-    { title: 'Services', href: '/services/', image: '/images/kitchen-walnut-shaker-marble-island.webp', position: '40% 50%', text: 'Whole-home remodels, room additions, kitchens, bathrooms and ADUs.' },
-    { title: 'Gallery', href: '/gallery/', image: '/images/wood-clad-two-story-home.webp', position: '62% 50%', text: 'Kitchens, bathrooms, living spaces, patios and whole homes, for ideas of your own.' },
+    { title: 'Services', href: '/services/', image: '/images/kitchen-cream-marble-island-garden-doors.webp', position: '50% 50%', text: 'Whole-home remodels, room additions, kitchens, bathrooms and ADUs.' },
+    { title: 'Gallery', href: '/gallery/', image: '/images/hillside-home-pool-bay-view-dusk.webp', position: '45% 50%', text: 'Kitchens, bathrooms, living spaces, patios and whole homes, for ideas of your own.' },
     { title: 'Careers', href: '/careers/', image: '/images/exterior-painting.webp', position: '50% 50%', text: 'Roofer and crew manager roles, training and how to apply.' },
   ],
 };

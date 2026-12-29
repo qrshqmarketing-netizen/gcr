@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import PhotoVideo from './PhotoVideo';
 import { ABOUT_PAGE as A } from '@/data/about';
 import { PageHero, PageShell } from './SubPage';
 
@@ -35,7 +36,7 @@ export default function AboutPage({ page, crumbs, badge }) {
       </section>
 
       <section className="ab-quote">
-        <Image src={A.quote.image} alt="" fill sizes="(min-width: 810px) 100vw, 200vw" style={{ objectPosition: A.quote.position }} />
+        <PhotoVideo image={A.quote.image} alt="" video={A.quote.video} sizes="(min-width: 810px) 100vw, 200vw" />
         <div className="container">
           <blockquote><em>{A.quote.text[0]}</em> {A.quote.text[1]}</blockquote>
         </div>

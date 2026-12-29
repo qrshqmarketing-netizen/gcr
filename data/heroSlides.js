@@ -5,22 +5,22 @@
 import { heroPhoto } from './serviceGallery';
 
 const SLIDES = {
-  '/services/': 'home-pool-covered-patio-dusk kitchen-marble-island-skylights adu-backyard-patio-olive-tree',
+  '/services/': 'stone-wood-home-desert-garden kitchen-cream-marble-island-garden-doors adu-backyard-patio-olive-tree',
 
-  '/residential-remodeling/': 'glass-corner-home-pool-dusk whole-home-remodel-living-room-kitchen staircase-oak-black-railing',
+  '/residential-remodeling/': 'hillside-home-pool-bay-view-dusk kitchen-charcoal-marble-island-linen-curtains staircase-oak-black-railing',
   '/room-additions/': 'wood-clad-two-story-home living-room-kitchen-vaulted room-addition-two-story-home',
   '/adu-garage-conversions/': 'adu-metal-roof-front-door-garden adu-backyard-wood-stucco adu-backyard-patio-olive-tree',
-  '/kitchen-remodeling/': 'kitchen-marble-waterfall-island-dark-oak kitchen-green-cabinets-marble-island kitchen-oak-black-stone-island',
-  '/bathroom-remodeling/': 'bathroom-black-tub-floating-vanity bathroom-remodeling-vanity bathroom-stone-wall-tub-glass-shower',
+  '/kitchen-remodeling/': 'kitchen-walnut-bronze-island-steel-doors kitchen-charcoal-marble-island-linen-curtains kitchen-cream-marble-island-garden-doors',
+  '/bathroom-remodeling/': 'bathroom-terracotta-plaster-curved-tile-shower bathroom-brick-wall-black-marble-double-vanity bathroom-dark-slate-tub-glass-shower',
   '/lifetime-paint/': 'home-pool-covered-patio-dusk lifetime-paint charcoal-siding-home-backyard',
   '/exterior-painting/': 'charcoal-siding-home-pool green-craftsman-porch home-pool-fire-pit-dusk',
-  '/window-replacement/': 'glass-wall-home-wood-deck living-room-tall-black-windows window-replacement',
+  '/window-replacement/': 'hillside-home-pool-bay-view-dusk living-room-tall-black-windows window-replacement',
   '/earthquake-retrofitting/': 'full-home-remodeling-drone retrofit-post-and-beam green-craftsman-porch',
   '/foundation-repair/': 'foundation-repair wood-clad-home-pool-glass-doors r:white-bungalow',
   '/patio-covers/': 'ranch-home-pavers-pool-pergola patio-pergola-fire-pit-sunset covered-deck-outdoor-kitchen',
-  '/pavers-and-cement/': 'concrete-paver-driveway-grass-joints ranch-home-deck-fire-pit paver-driveway',
+  '/pavers-and-cement/': 'concrete-paver-driveway-grass-joints stone-wood-home-desert-garden paver-driveway',
   '/solar-panel/': 'solar-panel-home solar-panel-aerial solar-panel-detail',
-  '/siding-replacement/': 'black-siding-home-wood-garage wood-clad-home-pool-glass-doors charcoal-siding-home-backyard',
+  '/siding-replacement/': 'wood-clad-home-driveway-sports-car black-siding-home-wood-garage charcoal-siding-home-backyard',
 
   '/commercial-exterior-services/': 'r:office-glass hero-old-site-poster r:commercial-shingles',
   '/commercial-roofing-services/': 'r:flat-behind-tile r:flat-roof-units r:commercial-shingles',
@@ -41,9 +41,9 @@ const SLIDES = {
 
 // One photo for the other pages that had a plain dark hero
 const ONE = {
-  '/blogs/': 'kitchen-oak-island-skylights',
-  '/contact-us/': 'ranch-home-pavers-pool-pergola',
-  '/free-estimates/': 'living-room-kitchen-vaulted',
+  '/blogs/': 'kitchen-charcoal-marble-island-garden-window',
+  '/contact-us/': 'hillside-home-pool-bay-view-dusk',
+  '/free-estimates/': 'kitchen-cream-marble-island-garden-doors',
 };
 
 export const HERO_SLIDES = SLIDES;

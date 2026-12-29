@@ -4,6 +4,18 @@
 // says so. New photo: add it to a row (two or three to a row, or one alone for a wide one).
 // The short title under each photo. It says what the picture shows, never whose home it is.
 const TITLES = {
+  'hillside-home-pool-bay-view-dusk': 'Hillside home over the bay',
+  'stone-wood-home-desert-garden': 'Stone and wood home',
+  'wood-clad-home-driveway-sports-car': 'Wood-clad home at sunset',
+  'kitchen-greige-walnut-marble-range-hood': 'Marble range hood kitchen',
+  'kitchen-cream-marble-island-garden-doors': 'Cream and marble kitchen',
+  'kitchen-walnut-bronze-island-steel-doors': 'Walnut and bronze kitchen',
+  'kitchen-white-shaker-navy-island': 'White kitchen, navy island',
+  'kitchen-charcoal-marble-island-linen-curtains': 'Charcoal kitchen, long island',
+  'kitchen-charcoal-marble-island-garden-window': 'Charcoal kitchen, garden window',
+  'bathroom-terracotta-plaster-curved-tile-shower': 'Terracotta bathroom',
+  'bathroom-brick-wall-black-marble-double-vanity': 'Brick and black marble bathroom',
+  'bathroom-dark-slate-tub-glass-shower': 'Dark slate bathroom',
   'glass-corner-home-pool-dusk': 'Glass corner home',
   'charcoal-siding-home-pool': 'Charcoal home with pool',
   'cedar-entry': 'Cedar entry',
@@ -82,6 +94,13 @@ export const GALLERY = {
       href: '/residential-remodeling/', link: 'Full home remodeling',
       rows: [
         [
+          p('hillside-home-pool-bay-view-dusk', 2400, 1350, 'A mid-century style home with glass walls and a pool on a hillside, looking over the San Francisco skyline and the bay at dusk'),
+        ],
+        [
+          p('stone-wood-home-desert-garden', 2400, 1350, 'A single-story home with pale stone, warm wood siding, dark metal roof edges and a concrete driveway through a dry garden'),
+          p('wood-clad-home-driveway-sports-car', 1902, 827, 'A low home with horizontal wood siding, a stone garage and tall windows, with a black sports car in the driveway'),
+        ],
+        [
           p('glass-corner-home-pool-dusk', 2000, 1125, 'A single-story home with a glass corner and a deep wood overhang beside a pool at dusk'),
         ],
         [
@@ -127,6 +146,17 @@ export const GALLERY = {
       href: '/kitchen-remodeling/', link: 'Kitchen remodeling',
       rows: [
         [
+          p('kitchen-greige-walnut-marble-range-hood', 2400, 1029, 'A kitchen with warm gray cabinets, a marble range hood framed in walnut, a marble island and green stools'),
+        ],
+        [
+          p('kitchen-walnut-bronze-island-steel-doors', 2400, 1029, 'A dark walnut kitchen with a bronze-sided island, a brown marble wall and black steel doors'),
+          p('kitchen-charcoal-marble-island-linen-curtains', 2400, 1029, 'A charcoal kitchen with a long veined marble island, six oak stools and glass doors with linen curtains'),
+        ],
+        [
+          p('kitchen-cream-marble-island-garden-doors', 2400, 1029, 'A cream kitchen with a marble island, a walnut-lined range alcove and tall glass doors to the garden'),
+          p('kitchen-white-shaker-navy-island', 2400, 1029, 'A white shaker kitchen with a navy island, white tile, black handles and oak floors'),
+        ],
+        [
           p('kitchen-marble-waterfall-island-dark-oak', 2000, 1125, 'A bright kitchen with a veined marble island, white cabinets, a dark oak wall of ovens and linen curtains by the garden doors'),
         ],
         [
@@ -147,6 +177,9 @@ export const GALLERY = {
         ],
         [
           p('kitchen-walnut-shaker-marble-island', 1902, 827, 'A kitchen with brown wood cabinets, brass handles, white marble counters and an island under two pendant lights'),
+        ],
+        [
+          p('kitchen-charcoal-marble-island-garden-window', 2400, 1029, 'A charcoal kitchen with a marble island, four oak stools and a low window behind the range looking onto a garden'),
         ],
       ],
     },
@@ -181,6 +214,13 @@ export const GALLERY = {
       text: 'We plan the shower, the tub and the vanity around the people who use them.',
       href: '/bathroom-remodeling/', link: 'Bathroom remodeling',
       rows: [
+        [
+          p('bathroom-terracotta-plaster-curved-tile-shower', 2400, 1029, 'A terracotta plaster bathroom with a curved tile shower under a skylight, a planter and a round lit mirror'),
+        ],
+        [
+          p('bathroom-brick-wall-black-marble-double-vanity', 2400, 1029, 'A bathroom with exposed brick, a black marble double vanity, dark oak drawers and brass faucets'),
+          p('bathroom-dark-slate-tub-glass-shower', 2400, 1029, 'A dark slate bathroom with a white freestanding tub, a glass walk-in shower and a lit wall shelf'),
+        ],
         [
           p('bathroom-black-tub-floating-vanity', 2000, 1125, 'A dark plaster bathroom with a black freestanding tub by tall windows, a floating stone vanity and a herringbone oak floor'),
         ],

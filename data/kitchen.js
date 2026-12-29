@@ -31,9 +31,9 @@ export const KITCHEN = {
     badge: 'What it takes',
     title: 'More happens behind the cabinets than in front.',
     accent: 'than in front.',
-    image: '/images/kitchen-walnut-shaker-marble-island.webp', // owner's photo, December 23 2026
-    alt: 'A kitchen with brown wood cabinets, brass handles, white marble counters and an island under two pendant lights',
-    video: '/videos/kitchen-walnut-zoom.webm', // plays over the photo, its fallback
+    image: '/images/kitchen-greige-walnut-marble-range-hood.webp', // owner's photo and video, December 29 2026
+    alt: 'A kitchen with warm gray cabinets, a marble range hood framed in walnut, a marble island and green stools',
+    video: '/videos/kitchen-greige-marble-zoom.webm', // plays over the photo, its fallback
   },
   // The reference's "finding the real source of the leak": what you notice, and where we look for the cause
   causes: {
@@ -106,8 +106,9 @@ export const KITCHEN = {
   },
   // What to bring, held on the fridge with magnets
   bring: {
-    image: '/images/kitchen-green-cabinets-marble-island.webp', // owner's photo, December 23 2026
-    alt: 'A kitchen with dark green cabinets, a veined marble island, woven leather stools and three brass pendant lights',
+    image: '/images/kitchen-white-shaker-navy-island.webp', // owner's photo and video, December 29 2026
+    alt: 'A white shaker kitchen with a navy island, white tile, black handles and oak floors',
+    video: '/videos/kitchen-navy-island-zoom.webm',
     badge: 'Your first visit',
     title: 'Four notes to leave on the fridge.',
     accent: 'on the fridge.',

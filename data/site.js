@@ -91,7 +91,7 @@ export const MENU = [
     label: 'Residential',
     href: '/services/',
     items: [
-      { label: 'Full Home Remodel', href: '/residential-remodeling/', cardImage: '/images/home-pool-covered-patio-dusk.webp' },
+      { label: 'Full Home Remodel', href: '/residential-remodeling/', cardImage: '/images/hillside-home-pool-bay-view-dusk.webp' },
       { label: 'Room Additions', href: '/room-additions/' },
       { label: 'ADU & Garage Conversions', href: '/adu-garage-conversions/' },
       { label: 'Kitchen Remodeling', href: '/kitchen-remodeling/' },
@@ -158,13 +158,13 @@ export const HERO = {
   // The photo slider behind the headline (the first one is the page's main photo). Each slide names the kind of work and links to its page.
   // (owner's photos, December 23 2026: the video slide is gone and every slide is one of the sharpest, largest photos)
   slides: [
-    { image: '/images/glass-corner-home-pool-dusk.webp', alt: 'A single-story home with a glass corner and a deep wood overhang beside a pool at dusk', title: 'Remodels', tag: 'Residential', href: '/residential-remodeling/' },
-    { image: '/images/kitchen-marble-waterfall-island-dark-oak.webp', alt: 'A bright kitchen with a veined marble island, white cabinets, a dark oak wall of ovens and linen curtains by the garden doors', title: 'Kitchens', tag: 'Residential', href: '/kitchen-remodeling/' },
+    { image: '/images/hillside-home-pool-bay-view-dusk.webp', alt: 'A mid-century style home with glass walls and a pool on a hillside, looking over the San Francisco skyline and the bay at dusk', title: 'Remodels', tag: 'Residential', href: '/residential-remodeling/' },
+    { image: '/images/kitchen-charcoal-marble-island-linen-curtains.webp', alt: 'A charcoal kitchen with a long veined marble island, six oak stools and glass doors with linen curtains', title: 'Kitchens', tag: 'Residential', href: '/kitchen-remodeling/' },
     { image: '/images/staircase-oak-black-railing.webp', alt: 'An open oak staircase with a black metal railing beside tall black-framed windows', title: 'Additions', tag: 'Residential', href: '/room-additions/' },
-    { image: '/images/bathroom-black-tub-floating-vanity.webp', alt: 'A dark plaster bathroom with a black freestanding tub by tall windows, a floating stone vanity and a herringbone oak floor', title: 'Bathrooms', tag: 'Residential', href: '/bathroom-remodeling/' },
+    { image: '/images/bathroom-dark-slate-tub-glass-shower.webp', alt: 'A dark slate bathroom with a white freestanding tub, a glass walk-in shower and a lit wall shelf', title: 'Bathrooms', tag: 'Residential', href: '/bathroom-remodeling/' },
     { image: '/images/adu-backyard-wood-stucco.webp', alt: 'A backyard ADU with wide glass doors and a kitchen inside, and a path leading back to the main house', title: 'ADUs', tag: 'Residential', href: '/adu-garage-conversions/' },
     { image: '/images/ranch-home-pavers-pool-pergola.webp', alt: 'A ranch home at dusk with a wood pergola, a fire pit and pale pavers around a pool', title: 'Patios', tag: 'Residential', href: '/patio-covers/' },
-    { image: '/images/home-pool-covered-patio-dusk.webp', alt: 'A two-story home with a covered patio and a long pool at dusk', title: 'Gallery', tag: 'Gallery', href: '/gallery/' },
+    { image: '/images/stone-wood-home-desert-garden.webp', alt: 'A single-story home with pale stone, warm wood siding, dark metal roof edges and a concrete driveway through a dry garden', title: 'Gallery', tag: 'Gallery', href: '/gallery/' },
   ],
   // The bar under the headline: pick the work and the area, and the estimate form opens with both filled in
   finder: { service: 'What do you need?', area: 'Where is the property?', otherArea: 'Somewhere else', button: 'Get a free estimate' },
@@ -287,16 +287,17 @@ export const SERVICES = {
   gridAccent: 'inside and out.',
   gridText: 'We take on one room, a new addition or the entire home, with design, permits and construction under one contractor.',
   // The photo and video of a card are the ones from that service page's "What it is" section (`what` in data/remodel.js, kitchen.js, additions.js,
-  // adu.js; owner, December 24 2026); public/videos/cards/ holds smaller copies. A service without a video keeps a photo.
+  // adu.js; owner, December 24 2026); public/videos/cards/ holds smaller copies. The bathroom, window,
+  // painting and roofing clips are slow zooms made from their photos (December 29 2026), so all eight cards move.
   cards: [
     { title: 'Full home remodel', href: '/residential-remodeling/', image: '/images/home-pool-fire-pit-dusk.webp', video: '/videos/cards/whole-home-pool-zoom.webm' },
-    { title: 'Kitchen remodeling', href: '/kitchen-remodeling/', image: '/images/kitchen-black-island-garden-windows.webp', video: '/videos/cards/whole-home-kitchen-zoom.webm' },
-    { title: 'Bathroom remodeling', href: '/bathroom-remodeling/', image: '/images/bathroom-remodel-tub-walk-in-shower.webp' },
+    { title: 'Kitchen remodeling', href: '/kitchen-remodeling/', image: '/images/kitchen-greige-walnut-marble-range-hood.webp', video: '/videos/cards/kitchen-greige-marble-zoom.webm' },
+    { title: 'Bathroom remodeling', href: '/bathroom-remodeling/', image: '/images/bathroom-terracotta-plaster-curved-tile-shower.webp', video: '/videos/cards/bathroom-terracotta-zoom.webm' },
     { title: 'Room additions', href: '/room-additions/', image: '/images/cedar-metal-pavilion-pool-deck.webp', video: '/videos/cards/room-addition-pavilion-zoom.webm' },
     { title: 'ADUs and garage conversions', href: '/adu-garage-conversions/', image: '/images/adu-kitchenette-garden-doors.webp', video: '/videos/cards/adu-kitchenette-zoom.webm' },
-    { title: 'Window replacement', href: '/window-replacement/', image: '/images/living-room-tall-black-windows.webp' },
-    { title: 'Exterior painting', href: '/exterior-painting/', image: '/images/charcoal-siding-home-pool.webp' },
-    { title: 'Roofing', href: '/roofing/', image: img('2020/08/roofing.jpg') },
+    { title: 'Window replacement', href: '/window-replacement/', image: '/images/living-room-tall-black-windows.webp', video: '/videos/cards/window-living-room-zoom.webm' },
+    { title: 'Exterior painting', href: '/exterior-painting/', image: '/images/charcoal-siding-home-pool.webp', video: '/videos/cards/exterior-charcoal-home-zoom.webm' },
+    { title: 'Roofing', href: '/roofing/', image: '/images/full-home-remodeling-drone.webp', video: '/videos/cards/roofing-home-aerial-zoom.webm' },
   ],
   strip: { title: 'Not sure where to start?', text: 'We’ll walk through your home with you and help you decide what to do first.' },
   questions: [
@@ -484,10 +485,10 @@ export const PROCESS = {
   text: 'Five steps and one project manager, who keeps you posted at each one.',
   steps: [
     { title: 'First visit', text: 'We visit your home for a free estimate, listen to how you use it and measure the rooms.', image: '/images/black-siding-home-wood-garage.webp', alt: 'A single-story home with black vertical siding and a wood garage door at sunset' },
-    { title: 'Design', text: 'We draw the new layout and review it with you before anything is built.', image: '/images/kitchen-marble-island-skylights.webp', alt: 'A kitchen with oak and white cabinets and a marble island under two skylights' },
+    { title: 'Design', text: 'We draw the new layout and review it with you before anything is built.', image: '/images/kitchen-cream-marble-island-garden-doors.webp', alt: 'A cream kitchen with a marble island, a walnut-lined range alcove and tall glass doors to the garden' },
     { title: 'Plans and permits', text: 'We prepare the plans and apply for the permits your city requires.', image: '/images/wood-clad-two-story-home.webp', alt: 'A two-story home with vertical wood siding and wide windows at dusk' },
     { title: 'Construction', text: 'We build, the city inspects along the way, and our project manager keeps you posted.', image: '/images/whole-home-remodel-living-room-kitchen.webp', alt: 'An open living room and kitchen with wood beams and glass doors to the garden' },
-    { title: 'Final walkthrough', text: 'Our project manager walks through the finished rooms with you before we call the job done.', image: '/images/living-room-skylight-white-kitchen.webp', alt: 'A bright living room under a large skylight, open to a white kitchen' },
+    { title: 'Final walkthrough', text: 'Our project manager walks through the finished rooms with you before we call the job done.', image: '/images/kitchen-white-shaker-navy-island.webp', alt: 'A white shaker kitchen with a navy island, white tile, black handles and oak floors' },
   ],
 };
 
