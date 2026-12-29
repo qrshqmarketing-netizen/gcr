@@ -1,3 +1,4 @@
+import { markdownFor } from '@/data/knowledge';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Blocks, { makeLinker } from '@/components/Blocks';
@@ -113,7 +114,7 @@ export async function generateMetadata({ params }) {
   return {
     title: { absolute: f.meta.title },
     description: f.meta.description,
-    alternates: { canonical: f.path },
+    alternates: { canonical: f.path, types: { ...(markdownFor(f.path) ? { 'text/markdown': markdownFor(f.path) } : {}), ...(f.kind === 'post' || f.path === '/blogs/' ? { 'application/rss+xml': '/feed.xml' } : {}) } },
     openGraph: { type: f.kind === 'post' ? 'article' : 'website', siteName: BUSINESS.name, title: f.meta.title, description: f.meta.description, url: f.path, ...(image ? { images: [image] } : {}) },
     twitter: { card: 'summary_large_image', title: f.meta.title, description: f.meta.description, ...(image ? { images: [image] } : {}) },
   };

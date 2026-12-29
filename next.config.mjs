@@ -7,6 +7,7 @@ const nextConfig = {
   // Pages on the current site that aren't rebuilt here: the empty projects page, the old ad landing page and the form thank-you pages
   async redirects() {
     return [
+      { source: '/feed/', destination: '/feed.xml', permanent: true },
       { source: '/my-projects/', destination: '/', permanent: true },
       { source: '/golden-city-remodeling-landing-roofers-in-los-angeles/', destination: '/roofing/', permanent: true },
       // Location pages removed (owner, December 15 2026): they go to the roofing page
