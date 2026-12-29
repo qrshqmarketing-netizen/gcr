@@ -1771,10 +1771,10 @@ export const PAGES = {
   "h1": "Privacy policy",
   "intro": [
    {
-    "p": "Last updated: November 30, 2026"
+    "p": "Last updated: December 29, 2026"
    },
    {
-    "p": "This policy explains what personal information Golden City Remodeling, Inc. collects through this website and what we do with it. In short, we only collect what you type into our contact form, and we use it only to answer you."
+    "p": "This policy explains what personal information Golden City Remodeling, Inc. collects through this website and what we do with it. In short, we use what you type into our contact form to answer you, and we use Microsoft Clarity to see how visitors use the website so we can improve it."
    }
   ],
   "sections": [
@@ -1785,7 +1785,7 @@ export const PAGES = {
       "h3": "What we collect"
      },
      {
-      "p": "When you fill out the contact form, we receive the details you enter: your name, email address, phone number, the service you’re interested in and your message. That is the only personal information this website collects."
+      "p": "When you fill out the contact form, we receive the details you enter: your name, email address, phone number, the service you’re interested in and your message. We also collect information about how visitors use the website, described under Website analytics below."
      },
      {
       "h3": "How we use it"
@@ -1800,10 +1800,13 @@ export const PAGES = {
       "p": "We don’t sell your information, and we don’t use it for advertising."
      },
      {
-      "h3": "Cookies"
+      "h3": "Website analytics and cookies"
      },
      {
-      "p": "This website does not set tracking or advertising cookies."
+      "p": "We use Microsoft Clarity to understand how people use this website. Clarity sets cookies and records visits: the pages viewed, clicks, scrolling and mouse movement, and details such as the browser, device and approximate location. What you type into our forms is masked in those recordings. We use this information to fix problems and improve the site. Microsoft also receives and handles it under the Microsoft Privacy Statement (privacy.microsoft.com)."
+     },
+     {
+      "p": "To opt out, turn on Global Privacy Control in your browser: we don’t load Clarity when your browser sends that signal. You can also block or delete cookies in your browser’s settings."
      }
     ]
    },

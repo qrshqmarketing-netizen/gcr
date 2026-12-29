@@ -1,4 +1,5 @@
 import { Jost, Open_Sans } from 'next/font/google';
+import Script from 'next/script';
 import { BUSINESS, ESTIMATE_FLOW, HERO, META, SITE_URL } from '@/data/site';
 import EstimateStepper from '@/components/EstimateStepper';
 import RemodelIcon from '@/components/RemodelIcon';
@@ -39,6 +40,10 @@ export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#
 // JavaScript is there to show it again
 const BOOT = `document.documentElement.dataset.js='1'`;
 
+// Microsoft Clarity (owner, December 29 2026): live site only, and not for browsers that send Global Privacy Control (the privacy policy
+// says so). Don't give the script the id "clarity": it would become window.clarity and stop Clarity from starting.
+const CLARITY = `if(!navigator.globalPrivacyControl){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","100u0ky5ifg")}`;
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${openSans.variable} ${jost.variable}`} suppressHydrationWarning>
@@ -50,6 +55,7 @@ export default function RootLayout({ children }) {
         {children}
         {/* The free consultation steps, opened by any estimate link; icons rendered here so the icon file stays off the browser bundle */}
         <EstimateStepper icons={Object.fromEntries(ESTIMATE_FLOW.services.map((s) => [s.icon, <RemodelIcon key={s.icon} name={s.icon} />]))} />
+        {INDEXABLE && <Script id="ms-clarity" strategy="afterInteractive">{CLARITY}</Script>}
       </body>
     </html>
   );
