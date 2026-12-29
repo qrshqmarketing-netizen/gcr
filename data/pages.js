@@ -2,6 +2,7 @@
 // photos come from the company's current site (gcr-socal.com, read November 30 2026); every word was rewritten for this site at the owner's
 // request (no copied text). Blocks: { p }, { h3 }, { h4 }, { list }, { img, alt }. A paragraph or list item may open with "Label: ", shown
 // in bold. "image" is the page photo for pages with no photo in their text, "gallery" holds the page's project photos (still served from the current site, see next.config.mjs).
+import { ABOUT_SECTIONS } from './about';
 import { COMMERCIAL_PAINT_SECTIONS } from './commercialPaint';
 import { COMMERCIAL_REMODEL_SECTIONS } from './commercialRemodel';
 import { SIDING_SECTIONS } from './siding';
@@ -1662,126 +1663,15 @@ export const PAGES = {
  },
  "/about-us/": {
   "path": "/about-us/",
+  "image": "/images/staircase-oak-black-railing.webp",
+  "imageAlt": "An oak staircase with a black metal railing beside tall windows",
   "group": "company",
   "label": "About Us",
   "title": "About Golden City Remodeling — our family and licenses",
   "description": "Meet Golden City Remodeling, a family-owned home remodeling contractor founded in 2014 and licensed General B, C-39 and C-33, with in-person estimates.",
   "h1": "Meet the family behind your remodel.",
   "intro": [],
-  "sections": [
-   {
-    "heading": "A family business built on the trade",
-    "blocks": [
-     {
-      "p": "Golden City Remodeling is a contractor owned and run by one family, serving homes and commercial buildings. Our family has worked in construction for more than 30 years, and in 2014 we put that experience to work by founding GCR."
-     },
-     {
-      "p": "We live and work in the region we serve, so we think of our clients as neighbors. Our residential and commercial crews are known for careful preparation, guarantees that hold up and skill on everything from single remodels to full renovations."
-     },
-     {
-      "p": "That approach keeps people coming back. About 70% of our work comes from returning clients or from people they sent our way."
-     }
-    ]
-   },
-   {
-    "heading": "Licensed for the work we do",
-    "blocks": [
-     {
-      "p": "GCR is a licensed General B contractor, and we also hold a C-39 roofing license and a C-33 painting license (CSLB #1011228). Those licenses, along with crews who specialize in different trades, let us take on small repairs and large projects alike and solve problems right on the job site."
-     },
-     {
-      "img": "/images/staircase-oak-black-railing.webp",
-      "alt": "An open oak staircase with a black metal railing beside tall black-framed windows"
-     }
-    ]
-   },
-   {
-    "heading": "Many services, one team",
-    "blocks": [
-     {
-      "p": "Plenty of clients hire us for one project and call again for the next. Our main services include:"
-     },
-     {
-      "list": [
-       "Roofing",
-       "Exterior painting",
-       "Foundation retrofitting",
-       "Window installation",
-       "Patio covers",
-       "Solar panels",
-       "Pavers and cement"
-      ]
-     },
-     {
-      "p": "We also take on:"
-     },
-     {
-      "list": [
-       "Kitchen remodels",
-       "Bathroom remodels",
-       "Driveway pavers",
-       "Electrical panels and rewiring",
-       "Stucco"
-      ]
-     },
-     {
-      "p": "Fair prices and simple financing make it easy to keep using the same trusted team for every project on your home or building. Think of us as one place to make your property feel new again."
-     }
-    ]
-   },
-   {
-    "heading": "How we work with you",
-    "blocks": [
-     {
-      "p": "We see ourselves as your partner rather than just your contractor, so we take the time to learn about you and your property before we start."
-     },
-     {
-      "list": [
-       "In-person estimates: we visit every property before we price a job, which gives you a more accurate number. When we can, we hand you a complete estimate on the spot.",
-       "Transparent quotes: your quote lays out the cost of materials, installation and cleanup up front.",
-       "Financing: payment options make it easier to move ahead with the project you want.",
-       "Permits and inspections: we handle the planning, permits and installation and arrange the inspections, so you can simply wait for the finished result."
-      ]
-     }
-    ]
-   },
-   {
-    "heading": "Our warranty and service guarantee",
-    "blocks": [
-     {
-      "p": "Letting a contractor onto your property takes trust. You need to know the crew will treat you, your family and your home with respect, and that the finished work will last."
-     },
-     {
-      "p": "Every product we install comes with its manufacturer’s warranty. We add our own service guarantee on top: if a problem ever comes up with our work, we pay for whatever labor, materials or other expenses it takes to fix it. Our reputation depends on clients who are still happy years later."
-     }
-    ]
-   },
-   {
-    "heading": "Crews trained to our standards",
-    "blocks": [
-     {
-      "p": "Good work depends on good people. We hire experienced specialists in each trade so most issues can be handled right away, and we personally train every new hire in our company standards and values."
-     },
-     {
-      "p": "On every job, our crews treat your home or building with care and show respect for your property and your family."
-     }
-    ]
-   },
-   {
-    "heading": "Why quality comes first",
-    "blocks": [
-     {
-      "p": "As a local company, we rely on repeat clients and word of mouth, so every residential and commercial project has to be done right. Our crews pair long experience in their fields with current industry methods and close attention to detail."
-     },
-     {
-      "p": "We enjoy what we do, and each new project is a chance to make a real difference for the families and businesses around us."
-     },
-     {
-      "p": "Ready to talk about your project? Call (650) 610-2484 to schedule a free in-person estimate."
-     }
-    ]
-   }
-  ],
+  "sections": ABOUT_SECTIONS, // this page has its own layout: components/AboutPage.jsx, words in data/about.js
   "gallery": []
  },
  "/careers/": {

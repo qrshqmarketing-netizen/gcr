@@ -8,6 +8,7 @@ import GalleryPage from '@/components/GalleryPage';
 import AduPage from '@/components/AduPage';
 import AdditionsPage from '@/components/AdditionsPage';
 import CommercialPaintPage from '@/components/CommercialPaintPage';
+import AboutPage from '@/components/AboutPage';
 import CommercialRemodelPage from '@/components/CommercialRemodelPage';
 import SidingPage from '@/components/SidingPage';
 import SolarPage from '@/components/SolarPage';
@@ -65,8 +66,8 @@ const SPECIAL = {
   },
 };
 
-// Service pages with their own layout; every other page in data/pages.js uses ContentPage
-const OWN_LAYOUT = { '/residential-remodeling/': RemodelPage, '/room-additions/': AdditionsPage, '/adu-garage-conversions/': AduPage, '/kitchen-remodeling/': KitchenPage, '/bathroom-remodeling/': BathroomPage, '/lifetime-paint/': PaintPage, '/exterior-painting/': ExteriorPage, '/window-replacement/': WindowsPage, '/earthquake-retrofitting/': RetrofitPage, '/foundation-repair/': FoundationPage, '/patio-covers/': PatioPage, '/pavers-and-cement/': PaversPage, '/solar-panel/': SolarPage, '/siding-replacement/': SidingPage, '/commercial-exterior-services/': CommercialPaintPage, '/commercial-remodeling/': CommercialRemodelPage };
+// Pages with their own layout; every other page in data/pages.js uses ContentPage
+const OWN_LAYOUT = { '/about-us/': AboutPage, '/residential-remodeling/': RemodelPage, '/room-additions/': AdditionsPage, '/adu-garage-conversions/': AduPage, '/kitchen-remodeling/': KitchenPage, '/bathroom-remodeling/': BathroomPage, '/lifetime-paint/': PaintPage, '/exterior-painting/': ExteriorPage, '/window-replacement/': WindowsPage, '/earthquake-retrofitting/': RetrofitPage, '/foundation-repair/': FoundationPage, '/patio-covers/': PatioPage, '/pavers-and-cement/': PaversPage, '/solar-panel/': SolarPage, '/siding-replacement/': SidingPage, '/commercial-exterior-services/': CommercialPaintPage, '/commercial-remodeling/': CommercialRemodelPage };
 const BADGE = { roofing: 'Roofing', residential: 'Residential services', commercial: 'Commercial services', areas: 'Service area' };
 const POST_BY_SLUG = Object.fromEntries(POSTS.map((p) => [p.slug, p]));
 
