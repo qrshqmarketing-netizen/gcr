@@ -72,6 +72,19 @@ export const ADU = {
       ['Often suits', 'A garage you rarely park in', 'A yard with room to spare'],
     ],
   },
+  // Owner's photos, December 29 2026 ("add detached adu's"); design images, not GCR jobs, so no caption says so
+  detached: {
+    badge: 'Detached ADUs',
+    title: 'A small home, standing on its own.',
+    accent: 'standing on its own.',
+    text: 'A detached ADU is built new, so we can choose the roof, the windows and the way it faces the yard.',
+    photos: [
+      { image: '/images/adu-detached-charcoal-siding-sloped-roof.webp', alt: 'A detached backyard ADU with charcoal siding, a sloped roof on exposed wood beams and glass doors onto a paver patio at dusk', title: 'A roof that lifts', text: 'The roof rises toward the patio, so high windows bring in light above the doors.' },
+      { image: '/images/adu-detached-white-stucco-stone-cedar.webp', alt: 'A detached white stucco ADU with cedar siding, a dark stone corner and a row of high windows at dusk', title: 'High windows, private walls', text: 'Glass above eye level brings in light without a view into the yard next door.' },
+      { image: '/images/adu-detached-dark-wood-folding-doors.webp', alt: 'A detached ADU in dark wood with a cedar entry, four folding glass doors and its own front door among trees', title: 'Doors that fold away', text: 'A wide opening joins the living room to the patio, beside a front door of its own.' },
+    ],
+    note: 'We chose these photos to show design ideas. They aren’t homes we’ve built.',
+  },
   lines: {
     badge: 'Under the yard',
     title: 'We trace the lines before we draw the kitchen.',
@@ -118,4 +131,4 @@ export const ADU = {
 };
 
 // The section list the /okf/ files print for this page (data/knowledge.js)
-export const ADU_SECTIONS = ['what', 'garage', 'versus', 'lines', 'privacy', 'plans'].map((k) => ({ heading: ADU[k].title.replace(/\.$/, ''), blocks: [] }));
+export const ADU_SECTIONS = ['what', 'garage', 'versus', 'detached', 'lines', 'privacy', 'plans'].map((k) => ({ heading: ADU[k].title.replace(/\.$/, ''), blocks: [] }));

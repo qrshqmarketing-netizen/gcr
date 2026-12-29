@@ -5,11 +5,11 @@
 import { heroPhoto } from './serviceGallery';
 
 const SLIDES = {
-  '/services/': 'stone-wood-home-desert-garden kitchen-cream-marble-island-garden-doors adu-backyard-patio-olive-tree',
+  '/services/': 'stone-wood-home-desert-garden kitchen-cream-marble-island-garden-doors adu-detached-white-stucco-stone-cedar',
 
   '/residential-remodeling/': 'hillside-home-pool-bay-view-dusk kitchen-charcoal-marble-island-linen-curtains staircase-oak-black-railing',
   '/room-additions/': 'wood-clad-two-story-home living-room-kitchen-vaulted room-addition-two-story-home',
-  '/adu-garage-conversions/': 'adu-metal-roof-front-door-garden adu-backyard-wood-stucco adu-backyard-patio-olive-tree',
+  '/adu-garage-conversions/': 'adu-detached-charcoal-siding-sloped-roof adu-detached-white-stucco-stone-cedar adu-detached-dark-wood-folding-doors',
   '/kitchen-remodeling/': 'kitchen-walnut-bronze-island-steel-doors kitchen-charcoal-marble-island-linen-curtains kitchen-cream-marble-island-garden-doors',
   '/bathroom-remodeling/': 'bathroom-terracotta-plaster-curved-tile-shower bathroom-brick-wall-black-marble-double-vanity bathroom-dark-slate-tub-glass-shower',
   '/lifetime-paint/': 'home-pool-covered-patio-dusk lifetime-paint charcoal-siding-home-backyard',

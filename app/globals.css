@@ -5070,3 +5070,17 @@ html:not([data-theme='dark']) {
   body .contact dd { color: #ded6c9; }
   body .footer :is(p, li, .footer-cols a, small) { color: rgb(255 246 228 / 78%); }
 }
+
+/* ADU page: detached ADUs, one wide photo and two under it (components/AduPage.jsx, December 29 2026) */
+.adet { display: grid; gap: 36px 24px; margin: 0; padding: 0; list-style: none; }
+.adet-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--r-zen); background: var(--dh-sand); }
+.adet-photo img { object-fit: cover; }
+.adet h3 { margin: 18px 0 6px; font: 600 21px/1.3 var(--head); color: var(--dh-slate); }
+.adet p, .adet-note { margin: 0; max-width: 56ch; font: 400 17px/1.6 var(--body); color: #40474c; }
+.adet-note { margin-top: 30px; font-size: 15px; }
+@media (min-width: 810px) {
+  .adet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adet li:first-child { grid-column: 1 / -1; }
+  .adet-photo { aspect-ratio: 16 / 9; }
+  .adet li:first-child .adet-photo { aspect-ratio: 21 / 9; }
+}

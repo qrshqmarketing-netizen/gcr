@@ -1269,8 +1269,8 @@ export const PAGES = {
   "title": "ADUs and garage conversions — compare your options",
     "metaTopic": "ADU contractor & garage conversions",
   "description": "Convert your garage into living space or build a backyard ADU. Compare both with an ADU contractor who plans the entrance, kitchen and bath.",
-  "image": "/images/backyard-studio-wood-black-metal.webp",
-  "imageAlt": "A small backyard building with black metal and wood siding, lit up among trees at dusk",
+  "image": "/images/adu-detached-charcoal-siding-sloped-roof.webp",
+  "imageAlt": "A detached backyard ADU with charcoal siding, a sloped roof on exposed wood beams and glass doors onto a paver patio at dusk",
   "h1": "We build ADUs and garage conversions with private entrances.",
   "intro": [
    {

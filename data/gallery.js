@@ -60,6 +60,9 @@ const TITLES = {
   'bathroom-oak-vanity-marble-glass-shower-tub': 'Oak and marble bathroom',
   'bathroom-glass-shower-arabesque-tile-double-vanity': 'Glass corner shower',
   'bathroom-marble-walk-in-shower-white-vanity': 'Marble walk-in shower',
+  'adu-detached-charcoal-siding-sloped-roof': 'Charcoal ADU with a sloped roof',
+  'adu-detached-white-stucco-stone-cedar': 'White stucco ADU',
+  'adu-detached-dark-wood-folding-doors': 'Dark wood ADU with folding doors',
   'adu-metal-roof-front-door-garden': 'ADU with its own front door',
   'adu-backyard-patio-olive-tree': 'ADU with a patio',
   'adu-backyard-wood-stucco': 'Wood and stucco ADU',
@@ -243,6 +246,13 @@ export const GALLERY = {
       text: 'We build detached and attached ADUs and turn garages into homes with their own front door.',
       href: '/adu-garage-conversions/', link: 'ADUs and garage conversions',
       rows: [
+        [
+          p('adu-detached-charcoal-siding-sloped-roof', 2400, 1029, 'A detached backyard ADU with charcoal siding, a sloped roof on exposed wood beams and glass doors onto a paver patio at dusk'),
+        ],
+        [
+          p('adu-detached-white-stucco-stone-cedar', 2400, 1029, 'A detached white stucco ADU with cedar siding, a dark stone corner and a row of high windows at dusk'),
+          p('adu-detached-dark-wood-folding-doors', 2400, 1029, 'A detached ADU in dark wood with a cedar entry, four folding glass doors and its own front door among trees'),
+        ],
         [
           p('adu-metal-roof-front-door-garden', 2000, 1125, 'A white stucco ADU with a dark metal roof, wood accents, its own covered front door and a garden path'),
         ],

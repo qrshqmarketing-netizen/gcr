@@ -162,7 +162,7 @@ export const HERO = {
     { image: '/images/kitchen-charcoal-marble-island-linen-curtains.webp', alt: 'A charcoal kitchen with a long veined marble island, six oak stools and glass doors with linen curtains', title: 'Kitchens', tag: 'Residential', href: '/kitchen-remodeling/' },
     { image: '/images/staircase-oak-black-railing.webp', alt: 'An open oak staircase with a black metal railing beside tall black-framed windows', title: 'Additions', tag: 'Residential', href: '/room-additions/' },
     { image: '/images/bathroom-dark-slate-tub-glass-shower.webp', alt: 'A dark slate bathroom with a white freestanding tub, a glass walk-in shower and a lit wall shelf', title: 'Bathrooms', tag: 'Residential', href: '/bathroom-remodeling/' },
-    { image: '/images/adu-backyard-wood-stucco.webp', alt: 'A backyard ADU with wide glass doors and a kitchen inside, and a path leading back to the main house', title: 'ADUs', tag: 'Residential', href: '/adu-garage-conversions/' },
+    { image: '/images/adu-detached-charcoal-siding-sloped-roof.webp', alt: 'A detached backyard ADU with charcoal siding, a sloped roof on exposed wood beams and glass doors onto a paver patio at dusk', title: 'ADUs', tag: 'Residential', href: '/adu-garage-conversions/' },
     { image: '/images/ranch-home-pavers-pool-pergola.webp', alt: 'A ranch home at dusk with a wood pergola, a fire pit and pale pavers around a pool', title: 'Patios', tag: 'Residential', href: '/patio-covers/' },
     { image: '/images/stone-wood-home-desert-garden.webp', alt: 'A single-story home with pale stone, warm wood siding, dark metal roof edges and a concrete driveway through a dry garden', title: 'Gallery', tag: 'Gallery', href: '/gallery/' },
   ],

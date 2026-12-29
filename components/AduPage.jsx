@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { ESTIMATE } from '@/data/site';
 import { ADU } from '@/data/adu';
 import AduFinder from './AduFinder';
@@ -87,6 +88,22 @@ export default function AduPage({ page, crumbs, badge }) {
               {A.versus.rows.map(([name, a, b]) => <tr key={name} role="row"><th scope="row" role="rowheader">{name}</th><td role="cell">{a}</td><td role="cell">{b}</td></tr>)}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section className="rm rm-cream" id="detached-adus" aria-labelledby="adu-detached">
+        <div className="container">
+          <Head s={A.detached} id="adu-detached" ghost="Detached" />
+          <ul className="adet" role="list">
+            {A.detached.photos.map((x, i) => (
+              <li key={x.image}>
+                <div className="adet-photo" data-image-reveal=""><Image src={x.image} alt={x.alt} fill sizes={i ? '(min-width: 1400px) 780px, (min-width: 810px) 60vw, 140vw' : '(min-width: 1400px) 1312px, (min-width: 810px) 100vw, 140vw'} quality={80} /></div>
+                <h3>{x.title}</h3>
+                <p>{x.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="adet-note">{A.detached.note}</p>
         </div>
       </section>
 
