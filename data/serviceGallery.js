@@ -14,7 +14,7 @@ const EXTRA = {
 };
 const LINES = {
   'glass-corner-home-pool-dusk': ["Glass at the corner", "We open up a corner when the view is worth it."],
-  'hillside-home-pool-bay-view-dusk': ["Rooms that face the bay", "Tall panes and a low roofline keep the view in every room."],
+  'hillside-home-pool-golden-gate-dusk': ["Rooms that face the bay", "Tall panes and a low roofline keep the view in every room."],
   'stone-wood-home-desert-garden': ["Stone, wood and metal", "Three materials, repeated on the house, the garage and the gate."],
   'wood-clad-home-driveway-sports-car': ["Long boards, low lines", "Wide horizontal boards make a low house look longer."],
   'kitchen-greige-walnut-marble-range-hood': ["A hood dressed in marble", "The stone climbs from the counter over the hood, framed in walnut."],
@@ -162,7 +162,7 @@ const OWN = {
 // path: [title, its accent, photos]; r: marks a photo from SITE
 const PAGES = {
   '/roofing/': ["Roofs, close up and from above.", "close up and from above.", 'roof-charcoal-shingle-stone-stucco-home roof-clay-tile-spanish-courtyard-home roof-shingle-cream-stucco-pool-home r:family-home-tile r:commercial-shingles'],
-  '/residential-remodeling/': ["Whole homes, room by room.", "room by room.", 'hillside-home-pool-bay-view-dusk kitchen-cream-marble-island-garden-doors stone-wood-home-desert-garden bathroom-brick-wall-black-marble-double-vanity whole-home-remodel-living-room-kitchen staircase-oak-black-railing full-home-remodeling-drone living-room-kitchen-vaulted kitchen-oak-island-skylights'],
+  '/residential-remodeling/': ["Whole homes, room by room.", "room by room.", 'hillside-home-pool-golden-gate-dusk kitchen-cream-marble-island-garden-doors stone-wood-home-desert-garden bathroom-brick-wall-black-marble-double-vanity whole-home-remodel-living-room-kitchen staircase-oak-black-railing full-home-remodeling-drone living-room-kitchen-vaulted kitchen-oak-island-skylights'],
   '/room-additions/': ["Rooms worth adding.", "worth adding.", 'room-addition-sunroom-dining-oak-beams room-addition-primary-suite-desert-view room-addition-covered-outdoor-living-pool kitchen-cream-marble-island-garden-doors room-addition-two-story-home living-room-open-to-deck living-room-skylight-garden-window home-pool-fire-pit-dusk living-room-tall-black-windows living-room-skylight-white-kitchen'],
   '/adu-garage-conversions/': ["Small homes, beautifully made.", "beautifully made.", 'adu-detached-charcoal-siding-sloped-roof adu-detached-white-stucco-stone-cedar adu-detached-dark-wood-folding-doors adu-metal-roof-front-door-garden adu-backyard-patio-olive-tree adu-backyard-wood-stucco adu-pergola backyard-studio-wood-black-metal cedar-metal-pavilion-pool-deck'],
   '/kitchen-remodeling/': ["Kitchens to linger in.", "to linger in.", 'kitchen-greige-walnut-marble-range-hood kitchen-charcoal-marble-island-linen-curtains kitchen-walnut-bronze-island-steel-doors kitchen-cream-marble-island-garden-doors kitchen-white-shaker-navy-island kitchen-charcoal-marble-island-garden-window kitchen-marble-waterfall-island-dark-oak kitchen-green-cabinets-marble-island kitchen-oak-black-stone-island kitchen-marble-island-skylights kitchen-black-island-garden-windows kitchen-oak-bar-picture-window kitchen-oak-island-skylights living-room-skylight-white-kitchen'],

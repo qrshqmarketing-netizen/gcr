@@ -1,8 +1,6 @@
 // Small inline SVGs: the logo, arrows, stars, plus signs and one line icon per service.
 
-// The mark is the owner's logo (house, sun and bridge in a frame), drawn as a mask over the text colour so it follows the ground: gold on
-// dark (the header over the hero, the menu, the footer), ink on the white bar. The WebP files in public/images/ come in gold, ink and white.
-export const LOGO_MASK = '/images/gcr-logo-white.webp';
+// The mark is the owner's gold bridge tower with a house in its arch (public/images/gcr-logo-bridge-small.webp), a CSS background in app/globals.css.
 
 export function Logo({ className = '' }) {
   return (

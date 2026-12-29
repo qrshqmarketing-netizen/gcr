@@ -44,7 +44,7 @@ export const OUTDOOR = {
     kinds: {
       badge: 'What we plan', title: 'The water is only the start.', accent: 'only the start.', text: 'We design the pool with everything around it, so it all reads as one place.',
       items: [
-        { title: 'The pool', text: 'A long lap shape, a wide family pool or something in between.', image: '/images/hillside-home-pool-bay-view-dusk.webp' },
+        { title: 'The pool', text: 'A long lap shape, a wide family pool or something in between.', image: '/images/hillside-home-pool-golden-gate-dusk.webp' },
         { title: 'The spa', text: 'Beside the pool or built into it, near the door you’ll use.', image: '/images/charcoal-siding-home-pool.webp' },
         { title: 'The deck', text: 'Stone, pavers or wood that stays comfortable underfoot.', image: '/images/ranch-home-pavers-pool-pergola.webp' },
         { title: 'The shade', text: 'A covered place to sit, dry off and have lunch.', image: '/images/patio-cover-poolside-lounge-swings.webp' },

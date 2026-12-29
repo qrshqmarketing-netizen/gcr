@@ -91,7 +91,7 @@ export const MENU = [
     label: 'Services',
     href: '/services/',
     items: [
-      { label: 'Full Home Remodel', href: '/residential-remodeling/', cardImage: '/images/hillside-home-pool-bay-view-dusk.webp' },
+      { label: 'Full Home Remodel', href: '/residential-remodeling/', cardImage: '/images/hillside-home-pool-golden-gate-dusk.webp' },
       { label: 'Room Additions', href: '/room-additions/' },
       { label: 'ADUs & Garages', href: '/adu-garage-conversions/' },
       { label: 'Kitchen Remodeling', href: '/kitchen-remodeling/' },
@@ -128,7 +128,7 @@ export const HEADER_MENU = [
 ];
 
 export const HERO = {
-  logo: '/images/gcr-logo-gold-3d.webp', // the gold logo above the headline, transparent WebP cut from the owner's render (December 21 2026)
+  logo: '/images/gcr-logo-bridge.webp', // the gold logo above the headline, transparent WebP of the owner's artwork (December 29 2026)
   badge: 'Golden City Remodeling · General Contractor',
   title: 'Design. Build. Enjoy.', // owner, December 24 2026
   accent: 'Enjoy.', // set in the italic serif (devart8.com idea, December 21 2026); must be the end of the title
@@ -139,7 +139,7 @@ export const HERO = {
   // The photo slider behind the headline (the first one is the page's main photo). Each slide names the kind of work and links to its page.
   // (owner's photos, December 23 2026: the video slide is gone and every slide is one of the sharpest, largest photos)
   slides: [
-    { image: '/images/hillside-home-pool-bay-view-dusk.webp', alt: 'A mid-century style home with glass walls and a pool on a hillside, looking over the San Francisco skyline and the bay at dusk', title: 'Remodels', tag: 'Residential', href: '/residential-remodeling/' },
+    { image: '/images/hillside-home-pool-golden-gate-dusk.webp', alt: 'A mid-century style home with glass walls and a pool on a hillside, looking over the San Francisco skyline and the Golden Gate Bridge at dusk', title: 'Remodels', tag: 'Residential', href: '/residential-remodeling/' },
     { image: '/images/kitchen-charcoal-marble-island-linen-curtains.webp', alt: 'A charcoal kitchen with a long veined marble island, six oak stools and glass doors with linen curtains', title: 'Kitchens', tag: 'Residential', href: '/kitchen-remodeling/' },
     { image: '/images/staircase-oak-black-railing.webp', alt: 'An open oak staircase with a black metal railing beside tall black-framed windows', title: 'Additions', tag: 'Residential', href: '/room-additions/' },
     { image: '/images/bathroom-dark-slate-tub-glass-shower.webp', alt: 'A dark slate bathroom with a white freestanding tub, a glass walk-in shower and a lit wall shelf', title: 'Bathrooms', tag: 'Residential', href: '/bathroom-remodeling/' },
@@ -270,7 +270,7 @@ export const SERVICES = {
   gridText: 'Luxury home remodeling, additions and outdoor living, with design, renderings, permits and construction under one contractor.',
   // Every service we list, in the menu's order; the photo zooms on hover (owner, December 29 2026: no video on the cards)
   cards: [
-    { title: 'Full home remodel', href: '/residential-remodeling/', image: '/images/hillside-home-pool-bay-view-dusk.webp' },
+    { title: 'Full home remodel', href: '/residential-remodeling/', image: '/images/hillside-home-pool-golden-gate-dusk.webp' },
     { title: 'Room additions', href: '/room-additions/', image: '/images/cedar-metal-pavilion-pool-deck.webp' },
     { title: 'ADUs and garages', href: '/adu-garage-conversions/', image: '/images/adu-detached-white-stucco-stone-cedar.webp' },
     { title: 'Kitchen remodeling', href: '/kitchen-remodeling/', image: '/images/kitchen-greige-walnut-marble-range-hood.webp' },

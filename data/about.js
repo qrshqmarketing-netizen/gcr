@@ -36,7 +36,7 @@ export const ABOUT_PAGE = {
   },
   cards: [
     { title: 'Services', href: '/services/', image: '/images/kitchen-cream-marble-island-garden-doors.webp', position: '50% 50%', text: 'Luxury home remodels, room additions, ADUs, kitchens, bathrooms, landscapes, pools and roofing.' },
-    { title: 'Gallery', href: '/gallery/', image: '/images/hillside-home-pool-bay-view-dusk.webp', position: '45% 50%', text: 'Kitchens, bathrooms, living spaces, patios and whole homes, for ideas of your own.' },
+    { title: 'Gallery', href: '/gallery/', image: '/images/hillside-home-pool-golden-gate-dusk.webp', position: '45% 50%', text: 'Kitchens, bathrooms, living spaces, patios and whole homes, for ideas of your own.' },
     { title: 'Careers', href: '/careers/', image: '/images/exterior-painting.webp', position: '50% 50%', text: 'Roofer and crew manager roles, training and how to apply.' },
   ],
 };

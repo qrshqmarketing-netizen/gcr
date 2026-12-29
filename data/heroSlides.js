@@ -7,7 +7,7 @@ import { heroPhoto } from './serviceGallery';
 const SLIDES = {
   '/services/': 'stone-wood-home-desert-garden kitchen-cream-marble-island-garden-doors adu-detached-white-stucco-stone-cedar',
 
-  '/residential-remodeling/': 'hillside-home-pool-bay-view-dusk kitchen-charcoal-marble-island-linen-curtains staircase-oak-black-railing',
+  '/residential-remodeling/': 'hillside-home-pool-golden-gate-dusk kitchen-charcoal-marble-island-linen-curtains staircase-oak-black-railing',
   '/room-additions/': 'room-addition-sunroom-dining-oak-beams room-addition-primary-suite-desert-view room-addition-covered-outdoor-living-pool',
   '/adu-garage-conversions/': 'adu-detached-charcoal-siding-sloped-roof adu-detached-white-stucco-stone-cedar adu-detached-dark-wood-folding-doors',
   '/kitchen-remodeling/': 'kitchen-walnut-bronze-island-steel-doors kitchen-charcoal-marble-island-linen-curtains kitchen-cream-marble-island-garden-doors',
@@ -21,7 +21,7 @@ const SLIDES = {
 // One photo for the other pages that had a plain dark hero
 const ONE = {
   '/blogs/': 'kitchen-charcoal-marble-island-garden-window',
-  '/contact-us/': 'hillside-home-pool-bay-view-dusk',
+  '/contact-us/': 'hillside-home-pool-golden-gate-dusk',
   '/free-estimates/': 'kitchen-cream-marble-island-garden-doors',
 };
 

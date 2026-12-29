@@ -113,7 +113,7 @@ export default function Hero() {
           </p>
           <div className="hero-logo" ref={logoRef} aria-hidden="true">
             <TiltLogo>
-              <Image className="hero-late" style={{ '--late': 0 }} src={HERO.logo} alt="Golden City Remodeling logo" width={384} height={414} priority sizes="(max-width: 809px) 100px, 150px" quality={80} />
+              <Image className="hero-late" style={{ '--late': 0 }} src={HERO.logo} alt="Golden City Remodeling logo" width={1013} height={1101} priority sizes="(max-width: 809px) 130px, (max-width: 1199px) 180px, 205px" quality={80} />
             </TiltLogo>
           </div>
           <div className="hero-frame">

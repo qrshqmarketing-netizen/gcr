@@ -1683,13 +1683,11 @@ html body .hero-slides::after { background: linear-gradient(180deg, rgb(0 0 0 / 
 @media (prefers-reduced-motion: reduce) { .related-links a, .related-links a::after { transition: none; } }
 
 /* ------------------------------------------------------------------------------------------------------------------------------------------
-   Logo (owner, December 21 2026): the owner's mark from public/images/gcr-logo-*.webp, used as a mask so it takes a colour: --mark, the text
-   colour by default (ink on the white bar); gold on dark grounds. */
-html body .logo-mark { display: block; flex: none; width: 40px; height: 40px; background: var(--mark, currentColor);
-  -webkit-mask: url(/images/gcr-logo-white.webp) center / contain no-repeat; mask: url(/images/gcr-logo-white.webp) center / contain no-repeat; }
+   Logo (owner, December 29 2026): the owner's gold bridge tower with the house in its arch, public/images/gcr-logo-bridge-small.webp, drawn
+   in its own gold on every ground. */
+html body .logo-mark { display: block; flex: none; width: 40px; height: 40px; background: url(/images/gcr-logo-bridge-small.webp) center / contain no-repeat; }
 html body .logo { gap: 14px; }
 html body .logo-lg .logo-mark { width: 64px; height: 64px; }
-html body :is(.footer, .menu), html body:has(main :is(.hero, .sub-hero)) .header:not(.is-scrolled, .is-open) .header-bar { --mark: var(--gold); }
 @media (max-width: 809px) {
   html body .header .logo-mark { width: 34px; height: 34px; }
   html body .header .logo { gap: 10px; }
@@ -1814,7 +1812,6 @@ html body .header-logo .logo, html body .logo { font: 600 16px/1 var(--head); le
 html body .logo-text span { font-weight: 400; opacity: 0.75; }
 html body .header-links, html body:has(.hero) .header-links { font: 500 12px/1 var(--head); letter-spacing: 0.1em; }
 html body .header-links a::after { background: var(--dh-gold); height: 2px; }
-html body .header.is-scrolled .header-bar, html body .header .header-bar { --mark: var(--dh-gold); }
 html body :is(.header-toggle, .header-phone, .menu-close) { font: 600 12px/1 var(--head); letter-spacing: 0.16em; }
 html body .menu { background: var(--dh-charcoal); }
 html body .menu-nav summary, html body .menu-link { font-family: var(--head); font-weight: 600; text-transform: none; letter-spacing: -0.01em; }
@@ -5260,3 +5257,20 @@ html body .footer { padding-bottom: clamp(18px, 2.4vw, 40px); }
   html[data-js] .footer-name.is-in > span > span { transform: none; }
 }
 @media print { .footer-name { display: none; } }
+
+/* Bridge logo (owner, December 29 2026): the artwork is detailed, so it stands a little taller in the desktop header. */
+@media (min-width: 810px) {
+  html body .header .header-bar .logo-mark { width: 46px; height: 48px; }
+}
+
+/* The hillside home (owner, December 29 2026): on wide screens the crop and the slow zoom hold on to the right edge, so the Golden Gate Bridge
+   stays whole in the picture. */
+@media (min-aspect-ratio: 5/4) {
+  html body .hero-shot img[src*='golden-gate-dusk'] { object-position: 100% 50%; transform-origin: 100% 50%; }
+}
+
+/* Hero logo size (owner, December 29 2026: "on desktop enlarge the logo in the hero and on tablet and mobile gradually smaller"). Tied to the
+   screen's height too, so the headline, the finder and the slide bar still fit on short screens. */
+html body .hero .hero-logo img { width: clamp(105px, calc(38svh - 153px), 205px); }
+@media (max-width: 1199px) { html body .hero .hero-logo img { width: clamp(130px, 17svh, 180px); } }
+@media (max-width: 809px) { html body .hero .hero-logo img { width: clamp(72px, calc(25svh - 88px), 125px); } }

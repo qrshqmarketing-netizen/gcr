@@ -4,7 +4,7 @@
 // says so. New photo: add it to a row (two or three to a row, or one alone for a wide one).
 // The short title under each photo. It says what the picture shows, never whose home it is.
 const TITLES = {
-  'hillside-home-pool-bay-view-dusk': 'Hillside home over the bay',
+  'hillside-home-pool-golden-gate-dusk': 'Hillside home over the bay',
   'stone-wood-home-desert-garden': 'Stone and wood home',
   'wood-clad-home-driveway-sports-car': 'Wood-clad home at sunset',
   'kitchen-greige-walnut-marble-range-hood': 'Marble range hood kitchen',
@@ -112,7 +112,7 @@ export const GALLERY = {
       href: '/residential-remodeling/', link: 'Full home remodeling',
       rows: [
         [
-          p('hillside-home-pool-bay-view-dusk', 2400, 1350, 'A mid-century style home with glass walls and a pool on a hillside, looking over the San Francisco skyline and the bay at dusk'),
+          p('hillside-home-pool-golden-gate-dusk', 2400, 1350, 'A mid-century style home with glass walls and a pool on a hillside, looking over the San Francisco skyline and the Golden Gate Bridge at dusk'),
         ],
         [
           p('stone-wood-home-desert-garden', 2400, 1350, 'A single-story home with pale stone, warm wood siding, dark metal roof edges and a concrete driveway through a dry garden'),
