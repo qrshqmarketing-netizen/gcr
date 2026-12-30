@@ -412,7 +412,7 @@ export const PAGES = {
     "p": "Last updated: December 30, 2026"
    },
    {
-    "p": "This policy explains what personal information Golden City Remodeling, Inc. collects through this website and what we do with it. In short, we use what you type into our contact form to answer you, and we use Microsoft Clarity to see how visitors use the website so we can improve it."
+    "p": "This policy explains what personal information Golden City Remodeling, Inc. collects through this website and what we do with it. In short, we use what you type into our contact form to answer you, and we use Google Analytics and Microsoft Clarity to see how visitors use the website so we can improve it."
    }
   ],
   "sections": [
@@ -450,7 +450,10 @@ export const PAGES = {
       "p": "We use Microsoft Clarity to understand how people use this website. Clarity sets cookies and records visits: the pages viewed, clicks, scrolling and mouse movement, and details such as the browser, device and approximate location. What you type into our forms is masked in those recordings. We use this information to fix problems and improve the site. Microsoft also receives and handles it under the Microsoft Privacy Statement (privacy.microsoft.com)."
      },
      {
-      "p": "To opt out, turn on Global Privacy Control in your browser: we don’t load Clarity when your browser sends that signal. You can also block or delete cookies in your browser’s settings."
+      "p": "We also use Google Analytics, loaded through Google Tag Manager, to count visits and see which pages and links people use. It sets cookies and collects the pages viewed, clicks, scrolling, when a form is started or sent, and details such as the browser, device and approximate location. Depending on its settings, it can also send Google a scrambled (hashed) version of contact details typed into a form. Google handles this information under its own privacy policy (policies.google.com/privacy)."
+     },
+     {
+      "p": "To opt out, turn on Global Privacy Control in your browser: we don’t load Google Analytics or Clarity when your browser sends that signal. You can also block or delete cookies in your browser’s settings."
      }
     ]
    },

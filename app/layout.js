@@ -48,6 +48,10 @@ const BOOT = `document.documentElement.dataset.js='1'`;
 // says so). Don't give the script the id "clarity": it would become window.clarity and stop Clarity from starting.
 const CLARITY = `if(!navigator.globalPrivacyControl){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","100u0ky5ifg")}`;
 
+// Google Analytics (owner, December 30 2026) through the Tag Manager container, which already holds the Analytics property G-21DDW9E54C: don't add
+// a second gtag.js for it, or every visit counts twice. Same rules as Clarity: live site only, never with Global Privacy Control.
+const GOOGLE_TAG = `if(!navigator.globalPrivacyControl){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());(function(d,s){s=d.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TFGWMNJW';d.head.appendChild(s)})(document)}`;
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${openSans.variable} ${jost.variable} ${cinzel.variable}`} suppressHydrationWarning>
@@ -60,6 +64,7 @@ export default function RootLayout({ children }) {
         {/* The free consultation steps, opened by any estimate link; icons rendered here so the icon file stays off the browser bundle */}
         <EstimateStepper icons={Object.fromEntries(ESTIMATE_FLOW.services.map((s) => [s.icon, <RemodelIcon key={s.icon} name={s.icon} />]))} />
         <WebMcpTools />
+        {INDEXABLE && <Script id="google-tag" strategy="afterInteractive">{GOOGLE_TAG}</Script>}
         {INDEXABLE && <Script id="ms-clarity" strategy="afterInteractive">{CLARITY}</Script>}
       </body>
     </html>
