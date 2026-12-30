@@ -1,5 +1,6 @@
 'use client';
 
+import { RawImg } from '@/components/Img';
 import { useEffect, useRef, useState } from 'react';
 
 // A close-up of one problem and its repair, split by a line the visitor drags (a range input, so keys work too). The line glides in by itself
@@ -16,8 +17,8 @@ export default function PrepReveal({ id, src = `/images/exterior-painting/fix-${
   }, []);
   return (
     <div className={held ? 'lx-split held' : 'lx-split'} ref={ref} style={{ '--at': `${x}%` }}>
-      <img src={`${to}.webp`} alt={`Illustration: ${after}`} loading="lazy" decoding="async" />
-      <img className="lx-before" src={`${from}.webp`} alt={`Illustration: ${before}`} loading="lazy" decoding="async" />
+      <RawImg src={`${to}.webp`} alt={`Illustration: ${after}`} loading="lazy" decoding="async" />
+      <RawImg className="lx-before" src={`${from}.webp`} alt={`Illustration: ${before}`} loading="lazy" decoding="async" />
       <i aria-hidden="true" />
       <span aria-hidden="true">{before}</span><span aria-hidden="true">{after}</span>
       <input type="range" min="4" max="96" value={x} aria-label={label} onChange={(e) => { setHeld(true); setX(+e.target.value); }} />

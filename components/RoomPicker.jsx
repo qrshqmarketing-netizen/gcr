@@ -1,5 +1,6 @@
 'use client';
 
+import { RawImg } from '@/components/Img';
 import { useState } from 'react';
 import { ESTIMATE } from '@/data/site';
 import { REMODEL } from '@/data/remodel';
@@ -46,7 +47,7 @@ export default function RoomPicker() {
         </div>
         <div className="rh" ref={t.ref}>
           <PaverScene name="house" pic="house-off" dir="residential-remodeling/3d" state={state} held={t.held} onLive={t.onLive} className="rh-model">
-            {picked.map((id) => <picture key={id} className="rh-lit" style={{ clipPath: `polygon(${SPOT[id].at})` }}><source media="(max-width: 1199px)" srcSet="/images/residential-remodeling/3d/house-on-s.webp" /><img src="/images/residential-remodeling/3d/house-on.webp" alt={`Model of the house with the ${R.items.find((r) => r.id === id).name.toLowerCase()} lit up`} loading="lazy" decoding="async" /></picture>)}
+            {picked.map((id) => <picture key={id} className="rh-lit" style={{ clipPath: `polygon(${SPOT[id].at})` }}><source media="(max-width: 1199px)" srcSet="/images/residential-remodeling/3d/house-on-s.webp" /><RawImg src="/images/residential-remodeling/3d/house-on.webp" alt={`Model of the house with the ${R.items.find((r) => r.id === id).name.toLowerCase()} lit up`} loading="lazy" decoding="async" /></picture>)}
             {t.moving ? <Pause held={t.held} what="the house" onClick={t.toggle} /> : null}
           </PaverScene>
           <fieldset>

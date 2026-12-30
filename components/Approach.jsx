@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/Img';
 import { APPROACH } from '@/data/site';
 import { StackCards } from './Motion';
 import { QuoteMark } from './icons';

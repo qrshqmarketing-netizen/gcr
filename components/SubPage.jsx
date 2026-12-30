@@ -1,9 +1,11 @@
-import Image from 'next/image';
+import Anchor from '@/components/Anchor';
+import Image from '@/components/Img';
 import { AREA_OFFICES, BUSINESS, ESTIMATE, MENU, SERVICE_GROUPS, areaSentence, pageTopic, serviceName } from '@/data/site';
 import { PAGE_FAQS } from '@/data/faqs';
 import { RELATED } from '@/data/links';
 import { PAGES } from '@/data/pages';
 import { POSTS } from '@/data/posts';
+import { keywordAlt } from '@/data/keywords';
 import { finaleFor } from '@/data/finale';
 import Flip from './Flip';
 import Finale from './Finale';
@@ -24,15 +26,16 @@ import { RevealRoot } from './Motion';
 // photo at the right when the page has one.
 
 // `path`: a service page's address, for its three photos (data/heroSlides.js) in place of `image`; `short`: a photo without the tall hero
-export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions = true, meta, icon, path, short }) {
-  const slides = path ? heroSlides(path) : null;
+export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions = true, meta, icon, path, short, kw = path }) {
+  // the first photo's alt opens with the page's search phrase (data/keywords.js)
+  const slides = path ? heroSlides(path)?.map((s, i) => (i ? s : { ...s, alt: keywordAlt(kw, s.alt) })) : null;
   return (
     <section className={'sub-hero' + (slides ? ' has-slides' : image ? '' : ' no-media') + (short ? ' is-short' : '')}>
       <div className="sub-hero-copy">
         <nav aria-label="Breadcrumb" className="crumbs">
           <ol>
             {crumbs.map((c, i) => (
-              <li key={i}>{c.href && i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{c.label}</span>}</li>
+              <li key={i}>{c.href && i < crumbs.length - 1 ? <Anchor href={c.href}>{c.label}</Anchor> : <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{c.label}</span>}</li>
             ))}
           </ol>
         </nav>
@@ -50,15 +53,15 @@ export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions 
             <ArrowButton href="#contact" tone="gold">
               Free Consultation
             </ArrowButton>
-            <a className="sub-hero-call" href={BUSINESS.tel}>
+            <Anchor className="sub-hero-call" href={BUSINESS.tel}>
               <Flip text={`or call ${BUSINESS.phone}`} />
-            </a>
+            </Anchor>
           </div>
         ) : null}
       </div>
       {slides ? <HeroSlides photos={slides} /> : image ? (
         <div className="sub-hero-media">
-          <HeroPhoto src={image} alt={imageAlt || ''} priority sizes="(min-width: 1200px) 115vw, (min-width: 810px) 160vw, 260vw" />
+          <HeroPhoto src={image} alt={keywordAlt(kw, imageAlt) || ''} priority sizes="(min-width: 1200px) 115vw, (min-width: 810px) 160vw, 260vw" />
           <div className="hero-film" aria-hidden="true" />
         </div>
       ) : <div className="hero-film" aria-hidden="true" />}
@@ -82,9 +85,9 @@ export function Aside({ path, group, extra, areas = false, nav }) {
         <ArrowButton href={ESTIMATE.href} tone="dark">
           Free Consultation
         </ArrowButton>
-        <a className="aside-phone" href={BUSINESS.tel}>
+        <Anchor className="aside-phone" href={BUSINESS.tel}>
           <Flip text={BUSINESS.phone} />
-        </a>
+        </Anchor>
         <p className="aside-license">
           Licensed, bonded and insured · CSLB #{BUSINESS.license} ({BUSINESS.licenseClasses})
         </p>
@@ -95,10 +98,10 @@ export function Aside({ path, group, extra, areas = false, nav }) {
           <ul>
             {siblings.map((s) => (
               <li key={s.href}>
-                <a href={s.href} aria-current={s.href === path ? 'page' : undefined}>
+                <Anchor href={s.href} aria-current={s.href === path ? 'page' : undefined}>
                   {iconForPath(s.href) ? <RemodelIcon name={iconForPath(s.href)} className="link-icon" /> : null}
                   {s.label}
-                </a>
+                </Anchor>
               </li>
             ))}
           </ul>
@@ -122,7 +125,7 @@ export function AreasCard() {
               <RemodelIcon name="map-pin" className="link-icon" />
               {o.area}
             </span>{' '}
-            <a href={o.tel}>{o.phone}</a>
+            <Anchor href={o.tel}>{o.phone}</Anchor>
           </h3>
           <p>{o.nearby.join(' · ')}</p>
         </div>
@@ -272,13 +275,13 @@ export function RelatedServices({ paths, heading = 'Plan your next step' }) {
       <ul>
         {pages.map((p) => (
           <li key={p.path}>
-            <a href={p.path}>
+            <Anchor href={p.path}>
               {iconForPath(p.path) ? <RemodelIcon name={iconForPath(p.path)} className="related-icon" /> : null}
               <span>
                 <strong>{p.path === '/roofing/' ? 'Roofing services' : p.label}</strong>
                 <span>{p.h1}</span>
               </span>
-            </a>
+            </Anchor>
           </li>
         ))}
       </ul>
@@ -291,10 +294,10 @@ export function RelatedServices({ paths, heading = 'Plan your next step' }) {
 function PageFaq({ items }) {
   if (!items?.length) return null;
   return (
-    <section className="prose-section page-faq" data-reveal>
+    <section className="prose-section page-faq home-faq-list" data-reveal>
       <h2>Frequently asked questions</h2>
-      {items.map((f) => (
-        <details key={f.q}>
+      {items.map((f, i) => (
+        <details key={f.q} name="faq" open={i === 0}>
           <summary>{f.q}</summary>
           <p>{f.a}</p>
         </details>

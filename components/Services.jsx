@@ -1,7 +1,8 @@
 'use client';
 
+import Anchor from '@/components/Anchor';
 import { useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/Img';
 import { ESTIMATE, SERVICES } from '@/data/site';
 import { ArrowUpRight } from './icons';
 import Accent from './Accent';
@@ -42,11 +43,11 @@ export default function Services({ icons = [] }) {
           </div>
         </div>
         <div id="project-info" aria-live="polite" aria-atomic="true">
-          <h3><a href={service.href}>{service.title} <ArrowUpRight /></a></h3>
+          <h3><Anchor href={service.href}>{service.title} <ArrowUpRight /></Anchor></h3>
           <p>{service.text}</p>
-          <a className="project-estimate" href={ESTIMATE.href + '?service=' + encodeURIComponent(service.title) + '#contact'}>
+          <Anchor className="project-estimate" href={ESTIMATE.href + '?service=' + encodeURIComponent(service.title) + '#contact'}>
             Free Consultation<span className="sr-only"> for {service.title}</span>
-          </a>
+          </Anchor>
         </div>
       </div>
     </section>

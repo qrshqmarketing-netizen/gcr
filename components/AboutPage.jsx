@@ -1,4 +1,5 @@
-import Image from 'next/image';
+import Anchor from '@/components/Anchor';
+import Image from '@/components/Img';
 import { altOf } from '@/data/alt';
 import PhotoVideo from './PhotoVideo';
 import { ABOUT_PAGE as A } from '@/data/about';
@@ -17,8 +18,8 @@ export default function AboutPage({ page, crumbs, badge }) {
         <div className="container ab-grid">
           <nav className="ab-nav" aria-label="More about us">
             <ul>
-              <li><a href="#overview" aria-current="true">Overview</a></li>
-              {A.menu.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}
+              <li><Anchor href="#overview" aria-current="true">Overview</Anchor></li>
+              {A.menu.map(([label, href]) => <li key={href}><Anchor href={href}>{label}</Anchor></li>)}
             </ul>
           </nav>
           <div className="ab-body">
@@ -63,13 +64,13 @@ export default function AboutPage({ page, crumbs, badge }) {
         <ul className="container">
           {A.cards.map((c) => (
             <li key={c.href}>
-              <a href={c.href}>
+              <Anchor href={c.href}>
                 <Image src={c.image} alt={altOf(c.image)} fill sizes="(min-width: 810px) 33vw, 100vw" style={{ objectPosition: c.position }} />
                 <span className="ab-card">
                   <b>{c.title}</b>
                   <span className="ab-more"><span>{c.text}</span><i>Learn more</i></span>
                 </span>
-              </a>
+              </Anchor>
             </li>
           ))}
         </ul>

@@ -1,5 +1,6 @@
 'use client';
 
+import { RawImg } from '@/components/Img';
 import { useEffect, useRef, useState } from 'react';
 
 // One 3D scene of the Pavers and Cement page or the Full Home Remodel page (`dir` is the folder of its pictures): a still picture first (`pic`, drawn by the same scene: scripts/scene-posters.mjs), then the live
@@ -65,7 +66,7 @@ export default function PaverScene({ name, pic = name, state = 0, held = false, 
   const src = `/images/${dir}/${kept.current}`;
   return (
     <div className={`pv3 ${className}`} ref={box} data-live={shown || undefined} {...rest}>
-      <picture><source media="(max-width: 1199px)" srcSet={`${src}-s.webp`} /><img src={`${src}.webp`} alt={ALT[name]} loading="lazy" decoding="async" /></picture>
+      <picture><source media="(max-width: 1199px)" srcSet={`${src}-s.webp`} /><RawImg src={`${src}.webp`} alt={ALT[name]} loading="lazy" decoding="async" /></picture>
       <canvas ref={canvas} aria-hidden="true" />
       {dissolve !== undefined ? <canvas ref={old} className="pv3-old" aria-hidden="true" /> : null}
       {children}

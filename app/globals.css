@@ -5379,3 +5379,18 @@ html body .hs-bar { padding: 7px 10px 7px 20px; right: var(--gutter); bottom: 32
 html body .hs-bar > .glass-lens { inset: 0; }
 html body .hs-bar > button { z-index: 1; }
 @media (max-width: 809px) { html body .hs-bar { right: 10px; left: 10px; bottom: 14px; padding: 4px 8px 4px 16px; justify-content: space-between; } html body .hs-bar > button:not(.hs-pause) { flex: 1; width: auto; } }
+
+/* ---------- The search phrase in the home H1 (owner's SEO format, December 30 2026): a small line above "Design. Build. Enjoy." ---------- */
+html body .hero h1 .hero-key { display: block; margin: 0 0 14px; font: 600 clamp(13px, 1.15vw, 17px)/1.4 var(--head); letter-spacing: 0.16em; text-transform: uppercase; color: #fff; }
+
+/* ---------- Dark open question, dark empty bento cells (owner, December 30 2026) ----------
+   FAQ lists: the first question starts open, one is open at a time (the shared `name` on <details>), and the open one is charcoal.
+   Process bento: only the empty cells are dark. */
+html body .home-faq-list details { transition: background-color 0.3s ease, border-color 0.3s ease; }
+html body .home-faq-list details[open] { background: #3c3c3b; border-color: #3c3c3b; }
+html body .home-faq-list details[open] summary, html body .home-faq-list details[open] summary:hover { color: #fff; }
+html body .home-faq-list details[open] p { color: #dededc; }
+html body .home-faq-list details[open] summary::after { background: #e6c26a; color: #3c3c3b; }
+html body .home-faq-list details[open] summary:focus-visible { outline-color: #e6c26a; }
+html body .bento-empty { background: #3c3c3b; border-color: #3c3c3b; }
+@media (prefers-reduced-motion: reduce) { html body .home-faq-list details { transition: none; } }

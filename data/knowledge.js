@@ -68,6 +68,17 @@ export const SERVICES = Object.values(PAGES).filter((p) => SERVICE_GROUPS.includ
 // "/pools/" -> "pools"
 export const okfSlug = (path) => path.split('/').filter(Boolean).at(-1);
 
+// ---------- For the MCP tools (lib/mcpTools.js) ----------
+export const businessFacts = () => [BUSINESS.legalName, META.description, '', ...facts().map((f) => `- ${f}`), ...offices().map((o) => `- ${o}`), `- Hours: ${hours()}.`, `- Website: ${url('/')}`].join('\n');
+// Every page an assistant can read: services, articles and the company pages with text of their own
+export function agentPages() {
+  const service = SERVICES.map((p) => ({ path: p.path, name: p.label, kind: 'service', description: p.description, body: [...introOf(p), ...bodyOf(p), ...(PAGE_FAQS[p.path]?.length ? ['## Frequently asked questions', '', ...faqsOf(p)] : [])].join('\n') }));
+  const post = POSTS.map((p) => ({ path: p.path, name: p.title, kind: 'article', description: p.description, body: [...introOf(p), ...bodyOf(p)].join('\n') }));
+  const company = ['/about-us/', '/careers/', '/privacy-policy/'].map((k) => PAGES[k]).map((p) => ({ path: p.path, name: p.label, kind: 'company', description: p.description, body: [...introOf(p), ...bodyOf(p)].join('\n') }));
+  return [...service, ...post, ...company];
+}
+export const pageMarkdown = (p) => [`# ${p.name}`, '', url(p.path), '', p.description, '', p.body].join('\n');
+
 const facts = () => [
   `Founded in ${BUSINESS.founded}, family-owned.`,
   `California contractor licenses General B, C-39 Roofing and C-33 Painting under CSLB #${BUSINESS.license}; licensed, bonded and insured.`,
@@ -109,6 +120,7 @@ export function llmsTxt() {
     '',
     '## For AI agents',
     '',
+    `- [MCP server](${url('/mcp/')}): Connect here (streamable HTTP, no sign-in) for tools: business information, services, site search, page text, service area, design photos, and a free consultation request sent with the person’s consent. Found from ${url('/.well-known/ai-catalog.json')}.`,
     `- [Open Knowledge Format bundle](${url('/okf/index.md')}): The company and every service as Markdown concepts with frontmatter, including each page’s FAQs.`,
     `- [Everything in one file](${url('/llms-full.txt')}): The full text of every service page and article.`,
     `- [Blog feed](${url('/feed.xml')}): RSS, newest first.`,

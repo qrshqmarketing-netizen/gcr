@@ -18,13 +18,13 @@ export const PAGES = {
   "label": "Roofing",
   "title": "Roofing services — repairs, replacements and new roofs",
     "metaTopic": "Luxury home roofing contractor",
-  "description": "Hire a roof contractor for luxury homes and commercial buildings. Compare repair and replacement with a project manager who oversees every step.",
+  "description": "Hire a luxury home roofing contractor for repairs, replacements and tile lift and relay, with one project manager from first visit to final check.",
   "image": "/images/roof-charcoal-shingle-stone-stucco-home.webp",
   "imageAlt": "A two-story stone and stucco home with a steep charcoal shingle roof and curved dormers",
-  "h1": "Luxury home roofing, first visit to final check.",
+  "h1": "Your luxury home roofing contractor, start to finish.",
   "intro": [
    {
-    "p": "We inspect, repair and replace shingle and clay tile roofs. We also lift and relay clay tile when only the layer under it has worn out."
+    "p": "As a luxury home roofing contractor, we inspect, repair and replace shingle and clay tile roofs. We also lift and relay clay tile when only the layer under it has worn out."
    },
    {
     "p": "We take on commercial roofs too. One project manager stays with you from the first visit to the last check."
@@ -39,7 +39,7 @@ export const PAGES = {
   "label": "Full Home Remodel",
   "title": "Luxury home remodeling — layouts, permits and construction",
   "metaTopic": "Luxury home remodeling",
-  "description": "One luxury home remodeling contractor for your kitchen, bathrooms and living spaces, from design and renderings to permits and construction.",
+  "description": "Plan luxury home remodeling as one project: your kitchen, bathrooms and living spaces, from design and renderings to permits and construction.",
   "image": "/images/ranch-home-deck-fire-pit.webp",
   "imageAlt": "The back of a remodeled ranch home at sunset, with a deck, a sunken fire pit and a pool",
   "h1": "Luxury home remodeling, planned as one project.",
@@ -60,13 +60,13 @@ export const PAGES = {
   "label": "Room Additions",
   "title": "Luxury room additions — bedrooms, family rooms and more",
     "metaTopic": "Luxury home additions",
-  "description": "Plan a luxury home addition with one contractor for design, renderings, permits and construction. See where a new bedroom or family room could fit on your lot.",
+  "description": "Plan luxury home additions with one contractor for design, renderings, permits and construction. See where a new bedroom or family room could fit on your lot.",
   "image": "/images/room-addition-sunroom-dining-oak-beams.webp",
   "imageAlt": "A sunroom with black steel doors on both sides, oak ceiling beams and a round dining table with leather chairs",
   "h1": "Luxury home additions that belong.",
   "intro": [
    {
-    "p": "Golden City Remodeling is a luxury home addition contractor that designs and builds room additions, from bedrooms to family rooms. We start where the new room meets the house. A bedroom needs a quiet approach, while a family room might open directly off the kitchen."
+    "p": "Golden City Remodeling designs and builds luxury home additions, from bedrooms to family rooms. We start where the new room meets the house. A bedroom needs a quiet approach, while a family room might open directly off the kitchen."
    },
    {
     "p": "Our team plans the foundation, the roof connection and the exterior finishes together. Inside, we look at floor levels, trim and door placement, so walking from the old part of the house to the new one feels natural."
@@ -81,13 +81,13 @@ export const PAGES = {
   "label": "ADUs & Garages",
   "title": "Luxury ADUs and garage conversions — compare your options",
     "metaTopic": "Luxury ADUs & garage conversions",
-  "description": "Convert your garage into living space or build a luxury backyard ADU. Compare both with an ADU contractor who plans the entrance, kitchen and bath.",
+  "description": "Compare luxury ADUs and garage conversions with one ADU contractor. Convert your garage into living space or build a new home in the back yard.",
   "image": "/images/adu-detached-charcoal-siding-sloped-roof.webp",
   "imageAlt": "A detached backyard ADU with charcoal siding, a sloped roof on exposed wood beams and glass doors onto a paver patio at dusk",
   "h1": "Luxury ADUs and garage conversions with private entrances.",
   "intro": [
    {
-    "p": "Golden City Remodeling is a luxury ADU contractor that plans ADUs and garage conversions around the person who will live there. For a parent moving closer to family, we know a short path to the main house and a private entrance can both matter."
+    "p": "Golden City Remodeling is an ADU contractor that plans luxury ADUs and garage conversions around the person who will live there. For a parent moving closer to family, we know a short path to the main house and a private entrance can both matter."
    },
    {
     "p": "ADU is short for accessory dwelling unit: a smaller second home on the same lot as yours. It can be a converted garage, a new building in the back yard, or space added to or made inside your house. We handle the design, the permits and the construction."
@@ -102,7 +102,7 @@ export const PAGES = {
   "label": "Kitchen Remodeling",
   "title": "Luxury kitchen remodeling — layouts, cabinets and permits",
   "metaTopic": "Luxury kitchen remodeling",
-  "description": "Plan a luxury kitchen remodel with one contractor for the layout, renderings, cabinets, plumbing, wiring and permits.",
+  "description": "Plan luxury kitchen remodeling with one contractor for the layout, renderings, cabinets, plumbing, wiring and permits.",
   "image": "/images/kitchen-greige-walnut-marble-range-hood.webp",
   "imageAlt": "A kitchen with warm gray cabinets, a marble range hood framed in walnut, a marble island and green stools",
   "h1": "Luxury kitchen remodeling around how you cook.",
@@ -125,7 +125,7 @@ export const PAGES = {
   "label": "Bathroom Remodeling",
   "title": "Luxury bathroom remodeling — showers, tubs, vanities and permits",
   "metaTopic": "Luxury bathroom remodeling",
-  "description": "Plan a luxury bathroom remodel with one contractor for the shower or tub, vanity, tile, renderings, plumbing and permits.",
+  "description": "Plan luxury bathroom remodeling with one contractor for the shower or tub, vanity, tile, renderings, plumbing and permits.",
   "h1": "Luxury bathroom remodeling starts behind the walls.",
   "intro": [
    {
@@ -144,13 +144,13 @@ export const PAGES = {
   "label": "Landscape & Hardscape",
   "title": "Luxury landscaping and hardscape — patios, pergolas and gardens",
   "metaTopic": "Luxury landscape & hardscape design",
-  "description": "Luxury landscape and hardscape design and construction: patios, pergolas, outdoor kitchens, fire pits, driveways and planting.",
+  "description": "Plan luxury landscape and hardscape work with one contractor: patios, pergolas, outdoor kitchens, fire pits, driveways and planting.",
   "image": "/images/garden-curved-stone-walls-palm-dusk.webp",
   "imageAlt": "A garden at dusk with lit curved stone walls, a tall palm, colorful planting and a bed of black, white and tan stones, in front of a tile-roofed home",
   "h1": "Luxury landscape and hardscape, built to live in.",
   "intro": [
    {
-    "p": "We design and build luxury landscapes and hardscapes for homes: the patio, the shade above it, the path to the gate and the planting around them all."
+    "p": "We design and build luxury landscape and hardscape projects for homes: the patio, the shade above it, the path to the gate and the planting around them all."
    },
    {
     "p": "One contractor handles the whole yard. The drainage, stone, structures and plants are planned together, so nothing has to come out later to make room for something else."
@@ -165,13 +165,13 @@ export const PAGES = {
   "label": "Pools",
   "title": "Luxury pools — design, permits and construction",
   "metaTopic": "Luxury pool design & construction",
-  "description": "Plan a luxury pool with one contractor for the design, renderings, permits, construction, deck and garden around it.",
+  "description": "Plan luxury pool design and construction with one contractor for the renderings, permits, deck and garden around it.",
   "image": "/images/pool-infinity-spa-hillside-home-dusk.webp",
   "imageAlt": "A long infinity pool with a spa on a stone terrace, below a two-story stucco and wood home among oak-covered hills at sunset",
-  "h1": "Luxury pools designed with your home.",
+  "h1": "Luxury pool design that starts with your home.",
   "intro": [
    {
-    "p": "A luxury pool starts with the house. We look at the doors, the views and the afternoon light, then place the water where it looks like it was always there."
+    "p": "Good luxury pool design starts with the house. We look at the doors, the views and the afternoon light, then place the water where it looks like it was always there."
    },
    {
     "p": "The pool, the deck, the shade and the garden are one project with one project manager. You see it all in renderings before anyone digs."
@@ -186,9 +186,9 @@ export const PAGES = {
   "imageAlt": "An oak staircase with a black metal railing beside tall windows",
   "group": "company",
   "label": "About Us",
-  "title": "About Golden City Remodeling — our family and licenses",
-  "description": "Meet Golden City Remodeling, a family-owned luxury home remodeling contractor founded in 2014 and licensed General B, C-39 and C-33, with in-person estimates.",
-  "h1": "Meet the family behind your remodel.",
+  "title": "Family-owned remodeling contractor — Golden City Remodeling",
+  "description": "Meet Golden City Remodeling, a family-owned remodeling contractor for luxury homes, founded in 2014 and licensed General B, C-39 and C-33.",
+  "h1": "Meet your family-owned remodeling contractor.",
   "intro": [],
   "sections": ABOUT_SECTIONS, // this page has its own layout: components/AboutPage.jsx, words in data/about.js
   "gallery": []
@@ -197,16 +197,16 @@ export const PAGES = {
   "path": "/careers/",
   "group": "company",
   "label": "Careers",
-  "title": "Roofing jobs at Golden City Remodeling",
-  "description": "Explore roofer and crew manager roles at Golden City Remodeling. Learn about training, benefits and how to apply.",
-  "h1": "Build your roofing career with our team.",
+  "title": "Roofing jobs with training — Golden City Remodeling",
+  "description": "Explore roofing jobs at Golden City Remodeling, from roofer to crew manager. Learn about training, benefits and how to apply.",
+  "h1": "Roofing jobs with a team that trains you.",
   "intro": [],
   "sections": [
    {
     "heading": "Build your career with our roofing team",
     "blocks": [
      {
-      "p": "Golden City Remodeling is always looking for skilled, experienced people who know their trade. We offer many services, but we’re best known for our roofing work."
+      "p": "Golden City Remodeling is always looking for skilled, experienced people for its roofing jobs. We offer many services, but we’re best known for our roofing work."
      },
      {
       "p": "Our current openings are listed below. To apply, send us your details through the contact form and we’ll reply as soon as we can. Thank you for your interest in joining GCR."
@@ -405,11 +405,11 @@ export const PAGES = {
   "group": "company",
   "label": "Privacy Policy",
   "title": "Golden City Remodeling privacy policy",
-  "description": "Learn what Golden City Remodeling collects through the contact form, how we use it and how to request a copy or deletion of your information.",
+  "description": "Read our privacy policy: what Golden City Remodeling collects through the contact form, how we use it and how to request a copy or deletion.",
   "h1": "Privacy policy",
   "intro": [
    {
-    "p": "Last updated: December 29, 2026"
+    "p": "Last updated: December 30, 2026"
    },
    {
     "p": "This policy explains what personal information Golden City Remodeling, Inc. collects through this website and what we do with it. In short, we use what you type into our contact form to answer you, and we use Microsoft Clarity to see how visitors use the website so we can improve it."
@@ -430,6 +430,12 @@ export const PAGES = {
      },
      {
       "p": "Your form submission is emailed to our office through Resend, an email delivery provider. Our team uses it to reply to you, answer your questions and set up an estimate if you ask for one."
+     },
+     {
+      "h3": "Requests from an AI assistant"
+     },
+     {
+      "p": "If you connect an AI assistant to our website and ask it to request a consultation, we receive the name, phone number, email address and project details it sends for you, and we use them the same way. The company that runs your assistant handles your conversation under its own privacy policy."
      },
      {
       "h3": "What we don’t do"

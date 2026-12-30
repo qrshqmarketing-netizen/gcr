@@ -1,5 +1,6 @@
 'use client';
 
+import Anchor from '@/components/Anchor';
 import { useEffect, useState } from 'react';
 import { BUSINESS, CONTACT, SERVICES } from '@/data/site';
 import Flip from './Flip';
@@ -46,7 +47,7 @@ export default function ContactForm() {
     return (
       <div className="form form-done" role="status">
         <h3>Thank you. Your message is on its way.</h3>
-        <p>We will get back to you about your project. If it is urgent, call us at <a href={BUSINESS.tel}>{BUSINESS.phone}</a>.</p>
+        <p>We will get back to you about your project. If it is urgent, call us at <Anchor href={BUSINESS.tel}>{BUSINESS.phone}</Anchor>.</p>
       </div>
     );
 
@@ -85,7 +86,7 @@ export default function ContactForm() {
       {state.error && <p className="form-error" role="alert">{state.error}</p>}
       {state.status === 'failed' && (
         <p className="form-error" role="alert">
-          Sorry, your message didn’t go through. Please call us at <a href={BUSINESS.tel}>{BUSINESS.phone}</a>.
+          Sorry, your message didn’t go through. Please call us at <Anchor href={BUSINESS.tel}>{BUSINESS.phone}</Anchor>.
         </p>
       )}
       <button type="submit" disabled={state.status === 'sending'}>

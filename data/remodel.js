@@ -24,7 +24,7 @@ export const REMODEL = {
     title: 'A whole-home remodel is one project, not ten.',
     accent: 'not ten.',
     image: '/images/home-pool-fire-pit-dusk.webp', // stays as the fallback for the video
-    alt: 'A two-story home above a pool and a sunken fire pit at dusk',
+    alt: 'Luxury home remodeling idea: a two-story home above a pool and a sunken fire pit at dusk',
     video: '/videos/whole-home-pool-zoom.webm',
   },
   // The reference's benefits list, as a side-by-side a homeowner can weigh

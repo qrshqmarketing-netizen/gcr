@@ -1,5 +1,6 @@
 'use client';
 
+import { RawImg } from '@/components/Img';
 import { useState } from 'react';
 import { ADU } from '@/data/adu';
 import InView from './InView';
@@ -15,11 +16,11 @@ export default function GarageDoor() {
   return (
     <InView as="figure" className={held ? 'garage held' : 'garage'} amount={0.5} style={{ '--open': open / 100 }}>
       <div className="ag-garage-pic" aria-hidden="true">
-        <img {...pic('closed')} />
-        <img className="ag-lit" {...pic('open')} />
+        <RawImg {...pic('closed')} />
+        <RawImg className="ag-lit" {...pic('open')} />
         <div className="ag-opening">
-          <img {...pic('open')} />
-          <div className="ag-door"><div><img {...pic('closed')} /></div></div>
+          <RawImg {...pic('open')} />
+          <div className="ag-door"><div><RawImg {...pic('closed')} /></div></div>
         </div>
       </div>
       <label>

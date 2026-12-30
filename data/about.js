@@ -11,7 +11,7 @@ export const ABOUT_PAGE = {
   ],
   overview: {
     statement: ['A family business', 'with more than 30 years in the building trades'], // [in gold, the rest]
-    lead: 'Golden City Remodeling is a family-owned luxury home remodeling contractor, founded in 2014. We remodel, add on to and build around fine homes.',
+    lead: 'Golden City Remodeling is a family-owned remodeling contractor for luxury homes, founded in 2014. We remodel, add on to and build around fine homes.',
     text: [
       'We visit every property before we price a job, so the number we give you is more accurate. We handle the plans, the renderings, the permits and the inspections.',
       'That approach keeps people coming back. About 70% of our work comes from returning clients or from people they sent our way.',

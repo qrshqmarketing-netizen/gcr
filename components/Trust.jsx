@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/Img';
 import { TRUST } from '@/data/site';
 
 // The strip under the hero: the review sites and badges the current site shows, the license line and the discounts it offers

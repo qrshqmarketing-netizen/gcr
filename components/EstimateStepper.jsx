@@ -1,5 +1,6 @@
 'use client';
 
+import Anchor from '@/components/Anchor';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BUSINESS, ESTIMATE, ESTIMATE_FLOW } from '@/data/site';
 import Flip from './Flip';
@@ -203,7 +204,7 @@ export default function EstimateStepper({ icons = {} }) {
               <h2 id="est-title" ref={heading} tabIndex={-1}>
                 Thank you, {f.name.trim().split(' ')[0]}. <em>Your request is on its way.</em>
               </h2>
-              <p>We’ll call you to arrange a time to visit and look at your {f.service.toLowerCase()} project. If it’s urgent, call us at <a href={BUSINESS.tel}>{BUSINESS.phone}</a>.</p>
+              <p>We’ll call you to arrange a time to visit and look at your {f.service.toLowerCase()} project. If it’s urgent, call us at <Anchor href={BUSINESS.tel}>{BUSINESS.phone}</Anchor>.</p>
               <button type="button" className="btn btn-dark" onClick={close}><Flip text="Close" /></button>
             </div>
           ) : (
@@ -269,7 +270,7 @@ export default function EstimateStepper({ icons = {} }) {
                     <input tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => set('website', e.target.value)} />
                   </label>
                   <p className="est-note">
-                    We use these details only to arrange your estimate. See our <a href="/privacy-policy/">privacy policy</a>.
+                    We use these details only to arrange your estimate. See our <Anchor href="/privacy-policy/">privacy policy</Anchor>.
                   </p>
                 </>
               )}
@@ -277,7 +278,7 @@ export default function EstimateStepper({ icons = {} }) {
               {error && <p className="est-error" role="alert">{error}</p>}
               {status === 'failed' && (
                 <p className="est-error" role="alert">
-                  Sorry, your request didn’t go through. Please call us at <a href={BUSINESS.tel}>{BUSINESS.phone}</a>.
+                  Sorry, your request didn’t go through. Please call us at <Anchor href={BUSINESS.tel}>{BUSINESS.phone}</Anchor>.
                 </p>
               )}
 

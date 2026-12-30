@@ -1,7 +1,8 @@
 'use client';
 
+import Anchor from '@/components/Anchor';
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/Img';
 import { BUSINESS, ESTIMATE, HERO, HEADER_MENU as MENU } from '@/data/site';
 import { Logo, Plus } from './icons';
 import Flip from './Flip';
@@ -100,9 +101,9 @@ export default function Header({ path = '/' }) {
         </defs>
       </svg>
       <div className="header-bar">
-        <a className="header-logo" href="/" aria-label={`${BUSINESS.name}, home`}>
+        <Anchor className="header-logo" href="/" aria-label={`${BUSINESS.name}, home`}>
           <Logo />
-        </a>
+        </Anchor>
         <nav className="header-links" aria-label="Services and company">
           {MENU.map((item) => item.items ? (
             <details className="header-other" key={item.label}
@@ -118,21 +119,21 @@ export default function Header({ path = '/' }) {
               <summary><Flip text={item.label} /></summary>
               <div>
                 {item.items.map(({ href, label }) => (
-                  <a key={href} href={href} aria-current={path === href ? 'page' : undefined}><Flip text={label} /></a>
+                  <Anchor key={href} href={href} aria-current={path === href ? 'page' : undefined}><Flip text={label} /></Anchor>
                 ))}
               </div>
             </details>
           ) : (
-            <a key={item.href} href={item.href} aria-current={path === item.href ? 'page' : undefined}><Flip text={item.label} /></a>
+            <Anchor key={item.href} href={item.href} aria-current={path === item.href ? 'page' : undefined}><Flip text={item.label} /></Anchor>
           ))}
         </nav>
         <div className="header-actions">
-          <a className="header-phone" href={BUSINESS.tel}>
+          <Anchor className="header-phone" href={BUSINESS.tel}>
             <Flip text={BUSINESS.phone} />
-          </a>
-          <a className="header-cta" href={ESTIMATE.href}>
+          </Anchor>
+          <Anchor className="header-cta" href={ESTIMATE.href}>
             <Flip text={ESTIMATE.label} />
-          </a>
+          </Anchor>
           <button ref={toggleRef} className="header-toggle" type="button" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(true)}>
             <Flip text="Menu" />
             <i aria-hidden="true">
@@ -150,9 +151,9 @@ export default function Header({ path = '/' }) {
         </div>
         <div className="menu-body">
           <div className="menu-top">
-            <a href="/" aria-label={`${BUSINESS.name}, home`} onClick={close}>
+            <Anchor href="/" aria-label={`${BUSINESS.name}, home`} onClick={close}>
               <Logo />
-            </a>
+            </Anchor>
             <button className="menu-close" type="button" onClick={() => { close(); toggleRef.current?.focus(); }}>
               <Flip text="Close" />
               <Plus />
@@ -169,27 +170,27 @@ export default function Header({ path = '/' }) {
                   <ul>
                     {g.items.map((it) => (
                       <li key={it.href}>
-                        <a href={it.href} aria-current={it.href === path ? 'page' : undefined} onClick={close} {...ext(it)}>
+                        <Anchor href={it.href} aria-current={it.href === path ? 'page' : undefined} onClick={close} {...ext(it)}>
                           <Flip text={it.label} />
-                        </a>
+                        </Anchor>
                       </li>
                     ))}
                   </ul>
                 </details>
               ) : (
-                <a key={g.label} className={'menu-link' + (isCurrent(g) ? ' current' : '')} href={g.href} aria-current={g.href === path ? 'page' : undefined} onClick={close} style={{ '--i': i }}>
+                <Anchor key={g.label} className={'menu-link' + (isCurrent(g) ? ' current' : '')} href={g.href} aria-current={g.href === path ? 'page' : undefined} onClick={close} style={{ '--i': i }}>
                   <Flip text={g.label} />
-                </a>
+                </Anchor>
               ),
             )}
           </nav>
           <div className="menu-bottom">
-            <a className="btn btn-light" href={ESTIMATE.href} onClick={close}>
+            <Anchor className="btn btn-light" href={ESTIMATE.href} onClick={close}>
               <Flip text="Free Consultation" />
-            </a>
-            <a className="menu-phone" href={BUSINESS.tel}>
+            </Anchor>
+            <Anchor className="menu-phone" href={BUSINESS.tel}>
               <Flip text={BUSINESS.phone} />
-            </a>
+            </Anchor>
             <p>Licensed, bonded and insured · CSLB #{BUSINESS.license}</p>
           </div>
         </div>

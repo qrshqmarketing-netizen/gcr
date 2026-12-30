@@ -1,5 +1,6 @@
 'use client';
 
+import { RawImg } from '@/components/Img';
 import { useEffect, useRef, useState } from 'react';
 import { ESTIMATE } from '@/data/site';
 import { KITCHEN } from '@/data/kitchen';
@@ -64,7 +65,7 @@ export default function KitchenPlanner() {
         <InView className="al-stage kx-plan" amount={0.35}>
           <div className="al-model" aria-hidden="true">
             <div>
-              {shown.map((k, i) => <img key={k} {...pic(k)} alt="Architect’s model of the kitchen layout you picked, seen from above" loading="lazy" decoding="async" className={i ? 'al-next' : undefined} />)}
+              {shown.map((k, i) => <RawImg key={k} {...pic(k)} alt="Architect’s model of the kitchen layout you picked, seen from above" loading="lazy" decoding="async" className={i ? 'al-next' : undefined} />)}
               <svg key={top} viewBox="0 0 1440 900" fill="none"><path className="kx-walk" d={walk.d} pathLength="1" /><path className="kx-step" d={walk.d} pathLength="100" /></svg>
               <div key={`${top}-names`} className="kx-names">{K.spots.map((t, i) => <span key={t} style={{ left: `${walk.at[i][0] / 14.4}%`, top: `${walk.at[i][1] / 9}%` }}>{t}</span>)}</div>
             </div>

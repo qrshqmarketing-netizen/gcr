@@ -1,3 +1,5 @@
+import { RawImg } from '@/components/Img';
+import Anchor from '@/components/Anchor';
 import { ESTIMATE } from '@/data/site';
 import { ADDITIONS } from '@/data/additions';
 import ArrowButton from './ArrowButton';
@@ -42,7 +44,7 @@ export default function AdditionsPage({ page, crumbs, badge }) {
           <div>
             <Head s={A.signs} id="ad-signs" left ghost="Signs" />
             <p className="signs-note">{A.signs.note}</p>
-            <a className="signs-link" href={A.signs.link.href}>{A.signs.link.label}<ArrowRight /></a>
+            <Anchor className="signs-link" href={A.signs.link.href}>{A.signs.link.label}<ArrowRight /></Anchor>
           </div>
           <InView as="ul" className="growth" amount={0.25}>{A.signs.items.map((t, i) => <li key={t} style={{ '--i': i }}>{t}</li>)}</InView>
         </div>
@@ -79,7 +81,7 @@ export default function AdditionsPage({ page, crumbs, badge }) {
             {A.match.items.map((m, i) => (
               <InView as="li" key={m.id} amount={0.45} style={{ '--i': i % 3 }}>
                 <div aria-hidden="true">
-                  {['old', 'new'].map((half) => <span key={half}><img src={`${PICS}/match-${m.id}.webp`} alt={`${m.title}, ${half === 'old' ? 'on the house' : 'on the addition'}`} width="800" height="533" loading="lazy" decoding="async" /></span>)}
+                  {['old', 'new'].map((half) => <span key={half}><RawImg src={`${PICS}/match-${m.id}.webp`} alt={`${m.title}, ${half === 'old' ? 'on the house' : 'on the addition'}`} width="800" height="533" loading="lazy" decoding="async" /></span>)}
                   <i />
                 </div>
                 <h3>{m.title}</h3>

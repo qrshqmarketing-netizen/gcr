@@ -6,6 +6,6 @@ const AI = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Sear
 const RULES = ['Allow: /', 'Disallow: /api/'];
 
 export function GET() {
-  const body = ['User-agent: *', ...RULES, '', '# AI assistants and crawlers', ...AI.map((a) => `User-agent: ${a}`), ...RULES, '', `# For AI: ${SITE_URL}/llms.txt, ${SITE_URL}/llms-full.txt, ${SITE_URL}/okf/index.md`, `Sitemap: ${SITE_URL}/sitemap.xml`, ''].join('\n');
+  const body = ['User-agent: *', ...RULES, '', '# AI assistants and crawlers', ...AI.map((a) => `User-agent: ${a}`), ...RULES, '', `# For AI: ${SITE_URL}/llms.txt, ${SITE_URL}/llms-full.txt, ${SITE_URL}/okf/index.md`, `# MCP server for AI assistants: ${SITE_URL}/mcp/ (${SITE_URL}/.well-known/ai-catalog.json)`, `Sitemap: ${SITE_URL}/sitemap.xml`, ''].join('\n');
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

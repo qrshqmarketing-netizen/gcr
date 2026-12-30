@@ -1,7 +1,8 @@
 'use client';
 
+import Anchor from '@/components/Anchor';
 import { useRef } from 'react';
-import Image from 'next/image';
+import Image from '@/components/Img';
 import { ArrowLeft, ArrowRight, Plus } from './icons';
 
 // The full-screen photo viewer of /gallery/ and the service pages' galleries: a native <dialog> with arrow keys, swipe and Escape. The page
@@ -41,7 +42,7 @@ export default function PhotoViewer({ photos, at, setAt, dialog, labels }) {
           </div>
           <div className="gl-info">
             <p className="gl-count"><b>{at + 1}</b> / {N}</p>
-            <p className="gl-cap" aria-live="polite">{cur.text ? <span><strong>{cur.title}.</strong> {cur.text}</span> : <span>{cur.alt}. <a href={cur.href}>{cur.link}</a></span>}</p>
+            <p className="gl-cap" aria-live="polite">{cur.text ? <span><strong>{cur.title}.</strong> {cur.text}</span> : <span>{cur.alt}. <Anchor href={cur.href}>{cur.link}</Anchor></span>}</p>
             <div className="gl-arrows">
               <button type="button" onClick={() => step(-1)} aria-label={labels.prev}><ArrowLeft /></button>
               <button type="button" onClick={() => step(1)} aria-label={labels.next}><ArrowRight /></button>

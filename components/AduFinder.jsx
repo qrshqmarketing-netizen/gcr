@@ -1,5 +1,6 @@
 'use client';
 
+import { RawImg } from '@/components/Img';
 import { useEffect, useRef, useState } from 'react';
 import { ESTIMATE } from '@/data/site';
 import { ADU } from '@/data/adu';
@@ -53,7 +54,7 @@ export default function AduFinder() {
         </div>
         <InView className="al-stage" amount={0.35}>
           <div className="al-model" aria-hidden="true">
-            <div>{shown.map((k, i) => <img key={k} {...pic(k)} alt="Architect’s model of a property with the space for the ADU lit up" loading="lazy" decoding="async" className={i ? 'al-next' : undefined} />)}</div>
+            <div>{shown.map((k, i) => <RawImg key={k} {...pic(k)} alt="Architect’s model of a property with the space for the ADU lit up" loading="lazy" decoding="async" className={i ? 'al-next' : undefined} />)}</div>
           </div>
           <fieldset className="al-places">
             <legend>{F.spaceLabel}</legend>

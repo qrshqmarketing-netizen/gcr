@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/Img';
 import { PROCESS } from '@/data/site';
 import Accent from './Accent';
 

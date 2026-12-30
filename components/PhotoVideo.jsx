@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/Img';
 
 // A photo that comes to life: a silent, looping WebM over it (owner, December 24 2026). The photo is always in the page and stays for reduced motion, Data
 // Saver, browsers that can't play WebM and while the video loads; the file is only fetched when the section is near. It plays while in view, with a

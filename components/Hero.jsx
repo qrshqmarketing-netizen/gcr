@@ -1,5 +1,6 @@
 'use client';
 
+import Anchor from '@/components/Anchor';
 import { useEffect, useRef, useState } from 'react';
 import { BUSINESS, CONTACT, ESTIMATE, HERO } from '@/data/site';
 import { ArrowLeft, ArrowRight } from './icons';
@@ -94,7 +95,8 @@ export default function Hero() {
             {HERO.badge}
           </p>
           <div className="hero-frame">
-            <h1 aria-label={HERO.title}>
+            <h1 aria-label={`${HERO.key}. ${HERO.title}`}>
+              <span className="hero-key">{HERO.key}</span>{' '}
               <span aria-hidden="true">
                 <Words text={HERO.title} accent={HERO.accent} />
               </span>
@@ -119,8 +121,8 @@ export default function Hero() {
             </button>
           </form>
           <div className="hero-actions hero-late" style={{ '--late': 3 }}>
-            <a className="hero-explore hero-call" href={BUSINESS.tel}><Flip text={`Call ${BUSINESS.phone}`} /></a>
-            <a className="hero-explore" href="#services"><Flip text="Explore services" /> <ArrowRight /></a>
+            <Anchor className="hero-explore hero-call" href={BUSINESS.tel}><Flip text={`Call ${BUSINESS.phone}`} /></Anchor>
+            <Anchor className="hero-explore" href="#services"><Flip text="Explore services" /> <ArrowRight /></Anchor>
           </div>
           <ul className="hero-proof hero-late" style={{ '--late': 4 }}>
             {HERO.proof.map((p) => <li key={p}>{p}</li>)}
@@ -131,10 +133,10 @@ export default function Hero() {
 
       <div className="hero-bar" data-paused={paused || away}>
         <GlassLens id="hero-lens" />
-        <a className="hero-current" href={slides[active].href}>
+        <Anchor className="hero-current" href={slides[active].href}>
           <span className="mono">{pad(active + 1)} / {pad(n)}</span>
           {slides[active].title}
-        </a>
+        </Anchor>
         <ol className="hero-steps" style={{ '--n': n }}>
           {slides.map((s, i) => (
             <li key={s.image} className={i === active ? 'on' : i < active ? 'done' : ''}>

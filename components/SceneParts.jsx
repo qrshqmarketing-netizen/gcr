@@ -1,5 +1,6 @@
 'use client';
 
+import Anchor from '@/components/Anchor';
 import PaverScene, { Pause, useTour } from './pavers/Scene';
 
 // Two ways to set a 3D scene beside its words, shared by the Siding Replacement and Commercial Exterior Painting pages: the list is the control, it steps through by itself
@@ -45,7 +46,7 @@ export function Row({ dir, name, items, ms, what, label }) {
             <Bar t={t} i={i} ms={time(ms, i)} />
             <h3><button type="button" aria-pressed={i === t.now} onClick={() => t.pick(i)}><span aria-hidden="true">{i + 1}</span>{o.title}</button></h3>
             <p>{o.lead ? <><b>{o.lead}</b> </> : null}{o.text}</p>
-            {o.href ? <a href={o.href}>{o.label}</a> : null}
+            {o.href ? <Anchor href={o.href}>{o.label}</Anchor> : null}
           </li>
         ))}
       </ol>

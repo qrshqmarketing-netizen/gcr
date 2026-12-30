@@ -1,5 +1,6 @@
 'use client';
 
+import { RawImg } from '@/components/Img';
 import { useEffect, useRef, useState } from 'react';
 import { ESTIMATE } from '@/data/site';
 import { OUTDOOR } from '@/data/outdoor';
@@ -66,7 +67,7 @@ export function DayNight() {
   return (
     <div className="gd-draft" ref={t.ref}>
       <PaverScene name="glow" pic={`glow-lit-${tile}`} dir={DIR} state={{ split: x / 100, tile }} held={held} onLive={t.onLive} className="lx-split" data-in="" style={{ '--at': `${x}%`, '--lx-x': `${x}%` }}>
-        <picture className="gd-plan"><source media="(max-width: 1199px)" srcSet={`/images/${DIR}/glow-day-${tile}-s.webp`} /><img src={`/images/${DIR}/glow-day-${tile}.webp`} alt="The yard and its pool by day" loading="lazy" decoding="async" /></picture>
+        <picture className="gd-plan"><source media="(max-width: 1199px)" srcSet={`/images/${DIR}/glow-day-${tile}-s.webp`} /><RawImg src={`/images/${DIR}/glow-day-${tile}.webp`} alt="The yard and its pool by day" loading="lazy" decoding="async" /></picture>
         <i aria-hidden="true" />
         <span aria-hidden="true">By day</span><span aria-hidden="true">Lights on</span>
         <input type="range" min="4" max="96" value={Math.min(96, x)} aria-label="Drag to compare the pool by day and with its lights on" onChange={(e) => move(+e.target.value)} />

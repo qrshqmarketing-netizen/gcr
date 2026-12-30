@@ -5,6 +5,10 @@ const nextConfig = {
   // The current site's addresses end in a slash; keep them identical so links and search results keep working
   trailingSlash: true,
   // Pages on the current site that aren't rebuilt here: the empty projects page, the old ad landing page and the form thank-you pages
+  // Every page points AI assistants to the MCP server and the text version of the site
+  async headers() {
+    return [{ source: '/:path*', headers: [{ key: 'Link', value: '</.well-known/ai-catalog.json>; rel="describedby"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt"' }] }];
+  },
   async redirects() {
     return [
       { source: '/feed/', destination: '/feed.xml', permanent: true },

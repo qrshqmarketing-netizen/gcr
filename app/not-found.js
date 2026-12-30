@@ -1,3 +1,4 @@
+import Anchor from '@/components/Anchor';
 import { PageHero, PageShell } from '@/components/SubPage';
 
 export const metadata = { title: 'Page not found', robots: { index: false } };
@@ -14,7 +15,7 @@ export default function NotFound() {
       />
       <div className="container hub">
         <p className="lead">
-          <a className="text-link" href="/services/">All services</a> · <a className="text-link" href="/roofing/">Roofing</a> · <a className="text-link" href="/blogs/">Blog</a> · <a className="text-link" href="/contact-us/">Contact us</a>
+          <Anchor className="text-link" href="/services/">All services</Anchor> · <Anchor className="text-link" href="/roofing/">Roofing</Anchor> · <Anchor className="text-link" href="/blogs/">Blog</Anchor> · <Anchor className="text-link" href="/contact-us/">Contact us</Anchor>
         </p>
       </div>
     </PageShell>

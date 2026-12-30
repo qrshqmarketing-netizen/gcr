@@ -1,6 +1,7 @@
 'use client';
 
-import Image from 'next/image';
+import Anchor from '@/components/Anchor';
+import Image from '@/components/Img';
 import { useRef, useState } from 'react';
 import { HOME, ROOFING } from '@/data/site';
 
@@ -27,9 +28,9 @@ export default function Locations() {
         <ul className="locations-list" data-reveal>
           {items.map((a, i) => (
             <li key={a.name}>
-              <a href={a.href} onMouseEnter={() => setShown(i)} onFocus={() => setShown(-1)} className={shown === i ? 'on' : ''}>
+              <Anchor href={a.href} onMouseEnter={() => setShown(i)} onFocus={() => setShown(-1)} className={shown === i ? 'on' : ''}>
                 {a.name}
-              </a>
+              </Anchor>
             </li>
           ))}
         </ul>

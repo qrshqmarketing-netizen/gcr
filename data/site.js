@@ -129,6 +129,7 @@ export const HEADER_MENU = [
 
 export const HERO = {
   badge: 'Golden City Remodeling · General Contractor',
+  key: 'Luxury home remodeling contractor', // the search phrase, a small line at the top of the H1 (owner's SEO format, December 30 2026)
   title: 'Design. Build. Enjoy.', // owner, December 24 2026
   accent: 'Enjoy.', // set in the italic serif (devart8.com idea, December 21 2026); must be the end of the title
   text: 'Golden City Remodeling is a family-run luxury home remodeling contractor. We design, permit and build whole-home remodels, room additions and ADUs, with one project manager on every job.',
@@ -138,7 +139,7 @@ export const HERO = {
   // The photo slider behind the headline (the first one is the page's main photo). Each slide names the kind of work and links to its page.
   // (owner's photos, December 23 2026: the video slide is gone and every slide is one of the sharpest, largest photos)
   slides: [
-    { image: '/images/hillside-home-pool-golden-gate-dusk.webp', alt: 'A mid-century style home with glass walls and a pool on a hillside, looking over the San Francisco skyline and the Golden Gate Bridge at dusk', title: 'Remodels', tag: 'Residential', href: '/residential-remodeling/' },
+    { image: '/images/hillside-home-pool-golden-gate-dusk.webp', alt: 'Luxury home remodeling contractor design idea: a mid-century style home with glass walls and a pool on a hillside, looking over the San Francisco skyline and the Golden Gate Bridge at dusk', title: 'Remodels', tag: 'Residential', href: '/residential-remodeling/' },
     { image: '/images/kitchen-charcoal-marble-island-linen-curtains.webp', alt: 'A charcoal kitchen with a long veined marble island, six oak stools and glass doors with linen curtains', title: 'Kitchens', tag: 'Residential', href: '/kitchen-remodeling/' },
     { image: '/images/staircase-oak-black-railing.webp', alt: 'An open oak staircase with a black metal railing beside tall black-framed windows', title: 'Additions', tag: 'Residential', href: '/room-additions/' },
     { image: '/images/bathroom-dark-slate-tub-glass-shower.webp', alt: 'A dark slate bathroom with a white freestanding tub, a glass walk-in shower and a lit wall shelf', title: 'Bathrooms', tag: 'Residential', href: '/bathroom-remodeling/' },

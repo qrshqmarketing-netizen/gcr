@@ -32,7 +32,7 @@ export const ADU = {
     title: 'A second home on the lot you own.',
     accent: 'the lot you own.',
     image: '/images/adu-kitchenette-garden-doors.webp', // the video's first frame, its fallback
-    alt: 'Inside a compact ADU, with a skylight, an oak kitchenette and doors to the garden',
+    alt: 'Luxury ADUs and garage conversions idea: inside a compact ADU, with a skylight, an oak kitchenette and doors to the garden',
     video: '/videos/adu-kitchenette-zoom.webm',
   },
   // The reference's "warning signs", as what we look at in the garage, next to a garage door that lifts

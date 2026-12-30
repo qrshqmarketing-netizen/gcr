@@ -1,3 +1,4 @@
+import Anchor from '@/components/Anchor';
 import { GALLERY } from '@/data/gallery';
 import { SERVICE_GALLERY, serviceGallery } from '@/data/serviceGallery';
 import Accent from './Accent';
@@ -17,7 +18,7 @@ export default function ServiceGallery({ path }) {
           <h2 className="h2" id="sg-title"><Accent text={g.title} accent={g.accent} /></h2>
         </div>
       </GalleryRail>
-      <div className="container sg-end"><p>{SERVICE_GALLERY.note}</p><a href="/gallery/">{SERVICE_GALLERY.link}<ArrowRight /></a></div>
+      <div className="container sg-end"><p>{SERVICE_GALLERY.note}</p><Anchor href="/gallery/">{SERVICE_GALLERY.link}<ArrowRight /></Anchor></div>
     </section>
   );
 }

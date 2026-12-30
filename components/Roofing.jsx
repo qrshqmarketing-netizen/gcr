@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/Img';
 import { HOME, ROOFING } from '@/data/site';
 import { ArrowLink } from './ArrowButton';
 import { RoofIcon } from './icons';

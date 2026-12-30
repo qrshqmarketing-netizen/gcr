@@ -1,4 +1,5 @@
-import Image from 'next/image';
+import Anchor from '@/components/Anchor';
+import Image from '@/components/Img';
 import { HOME } from '@/data/site';
 import { POSTS } from '@/data/posts';
 import { ArrowLink } from './ArrowButton';
@@ -20,7 +21,7 @@ export default function Journal() {
         <ul className="journal-grid">
           {posts.map((p, i) => (
             <li key={p.path} data-reveal data-reveal-delay={i * 0.12}>
-              <a className="jcard" href={p.path} data-cursor="Read">
+              <Anchor className="jcard" href={p.path} data-cursor="Read">
                 <span className="jcard-photo img-zoom" data-image-reveal>
                   <Image src={p.image} alt="" fill sizes="(min-width: 1200px) 420px, (min-width: 810px) 33vw, 100vw" quality={70} />
                 </span>
@@ -28,7 +29,7 @@ export default function Journal() {
                   {p.category} · <time dateTime={p.date}>{fmt(p.date)}</time>
                 </span>
                 <span className="jcard-title">{p.title}</span>
-              </a>
+              </Anchor>
             </li>
           ))}
         </ul>

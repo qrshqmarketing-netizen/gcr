@@ -1,4 +1,5 @@
-import Image from 'next/image';
+import Anchor from '@/components/Anchor';
+import Image from '@/components/Img';
 import { altOf } from '@/data/alt';
 import { BUSINESS, CONTACT, ESTIMATE, HOME, MENU, OFFICES, REVIEWS } from '@/data/site';
 import ContactForm from './ContactForm';
@@ -50,8 +51,8 @@ export function Offices() {
             <h3>{o.city}</h3>
             <address>{o.street}<br />{o.city}, {o.region} {o.zip}</address>
             <p>
-              <a href={o.tel}>{o.phone}</a>
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(where)}`} target="_blank" rel="noopener" aria-label={`Directions to our ${o.city} office`}>Directions</a>
+              <Anchor href={o.tel}>{o.phone}</Anchor>
+              <Anchor href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(where)}`} target="_blank" rel="noopener" aria-label={`Directions to our ${o.city} office`}>Directions</Anchor>
             </p>
           </li>
         );
@@ -71,42 +72,42 @@ export function Footer({ year }) {
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
-            <a href="/" aria-label={`${BUSINESS.name}, home`}>
+            <Anchor href="/" aria-label={`${BUSINESS.name}, home`}>
               <Logo className="logo-lg" />
-            </a>
+            </Anchor>
             <p>{HOME.footer}</p>
             <ul className="social">
               {BUSINESS.social.map((s) => (
                 <li key={s.name}>
-                  <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}>
+                  <Anchor href={s.href} target="_blank" rel="noopener" aria-label={s.name}>
                     <SocialIcon name={s.name} />
-                  </a>
+                  </Anchor>
                 </li>
               ))}
             </ul>
-            <a className="btn btn-light" href={ESTIMATE.href}>
+            <Anchor className="btn btn-light" href={ESTIMATE.href}>
               <Flip text="Free Consultation" />
-            </a>
+            </Anchor>
           </div>
           <nav className="footer-big" aria-label="Footer">
             <ul>
               {MENU.map((g) => (
                 <li key={g.label}>
-                  <a href={g.href}>{g.label}</a>
+                  <Anchor href={g.href}>{g.label}</Anchor>
                 </li>
               ))}
               <li>
-                <a href="/gallery/">Gallery</a>
+                <Anchor href="/gallery/">Gallery</Anchor>
               </li>
               <li>
-                <a href="/blogs/">Blog</a>
+                <Anchor href="/blogs/">Blog</Anchor>
               </li>
             </ul>
           </nav>
           <div className="footer-side">
             <div>
               <h2>Call us</h2>
-              <ul><li><a href={BUSINESS.tel}>{BUSINESS.phone}</a></li></ul>
+              <ul><li><Anchor href={BUSINESS.tel}>{BUSINESS.phone}</Anchor></li></ul>
             </div>
             <div>
               <h2>Hours</h2>
@@ -127,9 +128,9 @@ export function Footer({ year }) {
               <ul>
                 {g.items.map((item) => (
                   <li key={item.href}>
-                    <a href={item.href} {...(item.external ? { target: '_blank', rel: 'noopener' } : {})}>
+                    <Anchor href={item.href} {...(item.external ? { target: '_blank', rel: 'noopener' } : {})}>
                       {item.label}
-                    </a>
+                    </Anchor>
                   </li>
                 ))}
               </ul>
@@ -144,7 +145,7 @@ export function Footer({ year }) {
             CSLB License #{BUSINESS.license}: {BUSINESS.licenseClasses}
           </p>
           <p>
-            <a href="/privacy-policy/">Privacy policy</a> · <a href="/contact-us/">Contact us</a>
+            <Anchor href="/privacy-policy/">Privacy policy</Anchor> · <Anchor href="/contact-us/">Contact us</Anchor> · <Anchor href="/mcp/">Connect your AI assistant</Anchor>
           </p>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { Cinzel, Jost, Open_Sans } from 'next/font/google';
 import Script from 'next/script';
 import { BUSINESS, ESTIMATE_FLOW, HERO, META, SITE_URL } from '@/data/site';
 import EstimateStepper from '@/components/EstimateStepper';
+import WebMcpTools from '@/components/WebMcpTools';
 import RemodelIcon from '@/components/RemodelIcon';
 import './globals.css';
 
@@ -58,6 +59,7 @@ export default function RootLayout({ children }) {
         {children}
         {/* The free consultation steps, opened by any estimate link; icons rendered here so the icon file stays off the browser bundle */}
         <EstimateStepper icons={Object.fromEntries(ESTIMATE_FLOW.services.map((s) => [s.icon, <RemodelIcon key={s.icon} name={s.icon} />]))} />
+        <WebMcpTools />
         {INDEXABLE && <Script id="ms-clarity" strategy="afterInteractive">{CLARITY}</Script>}
       </body>
     </html>

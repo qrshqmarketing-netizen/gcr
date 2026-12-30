@@ -1,4 +1,5 @@
-import Image from 'next/image';
+import Anchor from '@/components/Anchor';
+import Image from '@/components/Img';
 import { altOf } from '@/data/alt';
 import { ESTIMATE } from '@/data/site';
 import { OUTDOOR } from '@/data/outdoor';
@@ -35,7 +36,7 @@ export default function OutdoorPage({ page, crumbs, badge }) {
             {O.kinds.items.map((k) => (
               <li key={k.title}>
                 <Image src={k.image} alt={altOf(k.image)} fill sizes="(min-width: 1200px) 900px, (min-width: 810px) 90vw, 170vw" quality={75} />
-                <div><h3>{k.href ? <a href={k.href}>{k.title}<ArrowRight /></a> : k.title}</h3><p>{k.text}</p></div>
+                <div><h3>{k.href ? <Anchor href={k.href}>{k.title}<ArrowRight /></Anchor> : k.title}</h3><p>{k.text}</p></div>
               </li>
             ))}
           </ul>

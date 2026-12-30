@@ -1,4 +1,5 @@
-import Image from 'next/image';
+import Anchor from '@/components/Anchor';
+import Image from '@/components/Img';
 import { altOf } from '@/data/alt';
 import { BUSINESS, ESTIMATE, FACTS, HOME, OFFICES, PLANNER, SERVICES, WHY } from '@/data/site';
 import { POSTS } from '@/data/posts';
@@ -12,7 +13,7 @@ import { ArrowRight } from './icons';
 // context"): patterns only, our own words, facts from data/site.js. Styles: "Home layout after roofreplacementca.com" in app/globals.css.
 
 export function CallLink({ light = false }) {
-  return <a className={'call-link' + (light ? ' light' : '')} href={BUSINESS.tel}><Flip text={`Call ${BUSINESS.phone}`} /></a>;
+  return <Anchor className={'call-link' + (light ? ' light' : '')} href={BUSINESS.tel}><Flip text={`Call ${BUSINESS.phone}`} /></Anchor>;
 }
 
 // The band under the hero (the reference's roof calculator promo): leads into the free consultation steps. The drawing is a plan with a new room.
@@ -63,10 +64,10 @@ export function ServiceGrid() {
         <ul className="offer-grid">
           {SERVICES.cards.map((c, i) => (
             <li key={c.href} data-reveal="" data-reveal-delay={(i % 4) * 0.08}>
-              <a href={c.href}>
+              <Anchor href={c.href}>
                 <span className="offer-photo"><Image src={c.image} alt={altOf(c.image)} fill sizes={CARD_SIZES} quality={75} /></span>
                 <span className="offer-name">{c.title}<i aria-hidden="true"><ArrowRight /></i></span>
-              </a>
+              </Anchor>
             </li>
           ))}
         </ul>
@@ -111,7 +112,7 @@ export function QuickFacts() {
   const rows = [
     ['Business', BUSINESS.legalName],
     ['Main office', `${main.street}, ${main.city}, ${main.region} ${main.zip}`],
-    ['Phone', <a key="tel" href={BUSINESS.tel}>{BUSINESS.phone}</a>],
+    ['Phone', <Anchor key="tel" href={BUSINESS.tel}>{BUSINESS.phone}</Anchor>],
     ['License', `CSLB #${BUSINESS.license} (${BUSINESS.licenseClasses})`],
     ['Hours', BUSINESS.hours.map((h) => <span key={h.days}>{h.days}: {h.time}</span>)],
     ['Experience', `30+ years in the trades, founded in ${BUSINESS.founded}`],
@@ -148,11 +149,11 @@ export function Articles() {
         <ul className="article-grid">
           {posts.map((p, i) => (
             <li key={p.path} data-reveal="" data-reveal-delay={i * 0.08}>
-              <a href={p.path}>
+              <Anchor href={p.path}>
                 <span className="offer-photo"><Image src={p.image} alt={altOf(p.image)} fill sizes="(min-width: 810px) 480px, 110vw" quality={75} /></span>
                 <span className="article-tag">{p.category}</span>
                 <span className="article-title">{p.title}</span>
-              </a>
+              </Anchor>
             </li>
           ))}
         </ul>
@@ -171,7 +172,7 @@ export function HomeFaq() {
           <h2 className="h2" id="home-faq-title" data-ghost="Answers"><Accent text={HOME.faq.title} accent={HOME.faq.accent} /></h2>
         </div>
         <div className="page-faq home-faq-list">
-          {HOME.faq.items.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          {HOME.faq.items.map((f, i) => <details key={f.q} name="faq" open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
         </div>
       </div>
     </section>

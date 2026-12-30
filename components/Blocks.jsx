@@ -1,4 +1,5 @@
-import Image from 'next/image';
+import Anchor from '@/components/Anchor';
+import Image from '@/components/Img';
 import RemodelIcon from './RemodelIcon';
 
 // Renders a page's content blocks (data/pages.js, data/posts.js): { p }, { h3 }, { h4 }, { list }, { img, alt }.
@@ -44,9 +45,9 @@ export function makeLinker(currentPath) {
       const after = text.slice(m.index + m[0].length);
       return [
         before,
-        <a key={keyBase + href} className="text-link" href={href}>
+        <Anchor key={keyBase + href} className="text-link" href={href}>
           {m[0]}
-        </a>,
+        </Anchor>,
         ...[].concat(link(after, keyBase + 'n')),
       ];
     }

@@ -1,3 +1,5 @@
+import { RawImg } from '@/components/Img';
+
 // Small inline SVGs: the logo, arrows, stars, plus signs and one line icon per service.
 
 // The owner's full logo (December 30 2026): the gold bridge tower with "Golden City Remodeling" beside it, transparent WebP.
@@ -7,7 +9,7 @@ export function Logo({ className = '' }) {
   return (
     <span className={`logo ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="logo-full" src="/images/gcr-logo-full-small.webp" width={840} height={348} alt="Golden City Remodeling" />
+      <RawImg className="logo-full" src="/images/gcr-logo-full-small.webp" width={840} height={348} alt="Golden City Remodeling" />
     </span>
   );
 }

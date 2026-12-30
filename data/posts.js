@@ -6,15 +6,15 @@ export const POSTS = [
   "slug": "4-types-of-roof-tiles",
   "path": "/4-types-of-roof-tiles/",
   "title": "4 types of roof tiles and how they compare",
-  "metaTitle": "4 types of roof tiles compared",
-  "description": "Compare clay, composite, concrete and metal roof tiles by look, weight, lifespan and cost to find the right fit for your home.",
+  "metaTitle": "4 types of roof tiles — clay, composite, concrete and metal",
+  "description": "Compare 4 types of roof tiles (clay, composite, concrete and metal) by look, weight, lifespan and cost to find the right fit for your home.",
   "date": "2021-06-03",
   "category": "Roofing",
   "image": "https://gcr-socal.com/wp-content/uploads/2021/06/Roof-Tile.png",
-  "imageAlt": "Close-up of terracotta roof tiles on a house",
+  "imageAlt": "Types of roof tiles: close-up of terracotta tiles on a house",
   "intro": [
    {
-    "p": "Golden City Remodeling provides roofing services, and part of doing that well is giving homeowners real choices. Our roofers install asphalt shingles as well as several kinds of roof tiles."
+    "p": "Golden City Remodeling provides roofing services, and part of doing that well is giving homeowners real choices. Our roofers install asphalt shingles as well as several types of roof tiles."
    },
    {
     "p": "Tile gives a house a look that shingles can’t match. It is often the finishing touch for a Spanish-style home, and tile paired with stucco walls helps a house stand out on the block. We install a number of tile options, though not every one on the market. Here are four types of roof tiles worth knowing about as you plan your project."
@@ -98,18 +98,18 @@ export const POSTS = [
   "slug": "patio-roof-vs-pergola",
   "path": "/patio-roof-vs-pergola/",
   "title": "Patio roof vs. pergola: how the two patio covers compare",
-  "metaTitle": "Patio roof or pergola — how much shade do you need?",
-  "description": "Compare a patio roof and a pergola on shade, weather protection, cost and style to choose the right patio cover for your backyard.",
+  "metaTitle": "Patio roof vs. pergola — how much shade do you need?",
+  "description": "Patio roof vs. pergola: compare shade, weather protection, cost and style to choose the right patio cover for your backyard.",
   "date": "2020-12-18",
   "category": "Patio Covers",
   "image": "/images/patio-cover-wood-ceiling-outdoor-kitchen-dusk.webp",
-  "imageAlt": "A dark metal patio cover with a lit wood ceiling over an outdoor kitchen and dining table at dusk",
+  "imageAlt": "Patio roof vs. pergola: a dark metal patio cover with a lit wood ceiling over an outdoor kitchen and dining table at dusk",
   "intro": [
    {
     "p": "People often use “patio roof” and “pergola” as if they meant the same thing. They don’t. Both fall under the umbrella of patio covers, but that is where the resemblance mostly ends, and the gap between them matters when you are picking one for your yard."
    },
    {
-    "p": "Some homes are a better fit for a full roof over the patio, while others are better served by an open pergola. Here is a plain look at what each one is and how to decide between them."
+    "p": "Some homes are a better fit for a full roof over the patio, while others are better served by an open pergola. Here is a plain look at patio roof vs. pergola: what each one is and how to decide between them."
    }
   ],
   "sections": [
@@ -203,12 +203,12 @@ export const POSTS = [
   "slug": "just-5-of-our-favorite-angelus-paving-stones",
   "path": "/just-5-of-our-favorite-angelus-paving-stones/",
   "title": "Angelus Paving Stones: 5 favorites our crews love to install",
-  "metaTitle": "5 Angelus paving stone styles to compare",
+  "metaTitle": "Angelus Paving Stones — 5 styles to compare",
   "description": "Explore five Angelus Paving Stones our crews love to install on driveways, patios, walkways and walls, from Bishops Hat to the permeable Turfstone.",
   "date": "2020-11-03",
   "category": "Pavers & Cement",
   "image": "https://gcr-socal.com/wp-content/uploads/2020/11/Angelus-featured-image.jpg",
-  "imageAlt": "Fire pit built with Angelus paving stones",
+  "imageAlt": "Fire pit built with Angelus Paving Stones",
   "intro": [
    {
     "p": "For paver projects, Golden City Remodeling relies on Angelus Paving Stones. Angelus has been making premium pavers since 1946 and supplies contractors, homeowners and commercial clients alike. With their products, our crews build detailed walkways, eye-catching driveways and striking decorative walls."

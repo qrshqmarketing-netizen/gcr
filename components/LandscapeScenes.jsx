@@ -1,5 +1,6 @@
 'use client';
 
+import { RawImg } from '@/components/Img';
 import { useEffect, useRef, useState } from 'react';
 import { ESTIMATE } from '@/data/site';
 import { OUTDOOR } from '@/data/outdoor';
@@ -60,7 +61,7 @@ export function Draft() {
   return (
     <div className="gd-draft" ref={t.ref}>
       <PaverScene name="draft" pic={`draft-${stone}`} dir={DIR} state={{ split: x / 100, stone }} held={held} onLive={t.onLive} className="lx-split" data-in="" style={{ '--at': `${x}%`, '--lx-x': `${x}%` }}>
-        <picture className="gd-plan"><source media="(max-width: 1199px)" srcSet={`/images/${DIR}/draft-plan-s.webp`} /><img src={`/images/${DIR}/draft-plan.webp`} alt="The yard as a white drawing with gold measuring lines" loading="lazy" decoding="async" /></picture>
+        <picture className="gd-plan"><source media="(max-width: 1199px)" srcSet={`/images/${DIR}/draft-plan-s.webp`} /><RawImg src={`/images/${DIR}/draft-plan.webp`} alt="The yard as a white drawing with gold measuring lines" loading="lazy" decoding="async" /></picture>
         <i aria-hidden="true" />
         <span aria-hidden="true">Drawing</span><span aria-hidden="true">After dark</span>
         <input type="range" min="4" max="96" value={Math.min(96, x)} aria-label="Drag to compare the drawing with the finished yard" onChange={(e) => move(+e.target.value)} />

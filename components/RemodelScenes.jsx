@@ -1,5 +1,6 @@
 'use client';
 
+import { RawImg } from '@/components/Img';
 import { useEffect, useRef, useState } from 'react';
 import { REMODEL } from '@/data/remodel';
 import PaverScene, { Pause, useTour } from './pavers/Scene';
@@ -62,7 +63,7 @@ export function KeepRoom() {
   return (
     <div ref={t.ref}>
       <PaverScene name="room" pic="room-after" dir={DIR} state={{ split: x / 100 }} held={held} onLive={t.onLive} className="lx-split rh-room" data-in="" style={{ '--at': `${x}%` }}>
-        <picture className="rh-before"><source media="(max-width: 1199px)" srcSet={`/images/${DIR}/room-before-s.webp`} /><img src={`/images/${DIR}/room-before.webp`} alt="Model of a living room before the remodel" loading="lazy" decoding="async" /></picture>
+        <picture className="rh-before"><source media="(max-width: 1199px)" srcSet={`/images/${DIR}/room-before-s.webp`} /><RawImg src={`/images/${DIR}/room-before.webp`} alt="Model of a living room before the remodel" loading="lazy" decoding="async" /></picture>
         <i aria-hidden="true" />
         <span aria-hidden="true">{K.before}</span><span aria-hidden="true">{K.after}</span>
         <input type="range" min="4" max="96" value={Math.min(96, x)} aria-label={K.label} onChange={(e) => { touched.current = true; setX(+e.target.value); }} />

@@ -1,5 +1,6 @@
+import Anchor from '@/components/Anchor';
 import { markdownFor } from '@/data/knowledge';
-import Image from 'next/image';
+import Image from '@/components/Img';
 import { altOf } from '@/data/alt';
 import { notFound } from 'next/navigation';
 import Blocks, { makeLinker } from '@/components/Blocks';
@@ -34,29 +35,29 @@ const SPECIAL = {
   'services': {
     title: 'Luxury home remodeling services — remodel, add on, go outside',
     crumb: 'Services',
-    description: 'Luxury home remodels, room additions, ADUs, kitchens, bathrooms, landscapes, pools and roofing with one contractor.',
+    description: 'Compare luxury home remodeling services: full remodels, room additions, ADUs, kitchens, bathrooms, landscapes, pools and roofing.',
   },
   'blogs': {
     title: 'Home improvement guides — roofing, patios and paving',
     crumb: 'Blog',
-    description: 'Compare roofing materials, patio roofs and paving stones, and learn what to ask before you start your next project.',
+    description: 'Read home improvement guides that compare roofing materials, patio roofs and paving stones before you start your next project.',
   },
   'gallery': {
     title: 'Luxury home remodeling gallery — kitchens, bathrooms, pools',
     crumb: 'Gallery',
-    description: 'Browse photos of kitchens, bathrooms, living spaces, ADUs, patios, pools and whole homes, and find ideas for your own remodel.',
+    description: 'Browse our luxury home remodeling gallery: kitchens, bathrooms, living spaces, ADUs, patios, pools and whole homes, with ideas for yours.',
     image: '/images/wood-clad-home-pool-glass-doors.webp',
     imageAlt: 'A home with vertical wood siding and glass doors open to a pool',
   },
   'contact-us': {
     title: 'Contact Golden City Remodeling — phone and office hours',
     crumb: 'Contact us',
-    description: 'Find office hours and phone numbers or send our team a question about your luxury remodeling project.',
+    description: 'Contact Golden City Remodeling by phone or form. Find office hours and numbers, or ask about your luxury remodeling project.',
   },
   'free-estimates': {
     title: 'Free luxury remodeling consultation — schedule a visit',
     crumb: 'Free consultation',
-    description: 'Book a free in-home consultation with a luxury home remodeling contractor for your remodel, addition, ADU or pool.',
+    description: 'Book a free luxury remodeling consultation at home for your remodel, addition, ADU, kitchen, bathroom or pool.',
   },
 };
 
@@ -179,13 +180,13 @@ function ServicesHub() {
                 const img = i.cardImage || firstImage(p);
                 return (
                   <li key={i.href} data-reveal data-reveal-delay={(n % 3) * 0.06}>
-                    <a className="card" href={i.href}>
+                    <Anchor className="card" href={i.href}>
                       <span className="card-photo">{img ? <Image src={img} alt={altOf(img)} fill sizes="(min-width: 1200px) 400px, (min-width: 810px) 45vw, 100vw" quality={70} /> : null}</span>
                       <span className="card-title">
                         <span className="card-icon"><RemodelIcon name={iconForPath(i.href)} /></span>
                         {p.label}
                       </span>
-                    </a>
+                    </Anchor>
                   </li>
                 );
               })}
@@ -203,7 +204,7 @@ function BlogIndex() {
       <ul className="card-grid">
         {POSTS.map((p, n) => (
           <li key={p.slug} data-reveal data-reveal-delay={(n % 3) * 0.06}>
-            <a className="card" href={p.path}>
+            <Anchor className="card" href={p.path}>
               <span className="card-photo">
                 <Image src={p.image} alt={altOf(p.image)} fill sizes="(min-width: 1200px) 400px, (min-width: 810px) 45vw, 100vw" quality={70} />
               </span>
@@ -212,7 +213,7 @@ function BlogIndex() {
               </span>
               <span className="card-title">{p.title}</span>
               <span className="card-text">{p.description}</span>
-            </a>
+            </Anchor>
           </li>
         ))}
       </ul>
@@ -247,13 +248,13 @@ function Post({ post, crumbs }) {
               <ul>
                 {more.map((p) => (
                   <li key={p.slug}>
-                    <a href={p.path}>{p.title}</a>
+                    <Anchor href={p.path}>{p.title}</Anchor>
                   </li>
                 ))}
               </ul>
-              <a className="aside-all" href="/blogs/">
+              <Anchor className="aside-all" href="/blogs/">
                 All articles
-              </a>
+              </Anchor>
             </nav>
           }
         />
@@ -289,24 +290,24 @@ export default async function Page({ params }) {
           <Post post={f.post} crumbs={crumbs} />
         ) : f.kind === 'services' ? (
           <>
-            <PageHero path="/services/" crumbs={crumbs} badge="Services" title="Luxury remodeling, inside and out." text={f.meta.description} />
+            <PageHero path="/services/" crumbs={crumbs} badge="Services" title="Luxury home remodeling services, inside and out." text={f.meta.description} />
             <ServicesHub />
           </>
         ) : f.kind === 'blogs' ? (
           <>
-            <PageHero short image={heroOne('/blogs/').src} imageAlt={heroOne('/blogs/').alt} crumbs={crumbs} badge="Blog" title="Plan your next home improvement." text={f.meta.description} actions={false} />
+            <PageHero kw={f.path} short image={heroOne('/blogs/').src} imageAlt={heroOne('/blogs/').alt} crumbs={crumbs} badge="Blog" title="Home improvement guides for your next project." text={f.meta.description} actions={false} />
             <BlogIndex />
           </>
         ) : f.kind === 'gallery' ? (
           <>
-            <PageHero crumbs={crumbs} badge="Gallery" title="The looks we’d love to build for you." text={f.meta.description} image={f.meta.image} imageAlt={f.meta.imageAlt} />
+            <PageHero crumbs={crumbs} badge="Gallery" kw={f.path} title="Luxury home remodeling gallery: looks we’d love to build." text={f.meta.description} image={f.meta.image} imageAlt={f.meta.imageAlt} />
             <GalleryPage />
             <AreaCards name="Luxury remodels, additions and ADUs" s={{ badge: 'Where we work', title: 'Every city we cover.', accent: 'we cover.', text: 'Three offices, one phone call away from each of these cities.' }} />
           </>
         ) : f.kind === 'contact-us' ? (
-          <PageHero short image={heroOne('/contact-us/').src} imageAlt={heroOne('/contact-us/').alt} crumbs={crumbs} badge="Contact" title="Talk through your plans with our team." text={f.meta.description} />
+          <PageHero kw={f.path} short image={heroOne('/contact-us/').src} imageAlt={heroOne('/contact-us/').alt} crumbs={crumbs} badge="Contact" title="Contact Golden City Remodeling." text={f.meta.description} />
         ) : (
-          <PageHero short image={heroOne('/free-estimates/').src} imageAlt={heroOne('/free-estimates/').alt} crumbs={crumbs} badge="Free consultation" title="Book a free consultation at home." text={f.meta.description} />
+          <PageHero kw={f.path} short image={heroOne('/free-estimates/').src} imageAlt={heroOne('/free-estimates/').alt} crumbs={crumbs} badge="Free consultation" title="Book a free luxury remodeling consultation." text={f.meta.description} />
         )}
       </PageShell>
     </>

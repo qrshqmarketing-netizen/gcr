@@ -1,3 +1,4 @@
+import Anchor from '@/components/Anchor';
 import { ESTIMATE, REVIEWS } from '@/data/site';
 import { REMODEL } from '@/data/remodel';
 import ArrowButton from './ArrowButton';
@@ -40,7 +41,7 @@ export default function RemodelPage({ page, crumbs, badge }) {
           <Head s={R.compare} id="rm-compare" ghost="Compare" />
           <Pair icons={R.compare.rows.map((r) => <RemodelIcon key={r.icon} name={r.icon} />)} />
           <p className="versus-note">
-            {R.compare.note} {R.compare.links.map((l) => <a key={l.href} href={l.href}>{l.label}<ArrowRight /></a>)}
+            {R.compare.note} {R.compare.links.map((l) => <Anchor key={l.href} href={l.href}>{l.label}<ArrowRight /></Anchor>)}
           </p>
         </div>
       </section>

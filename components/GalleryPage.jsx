@@ -1,7 +1,8 @@
 'use client';
 
+import Anchor from '@/components/Anchor';
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/Img';
 import { GALLERY, SHOWN_CHAPTERS } from '@/data/gallery';
 import Accent from './Accent';
 import PhotoViewer from './PhotoViewer';
@@ -40,7 +41,7 @@ export default function GalleryPage() {
     <div className="gl">
       <nav className="gl-bar" aria-label={L.chapters}>
         <ul ref={bar}>
-          {G.chapters.map((c) => <li key={c.id}><a href={`#${c.id}`} aria-current={now === c.id ? 'true' : undefined}>{c.label}<sup aria-hidden="true">{c.rows.flat().length}</sup></a></li>)}
+          {G.chapters.map((c) => <li key={c.id}><Anchor href={`#${c.id}`} aria-current={now === c.id ? 'true' : undefined}>{c.label}<sup aria-hidden="true">{c.rows.flat().length}</sup></Anchor></li>)}
         </ul>
       </nav>
 
@@ -53,7 +54,7 @@ export default function GalleryPage() {
               <div>
                 <p>{c.text}</p>
                 <p className="gl-where">{c.link} in {CITIES}</p>
-                <a href={c.href}>{c.link}<ArrowRight /></a>
+                <Anchor href={c.href}>{c.link}<ArrowRight /></Anchor>
               </div>
             </div>
             {c.rows.map((row, r) => (

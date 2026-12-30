@@ -1,5 +1,6 @@
 'use client';
 
+import { RawImg } from '@/components/Img';
 import { useEffect, useRef, useState } from 'react';
 import { KITCHEN } from '@/data/kitchen';
 import InView from './InView';
@@ -36,7 +37,7 @@ export default function KitchenMove() {
     <>
       <InView className="kx-cut" amount={0.35} aria-hidden="true">
         <div>
-          {shown.map((k, i) => <img key={k} {...pic(k)} alt="A kitchen cut open to show the water, drain, power and vent lines" loading="lazy" decoding="async" className={i ? 'al-next' : undefined} />)}
+          {shown.map((k, i) => <RawImg key={k} {...pic(k)} alt="A kitchen cut open to show the water, drain, power and vent lines" loading="lazy" decoding="async" className={i ? 'al-next' : undefined} />)}
           <svg key={top} viewBox="0 0 1600 900" fill="none">{[...SINK[top[0]], ...RANGE[top[1]]].map(([c, d]) => <path key={c} className={`kx-${c}`} d={d} pathLength="100" />)}</svg>
         </div>
       </InView>

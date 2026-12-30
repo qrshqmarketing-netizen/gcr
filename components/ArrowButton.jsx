@@ -1,3 +1,4 @@
+import Anchor from '@/components/Anchor';
 import { ArrowRight } from './icons';
 import Flip from './Flip';
 
@@ -6,23 +7,23 @@ import Flip from './Flip';
 export default function ArrowButton({ href, children, tone = 'dark' }) {
   const text = typeof children === 'string' ? children : undefined;
   return (
-    <a className={`btn btn-${tone}`} href={href}>
+    <Anchor className={`btn btn-${tone}`} href={href}>
       <Flip text={text}>{children}</Flip>
       <i aria-hidden="true">
         <ArrowRight />
       </i>
-    </a>
+    </Anchor>
   );
 }
 
 // The large text link with a small arrow box ("View all …" beside section headings): the arrow slides 16px on hover
 export function ArrowLink({ href, children, light = false }) {
   return (
-    <a className={'arrow-link' + (light ? ' light' : '')} href={href}>
+    <Anchor className={'arrow-link' + (light ? ' light' : '')} href={href}>
       <Flip text={typeof children === 'string' ? children : undefined}>{children}</Flip>
       <i aria-hidden="true">
         <ArrowRight />
       </i>
-    </a>
+    </Anchor>
   );
 }

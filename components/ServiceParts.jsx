@@ -1,4 +1,5 @@
-import Image from 'next/image';
+import Anchor from '@/components/Anchor';
+import Image from '@/components/Img';
 import { altOf } from '@/data/alt';
 import { AREA_OFFICES, SERVICES, serviceName } from '@/data/site';
 import { PAGE_FAQS } from '@/data/faqs';
@@ -28,7 +29,7 @@ export function AreaCards({ s, plain = false, path, name = serviceName(path) }) 
             <li key={o.name}>
               {name ? <p className="area-service">{name}</p> : null}
               <h3>{o.area.charAt(0).toUpperCase() + o.area.slice(1)}</h3>
-              <a href={o.tel}>{o.phone}</a>
+              <Anchor href={o.tel}>{o.phone}</Anchor>
               <ul>{o.nearby.map((c) => <li key={c}><RemodelIcon name="map-pin" />{c}</li>)}</ul>
             </li>
           ))}
@@ -44,7 +45,7 @@ export function Questions({ s, path }) {
       <div className="container">
         <Head s={s} id="rm-faq" ghost="Answers" />
         <div className="page-faq home-faq-list">
-          {PAGE_FAQS[path].map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          {PAGE_FAQS[path].map((f, i) => <details key={f.q} name="faq" open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
         </div>
       </div>
     </section>
@@ -63,10 +64,10 @@ export function NextServices({ s, path }) {
         <ul className="offer-grid">
           {cards.map((c) => (
             <li key={c.href}>
-              <a href={c.href}>
+              <Anchor href={c.href}>
                 <span className="offer-photo"><Image src={c.image} alt={altOf(c.image)} fill sizes="(min-width: 1200px) 420px, (min-width: 810px) 60vw, 70vw" quality={75} /></span>
                 <span className="offer-name">{c.title}<i aria-hidden="true"><ArrowRight /></i></span>
-              </a>
+              </Anchor>
             </li>
           ))}
         </ul>

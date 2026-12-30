@@ -32,7 +32,7 @@ export const KITCHEN = {
     title: 'More happens behind the cabinets than in front.',
     accent: 'than in front.',
     image: '/images/kitchen-greige-walnut-marble-range-hood.webp', // owner's photo and video, December 29 2026
-    alt: 'A kitchen with warm gray cabinets, a marble range hood framed in walnut, a marble island and green stools',
+    alt: 'Luxury kitchen remodeling idea: warm gray cabinets, a marble range hood framed in walnut, a marble island and green stools',
     video: '/videos/kitchen-greige-marble-zoom.webm', // plays over the photo, its fallback
   },
   // The reference's "finding the real source of the leak": what you notice, and where we look for the cause

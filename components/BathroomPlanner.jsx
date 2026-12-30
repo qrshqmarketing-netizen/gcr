@@ -1,5 +1,6 @@
 'use client';
 
+import { RawImg } from '@/components/Img';
 import { useEffect, useRef, useState } from 'react';
 import { ESTIMATE } from '@/data/site';
 import { BATHROOM } from '@/data/bathroom';
@@ -62,7 +63,7 @@ export default function BathroomPlanner() {
         </div>
         <InView className="al-stage kx-plan bx-plan" amount={0.35} data-lean={lean || undefined}>
           <div className="al-model" aria-hidden="true">
-            <div>{shown.map((k, i) => <img key={k} {...pic(k)} alt="Architect’s model of the bathroom you picked" loading="lazy" decoding="async" className={i ? 'al-next' : undefined} />)}</div>
+            <div>{shown.map((k, i) => <RawImg key={k} {...pic(k)} alt="Architect’s model of the bathroom you picked" loading="lazy" decoding="async" className={i ? 'al-next' : undefined} />)}</div>
           </div>
         </InView>
         <div className="kx-controls">

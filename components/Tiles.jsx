@@ -1,4 +1,5 @@
-import Image from 'next/image';
+import Anchor from '@/components/Anchor';
+import Image from '@/components/Img';
 import { HOME } from '@/data/site';
 import { ArrowRight } from './icons';
 
@@ -15,7 +16,7 @@ export default function Tiles() {
       <ul className="tiles-row">
         {HOME.tiles.items.map((t, i) => (
           <li key={t.label} data-reveal data-reveal-delay={i * 0.12}>
-            <a className="tile" href={t.href} data-cursor="View">
+            <Anchor className="tile" href={t.href} data-cursor="View">
               <Image src={t.image} alt={t.alt} fill sizes="(min-width: 810px) 34vw, 100vw" quality={75} />
               <span className="tile-body">
                 <span className="tile-title">{t.label}</span>
@@ -24,7 +25,7 @@ export default function Tiles() {
                   <ArrowRight />
                 </span>
               </span>
-            </a>
+            </Anchor>
           </li>
         ))}
       </ul>
