@@ -1,13 +1,13 @@
 import { ABOUT } from '@/data/site';
 import { Counter } from './Motion';
-import PhotoVideo from './PhotoVideo';
+import Image from './Img';
 import RemodelIcon from './RemodelIcon';
 import Accent from './Accent';
 
 // About (December 22 2026, after roofreplacementca.com's welcome section): the heading and text with a gold rule at the left, one photo at the
-// right that comes to life (PhotoVideo), and the numbers under them, counting up as they scroll in.
+// right, and the numbers under them, counting up as they scroll in.
 export default function About() {
-  const photo = ABOUT.photos[1];
+  const { photo } = ABOUT;
   return (
     <section className="about" id="about">
       <div className="container">
@@ -19,7 +19,7 @@ export default function About() {
             <p>{ABOUT.text2}</p>
           </div>
           <div className="welcome-photo" data-image-reveal="">
-            <PhotoVideo image={photo.src} alt={photo.alt} video={ABOUT.video} sizes="(min-width: 810px) 760px, 110vw" />
+            <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 810px) 860px, 130vw" quality={80} style={{ objectPosition: photo.at }} />
           </div>
         </div>
         <div className="stats">

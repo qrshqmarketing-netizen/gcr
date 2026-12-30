@@ -168,8 +168,8 @@ export const ABOUT = {
   text: 'Our family has worked in the building trades for more than 30 years, and in 2014 we put that experience into Golden City Remodeling, a luxury home remodeling contractor. We price every job in person, we take care of the permits, and our project manager walks through the finished work with you before we call it done.',
   // the second paragraph beside it (December 2026 design), from the license and office facts above
   text2: 'We’re a licensed, bonded and insured general contractor, CSLB #1011228.',
-  // plays over the staircase photo beside the text (photos[1], its fallback; components/PhotoVideo.jsx)
-  video: '/videos/about-staircase-zoom.webm',
+  // the photo beside the text; `at` keeps both people in view in the 4:3 box
+  photo: { src: '/images/remodel-project-manager-homeowner-plans.webp', at: '40% 50%', alt: 'A Golden City Remodeling project manager holding plans and pointing out details to a homeowner at a home under construction' },
   // the moving row of photos under the intro
   photos: [
     { src: '/images/green-craftsman-porch.webp', alt: 'Green Craftsman bungalow with cream trim and a covered wood porch' },
