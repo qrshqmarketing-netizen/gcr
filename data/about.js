@@ -16,7 +16,7 @@ export const ABOUT_PAGE = {
       'We visit every property before we price a job, so the number we give you is more accurate. We handle the plans, the renderings, the permits and the inspections.',
       'That approach keeps people coming back. About 70% of our work comes from returning clients or from people they sent our way.',
     ],
-    photo: { src: '/images/green-craftsman-porch.webp', alt: 'Green Craftsman bungalow with cream trim and a covered wood porch', position: '56% 50%' },
+    photo: { src: '/images/remodel-project-manager-homeowner-plans.webp', alt: 'A Golden City Remodeling project manager holding plans and pointing out details to a homeowner at a home under construction', position: '40% 50%' },
   },
   quote: { text: ['We see ourselves as your partner,', 'not just your contractor.'], image: '/images/kitchen-walnut-bronze-island-steel-doors.webp', video: '/videos/kitchen-walnut-bronze-zoom.webm' },
   promise: {
@@ -37,7 +37,7 @@ export const ABOUT_PAGE = {
   cards: [
     { title: 'Services', href: '/services/', image: '/images/kitchen-cream-marble-island-garden-doors.webp', position: '50% 50%', text: 'Luxury home remodels, room additions, ADUs, kitchens, bathrooms, landscapes, pools and roofing.' },
     { title: 'Gallery', href: '/gallery/', image: '/images/hillside-home-pool-golden-gate-dusk.webp', position: '45% 50%', text: 'Kitchens, bathrooms, living spaces, patios and whole homes, for ideas of your own.' },
-    { title: 'Careers', href: '/careers/', image: '/images/exterior-painting.webp', position: '50% 50%', text: 'Roofer and crew manager roles, training and how to apply.' },
+    { title: 'Careers', href: '/careers/', image: '/images/roof-charcoal-shingle-stone-stucco-home.webp', position: '50% 50%', text: 'Roofer and crew manager roles, training and how to apply.' },
   ],
 };
 

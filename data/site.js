@@ -172,12 +172,10 @@ export const ABOUT = {
   photo: { src: '/images/remodel-project-manager-homeowner-plans.webp', at: '40% 50%', alt: 'A Golden City Remodeling project manager holding plans and pointing out details to a homeowner at a home under construction' },
   // the moving row of photos under the intro
   photos: [
-    { src: '/images/green-craftsman-porch.webp', alt: 'Green Craftsman bungalow with cream trim and a covered wood porch' },
     { src: '/images/staircase-gold-pendants.webp', alt: 'An oak staircase with a black railing under a row of gold pendant lights' },
     { src: '/images/adu-backyard-patio-olive-tree.webp', alt: 'A detached backyard ADU with its sliding doors open to a patio' },
     { src: '/images/whole-home-remodel-living-room-kitchen.webp', alt: 'An open living room and kitchen with wood beams and glass doors to the garden' },
     { src: '/images/adu-pergola.webp', alt: 'Backyard ADU opening onto a stone dining patio under a pergola' },
-    { src: '/images/sage-ranch.webp', alt: 'Sage green ranch house with white trim and a garden path' },
   ],
   stats: [
     { value: 30, suffix: '+', icon: 'hard-hat', title: 'Years of experience', text: 'Our family brings three decades of hands-on building to every job' },
@@ -397,9 +395,9 @@ export const HOME = {
   areas: {
     label: 'Areas we serve',
     items: [
-      { name: 'Los Angeles', href: '/roofing-company-in-los-angeles/', image: '/images/green-craftsman-porch.webp' },
+      { name: 'Los Angeles', href: '/roofing-company-in-los-angeles/', image: '/images/stucco-at-dusk.webp' },
       { name: 'Pasadena', href: '/roofing-in-pasadena-ca/', image: '/images/stucco-at-dusk.webp' },
-      { name: 'Whittier', href: '/roofing-contractors-in-whittier-ca/', image: '/images/sage-ranch.webp' },
+      { name: 'Whittier', href: '/roofing-contractors-in-whittier-ca/', image: '/images/stone-wood-home-desert-garden.webp' },
       { name: 'Burbank', href: '/roofing-contractors-in-burbank-ca/', image: '/images/cedar-entry.webp' },
     ],
     note: 'Three offices',
