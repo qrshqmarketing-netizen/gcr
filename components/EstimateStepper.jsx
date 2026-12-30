@@ -3,13 +3,15 @@
 import Anchor from '@/components/Anchor';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BUSINESS, ESTIMATE, ESTIMATE_FLOW } from '@/data/site';
+import { mailRequest } from '@/lib/mailRequest';
 import Flip from './Flip';
+import MailNext from './MailNext';
 
 // The free consultation as four short steps (owner, December 21 2026: "click cta to a free consultation as an onboarding stepper form"), in a
 // native <dialog> over the page (focus stays inside, Escape closes). Mounted once in app/layout.js; it opens for any click on a link to the
 // estimate page or to #contact (plain left clicks only, so a new tab still works), and for the hero finder's 'estimate:open' event. Without
 // JavaScript those links simply go to the estimate page and its form. The answers go to /api/contact as one message; like the contact form,
-// it only says "sent" when the server says the email went out, and otherwise gives the phone number.
+// it only says "sent" when the server says the email went out, and otherwise opens the visitor's email app with the request filled in (lib/mailRequest.js).
 const F = ESTIMATE_FLOW;
 const STEPS = ['Project', 'Details', 'Location', 'Contact'];
 const EMPTY = { service: '', property: '', timing: '', details: '', place: '', callTime: '', reach: '', name: '', phone: '', email: '', website: '' };
@@ -23,7 +25,8 @@ export default function EstimateStepper({ icons = {} }) {
   const [step, setStep] = useState(0);
   const [f, setF] = useState(EMPTY);
   const [error, setError] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | mail
+  const [mail, setMail] = useState(null);
   const [dir, setDir] = useState(1);
   const set = (k, v) => {
     setF((x) => ({ ...x, [k]: v }));
@@ -40,7 +43,7 @@ export default function EstimateStepper({ icons = {} }) {
       const line = note.slice(0, 130);
       setF((x) => ({ ...x, details: /^(Rooms|Addition|ADU|Kitchen|Bathroom|Walls|Paint|Windows|Retrofit|Foundation|Patio|Pavers|Solar|Siding|Roof|Building|Yard): .*/.test(x.details) ? x.details.replace(/^(Rooms|Addition|ADU|Kitchen|Bathroom|Walls|Paint|Windows|Retrofit|Foundation|Patio|Pavers|Solar|Siding|Roof|Building|Yard): .*/, () => line) : [line, x.details].filter(Boolean).join('\n') }));
     }
-    if (status === 'sent' || status === 'failed') setStatus('idle');
+    if (status === 'sent' || status === 'mail') setStatus('idle');
     setError('');
     // A service already known skips the first question
     setStep((s) => (status === 'sent' ? (pick ? 1 : 0) : s === 0 && pick ? 1 : s));
@@ -127,7 +130,10 @@ export default function EstimateStepper({ icons = {} }) {
       if (!res.ok) throw new Error(String(res.status));
       setStatus('sent');
     } catch {
-      setStatus('failed');
+      const m = mailRequest({ ...f, message });
+      setMail(m);
+      setStatus('mail');
+      window.location.href = m.href;
     }
   }
 
@@ -207,6 +213,13 @@ export default function EstimateStepper({ icons = {} }) {
               <p>We’ll call you to arrange a time to visit and look at your {f.service.toLowerCase()} project. If it’s urgent, call us at <Anchor href={BUSINESS.tel}>{BUSINESS.phone}</Anchor>.</p>
               <button type="button" className="btn btn-dark" onClick={close}><Flip text="Close" /></button>
             </div>
+          ) : status === 'mail' ? (
+            <div className="est-body est-done" role="status">
+              <h2 id="est-title" ref={heading} tabIndex={-1}>
+                One more step: <em>send the email.</em>
+              </h2>
+              <MailNext mail={mail} />
+            </div>
           ) : (
             <form className="est-body" onSubmit={next} noValidate key={step} data-dir={dir}>
               <h2 id="est-title" ref={heading} tabIndex={-1}>{titles[step]}</h2>
@@ -276,11 +289,6 @@ export default function EstimateStepper({ icons = {} }) {
               )}
 
               {error && <p className="est-error" role="alert">{error}</p>}
-              {status === 'failed' && (
-                <p className="est-error" role="alert">
-                  Sorry, your request didn’t go through. Please call us at <Anchor href={BUSINESS.tel}>{BUSINESS.phone}</Anchor>.
-                </p>
-              )}
 
               {step > 0 && (
                 <div className="est-nav">

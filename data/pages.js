@@ -429,7 +429,7 @@ export const PAGES = {
       "h3": "How we use it"
      },
      {
-      "p": "Your form submission is emailed to our office through Resend, an email delivery provider. Our team uses it to reply to you, answer your questions and set up an estimate if you ask for one."
+      "p": "Your form submission is emailed to our office through Resend, an email delivery provider, or, when the website can’t send it, your own email app opens with the request filled in for you to send. That email goes to scheduling@qualityroofingspecialists.com. Our team uses it to reply to you, answer your questions and set up an estimate if you ask for one."
      },
      {
       "h3": "Requests from an AI assistant"

@@ -5394,3 +5394,9 @@ html body .home-faq-list details[open] summary::after { background: #e6c26a; col
 html body .home-faq-list details[open] summary:focus-visible { outline-color: #e6c26a; }
 html body .bento-empty { background: #3c3c3b; border-color: #3c3c3b; }
 @media (prefers-reduced-motion: reduce) { html body .home-faq-list details { transition: none; } }
+
+/* The "press Send in your email app" step of both forms (components/MailNext.jsx) */
+.mail-next { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+html body :is(.form, .est) .mail-next .btn-dark { color: #fff; text-decoration: none; }
+html body :is(.form, .est) .mail-next .mail-copy { width: auto; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: 500 15px/1.4 var(--body); letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.form-done p, .est-done p { overflow-wrap: anywhere; }

@@ -3,10 +3,12 @@
 import Anchor from '@/components/Anchor';
 import { useEffect, useState } from 'react';
 import { BUSINESS, CONTACT, SERVICES } from '@/data/site';
+import { mailRequest } from '@/lib/mailRequest';
 import Flip from './Flip';
+import MailNext from './MailNext';
 
 // The contact form. It posts to /api/contact, which emails the request to the office when email delivery is set up (see that route). If
-// the request can't be delivered, the visitor is told so and given the phone number: it never claims a message was sent when it wasn't.
+// the request can't be delivered, the visitor's email app opens with it filled in (lib/mailRequest.js): it never claims a message was sent when it wasn't.
 export default function ContactForm() {
   const [f, setF] = useState({ name: '', email: '', phone: '', service: '', message: '', website: '' });
   const [state, setState] = useState({ status: 'idle', error: '' });
@@ -39,7 +41,9 @@ export default function ContactForm() {
       if (!res.ok) throw new Error(String(res.status));
       setState({ status: 'sent', error: '' });
     } catch {
-      setState({ status: 'failed', error: '' });
+      const mail = mailRequest(f);
+      setState({ status: 'mail', error: '', mail });
+      window.location.href = mail.href;
     }
   }
 
@@ -48,6 +52,14 @@ export default function ContactForm() {
       <div className="form form-done" role="status">
         <h3>Thank you. Your message is on its way.</h3>
         <p>We will get back to you about your project. If it is urgent, call us at <Anchor href={BUSINESS.tel}>{BUSINESS.phone}</Anchor>.</p>
+      </div>
+    );
+
+  if (state.status === 'mail')
+    return (
+      <div className="form form-done" role="status">
+        <h3>One more step: send the email.</h3>
+        <MailNext mail={state.mail} />
       </div>
     );
 
@@ -84,11 +96,6 @@ export default function ContactForm() {
         <input name="website" tabIndex={-1} autoComplete="off" value={f.website} onChange={set('website')} />
       </label>
       {state.error && <p className="form-error" role="alert">{state.error}</p>}
-      {state.status === 'failed' && (
-        <p className="form-error" role="alert">
-          Sorry, your message didn’t go through. Please call us at <Anchor href={BUSINESS.tel}>{BUSINESS.phone}</Anchor>.
-        </p>
-      )}
       <button type="submit" disabled={state.status === 'sending'}>
         <Flip text={state.status === 'sending' ? 'Sending…' : 'Send message'} />
       </button>
