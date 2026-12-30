@@ -136,7 +136,7 @@ function create() {
   const draw = (v) => {
     renderer.shadowMap.needsUpdate = v.scene.moving !== false || v.fresh !== v.scene; v.fresh = v.scene; // shadows are drawn again only while something casts a new one
     renderer.setViewport(0, 0, v.w, v.h); renderer.setScissor(0, 0, v.w, v.h); renderer.setScissorTest(true);
-    renderer.clear();
+    renderer.setClearColor(0, 0); renderer.clear(); // a scene with its own background leaves its color behind
     // `worlds`: two scenes seen from one spot, the first left of `split` (0 to 1), the second right of it (the before and after room)
     if (v.scene.worlds) v.scene.worlds.forEach((s, i) => { const x = Math.round(v.w * clampSplit(v.scene.split)); const [a, b] = i ? [x, v.w - x] : [0, x]; if (b < 1) return; renderer.shadowMap.needsUpdate = renderer.shadowMap.needsUpdate || v.freshWorld !== v.scene || v.scene.moving !== false; renderer.setScissor(a, 0, b, v.h); renderer.render(s, v.scene.camera); if (i) v.freshWorld = v.scene; });
     else renderer.render(v.scene.scene, v.scene.camera);
@@ -146,6 +146,8 @@ function create() {
     if (!v.live) { v.live = true; v.onLive?.(); }
     v.after?.(v.scene, v.w, v.h);
   };
+  // A canvas goes blank when its size changes, so it is drawn again at once, not a frame later (that showed as a flicker)
+  const refit = (v) => { fit(v); if (v.dirty && v.on && v.ready && v.live) draw(v); };
   const frame = (now) => {
     raf = 0;
     if (dead) return;
@@ -163,8 +165,8 @@ function create() {
     // Slow frames one after another: draw fewer pixels. Four smooth seconds: back up again, unless it was slow twice
     if (any && now > calm) {
       if (gap > 30 && gap < 400) { slow += 1; fast = 0; } else { slow = Math.max(0, slow - 0.5); fast += 1; }
-      if (slow > 18 && quality > 0.65) { quality *= 0.8; slow = 0; fast = 0; drops += 1; calm = now + 600; views.forEach(fit); }
-      else if (fast > 240 && quality < 1 && drops < 3) { quality = Math.min(1, quality / 0.8); fast = 0; calm = now + 600; views.forEach(fit); }
+      if (slow > 18 && quality > 0.65) { quality *= 0.8; slow = 0; fast = 0; drops += 1; calm = now + 600; views.forEach(refit); }
+      else if (fast > 240 && quality < 1 && drops < 3) { quality = Math.min(1, quality / 0.8); fast = 0; calm = now + 600; views.forEach(refit); }
     }
     if (any && [...views].some((v) => v.on && !v.still && !v.held)) wake();
   };
@@ -188,10 +190,10 @@ function create() {
       v.ready = true; calm = performance.now() + 1500; slow = 0; wake();
       return {
         view: v,
-        show(on) { if (v.on === on) return; v.on = on; if (on) { fit(v); seen(); } },
+        show(on) { if (v.on === on) return; v.on = on; if (on) { refit(v); seen(); } },
         set(s) { v.scene.set?.(s, still); v.dirty = true; wake(); },
         hold(h) { v.held = h; if (!h) seen(); },
-        resize() { fit(v); wake(); },
+        resize() { refit(v); wake(); },
         point(x, y) { v.pointer.tx = x; v.pointer.ty = y; },
         // Keeps the last frame for a dissolve
         copy(to) { to.width = v.w; to.height = v.h; to.getContext('2d').drawImage(target, 0, 0); },

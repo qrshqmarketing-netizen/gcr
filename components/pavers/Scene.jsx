@@ -8,11 +8,15 @@ import { useEffect, useRef, useState } from 'react';
 const LOAD = {
   house: () => import('../remodel/house'), pair: () => import('../remodel/pair'), wall: () => import('../remodel/wall'), room: () => import('../remodel/room'), desk: () => import('../remodel/desk'), clip: () => import('../remodel/clip'),
   roofcheck: () => import('../roof/roofcheck'), strata: () => import('../roof/strata'), pair2: () => import('../roof/pair2'), inspect: () => import('../roof/inspect'), trace: () => import('../roof/trace'), reroof: () => import('../roof/reroof'), relay: () => import('../roof/relay'),
+  build: () => import('../garden/build'), under: () => import('../garden/under'), read: () => import('../garden/read'), draft: () => import('../garden/draft'), steps: () => import('../garden/steps'),
+  swim: () => import('../water/swim'), shell: () => import('../water/shell'), site: () => import('../water/site'), glow: () => import('../water/glow'), dig: () => import('../water/dig'),
 };
 // What each scene's still picture shows (its alt text)
 const ALT = {
   house: 'Model of a house at dusk with its rooms open', pair: 'Two model houses, one remodeled at once and one room by room', wall: 'A kitchen wall during a remodel', room: 'Model of a living room after the remodel', desk: 'A desk with plans and papers for choosing a contractor', clip: 'A clipboard with a checklist for the first visit',
   roofcheck: 'Model of a house showing the roof work you picked', strata: 'The four layers of a roof, spread apart', pair2: 'A shingle roof beside a clay tile roof', inspect: 'A roof inspection on a model house', trace: 'A roof repair on a model roof', reroof: 'A roof being replaced on a model house', relay: 'Clay tiles lifted, stacked and set back on a roof',
+  swim: 'Model of a back yard with a pool, a raised spa, a stone deck, a pergola, a pool house and a garden', shell: 'A pool cut open: steel, concrete, tile, water and the pipes to its pump and filter', site: 'Model of a pool behind a house', glow: 'The same pool by day and with its lights on', dig: 'Model of a yard as a pool is planned, built and filled',
+  build: 'Model of a back yard with a patio, a pergola, an outdoor kitchen, a fire pit, paths and planting', under: 'A corner of a yard cut open: paving, rock and a drain pipe beside a tree and its roots', read: 'Model of a sloping yard behind a house', draft: 'The same yard as a white drawing and finished, with its lights on', steps: 'Model of a back yard at one step of the work',
 };
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

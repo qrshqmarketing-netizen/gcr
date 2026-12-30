@@ -4,6 +4,7 @@ import { BUSINESS, ESTIMATE, FACTS, HOME, OFFICES, PLANNER, SERVICES, WHY } from
 import { POSTS } from '@/data/posts';
 import Accent from './Accent';
 import ArrowButton, { ArrowLink } from './ArrowButton';
+import Flip from './Flip';
 import RemodelIcon from './RemodelIcon';
 import { ArrowRight } from './icons';
 
@@ -11,7 +12,7 @@ import { ArrowRight } from './icons';
 // context"): patterns only, our own words, facts from data/site.js. Styles: "Home layout after roofreplacementca.com" in app/globals.css.
 
 export function CallLink({ light = false }) {
-  return <a className={'call-link' + (light ? ' light' : '')} href={BUSINESS.tel}>Call {BUSINESS.phone}</a>;
+  return <a className={'call-link' + (light ? ' light' : '')} href={BUSINESS.tel}><Flip text={`Call ${BUSINESS.phone}`} /></a>;
 }
 
 // The band under the hero (the reference's roof calculator promo): leads into the free consultation steps. The drawing is a plan with a new room.

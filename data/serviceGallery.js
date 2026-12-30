@@ -78,6 +78,9 @@ const LINES = {
   'paver-driveway': ["Herringbone", "The pattern locks together under turning wheels."],
   'paver-patio': ["Large, pale pavers", "Fewer joints make a patio look calm."],
   'patio-cover-wood-ceiling-outdoor-kitchen-dusk': ["A kitchen under cover", "A solid roof with lights in it keeps dinner outside after dark."],
+  'pool-infinity-spa-hillside-home-dusk': ["Water to the horizon", "One low edge lets the pool meet the view."],
+  'pool-fountain-jets-fire-pit-home-dusk': ["Water you can hear", "Slim jets add sound and movement to a simple shape."],
+  'garden-curved-stone-walls-palm-dusk': ["Walls that curve", "Low stone walls hold the beds and carry the lights."],
   'patio-pergola-louvered-fire-pit-palms-dusk': ["Slats for shade", "Open slats soften the sun and still let the sky through."],
   'room-addition-sunroom-dining-oak-beams': ["A sunroom for dinner", "Glass on three sides brings the garden to the table."],
   'room-addition-primary-suite-desert-view': ["A suite of its own", "A glass wall lets the bathroom share the bedroom’s light."],
@@ -167,8 +170,8 @@ const PAGES = {
   '/adu-garage-conversions/': ["Small homes, beautifully made.", "beautifully made.", 'adu-detached-charcoal-siding-sloped-roof adu-detached-white-stucco-stone-cedar adu-detached-dark-wood-folding-doors adu-metal-roof-front-door-garden adu-backyard-patio-olive-tree adu-backyard-wood-stucco adu-pergola backyard-studio-wood-black-metal cedar-metal-pavilion-pool-deck'],
   '/kitchen-remodeling/': ["Kitchens to linger in.", "to linger in.", 'kitchen-greige-walnut-marble-range-hood kitchen-charcoal-marble-island-linen-curtains kitchen-walnut-bronze-island-steel-doors kitchen-cream-marble-island-garden-doors kitchen-white-shaker-navy-island kitchen-charcoal-marble-island-garden-window kitchen-marble-waterfall-island-dark-oak kitchen-green-cabinets-marble-island kitchen-oak-black-stone-island kitchen-marble-island-skylights kitchen-black-island-garden-windows kitchen-oak-bar-picture-window kitchen-oak-island-skylights living-room-skylight-white-kitchen'],
   '/bathroom-remodeling/': ["Bathrooms with a quiet kind of luxury.", "quiet kind of luxury.", 'bathroom-terracotta-plaster-curved-tile-shower bathroom-brick-wall-black-marble-double-vanity bathroom-dark-slate-tub-glass-shower bathroom-black-tub-floating-vanity bathroom-glass-shower-arabesque-tile-double-vanity bathroom-marble-walk-in-shower-white-vanity bathroom-stone-wall-tub-glass-shower bathroom-walnut-double-vanity-marble bathroom-remodel-tub-walk-in-shower bathroom-oak-vanity-marble-glass-shower-tub bathroom-remodeling-vanity'],
-  '/landscape-hardscape/': ["Yards worth staying out for.", "staying out for.", 'patio-cover-wood-ceiling-outdoor-kitchen-dusk patio-pergola-louvered-fire-pit-palms-dusk ranch-home-pavers-pool-pergola paver-patio patio-pergola-fire-pit-sunset stone-wood-home-desert-garden paver-driveway'],
-  '/pools/': ["Water, stone and evening light.", "evening light.", 'patio-cover-poolside-lounge-swings glass-corner-home-pool-dusk home-pool-covered-patio-dusk charcoal-siding-home-pool wood-clad-home-pool-glass-doors home-pool-fire-pit-dusk'],
+  '/landscape-hardscape/': ["Yards worth staying out for.", "staying out for.", 'garden-curved-stone-walls-palm-dusk pool-fountain-jets-fire-pit-home-dusk pool-infinity-spa-hillside-home-dusk patio-cover-wood-ceiling-outdoor-kitchen-dusk patio-pergola-louvered-fire-pit-palms-dusk ranch-home-pavers-pool-pergola paver-patio patio-pergola-fire-pit-sunset stone-wood-home-desert-garden paver-driveway'],
+  '/pools/': ["Water, stone and evening light.", "evening light.", 'pool-infinity-spa-hillside-home-dusk pool-fountain-jets-fire-pit-home-dusk patio-cover-poolside-lounge-swings glass-corner-home-pool-dusk home-pool-covered-patio-dusk charcoal-siding-home-pool wood-clad-home-pool-glass-doors home-pool-fire-pit-dusk'],
 };
 
 const BY_NAME = Object.fromEntries(GALLERY_PHOTOS.map((p) => [p.src.slice(8, -5), p]));

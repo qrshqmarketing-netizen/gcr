@@ -12,7 +12,8 @@ import AdditionsPage from '@/components/AdditionsPage';
 import AboutPage from '@/components/AboutPage';
 import RoofingPage from '@/components/RoofingPage';
 import BathroomPage from '@/components/BathroomPage';
-import OutdoorPage from '@/components/OutdoorPage';
+import LandscapePage from '@/components/LandscapePage';
+import PoolsPage from '@/components/PoolsPage';
 import KitchenPage from '@/components/KitchenPage';
 import RemodelPage from '@/components/RemodelPage';
 import RemodelIcon, { iconForPath } from '@/components/RemodelIcon';
@@ -60,7 +61,7 @@ const SPECIAL = {
 };
 
 // Pages with their own layout; every other page in data/pages.js uses ContentPage
-const OWN_LAYOUT = { '/roofing/': RoofingPage, '/landscape-hardscape/': OutdoorPage, '/pools/': OutdoorPage, '/about-us/': AboutPage, '/residential-remodeling/': RemodelPage, '/room-additions/': AdditionsPage, '/adu-garage-conversions/': AduPage, '/kitchen-remodeling/': KitchenPage, '/bathroom-remodeling/': BathroomPage };
+const OWN_LAYOUT = { '/roofing/': RoofingPage, '/landscape-hardscape/': LandscapePage, '/pools/': PoolsPage, '/about-us/': AboutPage, '/residential-remodeling/': RemodelPage, '/room-additions/': AdditionsPage, '/adu-garage-conversions/': AduPage, '/kitchen-remodeling/': KitchenPage, '/bathroom-remodeling/': BathroomPage };
 const BADGE = { roofing: 'Roofing', residential: 'Residential services', commercial: 'Commercial services', areas: 'Service area' };
 const POST_BY_SLUG = Object.fromEntries(POSTS.map((p) => [p.slug, p]));
 

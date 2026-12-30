@@ -5,6 +5,7 @@ import { RELATED } from '@/data/links';
 import { PAGES } from '@/data/pages';
 import { POSTS } from '@/data/posts';
 import { finaleFor } from '@/data/finale';
+import Flip from './Flip';
 import Finale from './Finale';
 import ArrowButton from './ArrowButton';
 import Blocks, { makeLinker } from './Blocks';
@@ -50,7 +51,7 @@ export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions 
               Free Consultation
             </ArrowButton>
             <a className="sub-hero-call" href={BUSINESS.tel}>
-              or call {BUSINESS.phone}
+              <Flip text={`or call ${BUSINESS.phone}`} />
             </a>
           </div>
         ) : null}
@@ -82,7 +83,7 @@ export function Aside({ path, group, extra, areas = false, nav }) {
           Free Consultation
         </ArrowButton>
         <a className="aside-phone" href={BUSINESS.tel}>
-          {BUSINESS.phone}
+          <Flip text={BUSINESS.phone} />
         </a>
         <p className="aside-license">
           Licensed, bonded and insured · CSLB #{BUSINESS.license} ({BUSINESS.licenseClasses})

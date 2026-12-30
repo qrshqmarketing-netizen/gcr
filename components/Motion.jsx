@@ -35,6 +35,8 @@ export function RevealRoot() {
       { threshold: 0.6 }
     );
     labels.forEach((el) => lio.observe(el));
+    // The name at the foot of the page sits in the last strip of a tall screen, which `io` below doesn't count, so it has its own
+    const foot = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); foot.unobserve(e.target); } }), { threshold: 0.08 });
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -47,10 +49,11 @@ export function RevealRoot() {
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
     );
-    items.forEach((el) => io.observe(el));
+    items.forEach((el) => (el.matches('[data-word-reveal]') ? foot : io).observe(el));
     return () => {
       io.disconnect();
       lio.disconnect();
+      foot.disconnect();
     };
   }, []);
   return <CursorRoot />;

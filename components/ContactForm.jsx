@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { BUSINESS, CONTACT, SERVICES } from '@/data/site';
+import Flip from './Flip';
 
 // The contact form. It posts to /api/contact, which emails the request to the office when email delivery is set up (see that route). If
 // the request can't be delivered, the visitor is told so and given the phone number: it never claims a message was sent when it wasn't.
@@ -88,7 +89,7 @@ export default function ContactForm() {
         </p>
       )}
       <button type="submit" disabled={state.status === 'sending'}>
-        {state.status === 'sending' ? 'Sending…' : 'Send message'}
+        <Flip text={state.status === 'sending' ? 'Sending…' : 'Send message'} />
       </button>
     </form>
   );

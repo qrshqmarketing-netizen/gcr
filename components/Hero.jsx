@@ -1,12 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import { BUSINESS, CONTACT, ESTIMATE, HERO } from '@/data/site';
 import { ArrowLeft, ArrowRight } from './icons';
 import Flip from './Flip';
+import GlassLens from './GlassLens';
 import HeroPhoto from './HeroPhoto';
-import TiltLogo from './TiltLogo';
 import useSlideWipe from './useSlideWipe';
 
 const SLIDE_MS = 7000;
@@ -55,23 +54,6 @@ export default function Hero() {
   const slides = HERO.slides;
   const n = slides.length;
   const wipe = useSlideWipe(active);
-  const logoRef = useRef(null);
-
-  // The gold logo above the headline fades out over the first third of a screen of scrolling. Browsers with scroll-driven animations do it
-  // in CSS (globals.css "Hero logo"); the others get this listener.
-  useEffect(() => {
-    const el = logoRef.current;
-    if (!el || CSS.supports('animation-timeline: scroll()')) return undefined;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      el.style.opacity = String(Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.35)));
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
-  }, []);
 
   useEffect(() => { elapsed.current = 0; }, [active]);
 
@@ -111,11 +93,6 @@ export default function Hero() {
           <p className="hero-kicker mono hero-late" style={{ '--late': 0 }}>
             {HERO.badge}
           </p>
-          <div className="hero-logo" ref={logoRef} aria-hidden="true">
-            <TiltLogo>
-              <Image className="hero-late" style={{ '--late': 0 }} src={HERO.logo} alt="Golden City Remodeling logo" width={1013} height={1101} priority sizes="(max-width: 809px) 130px, (max-width: 1199px) 180px, 205px" quality={80} />
-            </TiltLogo>
-          </div>
           <div className="hero-frame">
             <h1 aria-label={HERO.title}>
               <span aria-hidden="true">
@@ -142,8 +119,8 @@ export default function Hero() {
             </button>
           </form>
           <div className="hero-actions hero-late" style={{ '--late': 3 }}>
-            <a className="hero-explore hero-call" href={BUSINESS.tel}>Call {BUSINESS.phone}</a>
-            <a className="hero-explore" href="#services">Explore services <ArrowRight /></a>
+            <a className="hero-explore hero-call" href={BUSINESS.tel}><Flip text={`Call ${BUSINESS.phone}`} /></a>
+            <a className="hero-explore" href="#services"><Flip text="Explore services" /> <ArrowRight /></a>
           </div>
           <ul className="hero-proof hero-late" style={{ '--late': 4 }}>
             {HERO.proof.map((p) => <li key={p}>{p}</li>)}
@@ -152,7 +129,8 @@ export default function Hero() {
 
       </div>
 
-      <div className="hero-bar hero-late" data-paused={paused || away} style={{ '--late': 5 }}>
+      <div className="hero-bar" data-paused={paused || away}>
+        <GlassLens id="hero-lens" />
         <a className="hero-current" href={slides[active].href}>
           <span className="mono">{pad(active + 1)} / {pad(n)}</span>
           {slides[active].title}

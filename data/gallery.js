@@ -4,6 +4,9 @@
 // says so. New photo: add it to a row (two or three to a row, or one alone for a wide one).
 // The short title under each photo. It says what the picture shows, never whose home it is.
 const TITLES = {
+  'pool-fountain-jets-fire-pit-home-dusk': 'Fountains and a fire pit',
+  'pool-infinity-spa-hillside-home-dusk': 'Infinity pool over the hills',
+  'garden-curved-stone-walls-palm-dusk': 'Curved stone garden',
   'hillside-home-pool-golden-gate-dusk': 'Hillside home over the bay',
   'stone-wood-home-desert-garden': 'Stone and wood home',
   'wood-clad-home-driveway-sports-car': 'Wood-clad home at sunset',
@@ -302,6 +305,15 @@ export const GALLERY = {
       text: 'We build the cover overhead, lay the ground beneath it and plant what grows around it.',
       href: '/landscape-hardscape/', link: 'Landscape and hardscape',
       rows: [
+        [
+          p('pool-infinity-spa-hillside-home-dusk', 2400, 1029, 'A long infinity pool with a spa on a stone terrace, below a two-story stucco and wood home among oak-covered hills at sunset'),
+        ],
+        [
+          p('pool-fountain-jets-fire-pit-home-dusk', 2400, 1029, 'A long pool with four arching water jets beside a stone fire pit and lounge chairs, below a two-story stucco and brick home at dusk'),
+        ],
+        [
+          p('garden-curved-stone-walls-palm-dusk', 2400, 1029, 'A garden at dusk with lit curved stone walls, a tall palm, colorful planting and a bed of black, white and tan stones, in front of a tile-roofed home'),
+        ],
         [
           p('patio-cover-wood-ceiling-outdoor-kitchen-dusk', 2400, 1029, 'A dark metal patio cover with a lit wood ceiling over an outdoor kitchen and dining table, beside a fire pit at dusk'),
         ],

@@ -1,18 +1,26 @@
-// The two outdoor pages' own sections (owner, December 29 2026: "Landscape & Hardscape" and "Pools" join the services): /landscape-hardscape/ and /pools/, both laid out by
-// components/OutdoorPage.jsx. General guidance in our own words: no prices, timelines, warranties, license claims or project counts, and no caption that claims a photo as our job.
+// The two outdoor pages' own sections (owner, December 29 2026: "Landscape & Hardscape" and "Pools" join the services): /landscape-hardscape/ and /pools/, laid out by components/LandscapePage.jsx (3D scenes)
+// and components/PoolsPage.jsx (3D scenes too). General guidance in our own words: no prices, timelines, warranties, license claims or project counts, and no caption that claims a photo as our job.
 // Titles, descriptions, H1s and intros are in data/pages.js, questions in data/faqs.js, hero slides in data/heroSlides.js, galleries in data/serviceGallery.js.
 export const OUTDOOR = {
   '/landscape-hardscape/': {
-    what: { badge: 'What it is', title: 'Your yard, planned like a room.', accent: 'like a room.', image: '/images/ranch-home-deck-fire-pit.webp', alt: 'The back of a ranch home at sunset, with a deck, a sunken fire pit and a pool' },
+    what: { badge: 'What it is', title: 'Your yard, planned like a room.', accent: 'like a room.',
+      items: [
+        { title: 'Drainage', text: 'Rain goes through the joints to a pipe and away from the house.' },
+        { title: 'Stone', text: 'Pavers lie on sand and packed rock.' },
+        { title: 'Structures', text: 'Posts stand on concrete, poured before the patio is laid.' },
+        { title: 'Plants', text: 'Roots, water lines and garden lights get their own room.' },
+      ],
+    },
+    // The planner at the top of the page; `id` is the part of the yard in components/garden/yard.js
     kinds: {
       badge: 'What we build', title: 'Soft edges, solid ground.', accent: 'solid ground.', text: 'Landscape is what grows. Hardscape is what you walk, sit and cook on. We plan both together.',
       items: [
-        { title: 'Patios and terraces', text: 'Large pavers or poured concrete, set level with the door.', image: '/images/paver-patio.webp' },
-        { title: 'Pergolas and patio covers', text: 'Shade by day, soft light at dinner.', image: '/images/patio-pergola-louvered-fire-pit-palms-dusk.webp' },
-        { title: 'Outdoor kitchens', text: 'A grill, a counter and a sink, close to the indoor one.', image: '/images/patio-cover-wood-ceiling-outdoor-kitchen-dusk.webp' },
-        { title: 'Fire pits and seating', text: 'A warm place to land after the sun goes down.', image: '/images/patio-pergola-fire-pit-sunset.webp' },
-        { title: 'Driveways and paths', text: 'Stone that carries the car and leads guests to the door.', image: '/images/concrete-paver-driveway-grass-joints.webp' },
-        { title: 'Planting', text: 'Trees, beds and lawn chosen for your sun, soil and water.', image: '/images/craftsman-garden.webp' },
+        { id: 'patio', title: 'Patios and terraces', short: 'Patio', text: 'Large pavers or poured concrete, set level with the door.' },
+        { id: 'pergola', title: 'Pergolas and patio covers', short: 'Pergola', text: 'Shade by day, soft light at dinner.' },
+        { id: 'kitchen', title: 'Outdoor kitchens', short: 'Outdoor kitchen', text: 'A grill, a counter and a sink, close to the indoor one.' },
+        { id: 'fire', title: 'Fire pits and seating', short: 'Fire pit', text: 'A warm place to land after the sun goes down.' },
+        { id: 'path', title: 'Driveways and paths', short: 'Paths', text: 'Stone that carries the car and leads guests to the door.' },
+        { id: 'planting', title: 'Planting', short: 'Planting', text: 'Trees, beds and lawn chosen for your sun, soil and water.' },
       ],
     },
     look: {
@@ -24,7 +32,7 @@ export const OUTDOOR = {
         { title: 'How you move through it', text: 'We follow the paths you already take.' },
       ],
     },
-    renderings: { badge: 'Plans and renderings', title: 'See the yard before we build it.', accent: 'before we build it.', paras: ['We draw the layout to scale, then show it to you in renderings: the stone, the planting, the shade and the lights after dark.', 'Changing your mind on a screen is easy. Changing it in concrete isn’t.'], image: '/images/patio-cover-wood-ceiling-outdoor-kitchen-dusk.webp', alt: 'A dark metal patio cover with a lit wood ceiling over an outdoor kitchen and dining table, beside a fire pit at dusk' },
+    renderings: { badge: 'Plans and renderings', title: 'See the yard before we build it.', accent: 'before we build it.', paras: ['We draw the layout to scale, then show it to you in renderings: the stone, the planting, the shade and the lights after dark.', 'Changing your mind on a screen is easy. Changing it in concrete isn’t.'] },
     steps: {
       badge: 'How it goes', title: 'From bare ground to first dinner.', accent: 'to first dinner.',
       items: [
@@ -34,22 +42,30 @@ export const OUTDOOR = {
         { title: 'We plant', text: 'Trees, beds and lawn go in once the heavy work is done.' },
         { title: 'We walk it again', text: 'Your project manager goes through it all with you.' },
       ],
+      drawn: 'The yards on this page are 3D illustrations, not photos of our jobs.',
     },
     faq: { badge: 'Questions', title: 'What to know before you change the yard.', accent: 'before you change the yard.' },
     next: { badge: 'Related work', title: 'Now add the water.', accent: 'the water.', services: ['/pools/', '/adu-garage-conversions/', '/room-additions/', '/residential-remodeling/'] },
     areas: { badge: 'Where we work', title: 'We build outdoor spaces around our three offices.', accent: 'our three offices.' },
   },
   '/pools/': {
-    what: { badge: 'What it is', title: 'A pool that belongs to the house.', accent: 'belongs to the house.', image: '/images/glass-corner-home-pool-dusk.webp', alt: 'A single-story home with a glass corner and a deep wood overhang beside a pool at dusk' },
+    what: { badge: 'What it is', title: 'A pool that belongs to the house.', accent: 'belongs to the house.',
+      items: [
+        { title: 'The shell', text: 'A cage of steel, covered in concrete.' },
+        { title: 'The plumbing', text: 'Water leaves by the skimmer and drain, and comes back clean.' },
+        { title: 'The finish', text: 'Tile or plaster, picked with the stone around it.' },
+        { title: 'The lights', text: 'Set in the walls, so the water glows after dark.' },
+      ],
+    },
     kinds: {
       badge: 'What we plan', title: 'The water is only the start.', accent: 'only the start.', text: 'We design the pool with everything around it, so it all reads as one place.',
       items: [
-        { title: 'The pool', text: 'A long lap shape, a wide family pool or something in between.', image: '/images/hillside-home-pool-golden-gate-dusk.webp' },
-        { title: 'The spa', text: 'Beside the pool or built into it, near the door you’ll use.', image: '/images/charcoal-siding-home-pool.webp' },
-        { title: 'The deck', text: 'Stone, pavers or wood that stays comfortable underfoot.', image: '/images/ranch-home-pavers-pool-pergola.webp' },
-        { title: 'The shade', text: 'A covered place to sit, dry off and have lunch.', image: '/images/patio-cover-poolside-lounge-swings.webp' },
-        { title: 'The pool house', text: 'A bathroom, a bar or a guest room a few steps away.', image: '/images/cedar-metal-pavilion-pool-deck.webp', href: '/adu-garage-conversions/' },
-        { title: 'The garden', text: 'Planting that gives privacy and keeps leaves out of the water.', image: '/images/wood-clad-home-pool-glass-doors.webp', href: '/landscape-hardscape/' },
+        { id: 'pool', short: 'Pool', title: 'The pool', text: 'A long lap shape, a wide family pool or something in between.' },
+        { id: 'spa', short: 'Spa', title: 'The spa', text: 'Beside the pool or built into it, near the door you’ll use.' },
+        { id: 'deck', short: 'Deck', title: 'The deck', text: 'Stone, pavers or wood that stays comfortable underfoot.' },
+        { id: 'shade', short: 'Shade', title: 'The shade', text: 'A covered place to sit, dry off and have lunch.' },
+        { id: 'house', short: 'Pool house', title: 'The pool house', text: 'A bathroom, a bar or a guest room a few steps away.' },
+        { id: 'garden', short: 'Garden', title: 'The garden', text: 'Planting that gives privacy and keeps leaves out of the water.' },
       ],
     },
     look: {
@@ -61,9 +77,9 @@ export const OUTDOOR = {
         { title: 'Can you see it?', text: 'From the kitchen is good. It’s easier to watch the kids.' },
       ],
     },
-    renderings: { badge: 'Plans and renderings', title: 'Look at the water before we dig.', accent: 'before we dig.', paras: ['We place the pool on a scaled plan of your lot, then show it to you in renderings, by day and with the lights on.', 'You can compare shapes, tile and stone side by side while they’re still easy to change.'], image: '/images/home-pool-fire-pit-dusk.webp', alt: 'A two-story home above a pool and a sunken fire pit at dusk' },
+    renderings: { badge: 'Plans and renderings', title: 'Look at the water before we dig.', accent: 'before we dig.', paras: ['We place the pool on a scaled plan of your lot, then show it to you in renderings, by day and with the lights on.', 'You can compare shapes, tile and stone side by side while they’re still easy to change.'] },
     steps: {
-      badge: 'How it goes', title: 'Five steps to the first swim.', accent: 'the first swim.',
+      badge: 'How it goes', title: 'Five steps to the first swim.', accent: 'the first swim.', drawn: 'The pools on this page are 3D illustrations, not photos of our jobs.',
       items: [
         { title: 'We visit', text: 'We look at the lot, the access and the view from the house.' },
         { title: 'We design', text: 'You get plans and renderings to go over with us.' },

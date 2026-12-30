@@ -41,11 +41,13 @@ const lensMap = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
 export default function Header({ path = '/' }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [over, setOver] = useState(false); // the bar is still over the hero: its glass is clear, so its words are white there and dark after it
   const panelRef = useRef(null);
   const toggleRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const hero = document.querySelector('main :is(.hero, .sub-hero)');
+    const onScroll = () => { setScrolled(window.scrollY > 40); setOver(!!hero && hero.getBoundingClientRect().bottom > 36); };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -88,7 +90,7 @@ export default function Header({ path = '/' }) {
   const close = () => setOpen(false);
 
   return (
-    <header className={'header' + (scrolled ? ' is-scrolled' : '') + (open ? ' is-open' : '')}>
+    <header className={'header' + (scrolled ? ' is-scrolled' : '') + (over ? ' is-over' : '') + (open ? ' is-open' : '')}>
       <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }}>
         <defs>
           <filter id="nav-lens" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
@@ -113,20 +115,20 @@ export default function Header({ path = '/' }) {
                   e.currentTarget.querySelector('summary').focus();
                 }
               }}>
-              <summary>{item.label}</summary>
+              <summary><Flip text={item.label} /></summary>
               <div>
                 {item.items.map(({ href, label }) => (
-                  <a key={href} href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+                  <a key={href} href={href} aria-current={path === href ? 'page' : undefined}><Flip text={label} /></a>
                 ))}
               </div>
             </details>
           ) : (
-            <a key={item.href} href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+            <a key={item.href} href={item.href} aria-current={path === item.href ? 'page' : undefined}><Flip text={item.label} /></a>
           ))}
         </nav>
         <div className="header-actions">
           <a className="header-phone" href={BUSINESS.tel}>
-            {BUSINESS.phone}
+            <Flip text={BUSINESS.phone} />
           </a>
           <a className="header-cta" href={ESTIMATE.href}>
             <Flip text={ESTIMATE.label} />
@@ -152,7 +154,7 @@ export default function Header({ path = '/' }) {
               <Logo />
             </a>
             <button className="menu-close" type="button" onClick={() => { close(); toggleRef.current?.focus(); }}>
-              Close
+              <Flip text="Close" />
               <Plus />
             </button>
           </div>
@@ -161,14 +163,14 @@ export default function Header({ path = '/' }) {
               g.items ? (
                 <details key={g.label} open={isCurrent(g) || undefined} style={{ '--i': i }}>
                   <summary className={isCurrent(g) ? 'current' : ''}>
-                    {g.label}
+                    <Flip text={g.label} />
                     <Plus />
                   </summary>
                   <ul>
                     {g.items.map((it) => (
                       <li key={it.href}>
                         <a href={it.href} aria-current={it.href === path ? 'page' : undefined} onClick={close} {...ext(it)}>
-                          {it.label}
+                          <Flip text={it.label} />
                         </a>
                       </li>
                     ))}
@@ -176,7 +178,7 @@ export default function Header({ path = '/' }) {
                 </details>
               ) : (
                 <a key={g.label} className={'menu-link' + (isCurrent(g) ? ' current' : '')} href={g.href} aria-current={g.href === path ? 'page' : undefined} onClick={close} style={{ '--i': i }}>
-                  {g.label}
+                  <Flip text={g.label} />
                 </a>
               ),
             )}
@@ -186,7 +188,7 @@ export default function Header({ path = '/' }) {
               <Flip text="Free Consultation" />
             </a>
             <a className="menu-phone" href={BUSINESS.tel}>
-              {BUSINESS.phone}
+              <Flip text={BUSINESS.phone} />
             </a>
             <p>Licensed, bonded and insured · CSLB #{BUSINESS.license}</p>
           </div>

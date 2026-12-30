@@ -145,8 +145,8 @@ export const PAGES = {
   "title": "Luxury landscaping and hardscape — patios, pergolas and gardens",
   "metaTopic": "Luxury landscape & hardscape design",
   "description": "Luxury landscape and hardscape design and construction: patios, pergolas, outdoor kitchens, fire pits, driveways and planting.",
-  "image": "/images/patio-pergola-louvered-fire-pit-palms-dusk.webp",
-  "imageAlt": "A black pergola with wood slats over a sofa and a fire pit on a raised patio with wide steps, among palms at dusk",
+  "image": "/images/garden-curved-stone-walls-palm-dusk.webp",
+  "imageAlt": "A garden at dusk with lit curved stone walls, a tall palm, colorful planting and a bed of black, white and tan stones, in front of a tile-roofed home",
   "h1": "Luxury landscape and hardscape, built to live in.",
   "intro": [
    {
@@ -156,7 +156,7 @@ export const PAGES = {
     "p": "One contractor handles the whole yard. The drainage, stone, structures and plants are planned together, so nothing has to come out later to make room for something else."
    }
   ],
-  "sections": outdoorSections('/landscape-hardscape/'), // this page has its own layout: components/OutdoorPage.jsx, words in data/outdoor.js
+  "sections": outdoorSections('/landscape-hardscape/'), // this page has its own layout: components/LandscapePage.jsx, words in data/outdoor.js
   "gallery": []
  },
  "/pools/": {
@@ -166,8 +166,8 @@ export const PAGES = {
   "title": "Luxury pools — design, permits and construction",
   "metaTopic": "Luxury pool design & construction",
   "description": "Plan a luxury pool with one contractor for the design, renderings, permits, construction, deck and garden around it.",
-  "image": "/images/patio-cover-poolside-lounge-swings.webp",
-  "imageAlt": "A covered wood deck with two sofas and two hanging daybeds, looking down a long pool",
+  "image": "/images/pool-infinity-spa-hillside-home-dusk.webp",
+  "imageAlt": "A long infinity pool with a spa on a stone terrace, below a two-story stucco and wood home among oak-covered hills at sunset",
   "h1": "Luxury pools designed with your home.",
   "intro": [
    {
@@ -177,7 +177,7 @@ export const PAGES = {
     "p": "The pool, the deck, the shade and the garden are one project with one project manager. You see it all in renderings before anyone digs."
    }
   ],
-  "sections": outdoorSections('/pools/'), // this page has its own layout: components/OutdoorPage.jsx, words in data/outdoor.js
+  "sections": outdoorSections('/pools/'), // this page has its own layout: components/PoolsPage.jsx, words in data/outdoor.js
   "gallery": []
  },
  "/about-us/": {

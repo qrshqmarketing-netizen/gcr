@@ -19,7 +19,7 @@ export default function ArrowButton({ href, children, tone = 'dark' }) {
 export function ArrowLink({ href, children, light = false }) {
   return (
     <a className={'arrow-link' + (light ? ' light' : '')} href={href}>
-      <span>{children}</span>
+      <Flip text={typeof children === 'string' ? children : undefined}>{children}</Flip>
       <i aria-hidden="true">
         <ArrowRight />
       </i>

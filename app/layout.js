@@ -1,4 +1,4 @@
-import { Jost, Open_Sans } from 'next/font/google';
+import { Cinzel, Jost, Open_Sans } from 'next/font/google';
 import Script from 'next/script';
 import { BUSINESS, ESTIMATE_FLOW, HERO, META, SITE_URL } from '@/data/site';
 import EstimateStepper from '@/components/EstimateStepper';
@@ -9,6 +9,9 @@ import './globals.css';
 // Jost for text, labels and buttons. Both variable, SIL Open Font License.
 const openSans = Open_Sans({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-display', display: 'swap' });
 const jost = Jost({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+
+// Cinzel for the large name at the foot of the page: the closest free match to the lettering in the logo (owner, December 30 2026)
+const cinzel = Cinzel({ subsets: ['latin'], weight: '700', variable: '--font-logo', display: 'swap', preload: false });
 
 // Only the live site is indexed: preview deployments and local builds are noindex
 const INDEXABLE = process.env.VERCEL_ENV === 'production';
@@ -46,10 +49,10 @@ const CLARITY = `if(!navigator.globalPrivacyControl){(function(c,l,a,r,i,t,y){c[
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${openSans.variable} ${jost.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${openSans.variable} ${jost.variable} ${cinzel.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
-        <link rel="preload" href="/images/gcr-logo-bridge-small.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/images/gcr-logo-full-small.webp" as="image" type="image/webp" />
       </head>
       <body>
         {children}

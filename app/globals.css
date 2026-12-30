@@ -2218,10 +2218,8 @@ html body .header.is-scrolled:not(.is-open) .header-bar {
   inset: 0 0 -1px;
   z-index: -1;
   pointer-events: none;
-  background:
-    linear-gradient(108deg, #fff5d919, transparent 18%, transparent 70%, #ffebbb0f 88%, transparent),
-    linear-gradient(to bottom, rgb(var(--c-glass) / 32%), rgb(var(--c-glass) / 74%) 24% 73%, rgb(var(--c-glass) / 48%) 92%, #ffeabc38);
-  box-shadow: inset 0 1px #fff8e94a, inset 0 -1px #ffe6ae80, inset 0 -3px 5px #fff4d716;
+  background: none; /* clear glass: no white, no blur (owner, December 30 2026) */
+  box-shadow: inset 0 1px rgb(255 255 255 / 55%), inset 0 -1px rgb(255 255 255 / 60%), 0 1px rgb(60 60 59 / 12%);
   -webkit-backdrop-filter: saturate(1.35) contrast(1.08);
   backdrop-filter: saturate(1.35) contrast(1.08);
 }
@@ -5248,10 +5246,10 @@ html body .finale-copy p a { min-height: 44px; color: #1b2530; font-size: 17px !
 
 /* The full name in large letters, the last thing in the footer, under the copyright line (owner, December 29 2026; it replaces the photo panel that sat below the footer) */
 html body .footer { padding-bottom: clamp(18px, 2.4vw, 40px); }
-.footer-name { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .32em; margin: clamp(30px, 4vw, 64px) 0 0; padding: 0 2vw; font: 700 6vw/1.08 var(--head); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; user-select: none; }
+.footer-name { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .32em; margin: clamp(30px, 4vw, 64px) 0 0; padding: 0 2vw; font: 700 5.85vw/1.12 var(--font-logo); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; user-select: none; }
 .footer-name > span { display: inline-flex; overflow: hidden; }
 .footer-name > span > span { background: linear-gradient(180deg, #c9961a, #7d5e0b); -webkit-background-clip: text; background-clip: text; color: transparent; }
-@media (max-width: 809px) { .footer-name { font-size: 10.8vw; } }
+@media (max-width: 809px) { .footer-name { font-size: 11.2vw; } }
 @media (prefers-reduced-motion: no-preference) {
   html[data-js] .footer-name > span > span { transform: translateY(105%); transition: transform 1.2s var(--spring) calc(var(--c) * 35ms); }
   html[data-js] .footer-name.is-in > span > span { transform: none; }
@@ -5271,6 +5269,113 @@ html body .footer { padding-bottom: clamp(18px, 2.4vw, 40px); }
 
 /* Hero logo size (owner, December 29 2026: "on desktop enlarge the logo in the hero and on tablet and mobile gradually smaller"). Tied to the
    screen's height too, so the headline, the finder and the slide bar still fit on short screens. */
-html body .hero .hero-logo img { width: clamp(105px, calc(38svh - 153px), 205px); }
-@media (max-width: 1199px) { html body .hero .hero-logo img { width: clamp(130px, 17svh, 180px); } }
-@media (max-width: 809px) { html body .hero .hero-logo img { width: clamp(72px, calc(25svh - 88px), 125px); } }
+html body .hero .hero-logo img { width: clamp(240px, calc(87svh - 350px), 470px); }
+@media (max-width: 1199px) { html body .hero .hero-logo img { width: clamp(300px, 39svh, 410px); } }
+@media (max-width: 809px) { html body .hero .hero-logo img { width: clamp(180px, calc(60svh - 210px), 300px); } }
+
+/* Full logo (owner, December 30 2026): the bridge tower with the name beside it in gold, in the header, the menu and the footer. */
+html body .logo .logo-full { display: block; flex: none; width: auto; height: 76px; max-width: none; }
+html body .menu-top .logo .logo-full { height: 64px; }
+html body .logo-lg .logo-full { height: clamp(120px, 11vw, 150px); }
+@media (max-width: 809px) {
+  html body .logo .logo-full { height: 60px; }
+  html body .menu-top .logo .logo-full { height: 56px; }
+  html body .logo-lg .logo-full { height: 120px; }
+}
+@media (max-width: 809px) { .header.is-scrolled .header-bar .header-logo .logo { transform: scale(.9); } } /* so the name stays readable */
+
+/* ======================================================================================================================================
+   Landscape & Hardscape page in 3D (owner, December 30 2026; /landscape-hardscape/, components/LandscapePage.jsx, scenes in components/garden/): one back yard down the page.
+   Uses .rf (daylight), .pv3-*, .sd3-* and .lx-split from the blocks above.
+   ====================================================================================================================================== */
+html body .rf .gd-deck, html body .rf .gd-deck > .pv3, html body .gd .sd3-row > .pv3 { background: none; }
+:is(.gd-deck > .pv3, .gd .sd3-row > .pv3)::before, :is(.gd-deck > .pv3, .gd .sd3-row > .pv3)::after { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: radial-gradient(75% 90% at 58% 34%, #fdf9ef, #ece1cb); }
+:is(.gd-deck > .pv3, .gd .sd3-row > .pv3)::after { background: radial-gradient(80% 90% at 62% 46%, #4a5568, #232d3c 58%, #161d28); opacity: 0; transition: opacity 1.6s ease; }
+:is(.gd-deck[data-dusk] > .pv3, .gd .sd3-row > .pv3[data-step='4'])::after { opacity: 1; }
+.gd-deck { min-height: 760px; }
+html body .rf .gd-deck .pv3-say { min-height: 5.4em; }
+.gd-draft { max-width: 1312px; margin: 0 auto; }
+.gd-draft .lx-split { aspect-ratio: 15 / 8; border-radius: var(--r-zen); background: #18222f; box-shadow: 0 40px 70px -44px rgb(40 30 12 / 55%), 0 0 0 1px rgb(145 110 14 / 16%); }
+.gd-draft .lx-split[data-live] { transition: none; }
+.gd-draft .lx-split img { object-position: 50% 50%; }
+.gd-draft .gd-plan { clip-path: inset(0 calc(100% - var(--lx-x)) 0 0); }
+.gd-draft .lx-split[data-live] > .gd-plan { visibility: hidden; }
+.gd-draft .lx-split > :is(i, span) { z-index: 2; }
+.gd-draft .lx-split > span { border-radius: 0; padding: 9px 16px; background: rgb(255 255 255 / 90%); font: 600 13px/1.3 var(--head); letter-spacing: 0.14em; text-transform: uppercase; color: #3c5164; }
+.gd-draft .lx-split input { z-index: 3; }
+.gd-stone { min-width: 0; margin: 30px 0 0; padding: 0; border: 0; text-align: center; }
+.gd-stone legend { width: 100%; padding: 0; font: 600 17px/1.4 var(--head); color: var(--dh-slate); }
+.gd-stone > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.gd-stone label { cursor: pointer; }
+.gd-stone label span { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 20px 8px 10px; border: 1px solid rgb(60 60 59 / 28%); background: #fff; font: 500 16px/1.3 var(--head); color: #3c3c3b; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.gd-stone i { width: 36px; height: 36px; background: linear-gradient(90deg, transparent 48%, rgb(0 0 0 / 22%) 48% 52%, transparent 52%), linear-gradient(transparent 48%, rgb(0 0 0 / 22%) 48% 52%, transparent 52%), #d9cdb6; }
+.gd-stone i[data-stone='slate'] { background-color: #76828a; }
+.gd-stone i[data-stone='terracotta'] { background-color: #bd7d5e; }
+.gd-stone input:checked + span { border-color: #8a680d; box-shadow: inset 0 0 0 1px #8a680d; }
+.gd-stone input:focus-visible + span { outline: 3px solid #8a680d; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { :is(.gd-deck > .pv3, .gd .sd3-row > .pv3)::after { transition: none; } }
+@media (max-width: 1199px) { .gd-deck { min-height: 0; } }
+@media (max-width: 809px) {
+  .gd-draft .lx-split { margin-inline: -20px; border-radius: 0; aspect-ratio: 1.18; }
+  .gd-draft .lx-split > span { padding: 7px 11px; font-size: 12px; }
+}
+
+/* ---------- Pools page in 3D (owner, December 30 2026): shares the .gd-* styles above; the finishes, and an evening behind the pool with its lights on ---------- */
+.gd-stone i[data-tile] { background: linear-gradient(90deg, rgb(255 255 255 / 45%) 1px, transparent 1px) 0 0 / 9px 9px, linear-gradient(rgb(255 255 255 / 45%) 1px, transparent 1px) 0 0 / 9px 9px, #bfe0df; }
+.gd-stone i[data-tile='blue'] { background-color: #3f93bb; }
+.gd-stone i[data-tile='slate'] { background-color: #46626a; }
+/* With its lights on, the cut pool stands in the evening too */
+.pl .rm-what .pv3-frame { position: relative; isolation: isolate; }
+.pl .rm-what .pv3-frame::after { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: radial-gradient(80% 90% at 50% 50%, #4a5568, #232d3c 58%, #161d28); opacity: 0; transition: opacity 1.4s ease; }
+.pl .rm-what .pv3-frame[data-step='3']::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .pl .rm-what .pv3-frame::after { transition: none; } }
+.pl .gd-deck { min-height: 850px; }
+@media (max-width: 1199px) { .pl .gd-deck { min-height: 0; } }
+
+/* ---------- Menu gradient (owner, December 30 2026): a soft shade behind the menu that fades to clear, over hero photos only; gone once the bar turns to glass ---------- */
+html body .header::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: clamp(130px, 19vh, 180px); pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: linear-gradient(180deg, rgb(12 14 18 / 58%), rgb(12 14 18 / 44%) 28%, rgb(12 14 18 / 22%) 58%, rgb(12 14 18 / 7%) 82%, transparent); }
+html body:has(main :is(.hero, .sub-hero:not(.no-media))) .header:not(.is-scrolled, .is-open)::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { html body .header::before { transition: none; } }
+@media print { html body .header::before { display: none; } }
+
+/* ---------- Rolling labels (owner, December 30 2026): the menu items, call links and every button roll their words like the Free Consultation button (components/Flip.jsx).
+   The padding keeps a word's shadow and tails from being cut off; the copy waits below it ---------- */
+.flip { padding: .35em .3em; margin: -.35em -.3em; }
+.flip > span::after { top: calc(100% + .7em); }
+@media (max-width: 809px) { .header-toggle > .flip { padding: 0; margin: 0; } }
+@media (hover: hover) {
+  a:hover > .flip > span, button:not(:disabled):hover > .flip > span, summary:hover > .flip > span { transform: translateY(calc(-100% - .7em)); }
+}
+@media (prefers-reduced-motion: reduce) { .flip > span { transition: none; } a:hover > .flip > span, button:not(:disabled):hover > .flip > span, summary:hover > .flip > span { transform: none; } }
+/* On photos the shadow is drawn round the rolling label, not inside it, so its box never shows */
+html body :is(.hero-explore, .sub-hero-call) .flip > span { text-shadow: none !important; }
+html body :is(.hero-explore, .sub-hero-call) .flip { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 75%)) drop-shadow(0 2px 8px rgb(0 0 0 / 55%)); }
+@media (hover: hover) {
+  html body .sub-hero:not(.no-media) .sub-hero-call:hover { background: #fff; }
+  html body .sub-hero-call:hover .flip { filter: none; }
+}
+
+/* ---------- Clear glass (owner, December 30 2026: "no frosted white color i just want it to be clear glass"): the scrolled menu bar and the home hero's slider controls are the
+   same glass: nothing in it, no white, no tint, no blur. Only the edges show, bright, with the page bent along them (#nav-lens). Never add a fill or a blur to either ---------- */
+html body .hero-bar { bottom: 22px; }
+html body .hero-bar { isolation: auto; }
+html body .hero-bar::before { content: none; }
+html body .hero-bar > :not(.glass-lens) { position: relative; z-index: 1; }
+/* The pane itself is empty; these are only the light on its rim (components/GlassLens.jsx bends the photo) */
+.glass-lens { position: absolute; z-index: 0; inset: 0 max(10px, calc(var(--gutter) - 24px)); pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%), inset 1.5px 1.5px 1px -0.5px rgb(255 255 255 / 95%), inset -1.5px -1.5px 1px -0.5px rgb(255 255 255 / 80%), inset 0 0 9px 1px rgb(255 255 255 / 30%), 0 10px 30px rgb(0 0 0 / 30%); }
+html body .hero-steps button { padding-block: 20px 20px; }
+@media (max-width: 809px) { html body .hero-bar { bottom: 14px; min-height: 66px; } }
+/* The scrolled bar's words: white over the hero, with the soft top shade behind the glass, dark after it */
+html body .header.is-scrolled:not(.is-open) .header-bar { box-shadow: none; }
+html body .header.is-scrolled.is-over:not(.is-open) .header-bar { color: #fff; }
+html body:has(main :is(.hero, .sub-hero:not(.no-media))) .header.is-over:not(.is-open)::before { opacity: 1; }
+/* After the hero a dark picture can pass under the clear bar: a light edge on the letters alone keeps them readable, and can't be seen on light ground */
+html body .header.is-scrolled:not(.is-open, .is-over) .header-bar :is(.header-links > a, .header-links summary, .header-phone) { text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 5px rgb(255 255 255 / 90%), 0 0 9px rgb(255 255 255 / 70%); }
+html body .header.is-scrolled:not(.is-open, .is-over) .header-toggle { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #fff); }
+/* The same glass behind the service pages' slide bars (owner, December 30 2026) */
+html body .hs-bar { padding: 7px 10px 7px 20px; right: var(--gutter); bottom: 32px; }
+html body .hs-bar > .glass-lens { inset: 0; }
+html body .hs-bar > button { z-index: 1; }
+@media (max-width: 809px) { html body .hs-bar { right: 10px; left: 10px; bottom: 14px; padding: 4px 8px 4px 16px; justify-content: space-between; } html body .hs-bar > button:not(.hs-pause) { flex: 1; width: auto; } }

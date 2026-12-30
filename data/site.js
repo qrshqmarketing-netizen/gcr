@@ -128,7 +128,6 @@ export const HEADER_MENU = [
 ];
 
 export const HERO = {
-  logo: '/images/gcr-logo-bridge.webp', // the gold logo above the headline, transparent WebP of the owner's artwork (December 29 2026)
   badge: 'Golden City Remodeling · General Contractor',
   title: 'Design. Build. Enjoy.', // owner, December 24 2026
   accent: 'Enjoy.', // set in the italic serif (devart8.com idea, December 21 2026); must be the end of the title
@@ -144,8 +143,8 @@ export const HERO = {
     { image: '/images/staircase-oak-black-railing.webp', alt: 'An open oak staircase with a black metal railing beside tall black-framed windows', title: 'Additions', tag: 'Residential', href: '/room-additions/' },
     { image: '/images/bathroom-dark-slate-tub-glass-shower.webp', alt: 'A dark slate bathroom with a white freestanding tub, a glass walk-in shower and a lit wall shelf', title: 'Bathrooms', tag: 'Residential', href: '/bathroom-remodeling/' },
     { image: '/images/adu-detached-charcoal-siding-sloped-roof.webp', alt: 'A detached backyard ADU with charcoal siding, a sloped roof on exposed wood beams and glass doors onto a paver patio at dusk', title: 'ADUs', tag: 'Residential', href: '/adu-garage-conversions/' },
-    { image: '/images/patio-pergola-louvered-fire-pit-palms-dusk.webp', alt: 'A black pergola with wood slats over a sofa and a fire pit on a raised patio with wide steps, among palms at dusk', title: 'Landscape', tag: 'Outdoors', href: '/landscape-hardscape/' },
-    { image: '/images/patio-cover-poolside-lounge-swings.webp', alt: 'A covered wood deck with two sofas and two hanging daybeds, looking down a long pool', title: 'Pools', tag: 'Outdoors', href: '/pools/' },
+    { image: '/images/garden-curved-stone-walls-palm-dusk.webp', alt: 'A garden at dusk with lit curved stone walls, a tall palm, colorful planting and a bed of black, white and tan stones, in front of a tile-roofed home', title: 'Landscape', tag: 'Outdoors', href: '/landscape-hardscape/' },
+    { image: '/images/pool-infinity-spa-hillside-home-dusk.webp', alt: 'A long infinity pool with a spa on a stone terrace, below a two-story stucco and wood home among oak-covered hills at sunset', title: 'Pools', tag: 'Outdoors', href: '/pools/' },
     { image: '/images/stone-wood-home-desert-garden.webp', alt: 'A single-story home with pale stone, warm wood siding, dark metal roof edges and a concrete driveway through a dry garden', title: 'Gallery', tag: 'Gallery', href: '/gallery/' },
   ],
   // The bar under the headline: pick the work and the area, and the estimate form opens with both filled in
@@ -473,6 +472,7 @@ export const PLANNER = {
   points: [
     { icon: 'blueprint', text: 'Pick your project' },
     { icon: 'house-line', text: 'Tell us about your home' },
+    { icon: 'map-pin', text: 'Tell us where it is' },
     { icon: 'handshake', text: 'We call to set up a visit' },
   ],
   button: 'Free Consultation',

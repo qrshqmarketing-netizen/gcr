@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BUSINESS, ESTIMATE, ESTIMATE_FLOW } from '@/data/site';
+import Flip from './Flip';
 
 // The free consultation as four short steps (owner, December 21 2026: "click cta to a free consultation as an onboarding stepper form"), in a
 // native <dialog> over the page (focus stays inside, Escape closes). Mounted once in app/layout.js; it opens for any click on a link to the
@@ -36,7 +37,7 @@ export default function EstimateStepper({ icons = {} }) {
     // A choice made on a service page's planner (the remodel floor plan, the addition's lot, the ADU finder, the kitchen and bathroom planners, the two paint pages, the window planner, the house check, the sign finder, the patio planner, the pattern planner, the roof planner, the siding check, the roof planner, the building planner) starts the notes; a newer one replaces it, typed notes stay
     if (note) {
       const line = note.slice(0, 130);
-      setF((x) => ({ ...x, details: /^(Rooms|Addition|ADU|Kitchen|Bathroom|Walls|Paint|Windows|Retrofit|Foundation|Patio|Pavers|Solar|Siding|Roof|Building): .*/.test(x.details) ? x.details.replace(/^(Rooms|Addition|ADU|Kitchen|Bathroom|Walls|Paint|Windows|Retrofit|Foundation|Patio|Pavers|Solar|Siding|Roof|Building): .*/, () => line) : [line, x.details].filter(Boolean).join('\n') }));
+      setF((x) => ({ ...x, details: /^(Rooms|Addition|ADU|Kitchen|Bathroom|Walls|Paint|Windows|Retrofit|Foundation|Patio|Pavers|Solar|Siding|Roof|Building|Yard): .*/.test(x.details) ? x.details.replace(/^(Rooms|Addition|ADU|Kitchen|Bathroom|Walls|Paint|Windows|Retrofit|Foundation|Patio|Pavers|Solar|Siding|Roof|Building|Yard): .*/, () => line) : [line, x.details].filter(Boolean).join('\n') }));
     }
     if (status === 'sent' || status === 'failed') setStatus('idle');
     setError('');
@@ -60,7 +61,7 @@ export default function EstimateStepper({ icons = {} }) {
       if (!toEstimate && !toContact) return;
       e.preventDefault();
       const q = url.searchParams;
-      open(q.get('service'), [['rooms', 'Rooms'], ['addition', 'Addition'], ['adu', 'ADU'], ['kitchen', 'Kitchen'], ['bathroom', 'Bathroom'], ['walls', 'Walls'], ['paint', 'Paint'], ['windows', 'Windows'], ['retrofit', 'Retrofit'], ['foundation', 'Foundation'], ['patio', 'Patio'], ['pavers', 'Pavers'], ['solar', 'Solar'], ['siding', 'Siding'], ['roof', 'Roof'], ['building', 'Building']].filter(([k]) => q.get(k)).map(([k, name]) => `${name}: ${q.get(k)}`)[0]);
+      open(q.get('service'), [['rooms', 'Rooms'], ['addition', 'Addition'], ['adu', 'ADU'], ['kitchen', 'Kitchen'], ['bathroom', 'Bathroom'], ['walls', 'Walls'], ['paint', 'Paint'], ['windows', 'Windows'], ['retrofit', 'Retrofit'], ['foundation', 'Foundation'], ['patio', 'Patio'], ['pavers', 'Pavers'], ['solar', 'Solar'], ['siding', 'Siding'], ['roof', 'Roof'], ['building', 'Building'], ['yard', 'Yard'], ['pool', 'Pool']].filter(([k]) => q.get(k)).map(([k, name]) => `${name}: ${q.get(k)}`)[0]);
     };
     const onEvent = (e) => open(e.detail?.service);
     document.addEventListener('click', onClick);
@@ -203,7 +204,7 @@ export default function EstimateStepper({ icons = {} }) {
                 Thank you, {f.name.trim().split(' ')[0]}. <em>Your request is on its way.</em>
               </h2>
               <p>We’ll call you to arrange a time to visit and look at your {f.service.toLowerCase()} project. If it’s urgent, call us at <a href={BUSINESS.tel}>{BUSINESS.phone}</a>.</p>
-              <button type="button" className="btn btn-dark" onClick={close}>Close</button>
+              <button type="button" className="btn btn-dark" onClick={close}><Flip text="Close" /></button>
             </div>
           ) : (
             <form className="est-body" onSubmit={next} noValidate key={step} data-dir={dir}>
@@ -282,9 +283,9 @@ export default function EstimateStepper({ icons = {} }) {
 
               {step > 0 && (
                 <div className="est-nav">
-                  <button type="button" className="est-back" onClick={() => go(step - 1)}>Back</button>
+                  <button type="button" className="est-back" onClick={() => go(step - 1)}><Flip text="Back" /></button>
                   <button type="submit" className="btn btn-dark" disabled={status === 'sending'}>
-                    {step < STEPS.length - 1 ? 'Continue' : status === 'sending' ? 'Sending…' : 'Request my free consultation'}
+                    <Flip text={step < STEPS.length - 1 ? 'Continue' : status === 'sending' ? 'Sending…' : 'Request my free consultation'} />
                   </button>
                 </div>
               )}

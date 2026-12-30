@@ -1,16 +1,13 @@
 // Small inline SVGs: the logo, arrows, stars, plus signs and one line icon per service.
 
-// The mark is the owner's gold bridge tower with a house in its arch (public/images/gcr-logo-bridge-small.webp), a CSS background in app/globals.css.
+// The owner's full logo (December 30 2026): the gold bridge tower with "Golden City Remodeling" beside it, transparent WebP.
+// Sizes are in app/globals.css, "Full logo".
 
 export function Logo({ className = '' }) {
   return (
     <span className={`logo ${className}`}>
-      <span className="logo-mark" aria-hidden="true" />
-      <span className="logo-text">
-        Golden City <span>Remodeling</span>
-      </span>
-      {/* The short name, shown instead in the header bar on phones (app/globals.css, "Phone header logo") */}
-      <span className="logo-short" aria-hidden="true">GCR</span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="logo-full" src="/images/gcr-logo-full-small.webp" width={840} height={348} alt="Golden City Remodeling" />
     </span>
   );
 }

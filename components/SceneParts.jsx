@@ -12,7 +12,7 @@ export function Beside({ dir, name, items, ms, what, children, flip, className =
   const t = useTour(items.length, ms);
   return (
     <div className={`sd3-beside ${flip ? 'sd3-flip' : ''} ${className}`} ref={t.ref}>
-      <PaverScene dir={dir} name={name} pic={`${name}-${t.now}`} state={t.now} held={t.held} onLive={t.onLive} className="pv3-frame">
+      <PaverScene dir={dir} name={name} pic={`${name}-${t.now}`} state={t.now} held={t.held} onLive={t.onLive} className="pv3-frame" data-step={t.now}>
         {t.moving ? <Pause held={t.held} what={what} onClick={t.toggle} /> : null}
       </PaverScene>
       <div>
@@ -36,7 +36,7 @@ export function Row({ dir, name, items, ms, what, label }) {
   const t = useTour(items.length, ms);
   return (
     <div className="sd3-row" ref={t.ref}>
-      <PaverScene dir={dir} name={name} pic={`${name}-${t.now}`} state={t.now} held={t.held} onLive={t.onLive} className="pv3-garden">
+      <PaverScene dir={dir} name={name} pic={`${name}-${t.now}`} state={t.now} held={t.held} onLive={t.onLive} className="pv3-garden" data-step={t.now}>
         {t.moving ? <Pause held={t.held} what={what} onClick={t.toggle} /> : null}
       </PaverScene>
       <ol role="list" aria-label={label} style={{ '--n': items.length }}>
