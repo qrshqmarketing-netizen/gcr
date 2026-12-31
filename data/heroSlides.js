@@ -8,7 +8,7 @@ const SLIDES = {
   '/services/': 'stone-wood-home-desert-garden kitchen-cream-marble-island-garden-doors adu-detached-white-stucco-stone-cedar pool-fountain-jets-fire-pit-home-dusk bathroom-terracotta-plaster-curved-tile-shower',
 
   '/residential-remodeling/': 'hillside-home-pool-golden-gate-dusk kitchen-charcoal-marble-island-linen-curtains staircase-oak-black-railing living-room-kitchen-vaulted bathroom-brick-wall-black-marble-double-vanity',
-  '/room-additions/': 'room-addition-sunroom-dining-oak-beams room-addition-primary-suite-desert-view room-addition-covered-outdoor-living-pool living-room-open-to-deck living-room-tall-black-windows',
+  '/room-additions/': 'room-addition-sunroom-dining-oak-beams room-addition-primary-suite-desert-view room-addition-covered-outdoor-living-pool living-room-tall-black-windows',
   '/adu-garage-conversions/': 'adu-detached-charcoal-siding-sloped-roof adu-detached-white-stucco-stone-cedar adu-detached-dark-wood-folding-doors adu-metal-roof-front-door-garden adu-backyard-wood-stucco',
   '/kitchen-remodeling/': 'kitchen-walnut-bronze-island-steel-doors kitchen-charcoal-marble-island-linen-curtains kitchen-cream-marble-island-garden-doors kitchen-greige-walnut-marble-range-hood kitchen-white-shaker-navy-island',
   '/bathroom-remodeling/': 'bathroom-terracotta-plaster-curved-tile-shower bathroom-brick-wall-black-marble-double-vanity bathroom-dark-slate-tub-glass-shower bathroom-stone-wall-tub-glass-shower bathroom-walnut-double-vanity-marble',

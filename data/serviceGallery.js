@@ -33,7 +33,6 @@ const LINES = {
   'kitchen-oak-island-skylights': ["Light from above", "Skylights reach the middle of a kitchen, where windows can’t."],
   'home-pool-covered-patio-dusk': ["A covered patio", "The roof carries on past the wall, so dinner can move outside."],
   'room-addition-two-story-home': ["A second story that belongs", "We match the lines of the house so new and old agree."],
-  'living-room-open-to-deck': ["Doors that disappear", "Wide sliding doors turn the deck into another room."],
   'living-room-skylight-garden-window': ["A window to sit beside", "We place the glass where people already like to be."],
   'living-room-tall-black-windows': ["Tall black frames", "Slim dark frames draw the garden like a picture."],
   'home-pool-fire-pit-dusk': ["Rooms that face the yard", "We plan an addition from the yard as well as from the inside."],
@@ -49,9 +48,7 @@ const LINES = {
   'cedar-metal-pavilion-pool-deck': ["Walls of glass", "Glass on two sides keeps a compact room open to the yard."],
   'kitchen-oak-black-stone-island': ["Black stone, pale oak", "A dark island anchors a bright room."],
   'kitchen-marble-island-skylights': ["Marble under two skylights", "We line the skylights up with the island below."],
-  'kitchen-black-island-garden-windows': ["Cook facing the garden", "Windows on two sides keep dark cabinets from feeling heavy."],
   'oak-kitchen': ["Light oak and brass", "Two pendants mark the island without closing it in."],
-  'kitchen-oak-bar-picture-window': ["A bar at the window", "A long counter turns a wide window into a place to sit."],
   'kitchen-marble-waterfall-island-dark-oak': ["Stone to the floor", "The marble runs down to the floor, so the island reads as one block."],
   'kitchen-green-cabinets-marble-island': ["Deep green and brass", "A strong cabinet color sits well beside a veined stone."],
   'bathroom-glass-shower-arabesque-tile-double-vanity': ["Clear glass, patterned tile", "A glass corner lets one tiled wall carry the room."],
@@ -65,7 +62,6 @@ const LINES = {
   'charcoal-siding-home-backyard': ["Charcoal at dusk", "A dark wall lets the lit windows do the work."],
   'black-siding-home-wood-garage': ["Black, warmed by wood", "A wood door keeps a black house friendly."],
   'stucco-at-dusk': ["Smooth stucco", "Evening light shows how even a wall is."],
-  'lifetime-paint': ["Ivory around the arch", "A pale wall sets off an oak door and a clay tile roof."],
   'window-replacement': ["Black frames, open wide", "Casements swing out and catch the breeze."],
   'staircase-gold-pendants': ["Light down the stairwell", "A row of pendants leads the eye up."],
   'wood-clad-home-pool-glass-doors': ["Glass to the ground", "Full-height doors take the place of a wall."],
@@ -96,7 +92,6 @@ const LINES = {
   'patio-pergola-fire-pit-sunset': ["Paving and fire", "We lay the ground first and build the seating round it."],
   'solar-panel-home': ["Two straight rows", "Panels look best when they follow the roof’s own lines."],
   'solar-panel-aerial': ["From above", "We plan a layout around vents, chimneys and shade."],
-  'charcoal-siding-home-pool': ["Battens over boards", "Narrow upright battens give a long wall some rhythm."],
   'wood-clad-two-story-home': ["Boards that run up", "Upright wood boards make a wall look taller."],
   'cedar-entry': ["Cedar at the entry", "A second material marks the way in."],
 };
@@ -153,7 +148,6 @@ const OWN = {
   '/landscape-hardscape/ ranch-home-pavers-pool-pergola': ["Green between the stones", "Planted joints soften a wide paved patio."],
   '/pools/ glass-corner-home-pool-dusk': ["A pool like a mirror", "Dark water beside the glass doubles the lights of the house."],
   '/pools/ home-pool-covered-patio-dusk': ["A spa at the end", "Setting the spa inside the pool keeps the lines simple."],
-  '/pools/ charcoal-siding-home-pool': ["Stepping stones to the water", "Large pavers in grass lead from the doors to the edge."],
   '/pools/ wood-clad-home-pool-glass-doors': ["A pool with a view", "A small pool can still hold the whole sunset."],
   '/pools/ home-pool-fire-pit-dusk': ["Fire beside the water", "A sunken seat near the pool makes one evening of both."],
   '/adu-garage-conversions/ cedar-metal-pavilion-pool-deck': ["Open on two sides", "Glass on two sides keeps a small home bright."],
@@ -163,12 +157,12 @@ const OWN = {
 const PAGES = {
   '/roofing/': ["Roofs, close up and from above.", "close up and from above.", 'roof-charcoal-shingle-stone-stucco-home roof-clay-tile-spanish-courtyard-home roof-shingle-cream-stucco-pool-home r:family-home-tile r:commercial-shingles'],
   '/residential-remodeling/': ["Whole homes, room by room.", "room by room.", 'hillside-home-pool-golden-gate-dusk kitchen-cream-marble-island-garden-doors stone-wood-home-desert-garden bathroom-brick-wall-black-marble-double-vanity whole-home-remodel-living-room-kitchen staircase-oak-black-railing full-home-remodeling-drone living-room-kitchen-vaulted kitchen-oak-island-skylights'],
-  '/room-additions/': ["Rooms worth adding.", "worth adding.", 'room-addition-sunroom-dining-oak-beams room-addition-primary-suite-desert-view room-addition-covered-outdoor-living-pool kitchen-cream-marble-island-garden-doors room-addition-two-story-home living-room-open-to-deck living-room-skylight-garden-window home-pool-fire-pit-dusk living-room-tall-black-windows living-room-skylight-white-kitchen'],
+  '/room-additions/': ["Rooms worth adding.", "worth adding.", 'room-addition-sunroom-dining-oak-beams room-addition-primary-suite-desert-view room-addition-covered-outdoor-living-pool kitchen-cream-marble-island-garden-doors room-addition-two-story-home living-room-skylight-garden-window home-pool-fire-pit-dusk living-room-tall-black-windows living-room-skylight-white-kitchen'],
   '/adu-garage-conversions/': ["Small homes, beautifully made.", "beautifully made.", 'adu-detached-charcoal-siding-sloped-roof adu-detached-white-stucco-stone-cedar adu-detached-dark-wood-folding-doors adu-metal-roof-front-door-garden adu-backyard-patio-olive-tree adu-backyard-wood-stucco adu-pergola backyard-studio-wood-black-metal cedar-metal-pavilion-pool-deck'],
-  '/kitchen-remodeling/': ["Kitchens to linger in.", "to linger in.", 'kitchen-greige-walnut-marble-range-hood kitchen-charcoal-marble-island-linen-curtains kitchen-walnut-bronze-island-steel-doors kitchen-cream-marble-island-garden-doors kitchen-white-shaker-navy-island kitchen-charcoal-marble-island-garden-window kitchen-marble-waterfall-island-dark-oak kitchen-green-cabinets-marble-island kitchen-oak-black-stone-island kitchen-marble-island-skylights kitchen-black-island-garden-windows kitchen-oak-bar-picture-window kitchen-oak-island-skylights living-room-skylight-white-kitchen'],
+  '/kitchen-remodeling/': ["Kitchens to linger in.", "to linger in.", 'kitchen-greige-walnut-marble-range-hood kitchen-charcoal-marble-island-linen-curtains kitchen-walnut-bronze-island-steel-doors kitchen-cream-marble-island-garden-doors kitchen-white-shaker-navy-island kitchen-charcoal-marble-island-garden-window kitchen-marble-waterfall-island-dark-oak kitchen-green-cabinets-marble-island kitchen-oak-black-stone-island kitchen-marble-island-skylights kitchen-oak-island-skylights living-room-skylight-white-kitchen'],
   '/bathroom-remodeling/': ["Bathrooms with a quiet kind of luxury.", "quiet kind of luxury.", 'bathroom-terracotta-plaster-curved-tile-shower bathroom-brick-wall-black-marble-double-vanity bathroom-dark-slate-tub-glass-shower bathroom-black-tub-floating-vanity bathroom-glass-shower-arabesque-tile-double-vanity bathroom-marble-walk-in-shower-white-vanity bathroom-stone-wall-tub-glass-shower bathroom-walnut-double-vanity-marble bathroom-remodel-tub-walk-in-shower bathroom-oak-vanity-marble-glass-shower-tub bathroom-remodeling-vanity'],
   '/landscape-hardscape/': ["Yards worth staying out for.", "staying out for.", 'garden-curved-stone-walls-palm-dusk pool-fountain-jets-fire-pit-home-dusk pool-infinity-spa-hillside-home-dusk patio-cover-wood-ceiling-outdoor-kitchen-dusk patio-pergola-louvered-fire-pit-palms-dusk ranch-home-pavers-pool-pergola paver-patio patio-pergola-fire-pit-sunset stone-wood-home-desert-garden paver-driveway'],
-  '/pools/': ["Water, stone and evening light.", "evening light.", 'pool-infinity-spa-hillside-home-dusk pool-fountain-jets-fire-pit-home-dusk patio-cover-poolside-lounge-swings glass-corner-home-pool-dusk home-pool-covered-patio-dusk charcoal-siding-home-pool wood-clad-home-pool-glass-doors home-pool-fire-pit-dusk'],
+  '/pools/': ["Water, stone and evening light.", "evening light.", 'pool-infinity-spa-hillside-home-dusk pool-fountain-jets-fire-pit-home-dusk patio-cover-poolside-lounge-swings glass-corner-home-pool-dusk home-pool-covered-patio-dusk wood-clad-home-pool-glass-doors home-pool-fire-pit-dusk'],
 };
 
 const BY_NAME = Object.fromEntries(GALLERY_PHOTOS.map((p) => [p.src.slice(8, -5), p]));
