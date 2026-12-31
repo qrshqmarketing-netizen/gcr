@@ -8,7 +8,7 @@ const KNOWN = new Set(PATHS);
 export function proxy(request) {
   let path = request.nextUrl.pathname;
   if (!path.endsWith('/')) path += '/';
-  if (path === '/' || path === '/mcp/' || path === '/mcp/server-card/' || KNOWN.has(path)) return NextResponse.next();
+  if (path === '/' || path === '/mcp/' || path === '/mcp/server-card/' || path.startsWith('/v1/') || KNOWN.has(path)) return NextResponse.next();
   return NextResponse.rewrite(new URL('/_missing/', request.url), { status: 404 });
 }
 

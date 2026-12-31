@@ -121,6 +121,7 @@ export function llmsTxt() {
     '## For AI agents',
     '',
     `- [MCP server](${url('/mcp/')}): Connect here (streamable HTTP, no sign-in) for tools: business information, services, site search, page text, service area, design photos, and a free consultation request sent with the person’s consent. Found from ${url('/.well-known/ai-catalog.json')}.`,
+    `- [OpenAPI file](${url('/openapi.json')}): The same tools as plain web addresses, no key: GET to look things up, one POST to request a consultation with the person’s consent.`,
     `- [Open Knowledge Format bundle](${url('/okf/index.md')}): The company and every service as Markdown concepts with frontmatter, including each page’s FAQs.`,
     `- [Everything in one file](${url('/llms-full.txt')}): The full text of every service page and article.`,
     `- [Blog feed](${url('/feed.xml')}): RSS, newest first.`,
