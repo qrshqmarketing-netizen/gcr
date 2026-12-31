@@ -2,7 +2,7 @@ import Anchor from '@/components/Anchor';
 import { markdownFor } from '@/data/knowledge';
 import Image from '@/components/Img';
 import { altOf } from '@/data/alt';
-import { notFound } from 'next/navigation';
+import Missing from '@/components/Missing';
 import Blocks, { makeLinker } from '@/components/Blocks';
 import { AreaCards } from '@/components/ServiceParts';
 import { heroOne } from '@/data/heroSlides';
@@ -17,6 +17,7 @@ import LandscapePage from '@/components/LandscapePage';
 import PoolsPage from '@/components/PoolsPage';
 import KitchenPage from '@/components/KitchenPage';
 import RemodelPage from '@/components/RemodelPage';
+import '../globals.css';
 import RemodelIcon, { iconForPath } from '@/components/RemodelIcon';
 import { SHOWN_PHOTOS } from '@/data/gallery';
 import { PAGES } from '@/data/pages';
@@ -101,7 +102,7 @@ const firstImage = (page) => [...page.intro, ...page.sections.flatMap((s) => s.b
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const f = find(slug);
-  if (!f) return {};
+  if (!f) return { title: 'Page not found', robots: { index: false }, alternates: {} };
   const image = f.kind === 'page' ? f.page.image || firstImage(f.page) : f.kind === 'post' ? f.post.image : f.meta.image;
   return {
     title: { absolute: f.meta.title },
@@ -266,7 +267,7 @@ function Post({ post, crumbs }) {
 export default async function Page({ params }) {
   const { slug } = await params;
   const f = find(slug);
-  if (!f) notFound();
+  if (!f) return <Missing />;
   const crumbs = crumbsFor(f);
   const ld = <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(f, crumbs)).replace(/</g, '\\u003c') }} />;
 

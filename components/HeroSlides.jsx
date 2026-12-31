@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import GlassLens from './GlassLens';
 import HeroPhoto from './HeroPhoto';
 import useSlideWipe from './useSlideWipe';
+import { afterLoad } from '@/lib/wake';
 
 const SLIDE_MS = 6500;
-const SIZES = '(min-width: 1200px) 115vw, (min-width: 810px) 160vw, 260vw';
+const SIZES = '(min-width: 1200px) 115vw, (min-width: 810px) 130vw, 200vw';
 
 // The photos behind a service page's heading (data/heroSlides.js), each wiping in from the left. Each photo grows a little while it shows. The
 // first is in the page from the start; the next is fetched once the page has loaded, then each one a slide ahead (all of them when the bars are reached for). It stops while the
@@ -25,9 +26,9 @@ export default function HeroSlides({ photos }) {
   useEffect(() => {
     setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const go = () => setReady(true);
-    if (document.readyState === 'complete') { const t = setTimeout(go, 600); return () => clearTimeout(t); }
-    window.addEventListener('load', go, { once: true });
-    return () => window.removeEventListener('load', go);
+    let gone = false;
+    afterLoad().then(() => { if (!gone) go(); });
+    return () => { gone = true; };
   }, []);
 
   useEffect(() => { spent.current = 0; setFar((f) => Math.max(f, active + 1)); }, [active]);

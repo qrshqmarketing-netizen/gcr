@@ -6,9 +6,10 @@ import { BUSINESS, ESTIMATE, ESTIMATE_FLOW } from '@/data/site';
 import { mailRequest } from '@/lib/mailRequest';
 import Flip from './Flip';
 import MailNext from './MailNext';
+import RemodelIcon from './RemodelIcon';
 
 // The free consultation as four short steps (owner, December 21 2026: "click cta to a free consultation as an onboarding stepper form"), in a
-// native <dialog> over the page (focus stays inside, Escape closes). Mounted once in app/layout.js; it opens for any click on a link to the
+// native <dialog> over the page (focus stays inside, Escape closes). Fetched and mounted by components/EstimateLauncher.jsx (app/layout.js) the first time it is wanted; it opens for any click on a link to the
 // estimate page or to #contact (plain left clicks only, so a new tab still works), and for the hero finder's 'estimate:open' event. Without
 // JavaScript those links simply go to the estimate page and its form. The answers go to /api/contact as one message; like the contact form,
 // it only says "sent" when the server says the email went out, and otherwise opens the visitor's email app with the request filled in (lib/mailRequest.js).
@@ -19,7 +20,9 @@ const EMPTY = { service: '', property: '', timing: '', details: '', place: '', c
 // A service name, a ?service= value or a page address -> one of the step's choices
 const serviceFor = (key) => (key ? F.services.find((s) => s.value === key || s.match.includes(key))?.value || '' : '');
 
-export default function EstimateStepper({ icons = {} }) {
+const icons = Object.fromEntries(F.services.map((s) => [s.icon, <RemodelIcon key={s.icon} name={s.icon} />]));
+
+export default function EstimateStepper({ request }) {
   const dialog = useRef(null);
   const heading = useRef(null);
   const [step, setStep] = useState(0);
@@ -51,30 +54,10 @@ export default function EstimateStepper({ icons = {} }) {
     document.documentElement.classList.add('est-locked');
     setTimeout(() => heading.current?.focus({ preventScroll: true }), 0); // after showModal has focused the first control
   }, [status]);
+  const openRef = useRef(open); openRef.current = open;
 
-  // Open from estimate links and #contact links, and from the hero finder
-  useEffect(() => {
-    const onClick = (e) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = e.target.closest?.('a[href]');
-      if (!a || a.target === '_blank' || a.closest('.est')) return;
-      const url = new URL(a.href, window.location.href);
-      if (url.origin !== window.location.origin) return;
-      const toEstimate = url.pathname === ESTIMATE.href;
-      const toContact = url.hash === '#contact' && url.pathname === window.location.pathname;
-      if (!toEstimate && !toContact) return;
-      e.preventDefault();
-      const q = url.searchParams;
-      open(q.get('service'), [['rooms', 'Rooms'], ['addition', 'Addition'], ['adu', 'ADU'], ['kitchen', 'Kitchen'], ['bathroom', 'Bathroom'], ['walls', 'Walls'], ['paint', 'Paint'], ['windows', 'Windows'], ['retrofit', 'Retrofit'], ['foundation', 'Foundation'], ['patio', 'Patio'], ['pavers', 'Pavers'], ['solar', 'Solar'], ['siding', 'Siding'], ['roof', 'Roof'], ['building', 'Building'], ['yard', 'Yard'], ['pool', 'Pool']].filter(([k]) => q.get(k)).map(([k, name]) => `${name}: ${q.get(k)}`)[0]);
-    };
-    const onEvent = (e) => open(e.detail?.service);
-    document.addEventListener('click', onClick);
-    window.addEventListener('estimate:open', onEvent);
-    return () => {
-      document.removeEventListener('click', onClick);
-      window.removeEventListener('estimate:open', onEvent);
-    };
-  }, [open]);
+  // Every click on an estimate link reaches this through EstimateLauncher, which fetched this file
+  useEffect(() => { if (request) openRef.current(request.service, request.note); }, [request]);
 
   // Move focus to the new step's heading, so screen readers announce it
   useEffect(() => {

@@ -7,7 +7,10 @@ const nextConfig = {
   // Pages on the current site that aren't rebuilt here: the empty projects page, the old ad landing page and the form thank-you pages
   // Every page points AI assistants to the MCP server and the text version of the site
   async headers() {
-    return [{ source: '/:path*', headers: [{ key: 'Link', value: '</openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1", </.well-known/ai-catalog.json>; rel="describedby"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt"' }] }];
+    return [{ source: '/:path*', headers: [{ key: 'Link', value: '</openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json;version=3.1", </.well-known/ai-catalog.json>; rel="describedby"; type="application/ai-catalog+json", </llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt"' }] },
+      // Photos, posters and logos stay in the visitor's browser for 30 days (they used to be asked for again on every page)
+      { source: '/images/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }] },
+    ];
   },
   async redirects() {
     return [
@@ -75,7 +78,11 @@ const nextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
-    qualities: [70, 75, 80],
+    qualities: [65, 70, 75, 80],
+    // Page speed (December 31 2026): no photo is wider than 2,400px, so no larger size is offered; a made picture is kept for a year. So a photo replaced under
+    // the same file name keeps showing the old one: give a new photo a new file name.
+    deviceSizes: [640, 750, 828, 1080, 1280, 1536, 1920, 2400],
+    minimumCacheTTL: 31536000,
     // The photos still live on the current WordPress site. Copy them into public/images and drop this entry before that site is retired.
     remotePatterns: [{ protocol: 'https', hostname: 'gcr-socal.com', port: '', pathname: '/wp-content/uploads/**', search: '' }],
   },

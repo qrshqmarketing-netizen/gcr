@@ -1,3 +1,4 @@
+import './home.css'; // the home page's part of globals.css (scripts/postcss-home.cjs)
 import About from '@/components/About';
 import { Contact, Footer } from '@/components/Contact';
 import Header from '@/components/Header';

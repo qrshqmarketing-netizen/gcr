@@ -2,6 +2,7 @@
 
 import { RawImg } from '@/components/Img';
 import { useEffect, useRef, useState } from 'react';
+import { awake, idle } from '@/lib/wake';
 
 // One 3D scene of the Pavers and Cement page or the Full Home Remodel page (`dir` is the folder of its pictures): a still picture first (`pic`, drawn by the same scene: scripts/scene-posters.mjs), then the live
 // scene over it once it scrolls near; stage.js and the scene's own file are fetched only then. Without WebGL the pictures stay and still follow
@@ -30,6 +31,8 @@ export default function PaverScene({ name, pic = name, state = 0, held = false, 
     const el = box.current; const still = calm(); let gone = false, started = false, seen = false;
     const start = async () => {
       if (started) return; started = true;
+      await awake(6000); if (gone) return; // the picture stands in until the visitor does something, so the scene never slows the first paint
+      await idle(); if (gone) return;
       try {
         const [{ stage }, scene] = await Promise.all([import('./stage'), LOAD[name]()]);
         if (gone) return;
@@ -42,7 +45,7 @@ export default function PaverScene({ name, pic = name, state = 0, held = false, 
         live.current = s; s.set(now.current.state); s.hold(now.current.held); s.show(seen);
       } catch { /* no WebGL here: the pictures stay */ }
     };
-    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); start(); } }, { rootMargin: '600px 0px' });
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); start(); } }, { rootMargin: '400px 0px' });
     const on = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) start(); live.current?.show(seen); }, { rootMargin: '40px 0px' });
     const size = new ResizeObserver(() => live.current?.resize());
     near.observe(el); on.observe(el); size.observe(el);

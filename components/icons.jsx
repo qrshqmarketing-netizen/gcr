@@ -9,7 +9,10 @@ export function Logo({ className = '' }) {
   return (
     <span className={`logo ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <RawImg className="logo-full" src="/images/gcr-logo-full-small.webp" width={840} height={348} alt="Golden City Remodeling" />
+      {/* Two sizes of the same artwork (page speed): the bar's 14 KB one, and the large one at the foot, fetched when it comes near */}
+      {/logo-lg/.test(className)
+        ? <RawImg className="logo-full" src="/images/gcr-logo-foot.webp" width={724} height={300} alt="Golden City Remodeling" loading="lazy" decoding="async" />
+        : <RawImg className="logo-full" src="/images/gcr-logo-bar.webp" width={386} height={160} alt="Golden City Remodeling" />}
     </span>
   );
 }

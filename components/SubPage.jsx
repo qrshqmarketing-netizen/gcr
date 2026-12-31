@@ -61,7 +61,7 @@ export function PageHero({ crumbs, badge, title, text, image, imageAlt, actions 
       </div>
       {slides ? <HeroSlides photos={slides} /> : image ? (
         <div className="sub-hero-media">
-          <HeroPhoto src={image} alt={keywordAlt(kw, imageAlt) || ''} priority sizes="(min-width: 1200px) 115vw, (min-width: 810px) 160vw, 260vw" />
+          <HeroPhoto src={image} alt={keywordAlt(kw, imageAlt) || ''} priority sizes="(min-width: 1200px) 115vw, (min-width: 810px) 130vw, 200vw" />
           <div className="hero-film" aria-hidden="true" />
         </div>
       ) : <div className="hero-film" aria-hidden="true" />}

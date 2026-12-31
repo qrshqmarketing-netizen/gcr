@@ -8,6 +8,7 @@ import Flip from './Flip';
 import GlassLens from './GlassLens';
 import HeroPhoto from './HeroPhoto';
 import useSlideWipe from './useSlideWipe';
+import { afterLoad } from '@/lib/wake';
 
 const SLIDE_MS = 7000;
 
@@ -55,6 +56,12 @@ export default function Hero() {
   const slides = HERO.slides;
   const n = slides.length;
   const wipe = useSlideWipe(active);
+  // Only the first photo is in the page from the start; the next one is fetched once the page has loaded, then always one ahead (all of them when the bar is reached for)
+  const [far, setFar] = useState(0);
+  const ready = useRef(false);
+  useEffect(() => { let gone = false; afterLoad().then(() => { if (!gone) { ready.current = true; setFar((f) => Math.max(f, 1)); } }); return () => { gone = true; }; }, []);
+  useEffect(() => { if (ready.current) setFar((f) => Math.max(f, active + 1)); }, [active]);
+  const all = () => { ready.current = true; setFar(n); };
 
   useEffect(() => { elapsed.current = 0; }, [active]);
 
@@ -68,24 +75,24 @@ export default function Hero() {
     };
   }, [n, active, paused, away]);
 
-  const go = (d) => setActive((a) => (a + d + n) % n);
+  const go = (d) => { all(); setActive((a) => (a + d + n) % n); };
   const onSubmit = (e) => {
     e.preventDefault();
     const q = new URLSearchParams();
     if (service) q.set('service', service);
     // The free consultation steps (components/EstimateStepper.jsx) open over the page when they are there; otherwise go to the estimate page
-    if (document.querySelector('dialog.est')) return void window.dispatchEvent(new CustomEvent('estimate:open', { detail: { service } }));
+    if (document.documentElement.dataset.est) return void window.dispatchEvent(new CustomEvent('estimate:open', { detail: { service } }));
     window.location.href = `${ESTIMATE.href}${q.size ? '?' + q : ''}#contact`;
   };
 
   return (
     <section ref={heroRef} className="hero" id="top" data-paused={paused || away} aria-roledescription="carousel" aria-label="Our work">
       <div className="hero-slides">
-        {slides.map((s, i) => (
+        {slides.map((s, i) => (i <= far || i === active ? (
           <div className={'hero-slide' + wipe(i)} key={s.image} aria-hidden={i !== active}>
-            <HeroPhoto src={s.image} alt={s.alt} priority={i === 0} sizes="(max-width: 809px) 370vw, (max-width: 1199px) 200vw, 115vw" />
+            <HeroPhoto src={s.image} alt={s.alt} priority={i === 0} loading="eager" sizes="(max-width: 809px) 260vw, (max-width: 1199px) 160vw, 115vw" />
           </div>
-        ))}
+        ) : null))}
         <div className="hero-film" aria-hidden="true" />
       </div>
 
@@ -131,7 +138,7 @@ export default function Hero() {
 
       </div>
 
-      <div className="hero-bar" data-paused={paused || away}>
+      <div className="hero-bar" data-paused={paused || away} onPointerEnter={all} onFocus={all}>
         <GlassLens id="hero-lens" />
         <Anchor className="hero-current" href={slides[active].href}>
           <span className="mono">{pad(active + 1)} / {pad(n)}</span>
@@ -140,7 +147,7 @@ export default function Hero() {
         <ol className="hero-steps" style={{ '--n': n }}>
           {slides.map((s, i) => (
             <li key={s.image} className={i === active ? 'on' : i < active ? 'done' : ''}>
-              <button type="button" onClick={() => setActive(i)} aria-label={`Show slide ${i + 1}: ${s.title}`} aria-current={i === active || undefined}>
+              <button type="button" onClick={() => { all(); setActive(i); }} aria-label={`Show slide ${i + 1}: ${s.title}`} aria-current={i === active || undefined}>
                 <span className="mono">
                   {s.title}
                 </span>
