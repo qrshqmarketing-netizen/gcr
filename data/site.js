@@ -116,6 +116,14 @@ export const MENU = [
   { label: 'Contact', href: '/contact-us/' },
 ];
 
+// The moving line of links in the footer (components/FooterTicker.jsx): two lists behind a switch. A service opens its page; a city goes to the office that
+// covers it, right under the line, and lights it up (there are no city pages).
+export const officeId = (city) => `office-${city.toLowerCase().replace(/ /g, '-')}`;
+export const FOOTER_TICKER = [
+  { title: 'Services', links: MENU[0].items.map(({ label, href }) => ({ label, href })) },
+  { title: 'Service areas', links: OFFICES.flatMap((o) => o.nearby.map((c) => ({ label: c, href: `#${officeId(o.city)}`, title: `${c}: covered by our ${o.city} office` }))) },
+];
+
 // The services we provide (owner, December 29 2026): the first three lead the header, the rest sit under "Other Services".
 const services = MENU.find((group) => group.label === 'Services').items;
 const primary = services.slice(0, 3);

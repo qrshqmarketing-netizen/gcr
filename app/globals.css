@@ -3894,3 +3894,61 @@ html body .bento-empty { background: #3c3c3b; border-color: #3c3c3b; }
 html body :is(.form, .est) .mail-next .btn-dark { color: #fff; text-decoration: none; }
 html body :is(.form, .est) .mail-next .mail-copy { width: auto; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: 500 15px/1.4 var(--body); letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .form-done p, .est-done p { overflow-wrap: anywhere; }
+
+/* The footer's moving line of page links (owner, December 31 2026; components/FooterTicker.jsx): dark words on the white footer, light ones in the dark theme. */
+html body .footer .ftk{--ftk-word:#4f4f4d;--ftk-hot:#8a680d;--ftk-rule:rgb(60 60 59 / 14%);padding:34px 0 28px;border-top:1px solid var(--ftk-rule)}
+html body .footer .ftk-bar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+html body .footer .ftk-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:2px;background:rgb(60 60 59 / 9%)}
+html body .footer .ftk-switch:before{content:'';position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);border-radius:2px;background:#fff;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+html body .footer .ftk-switch[data-at="1"]:before{transform:translateX(100%)}
+html body .footer .ftk-switch button{position:relative;min-height:38px;padding:0 18px;border:0;background:none;color:#4f4f4d;font:600 11.5px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:color .3s}
+html body .footer .ftk-switch button[aria-pressed="true"]{color:#26384a}
+html body .footer .ftk-pause{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:#4f4f4d;cursor:pointer}
+html body .footer .ftk-pause svg{width:15px;height:15px}
+html body .footer .ftk :is(button,a):focus-visible{outline:2px solid var(--ftk-hot);outline-offset:-2px}
+html body .footer .ftk-view{display:grid;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+html body .footer .ftk-row{grid-area:1/1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+html body .footer .ftk-row::-webkit-scrollbar{display:none}
+html body .footer .ftk-row.is-on{opacity:1;visibility:visible;transition:opacity .4s}
+html body .footer .ftk-track{display:flex;width:max-content;min-width:100%}
+html body .footer .ftk-list{display:flex;flex:none;align-items:center;margin:0;padding:0;list-style:none}
+html body .footer .ftk-list li{display:flex;align-items:center;margin:0;padding:0;white-space:nowrap}
+html body .footer .ftk-list li:after{content:'';flex:none;width:6px;height:6px;margin:0 clamp(16px,1.8vw,28px);background:var(--ftk-hot);transform:rotate(45deg)}
+html body .footer .ftk-list a{display:flex;align-items:center;min-height:56px;color:var(--ftk-word);font:300 clamp(24px, 2.5vw, 38px)/1.2 var(--display);letter-spacing:-.01em;text-decoration:none;transition:color .25s}
+@media (hover:hover){html body .footer .ftk-list a:hover{color:var(--ftk-hot);opacity:1}html body .footer .ftk-pause:hover{color:var(--ftk-hot)}}
+@media (prefers-reduced-motion:no-preference){
+  html body .footer .ftk-track{animation:ftkRun var(--ftk-time,60s) linear infinite paused}
+  html body .footer .ftk[data-run] .ftk-row.is-on .ftk-track{animation-play-state:running}
+  html body .footer .ftk-row.is-on:is(:hover,:focus-within) .ftk-track{animation-play-state:paused!important}
+}
+@media (prefers-reduced-motion:reduce){html body .footer .ftk-list[aria-hidden],html body .footer .ftk-pause{display:none}html body .footer .ftk :is(a,button),html body .footer .ftk-row,html body .footer .ftk-switch:before{transition:none!important}}
+@keyframes ftkRun{to{transform:translateX(-50%)}}
+@media print{html body .footer .ftk{display:none}}
+html[data-theme='dark'] body .footer .ftk { --ftk-word: rgb(255 246 228 / 76%); --ftk-hot: #e6c26a; --ftk-rule: rgb(255 255 255 / 16%); }
+html[data-theme='dark'] body .footer .ftk-switch { background: rgb(255 255 255 / 12%); }
+html[data-theme='dark'] body .footer :is(.ftk-switch button[aria-pressed='false'], .ftk-pause) { color: rgb(255 246 228 / 80%); }
+html body .ft-offices li { scroll-margin-top: 40vh; }
+html body .ft-offices li:target { outline: 2px solid var(--dh-gold); outline-offset: 4px; }
+
+/* Scroll motion (owner, December 31 2026, after a freight company's site): plain CSS tied to the scroll, no script; browsers without it and reduced motion show
+   everything as it stands. The lead text under a heading fills with its color line by line as it comes up; the outline words behind headings glide sideways. */
+@supports (animation-timeline: view()) and (background-clip: text) {
+  @media (prefers-reduced-motion: no-preference) {
+    html body .fill { view-timeline: --fill block; }
+    html body .fill > span {
+      background: linear-gradient(90deg, currentColor 0 47%, var(--dh-gold) 50%, color-mix(in srgb, currentColor 42%, transparent) 54%) 100% 0 / 220% 100% no-repeat;
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      animation: fillText linear both; animation-timeline: --fill; animation-range: entry 40% cover 48%;
+    }
+    html body .fill > span a { -webkit-text-fill-color: currentColor; }
+  }
+}
+@keyframes fillText { from { background-position: 100% 0; } to { background-position: 0 0; } }
+html body main { overflow-x: clip; }
+html body main section:is(.about, .testimony, .contact) { overflow: clip; } /* not hidden: that would make the section the thing that scrolls */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html body [data-ghost]::before { animation: ghostGlide linear both; animation-timeline: view(block); }
+  }
+}
+@keyframes ghostGlide { from { transform: translateX(26%); } to { transform: translateX(-26%); } }

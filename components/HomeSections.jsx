@@ -59,7 +59,7 @@ export function ServiceGrid() {
         <div className="offer-head">
           <p className="eyebrow center">{SERVICES.badge}</p>
           <h2 className="h2" id="offer-title" data-ghost="Services"><Accent text={SERVICES.gridTitle} accent={SERVICES.gridAccent} /></h2>
-          <p className="lead">{SERVICES.gridText}</p>
+          <p className="lead fill"><span>{SERVICES.gridText}</span></p>
         </div>
         <ul className="offer-grid">
           {SERVICES.cards.map((c, i) => (

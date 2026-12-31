@@ -15,7 +15,7 @@ export default function About() {
           <div>
             <p className="eyebrow">{ABOUT.badge}</p>
             <h2 className="h2 about-title" data-ghost="About" data-split><Accent text={ABOUT.title} accent={ABOUT.accent} /></h2>
-            <p className="ruled">{ABOUT.text}</p>
+            <p className="ruled fill"><span>{ABOUT.text}</span></p>
             <p>{ABOUT.text2}</p>
           </div>
           <div className="welcome-photo" data-image-reveal="">

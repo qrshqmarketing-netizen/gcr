@@ -1,7 +1,8 @@
 import Anchor from '@/components/Anchor';
 import Image from '@/components/Img';
 import { altOf } from '@/data/alt';
-import { BUSINESS, CONTACT, ESTIMATE, HOME, MENU, OFFICES, REVIEWS } from '@/data/site';
+import { BUSINESS, CONTACT, ESTIMATE, FINANCING_URL, HOME, MENU, OFFICES, REVIEWS, FOOTER_TICKER, officeId } from '@/data/site';
+import FooterTicker from './FooterTicker';
 import ContactForm from './ContactForm';
 import { Logo, SocialIcon } from './icons';
 import Flip from './Flip';
@@ -47,7 +48,7 @@ export function Offices() {
       {OFFICES.map((o) => {
         const where = `${o.street}, ${o.city}, ${o.region} ${o.zip}`;
         return (
-          <li key={o.name}>
+          <li key={o.name} id={officeId(o.city)}>
             <h3>{o.city}</h3>
             <address>{o.street}<br />{o.city}, {o.region} {o.zip}</address>
             <p>
@@ -62,11 +63,9 @@ export function Offices() {
 }
 
 // The footer (December 11 2026 design, after formed.framer.media): black, split by hairlines into columns: the logo with a line about the
-// company, the social links and the estimate button; the main menu groups as large links; the contact lines and hours; then the pages of each
-// group, the small print and, last, the full name in large letters that rise one by one (owner, December 29 2026: "below the copyright").
+// company, the social links and the estimate button; the main menu groups as large links; the contact lines and hours; then the moving line of service and city links, the small print and, last, the full name in large letters that rise one by one (owner, December 29 2026: "below the copyright").
 const NAME = BUSINESS.name.split(' ').map((text, i, all) => ({ text, at: all.slice(0, i).join('').length }));
 export function Footer({ year }) {
-  const groups = MENU.filter((g) => g.items);
   return (
     <footer className="footer">
       <div className="container">
@@ -102,6 +101,12 @@ export function Footer({ year }) {
               <li>
                 <Anchor href="/blogs/">Blog</Anchor>
               </li>
+              <li>
+                <Anchor href="/careers/">Careers</Anchor>
+              </li>
+              <li>
+                <Anchor href={FINANCING_URL} target="_blank" rel="noopener">Financing</Anchor>
+              </li>
             </ul>
           </nav>
           <div className="footer-side">
@@ -117,25 +122,10 @@ export function Footer({ year }) {
             </div>
           </div>
         </div>
+        <FooterTicker lists={FOOTER_TICKER} />
         <div className="ft-where">
           <h2>Our offices</h2>
           <Offices />
-        </div>
-        <div className="footer-cols">
-          {groups.map((g) => (
-            <nav key={g.label} aria-label={g.label}>
-              <h2>{g.label}</h2>
-              <ul>
-                {g.items.map((item) => (
-                  <li key={item.href}>
-                    <Anchor href={item.href} {...(item.external ? { target: '_blank', rel: 'noopener' } : {})}>
-                      {item.label}
-                    </Anchor>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
         </div>
         <div className="footer-bottom">
           <p>

@@ -13,7 +13,7 @@ export function Head({ s, id, light = false, left = false, ghost }) {
     <div className={left ? 'rm-head' : 'offer-head'}>
       <p className={'eyebrow' + (light ? ' light' : '') + (left ? '' : ' center')}>{s.badge}</p>
       <h2 className="h2" id={id} data-ghost={ghost}><Accent text={s.title} accent={s.accent} /></h2>
-      {s.text ? <p className="lead">{s.text}</p> : null}
+      {s.text ? <p className="lead fill"><span>{s.text}</span></p> : null}
     </div>
   );
 }
