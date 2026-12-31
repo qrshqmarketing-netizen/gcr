@@ -43,7 +43,6 @@ const TITLES = {
   'kitchen-marble-island-skylights': 'Skylight kitchen',
   'kitchen-black-island-garden-windows': 'Garden window kitchen',
   'kitchen-green-cabinets-marble-island': 'Green and marble kitchen',
-  'kitchen-black-oak-hanging-shelf': 'Black and oak kitchen',
   'oak-kitchen': 'Light oak kitchen',
   'kitchen-oak-bar-picture-window': 'Picture window kitchen',
   'kitchen-oak-island-skylights': 'White stone island kitchen',
@@ -81,7 +80,6 @@ const TITLES = {
   'garden-lounge': 'White patio cover',
   'paver-path': 'Garden path',
   'paver-patio': 'Paver patio',
-  'concrete-paver-driveway-grass-joints': 'Concrete paver driveway',
   'patio-pergola-fire-pit-sunset': 'Patio with a fire pit',
   'commercial-warehouse-office-corner-dusk': 'Warehouse and offices',
   'commercial-office-reception-brick-loft': 'Office reception',
@@ -123,10 +121,6 @@ export const GALLERY = {
           p('glass-corner-home-pool-dusk', 2000, 1125, 'A single-story home with a glass corner and a deep wood overhang beside a pool at dusk'),
         ],
         [
-          p('charcoal-siding-home-pool', 1900, 828, 'The back of a charcoal two-story home with its doors open to a lawn and pool'),
-          p('cedar-entry', 760, 504, 'A white two-story home with cedar siding above the entry and a front garden of native plants'),
-        ],
-        [
           p('wood-clad-two-story-home', 2000, 1125, 'A two-story home with vertical wood siding and wide windows at dusk'),
           p('ranch-home-deck-fire-pit', 2000, 1125, 'The back of a ranch home at sunset, with a deck, a sunken fire pit and a pool'),
         ],
@@ -139,6 +133,7 @@ export const GALLERY = {
         ],
         [
           p('black-siding-home-wood-garage', 1902, 827, 'A single-story home with black vertical siding and a wood garage door at sunset'),
+          p('cedar-entry', 760, 504, 'A white two-story home with cedar siding above the entry and a front garden of native plants'),
         ],
         [
           p('home-pool-covered-patio-dusk', 2000, 1125, 'A two-story home with a covered patio and a long pool at dusk'),
@@ -153,7 +148,6 @@ export const GALLERY = {
           p('full-home-remodeling-drone', 2048, 1152, 'A white and black two-story home with a pool, seen from above'),
         ],
         [
-          p('lifetime-paint', 1536, 1024, 'Ivory stucco around an arched oak entry beneath a clay tile roof'),
           p('glass-wall-home-wood-deck', 2000, 1125, 'A home with floor-to-ceiling windows and sliding glass doors onto a wood deck at dusk'),
         ],
         [
@@ -186,16 +180,11 @@ export const GALLERY = {
           p('kitchen-marble-island-skylights', 2000, 1125, 'A kitchen with oak and white cabinets and a marble island under two skylights'),
         ],
         [
-          p('kitchen-black-island-garden-windows', 2000, 1125, 'An open kitchen with dark cabinets, a long island and a wood dining table by garden windows'),
           p('kitchen-green-cabinets-marble-island', 2000, 1125, 'A kitchen with dark green cabinets, a veined marble island, woven leather stools and three brass pendant lights'),
         ],
         [
-          p('kitchen-black-oak-hanging-shelf', 1902, 827, 'A black and oak kitchen with a long island, wood stools and a hanging shelf'),
-          p('oak-kitchen', 760, 504, 'A light oak kitchen with a stone island and two brass pendant lights'),
-        ],
-        [
-          p('kitchen-oak-bar-picture-window', 1902, 827, 'A black and oak kitchen beside a wide picture window with a garden view'),
           p('kitchen-oak-island-skylights', 2000, 1125, 'A kitchen with oak cabinets, a white stone island and two skylights'),
+          p('oak-kitchen', 760, 504, 'A light oak kitchen with a stone island and two brass pendant lights'),
         ],
         [
           p('kitchen-walnut-shaker-marble-island', 1902, 827, 'A kitchen with brown wood cabinets, brass handles, white marble counters and an island under two pendant lights'),
@@ -218,9 +207,6 @@ export const GALLERY = {
         ],
         [
           p('staircase-oak-black-railing', 2000, 1125, 'An open oak staircase with a black metal railing beside tall black-framed windows'),
-        ],
-        [
-          p('living-room-open-to-deck', 1899, 828, 'A living room with a fireplace, its sliding doors open to a covered deck'),
           p('window-replacement', 1536, 1024, 'A living room corner with black-framed windows open to a garden'),
         ],
         [
@@ -328,7 +314,6 @@ export const GALLERY = {
         [
           p('paver-path', 1536, 1024, 'Rectangular concrete pavers with a dark border along a garden path'),
           p('paver-patio', 1536, 1024, 'A patio of large pale pavers with wood lounge chairs and garden beds'),
-          p('concrete-paver-driveway-grass-joints', 2000, 1333, 'A driveway of large concrete pavers with grass between them, leading to a wood garage door'),
         ],
         [
           p('patio-pergola-fire-pit-sunset', 1902, 827, 'A wood pergola on a patio with a fire pit and a deck at sunset'),
@@ -371,6 +356,19 @@ export const GALLERY = {
           p('solar-panel-home', 1672, 941, 'Two rows of solar panels on the shingle roof of a single-story stucco home'),
           p('solar-panel-aerial', 1536, 1024, 'Rooftop solar panels above a landscaped backyard, seen from the air'),
           p('solar-panel-detail', 1536, 1024, 'Black solar panels on a shingle roof, close up'),
+        ],
+      ],
+    },
+    {
+      hidden: true, // taken off /gallery/ (owner, December 31 2026); still used on the service pages, which read their size and description here
+      id: 'off-gallery', label: 'Off the gallery', title: 'Off the gallery.', accent: 'gallery.', text: '', href: '/services/', link: 'Services',
+      rows: [
+        [
+          p('charcoal-siding-home-pool', 1900, 828, 'The back of a charcoal two-story home with its doors open to a lawn and pool'),
+          p('lifetime-paint', 1536, 1024, 'Ivory stucco around an arched oak entry beneath a clay tile roof'),
+          p('kitchen-black-island-garden-windows', 2000, 1125, 'An open kitchen with dark cabinets, a long island and a wood dining table by garden windows'),
+          p('kitchen-oak-bar-picture-window', 1902, 827, 'A black and oak kitchen beside a wide picture window with a garden view'),
+          p('living-room-open-to-deck', 1899, 828, 'A living room with a fireplace, its sliding doors open to a covered deck'),
         ],
       ],
     },
