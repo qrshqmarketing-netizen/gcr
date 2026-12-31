@@ -13,7 +13,7 @@ const SLIDES = {
   '/kitchen-remodeling/': 'kitchen-walnut-bronze-island-steel-doors kitchen-charcoal-marble-island-linen-curtains kitchen-cream-marble-island-garden-doors kitchen-greige-walnut-marble-range-hood kitchen-white-shaker-navy-island',
   '/bathroom-remodeling/': 'bathroom-terracotta-plaster-curved-tile-shower bathroom-brick-wall-black-marble-double-vanity bathroom-dark-slate-tub-glass-shower bathroom-stone-wall-tub-glass-shower bathroom-walnut-double-vanity-marble',
   '/landscape-hardscape/': 'garden-curved-stone-walls-palm-dusk pool-fountain-jets-fire-pit-home-dusk patio-pergola-louvered-fire-pit-palms-dusk patio-cover-wood-ceiling-outdoor-kitchen-dusk ranch-home-pavers-pool-pergola',
-  '/pools/': 'pool-infinity-spa-hillside-home-dusk pool-fountain-jets-fire-pit-home-dusk patio-cover-poolside-lounge-swings home-pool-covered-patio-dusk glass-corner-home-pool-dusk',
+  '/pools/': 'pool-infinity-spa-hillside-home-dusk pool-fire-bowls-stone-water-wall-spa-dusk pool-tanning-ledge-loungers-valley-view-dusk pool-boulder-waterfall-stepping-stones-pavilion pool-raised-tile-spa-sheer-waterfall-dusk',
 
   '/roofing/': 'roof-charcoal-shingle-stone-stucco-home roof-clay-tile-spanish-courtyard-home roof-shingle-cream-stucco-pool-home pool-fountain-jets-fire-pit-home-dusk room-addition-two-story-home',
 };

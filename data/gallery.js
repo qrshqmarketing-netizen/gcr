@@ -4,6 +4,11 @@
 // says so. New photo: add it to a row (two or three to a row, or one alone for a wide one).
 // The short title under each photo. It says what the picture shows, never whose home it is.
 const TITLES = {
+  'pool-fire-bowls-stone-water-wall-spa-dusk': 'Fire bowls and a water wall',
+  'pool-tanning-ledge-loungers-valley-view-dusk': 'Tanning ledge over the valley',
+  'pool-boulder-waterfall-stepping-stones-pavilion': 'Boulder waterfall and pavilion',
+  'pool-raised-tile-spa-sheer-waterfall-dusk': 'Raised tile spa',
+  'pool-vanishing-edge-redwoods-lodge-dusk': 'Vanishing edge in the redwoods',
   'pool-fountain-jets-fire-pit-home-dusk': 'Fountains and a fire pit',
   'pool-infinity-spa-hillside-home-dusk': 'Infinity pool over the hills',
   'garden-curved-stone-walls-palm-dusk': 'Curved stone garden',
@@ -285,6 +290,17 @@ export const GALLERY = {
         ],
         [
           p('pool-fountain-jets-fire-pit-home-dusk', 2400, 1029, 'A long pool with four arching water jets beside a stone fire pit and lounge chairs, below a two-story stucco and brick home at dusk'),
+        ],
+        [
+          p('pool-fire-bowls-stone-water-wall-spa-dusk', 2400, 1029, 'A pool at dusk with two fire bowls, a stone wall with a sheet of falling water, a raised blue tile spa and a covered lounge with a fireplace'),
+        ],
+        [
+          p('pool-tanning-ledge-loungers-valley-view-dusk', 2400, 1029, 'A pool at dusk with two white loungers on a shallow ledge, a blue tile spa, a low stone wall with fire and water, and a covered outdoor kitchen above a valley'),
+          p('pool-boulder-waterfall-stepping-stones-pavilion', 2400, 1029, 'A pool with square stepping stones, two bubbling fountains, a boulder waterfall, a spa and a timber pavilion with a stone fireplace, among oaks'),
+        ],
+        [
+          p('pool-raised-tile-spa-sheer-waterfall-dusk', 2400, 1029, 'A long pool at dusk with a raised blue tile spa, a stone wall with a wide sheet of falling water, two fire bowls and a covered outdoor dining room'),
+          p('pool-vanishing-edge-redwoods-lodge-dusk', 2400, 1029, 'A curved pool with a mosaic tile vanishing edge and a round stone spa, below a two-story wood home among redwoods at dusk'),
         ],
         [
           p('garden-curved-stone-walls-palm-dusk', 2400, 1029, 'A garden at dusk with lit curved stone walls, a tall palm, colorful planting and a bed of black, white and tan stones, in front of a tile-roofed home'),

@@ -74,6 +74,11 @@ const LINES = {
   'patio-cover-wood-ceiling-outdoor-kitchen-dusk': ["A kitchen under cover", "A solid roof with lights in it keeps dinner outside after dark."],
   'pool-infinity-spa-hillside-home-dusk': ["Water to the horizon", "One low edge lets the pool meet the view."],
   'pool-fountain-jets-fire-pit-home-dusk': ["Water you can hear", "Slim jets add sound and movement to a simple shape."],
+  'pool-fire-bowls-stone-water-wall-spa-dusk': ["Fire and falling water", "Two fire bowls frame the spa and light the water after dark."],
+  'pool-tanning-ledge-loungers-valley-view-dusk': ["A place to sit in the water", "A shallow ledge holds two loungers, a step from the spa."],
+  'pool-boulder-waterfall-stepping-stones-pavilion': ["Stones across the water", "Stepping stones turn the shallow end into a path."],
+  'pool-raised-tile-spa-sheer-waterfall-dusk': ["A spa wrapped in tile", "Raising the spa gives you a view over the pool."],
+  'pool-vanishing-edge-redwoods-lodge-dusk': ["An edge that disappears", "The water slips over the tile into a pool below."],
   'garden-curved-stone-walls-palm-dusk': ["Walls that curve", "Low stone walls hold the beds and carry the lights."],
   'patio-pergola-louvered-fire-pit-palms-dusk': ["Slats for shade", "Open slats soften the sun and still let the sky through."],
   'room-addition-sunroom-dining-oak-beams': ["A sunroom for dinner", "Glass on three sides brings the garden to the table."],
@@ -162,7 +167,7 @@ const PAGES = {
   '/kitchen-remodeling/': ["Kitchens to linger in.", "to linger in.", 'kitchen-greige-walnut-marble-range-hood kitchen-charcoal-marble-island-linen-curtains kitchen-walnut-bronze-island-steel-doors kitchen-cream-marble-island-garden-doors kitchen-white-shaker-navy-island kitchen-charcoal-marble-island-garden-window kitchen-marble-waterfall-island-dark-oak kitchen-green-cabinets-marble-island kitchen-oak-black-stone-island kitchen-marble-island-skylights kitchen-oak-island-skylights living-room-skylight-white-kitchen'],
   '/bathroom-remodeling/': ["Bathrooms with a quiet kind of luxury.", "quiet kind of luxury.", 'bathroom-terracotta-plaster-curved-tile-shower bathroom-brick-wall-black-marble-double-vanity bathroom-dark-slate-tub-glass-shower bathroom-black-tub-floating-vanity bathroom-glass-shower-arabesque-tile-double-vanity bathroom-marble-walk-in-shower-white-vanity bathroom-stone-wall-tub-glass-shower bathroom-walnut-double-vanity-marble bathroom-remodel-tub-walk-in-shower bathroom-oak-vanity-marble-glass-shower-tub bathroom-remodeling-vanity'],
   '/landscape-hardscape/': ["Yards worth staying out for.", "staying out for.", 'garden-curved-stone-walls-palm-dusk pool-fountain-jets-fire-pit-home-dusk pool-infinity-spa-hillside-home-dusk patio-cover-wood-ceiling-outdoor-kitchen-dusk patio-pergola-louvered-fire-pit-palms-dusk ranch-home-pavers-pool-pergola paver-patio patio-pergola-fire-pit-sunset stone-wood-home-desert-garden paver-driveway'],
-  '/pools/': ["Water, stone and evening light.", "evening light.", 'pool-infinity-spa-hillside-home-dusk pool-fountain-jets-fire-pit-home-dusk patio-cover-poolside-lounge-swings glass-corner-home-pool-dusk home-pool-covered-patio-dusk wood-clad-home-pool-glass-doors home-pool-fire-pit-dusk'],
+  '/pools/': ["Water, stone and evening light.", "evening light.", 'pool-infinity-spa-hillside-home-dusk pool-fire-bowls-stone-water-wall-spa-dusk pool-tanning-ledge-loungers-valley-view-dusk pool-boulder-waterfall-stepping-stones-pavilion pool-raised-tile-spa-sheer-waterfall-dusk pool-vanishing-edge-redwoods-lodge-dusk pool-fountain-jets-fire-pit-home-dusk patio-cover-poolside-lounge-swings glass-corner-home-pool-dusk home-pool-covered-patio-dusk wood-clad-home-pool-glass-doors home-pool-fire-pit-dusk'],
 };
 
 const BY_NAME = Object.fromEntries(GALLERY_PHOTOS.map((p) => [p.src.slice(8, -5), p]));
